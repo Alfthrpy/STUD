@@ -1,0 +1,37 @@
+"""Global state model for StudFlow."""
+from __future__ import annotations
+
+from typing import Optional
+
+from pydantic import BaseModel, Field
+
+from stud_flow.models.decomposition_models import VerifiedConceptTree
+from stud_flow.models.slide_models import PedagogyAuditResult, SlideDeck
+
+
+class StudFlowState(BaseModel):
+    """
+    Global persistent state for StudFlow.
+
+    Populated sequentially as the flow advances through phases:
+      Phase 1 → verified_concept_tree
+      Phase 2 → slide_decks (one entry per concept)
+
+    Control fields (current_concept_index, framing_retry_count, current_audit)
+    are updated per-iteration and can be used for observability or resume logic.
+    """
+
+    # ── Input ─────────────────────────────────────────────────────────────────
+    course_name: str = ""
+    course_description: str = ""
+
+    # ── Phase 1 output ────────────────────────────────────────────────────────
+    verified_concept_tree: Optional[VerifiedConceptTree] = None
+
+    # ── Phase 2 loop control ──────────────────────────────────────────────────
+    current_concept_index: int = 0
+    framing_retry_count: int = 0
+    current_audit: Optional[PedagogyAuditResult] = None
+
+    # ── Accumulated results ───────────────────────────────────────────────────
+    slide_decks: list[SlideDeck] = Field(default_factory=list)

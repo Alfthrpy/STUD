@@ -1,0 +1,54 @@
+"""Pydantic output models for SlideFramingCrew and SlideContentCrew tasks."""
+from __future__ import annotations
+
+from pydantic import BaseModel, Field
+
+
+class SlideSection(BaseModel):
+    section_type: str  # why | core | visual_hook | disasters | opportunities
+    key_points: list[str]
+    estimated_slides: int
+    visual_type: str
+    cognitive_load: str  # low | medium | high
+
+
+class SlideOutline(BaseModel):
+    """Output of: frame_slide_outline"""
+    concept_id: str
+    concept_name: str
+    sections: list[SlideSection]
+    total_estimated_slides: int
+    visual_density_score: float
+
+
+class ComplianceScores(BaseModel):
+    cognitive_load: float
+    dual_coding: float
+    pareto_focus: float
+    self_contained: float
+
+
+class PedagogyAuditResult(BaseModel):
+    """Output of: audit_pedagogy_compliance (final SlideFramingCrew output)"""
+    compliance_scores: ComplianceScores
+    overall_score: float
+    passed: bool
+    revision_notes: list[str] = Field(default_factory=list)
+    slide_outline: SlideOutline  # approved outline (corrected inline if needed)
+
+
+class SlideItem(BaseModel):
+    slide_number: int
+    section_type: str
+    title: str
+    body: list[str]
+    visual_description: str
+    speaker_note: str
+
+
+class SlideDeck(BaseModel):
+    """Output of: generate_slide_content (final SlideContentCrew output)"""
+    concept_id: str
+    concept_name: str
+    slides: list[SlideItem]
+    total_slides: int

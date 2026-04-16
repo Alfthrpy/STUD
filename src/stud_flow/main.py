@@ -1,0 +1,263 @@
+#!/usr/bin/env python
+"""
+STUD Flow — Learning Media Generation Pipeline
+
+ARCHITECTURE
+============
+Three crews, two phases:
+
+  PHASE 1 ── DecompositionCrew (First Principles Thinking)
+    Agents : decomposition_concept_agent · contextual_routing_agent · verification_content_agent
+    Tasks  : analyze_course_assumptions → extract_atomic_concepts
+             → validate_concept_graph → verify_content_accuracy
+    Output : VerifiedConceptTree  (saved to global state)
+
+  PHASE 2 ── Per-concept loop (sequential)
+    For each concept in VerifiedConceptTree:
+
+    2a. SlideFramingCrew (Pareto blueprint + CLT/DCT audit)
+        Agents : generator_agent · verification_pedagogy_agent
+        Tasks  : frame_slide_outline → audit_pedagogy_compliance
+        Output : PedagogyAuditResult  (.passed drives retry logic)
+        Retry  : up to MAX_FRAMING_RETRIES times if .passed == False
+
+    2b. SlideContentCrew (full content generation)
+        Agents : slide_content_generator
+        Tasks  : generate_slide_content
+        Output : SlideDeck  (appended to global state)
+
+GLOBAL STATE
+============
+StudFlowState (Pydantic) persists all outputs and loop-control fields.
+Access via self.state inside any Flow method.
+
+OUTPUT
+======
+  output/<course_slug>_result.json    — full structured result (tree + all decks)
+  output/decomposition/              — intermediate decomposition files
+  output/slides/                     — per-concept slide deck JSON files
+"""
+
+import json
+import os
+from typing import Optional
+
+from crewai.flow import Flow, listen, start
+
+from stud_flow.crews.decomposition_crew.decomposition_crew import DecompositionCrew
+from stud_flow.crews.slide_content_crew.slide_content_crew import SlideContentCrew
+from stud_flow.crews.slide_framing_crew.slide_framing_crew import SlideFramingCrew
+from stud_flow.models.decomposition_models import ValidatedConcept
+from stud_flow.models.slide_models import PedagogyAuditResult, SlideDeck
+from stud_flow.models.state import StudFlowState
+
+# ── Tunable constants ──────────────────────────────────────────────────────────
+MAX_FRAMING_RETRIES: int = int(os.environ.get("MAX_FRAMING_RETRIES", "3"))
+
+
+class StudFlow(Flow[StudFlowState]):
+    """
+    Orchestrates the full learning media generation pipeline.
+
+    State fields are automatically populated from kickoff(inputs={...}) when
+    the key matches a StudFlowState field name (e.g. course_name, course_description).
+    """
+
+    # ── Phase 1 ───────────────────────────────────────────────────────────────
+
+    @start()
+    def decompose_course(self) -> None:
+        """
+        Run DecompositionCrew to extract atomic concepts from the course.
+        Populates self.state.verified_concept_tree.
+        """
+        print(f"\n{'='*60}")
+        print(f"  PHASE 1 — Decomposing: {self.state.course_name!r}")
+        print(f"{'='*60}")
+
+        result = DecompositionCrew().crew().kickoff(inputs={
+            "course_name": self.state.course_name,
+            "course_description": self.state.course_description,
+        })
+
+        self.state.verified_concept_tree = result.pydantic
+
+        concepts = self.state.verified_concept_tree.verified_concept_tree
+        core_count = sum(1 for c in concepts if c.is_core)
+        print(
+            f"\n✅ Concept tree ready — "
+            f"{len(concepts)} concepts ({core_count} core) | "
+            f"integrity: {self.state.verified_concept_tree.integrity_score:.2f}"
+        )
+
+    # ── Phase 2 ───────────────────────────────────────────────────────────────
+
+    @listen(decompose_course)
+    def process_all_concepts(self) -> None:
+        """
+        Iterate through every concept in the verified tree (sequential).
+
+        For each concept:
+          - Run SlideFramingCrew with retry loop (MAX_FRAMING_RETRIES)
+          - Run SlideContentCrew on the approved outline
+          - Append resulting SlideDeck to self.state.slide_decks
+        """
+        concepts = self.state.verified_concept_tree.verified_concept_tree
+        total = len(concepts)
+
+        print(f"\n{'='*60}")
+        print(f"  PHASE 2 — Framing & generating slides ({total} concepts)")
+        print(f"{'='*60}")
+
+        for i, concept in enumerate(concepts):
+            self.state.current_concept_index = i
+            label = f"[{i + 1}/{total}]"
+            print(f"\n  ── {label} {concept.name} {'─' * (40 - len(concept.name))}")
+
+            # Step 2a: Frame outline + audit (with retry loop)
+            audit = self._frame_and_audit(concept, label)
+
+            # Step 2b: Generate full slide content
+            deck = self._generate_content(concept, audit, label)
+            self.state.slide_decks.append(deck)
+
+            print(f"  ✔ {label} Done — {deck.total_slides} slides generated")
+
+        print(f"\n✅ Phase 2 complete — {len(self.state.slide_decks)} slide decks ready")
+
+    # ── Phase 3: Save ─────────────────────────────────────────────────────────
+
+    @listen(process_all_concepts)
+    def save_output(self) -> None:
+        """Persist the full result (concept tree + all slide decks) to JSON."""
+        os.makedirs("output", exist_ok=True)
+        slug = self.state.course_name.replace(" ", "_").lower()
+        output_path = f"output/{slug}_result.json"
+
+        payload = {
+            "course_name": self.state.course_name,
+            "course_description": self.state.course_description,
+            "integrity_score": self.state.verified_concept_tree.integrity_score,
+            "concept_tree": self.state.verified_concept_tree.model_dump(),
+            "slide_decks": [deck.model_dump() for deck in self.state.slide_decks],
+        }
+
+        with open(output_path, "w", encoding="utf-8") as f:
+            json.dump(payload, f, indent=2, ensure_ascii=False)
+
+        print(f"\n{'='*60}")
+        print(f"  OUTPUT SAVED → {output_path}")
+        print(f"  Concepts : {len(self.state.verified_concept_tree.verified_concept_tree)}")
+        print(f"  Slide decks : {len(self.state.slide_decks)}")
+        total_slides = sum(d.total_slides for d in self.state.slide_decks)
+        print(f"  Total slides : {total_slides}")
+        print(f"{'='*60}\n")
+
+    # ── Private helpers ────────────────────────────────────────────────────────
+
+    def _frame_and_audit(
+        self,
+        concept: ValidatedConcept,
+        label: str = "",
+    ) -> PedagogyAuditResult:
+        """
+        Run SlideFramingCrew for one concept with a retry loop.
+
+        If the auditor scores the outline below the passing threshold
+        (PedagogyAuditResult.passed == False), the crew is re-run with the
+        same concept data. The auditor's revision_notes are surfaced to the
+        console for observability.
+
+        After MAX_FRAMING_RETRIES unsuccessful attempts, the best-effort
+        (most recently returned) audit result is used and the flow continues.
+        """
+        audit: Optional[PedagogyAuditResult] = None
+        inputs = {
+            "concept_name": concept.name,
+            "concept_id": concept.id,
+            "concept_description": concept.description,
+            "concept_core_truth": concept.core_truth,
+            "concept_why": concept.why,
+            "concept_opportunities": concept.opportunities,
+            "concept_disasters": concept.disasters,
+            "concept_dependencies": json.dumps(concept.depends_on),
+        }
+
+        for attempt in range(MAX_FRAMING_RETRIES + 1):
+            if attempt > 0:
+                notes = " | ".join(audit.revision_notes) if audit else "—"
+                print(f"  🔁 {label} Framing retry {attempt}/{MAX_FRAMING_RETRIES}: {notes}")
+
+            result = SlideFramingCrew().crew().kickoff(inputs=inputs)
+            audit = result.pydantic
+
+            self.state.current_audit = audit
+            self.state.framing_retry_count = attempt
+
+            if audit.passed:
+                print(
+                    f"  ✅ {label} Outline approved "
+                    f"(score: {audit.overall_score:.2f} | attempt {attempt + 1})"
+                )
+                break
+
+            if attempt == MAX_FRAMING_RETRIES:
+                print(
+                    f"  ⚠ {label} Max retries reached — "
+                    f"proceeding with best-effort outline (score: {audit.overall_score:.2f})"
+                )
+
+        return audit
+
+    def _generate_content(
+        self,
+        concept: ValidatedConcept,
+        audit: PedagogyAuditResult,
+        label: str = "",
+    ) -> SlideDeck:
+        """
+        Run SlideContentCrew for one concept using the approved outline.
+
+        Passes the full approved outline (from PedagogyAuditResult.slide_outline)
+        as a serialized JSON string so the content generator can follow the
+        structure precisely.
+        """
+        print(f"  📝 {label} Generating slide content…")
+
+        result = SlideContentCrew().crew().kickoff(inputs={
+            "concept_name": concept.name,
+            "concept_id": concept.id,
+            "concept_description": concept.description,
+            "concept_core_truth": concept.core_truth,
+            "concept_why": concept.why,
+            "concept_opportunities": concept.opportunities,
+            "concept_disasters": concept.disasters,
+            "concept_dependencies": json.dumps(concept.depends_on),
+            "approved_outline_json": audit.slide_outline.model_dump_json(indent=2),
+        })
+
+        return result.pydantic
+
+
+# ── Entry points ───────────────────────────────────────────────────────────────
+
+def kickoff() -> None:
+    """Default entry point — runs the flow with a sample course."""
+    StudFlow().kickoff(inputs={
+        "course_name": "Algoritma dan Struktur Data",
+        "course_description": (
+            "Mata kuliah fondasi ilmu komputer yang membahas bagaimana data disimpan, "
+            "diorganisir, dan diproses secara efisien. Mencakup struktur data seperti "
+            "array, linked list, stack, queue, tree, graph, serta algoritma pencarian "
+            "dan pengurutan beserta analisis kompleksitasnya."
+        ),
+    })
+
+
+def plot() -> None:
+    """Generate a visual flow diagram (outputs stud_flow.html)."""
+    StudFlow().plot()
+
+
+if __name__ == "__main__":
+    kickoff()

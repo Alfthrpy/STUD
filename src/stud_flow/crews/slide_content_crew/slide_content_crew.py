@@ -1,0 +1,53 @@
+import os
+from typing import List
+
+from crewai import Agent, Crew, LLM, Process, Task
+from crewai.agents.agent_builder.base_agent import BaseAgent
+from crewai.project import CrewBase, agent, crew, task
+
+from stud_flow.models.slide_models import SlideDeck
+
+
+@CrewBase
+class SlideContentCrew:
+    """
+    Generates complete slide content for a single atomic concept.
+
+    Receives the approved structural outline (from SlideFramingCrew) via kickoff inputs
+    and produces a fully populated SlideDeck with title, body, visual description,
+    and speaker note for every slide.
+
+    Single task: generate_slide_content → SlideDeck
+    LLM model configurable via GENERATOR_AGENT_MODEL env var.
+    """
+
+    agents: List[BaseAgent]
+    tasks: List[Task]
+
+    agents_config = "config/agents.yaml"
+    tasks_config = "config/tasks.yaml"
+
+    @agent
+    def slide_content_generator(self) -> Agent:
+        return Agent(
+            config=self.agents_config["slide_content_generator"],  # type: ignore[index]
+            llm=LLM(model=os.environ.get("GENERATOR_AGENT_MODEL", "openrouter/google/gemma-3-27b-it")),
+            verbose=True,
+        )
+
+    @task
+    def generate_slide_content(self) -> Task:
+        return Task(
+            config=self.tasks_config["generate_slide_content"],  # type: ignore[index]
+            output_pydantic=SlideDeck,
+        )
+
+    @crew
+    def crew(self) -> Crew:
+        """Creates the Slide Content Crew."""
+        return Crew(
+            agents=self.agents,
+            tasks=self.tasks,
+            process=Process.sequential,
+            verbose=True,
+        )

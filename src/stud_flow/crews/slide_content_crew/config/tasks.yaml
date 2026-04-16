@@ -1,0 +1,49 @@
+generate_slide_content:
+  description: >
+    Generate complete slide content for the concept "{concept_name}" using the
+    approved structural outline below. Follow the outline section order exactly.
+
+    ── CONCEPT DATA ──────────────────────────────────────────────────────────
+    Name        : {concept_name}
+    Description : {concept_description}
+    Core Truth  : {concept_core_truth}
+    WHY         : {concept_why}
+    Opportunities: {concept_opportunities}
+    Disasters   : {concept_disasters}
+    Dependencies: {concept_dependencies}
+
+    ── APPROVED STRUCTURAL OUTLINE ───────────────────────────────────────────
+    {approved_outline_json}
+
+    ── INSTRUCTIONS ──────────────────────────────────────────────────────────
+    For each section in the outline, generate exactly the number of slides
+    indicated by estimated_slides. For each slide, produce:
+
+    1. title       — max 8 words, engaging and precise
+    2. body        — array of bullet strings, max 4 bullets, each max 15 words,
+                     plain language, no filler
+    3. visual_description — detailed enough for a designer to implement without
+                     any follow-up question. Include: what to depict, layout,
+                     key labels, and the communicative purpose of the visual.
+    4. speaker_note — one sentence: what should the learner take away from this slide?
+
+    HARD RULES (never violate):
+    - Every slide MUST have a non-empty visual_description (Dual Coding Theory)
+    - Each slide communicates ONE idea only (Cognitive Load Theory)
+    - All content traces back to the concept's core_truth (Pareto Principle)
+    - Never assume knowledge outside the declared dependencies list
+    - slide_number is 1-indexed and continuous across all sections
+  expected_output: >
+    A valid JSON object with keys:
+    "concept_id"   : (string) the concept's slug identifier,
+    "concept_name" : (string) the concept's display name,
+    "slides"       : array of slide objects, each with:
+        "slide_number"       : (integer, 1-indexed, continuous),
+        "section_type"       : (string: why | core | visual_hook | disasters | opportunities),
+        "title"              : (string, max 8 words),
+        "body"               : (array of strings, max 4 items, each max 15 words),
+        "visual_description" : (string, detailed and implementable),
+        "speaker_note"       : (string, one sentence)
+    "total_slides" : (integer, equals len(slides))
+  agent: slide_content_generator
+  output_file: output/slides/{concept_id}_slides.json

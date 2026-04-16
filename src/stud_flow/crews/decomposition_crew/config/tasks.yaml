@@ -1,0 +1,154 @@
+analyze_course_assumptions:
+  description: >
+    Perform a complete First Principles Assumption Autopsy on the course "{course_name}".
+
+    Context about this course:
+    {course_description}
+
+    Execute Phase 1 — Assumption Autopsy:
+    Identify every assumption embedded in how "{course_name}" is conventionally
+    taught and structured. List each assumption explicitly. For each assumption,
+    classify its source:
+      - "convention": adopted because "this is how it has always been taught"
+      - "tradition": inherited from a specific textbook or academic tradition
+      - "industry_norm": reflects how practitioners do it, not how learners grasp it
+      - "fear": included because excluding it seems risky, not because it is essential
+
+    Then execute Phase 2 — Irreducible Truths:
+    Strip the subject down to only what is verifiably, undeniably true about
+    "{course_name}" as a field of knowledge. Not what is "generally accepted."
+    Not what competitors teach. Only what remains when every assumption is removed.
+
+    These irreducible truths will be used in the next task to reconstruct the
+    concept map from zero.
+  expected_output: >
+    A valid JSON object with exactly two keys:
+    "assumptions": array of objects, each with:
+      "assumption" (string: the assumption identified),
+      "source" (string: convention | tradition | industry_norm | fear),
+      "is_necessary" (boolean: true only if this assumption reflects genuine
+      pedagogical necessity, not convention),
+      "explanation" (string: why this is an assumption, not a truth)
+    "irreducible_truths": array of strings, each representing one ground truth
+    about this field — foundational facts that cannot be deduced from anything
+    else and would remain true regardless of how the course is structured.
+  agent: decomposition_concept_agent
+  output_file: output/decomposition/01_assumptions.json
+
+extract_atomic_concepts:
+  description: >
+    Using ONLY the irreducible truths from the previous analysis, reconstruct
+    the concept map of "{course_name}" from zero — as if no prior curriculum existed.
+
+    Apply two filters simultaneously:
+    FILTER 1 — First Principles: every concept must be traceable to at least one
+    irreducible truth from the previous output. Do not include any concept that
+    only traces back to convention or tradition.
+
+    FILTER 2 — Pareto Principle: mark each concept as "core" (part of the vital 20%
+    that delivers 80% of understanding) or "extended" (valuable but not essential
+    for foundational understanding). Prioritize extracting the core concepts first.
+
+    Requirements per concept:
+    - ATOMIC: the concept is self-contained and explainable without mandatory
+      dependency on another concept from this list
+    - NAMED PRECISELY: not a chapter title, but an actual knowledge unit
+      (e.g., "Time Complexity" is better than "Algorithm Analysis")
+    - GROUNDED: the description must reference the irreducible truth it is built on
+  expected_output: >
+    A valid JSON object with key:
+    "concepts": array of objects, each with:
+      "id" (string: short slug, e.g., "time-complexity"),
+      "name" (string: precise concept name),
+      "description" (string: one-sentence definition grounded in a first principle),
+      "core_truth" (string: the irreducible truth this concept is built upon),
+      "is_core" (boolean: true if in the vital 20%)
+  agent: decomposition_concept_agent
+  context:
+    - analyze_course_assumptions
+  output_file: output/decomposition/02_concepts.json
+
+validate_concept_graph:
+  description: >
+    Analyze the extracted concept list and build a non-hierarchical dependency graph.
+
+    For each concept, perform three operations:
+
+    OPERATION 1 — Atomicity Check:
+    Does this concept secretly embed multiple distinct ideas? If yes, split it.
+    A concept passes atomicity if a learner can fully grasp it in one focused session
+    without needing to simultaneously learn something else.
+
+    OPERATION 2 — Dependency Mapping:
+    For each concept, identify which other concepts in the list would ENRICH
+    (not require) understanding of this concept. Create a soft dependency link.
+    The learner is always free to approach concepts in any order — this link is
+    informational, not prescriptive. Format: concept B "enriches" concept A means
+    knowing B makes A easier to grasp, but A can still be understood without B.
+
+    OPERATION 3 — Contextual Dimensions:
+    For each concept, articulate:
+      WHY: what is the learner's motivation to study this? What problem does it solve?
+      OPPORTUNITIES: where is this concept applied in the real world? Be specific.
+      DISASTERS: what goes catastrophically wrong when this concept is misunderstood?
+        Include technical failures, design errors, or conceptual traps.
+  expected_output: >
+    A valid JSON object with keys:
+    "validated_concepts": array of objects, each with:
+      "id" (string), "name" (string), "description" (string), "core_truth" (string),
+      "is_core" (boolean),
+      "why" (string: motivational hook for learning this concept),
+      "opportunities" (string: real-world applications, be specific),
+      "disasters" (string: what goes wrong when misunderstood),
+      "depends_on" (array of concept IDs: concepts whose knowledge enriches this one,
+        may be empty if genuinely standalone)
+    "split_log": array of objects documenting any concepts that were split:
+      "original_id" (string), "original_name" (string),
+      "split_into" (array of new concept IDs)
+    "graph_summary": string describing the overall structure of the concept network
+  agent: contextual_routing_agent
+  context:
+    - extract_atomic_concepts
+  output_file: output/decomposition/03_graph.json
+
+verify_content_accuracy:
+  description: >
+    Review the validated concept graph for academic accuracy and scientific integrity.
+
+    Apply four verification passes:
+
+    PASS 1 — Factual Accuracy:
+    Is every concept description and core_truth factually correct for "{course_name}"?
+    Are there any statements that would be contested by domain experts?
+
+    PASS 2 — Contextual Integrity:
+    Is every WHY, OPPORTUNITIES, and DISASTERS segment factually accurate?
+    Are the "disasters" realistic failure modes — not hypothetical or sensationalized?
+    Are the "opportunities" actually implemented in practice — not speculative?
+
+    PASS 3 — Completeness Check:
+    Are there key concepts in "{course_name}" that the decomposition missed entirely?
+    If so, add them with full fields. Are there concepts that are actually not
+    central to "{course_name}" and were included erroneously? Remove them.
+
+    PASS 4 — Trick Test:
+    For each concept marked "is_core: true" — if this concept did not exist in the
+    world, would the field of "{course_name}" function differently? If not, demote
+    it to "is_core: false".
+
+    Correct inaccuracies directly. Document every correction in the corrections_log.
+  expected_output: >
+    A valid JSON object with keys:
+    "verified_concept_tree": array of fully verified concept objects (same schema
+      as validated_concepts from the previous task, with any corrections applied),
+    "corrections_log": array of objects, each with:
+      "concept_id" (string), "field_corrected" (string), "original" (string),
+      "corrected" (string), "reason" (string)
+    "added_concepts": array of concept IDs that were added during verification
+    "removed_concepts": array of concept IDs that were removed during verification
+    "integrity_score": float between 0.0 and 1.0 representing overall confidence
+      in the accuracy of the verified concept tree
+  agent: verification_content_agent
+  context:
+    - validate_concept_graph
+  output_file: output/decomposition/04_verified_tree.json

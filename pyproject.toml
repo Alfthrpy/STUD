@@ -1,0 +1,20 @@
+[project]
+name = "stud_flow"
+version = "0.1.0"
+description = "STUD — Learning Media Generation Pipeline using CrewAI Flow"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "crewai[tools]==1.12.2"
+]
+
+[project.scripts]
+kickoff = "stud_flow.main:kickoff"
+plot    = "stud_flow.main:plot"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "flow"

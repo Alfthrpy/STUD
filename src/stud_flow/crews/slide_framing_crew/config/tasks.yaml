@@ -1,0 +1,88 @@
+frame_slide_outline:
+  description: >
+    Design the structural skeleton for a slide presentation about the following
+    atomic concept. This is the BLUEPRINT PASS — define WHAT goes where and HOW MUCH
+    per section. Do NOT write the actual slide content yet.
+
+    ── CONCEPT DATA ──────────────────────────────────────────────────────────
+    Name        : {concept_name}
+    Description : {concept_description}
+    Core Truth  : {concept_core_truth}
+    WHY         : {concept_why}
+    Opportunities: {concept_opportunities}
+    Disasters   : {concept_disasters}
+    Dependencies: {concept_dependencies}
+
+    Apply the Pareto Principle: identify the 20% of information that delivers
+    80% of understanding for this specific concept. Keep the structure lean —
+    every section must earn its place.
+
+    MANDATORY SECTIONS (in this order):
+    1. why          — motivational hook: why invest time in this concept?
+    2. core         — ground-truth definition and irreducible explanation
+    3. visual_hook  — primary visual metaphor or diagram for dual coding anchor
+    4. disasters    — common misconceptions and failure modes
+    5. opportunities — specific real-world implementations
+
+    For each section, specify:
+    - key_points    : structural markers — short strings, NOT full content sentences,
+                      maximum 4 items per section
+    - estimated_slides : integer, keep each section to 1 or 2 slides maximum
+    - visual_type   : specific type of visual needed (e.g., flowchart, comparison_table,
+                      analogy_illustration, code_example, timeline, diagram)
+    - cognitive_load : "low" | "medium" | "high" based on conceptual density
+  expected_output: >
+    A valid JSON object with keys:
+    "concept_id"            : (string) slugified concept name,
+    "concept_name"          : (string),
+    "sections"              : array of section objects, each with:
+        "section_type"      : (string: why | core | visual_hook | disasters | opportunities),
+        "key_points"        : (array of strings, max 4 items),
+        "estimated_slides"  : (integer: 1 or 2),
+        "visual_type"       : (string: specific visual type),
+        "cognitive_load"    : (string: low | medium | high)
+    "total_estimated_slides": (integer: sum of all estimated_slides),
+    "visual_density_score"  : (float 0-1: ratio of sections with a concrete visual_type)
+  agent: generator_agent
+
+audit_pedagogy_compliance:
+  description: >
+    Audit the slide structure outline produced by the previous task for strict
+    pedagogical compliance. Score each of the four dimensions below on a 0.0–1.0 scale.
+
+    DIMENSION 1 — COGNITIVE LOAD (Cognitive Load Theory):
+    - No section has more than 4 key_points (penalty: -0.2 per violation)
+    - total_estimated_slides must be ≤ 10 (penalty: -0.3 if exceeded)
+    Score starts at 1.0, subtract penalties.
+
+    DIMENSION 2 — DUAL CODING (Dual Coding Theory):
+    - Every section must have a specific, concrete visual_type
+    - "none", null, or generic values ("image", "picture") are non-compliant
+    - visual_density_score must equal 1.0 (all 5 sections covered)
+    Penalty: -0.2 per non-compliant section.
+
+    DIMENSION 3 — PARETO FOCUS:
+    - Each key_point must be traceable to the concept's core_truth
+    - No section introduces clearly peripheral or tangential information
+    Penalty: -0.25 per section with off-topic or peripheral key_points.
+
+    DIMENSION 4 — SELF-CONTAINED:
+    - No key_point assumes knowledge of concepts outside the declared dependency list
+    - DISASTERS and OPPORTUNITIES must be within this concept's domain
+    Penalty: -0.25 per undeclared knowledge assumption found.
+
+    If ALL dimensions ≥ 0.8: set passed = true, output the outline as-is.
+    If ANY dimension < 0.8: set passed = false, write specific revision_notes,
+    and output a CORRECTED version of the outline that addresses the issues.
+  expected_output: >
+    A valid JSON object with keys:
+    "compliance_scores": object with float fields:
+        "cognitive_load", "dual_coding", "pareto_focus", "self_contained"
+    "overall_score" : (float 0-1: average of the four dimension scores),
+    "passed"        : (boolean: true only if all individual scores ≥ 0.8),
+    "revision_notes": (array of strings: specific issues; empty array if passed),
+    "slide_outline" : (object: the approved-as-is or corrected outline,
+                       same schema as the frame_slide_outline output)
+  agent: verification_pedagogy_agent
+  context:
+    - frame_slide_outline
