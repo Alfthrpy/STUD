@@ -35,7 +35,10 @@ class SlideFramingCrew:
     def generator_agent(self) -> Agent:
         return Agent(
             config=self.agents_config["generator_agent"],  # type: ignore[index]
-            llm=LLM(model=os.environ.get("GENERATOR_AGENT_MODEL", "openrouter/google/gemma-3-27b-it")),
+            llm=LLM(
+                model=os.environ.get("GENERATOR_AGENT_MODEL", "openrouter/google/gemma-3-27b-it"),
+                max_tokens=8192
+            ),
             verbose=True,
         )
 
@@ -43,7 +46,10 @@ class SlideFramingCrew:
     def verification_pedagogy_agent(self) -> Agent:
         return Agent(
             config=self.agents_config["verification_pedagogy_agent"],  # type: ignore[index]
-            llm=LLM(model=os.environ.get("VERIFICATION_PEDAGOGY_MODEL", "openrouter/google/gemma-3-27b-it")),
+            llm=LLM(
+                model=os.environ.get("VERIFICATION_PEDAGOGY_MODEL", "openrouter/google/gemma-3-27b-it"),
+                max_tokens=8192
+            ),
             verbose=True,
         )
 

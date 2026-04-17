@@ -31,7 +31,10 @@ class SlideContentCrew:
     def slide_content_generator(self) -> Agent:
         return Agent(
             config=self.agents_config["slide_content_generator"],  # type: ignore[index]
-            llm=LLM(model=os.environ.get("GENERATOR_AGENT_MODEL", "openrouter/google/gemma-3-27b-it")),
+            llm=LLM(
+                model=os.environ.get("GENERATOR_AGENT_MODEL", "openrouter/google/gemma-3-27b-it"),
+                max_tokens=8192
+            ),
             verbose=True,
         )
 

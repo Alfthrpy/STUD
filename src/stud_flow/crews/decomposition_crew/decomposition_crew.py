@@ -38,7 +38,10 @@ class DecompositionCrew:
     def decomposition_concept_agent(self) -> Agent:
         return Agent(
             config=self.agents_config["decomposition_concept_agent"],  # type: ignore[index]
-            llm=LLM(model=os.environ.get("DECOMPOSITION_AGENT_MODEL", "openrouter/google/gemma-3-27b-it")),
+            llm=LLM(
+                model=os.environ.get("DECOMPOSITION_AGENT_MODEL", "openrouter/google/gemma-3-27b-it"),
+                max_tokens=8192
+            ),
             verbose=True,
         )
 
@@ -46,7 +49,10 @@ class DecompositionCrew:
     def contextual_routing_agent(self) -> Agent:
         return Agent(
             config=self.agents_config["contextual_routing_agent"],  # type: ignore[index]
-            llm=LLM(model=os.environ.get("ROUTING_AGENT_MODEL", "openrouter/google/gemma-3-27b-it")),
+            llm=LLM(
+                model=os.environ.get("ROUTING_AGENT_MODEL", "openrouter/google/gemma-3-27b-it"),
+                max_tokens=8192
+            ),
             verbose=True,
         )
 
@@ -54,7 +60,10 @@ class DecompositionCrew:
     def verification_content_agent(self) -> Agent:
         return Agent(
             config=self.agents_config["verification_content_agent"],  # type: ignore[index]
-            llm=LLM(model=os.environ.get("VERIFICATION_CONTENT_MODEL", "openrouter/google/gemma-3-27b-it")),
+            llm=LLM(
+                model=os.environ.get("VERIFICATION_CONTENT_MODEL", "openrouter/google/gemma-3-27b-it"),
+                max_tokens=8192
+            ),
             verbose=True,
         )
 

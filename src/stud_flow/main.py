@@ -47,6 +47,7 @@ from crewai.flow import Flow, listen, start
 from stud_flow.crews.decomposition_crew.decomposition_crew import DecompositionCrew
 from stud_flow.crews.slide_content_crew.slide_content_crew import SlideContentCrew
 from stud_flow.crews.slide_framing_crew.slide_framing_crew import SlideFramingCrew
+from stud_flow.exporter import generate_viewer
 from stud_flow.models.decomposition_models import ValidatedConcept
 from stud_flow.models.slide_models import PedagogyAuditResult, SlideDeck
 from stud_flow.models.state import StudFlowState
@@ -145,8 +146,13 @@ class StudFlow(Flow[StudFlowState]):
         with open(output_path, "w", encoding="utf-8") as f:
             json.dump(payload, f, indent=2, ensure_ascii=False)
 
+        # Generate the self-contained interactive HTML viewer
+        viewer_path = f"output/{slug}_interactive.html"
+        generate_viewer(output_path, viewer_path)
+
         print(f"\n{'='*60}")
         print(f"  OUTPUT SAVED → {output_path}")
+        print(f"  VIEWER      → {viewer_path}")
         print(f"  Concepts : {len(self.state.verified_concept_tree.verified_concept_tree)}")
         print(f"  Slide decks : {len(self.state.slide_decks)}")
         total_slides = sum(d.total_slides for d in self.state.slide_decks)
