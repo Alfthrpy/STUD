@@ -1,9 +1,18 @@
 generate_slide_content:
   description: >
-    Generate complete slide content for the concept "{concept_name}" using the
+    Generate complete, rich slide content for the concept "{concept_name}" using the
     approved structural outline below. Follow the outline section order exactly.
 
-    ── CONCEPT DATA ──────────────────────────────────────────────────────────
+    ── LANGUAGE RULE (MANDATORY) ─────────────────────────────────────────────────
+    CRITICAL: You MUST write ALL output in {course_language}.
+    The course is taught in {course_language} as indicated by the course name: "{course_name}".
+    Even though the concept name below may be in English (it is a technical identifier),
+    ALL slide content — title, body, explanation, example, speaker_note — must be
+    written entirely in {course_language}. Never write in English if the course language
+    is not English. This rule overrides everything else.
+
+    ── CONCEPT DATA ──────────────────────────────────────────────────────────────
+    Course Name : {course_name}
     Name        : {concept_name}
     Description : {concept_description}
     Core Truth  : {concept_core_truth}
@@ -12,27 +21,53 @@ generate_slide_content:
     Disasters   : {concept_disasters}
     Dependencies: {concept_dependencies}
 
-    ── APPROVED STRUCTURAL OUTLINE ───────────────────────────────────────────
+    ── APPROVED STRUCTURAL OUTLINE ───────────────────────────────────────────────
     {approved_outline_json}
 
-    ── INSTRUCTIONS ──────────────────────────────────────────────────────────
+    ── INSTRUCTIONS ──────────────────────────────────────────────────────────────
     For each section in the outline, generate exactly the number of slides
     indicated by estimated_slides. For each slide, produce:
 
-    1. title       — max 8 words, engaging and precise
-    2. body        — array of bullet strings, max 4 bullets, each max 15 words,
-                     plain language, no filler
-    3. visual_description — detailed enough for a designer to implement without
-                     any follow-up question. Include: what to depict, layout,
-                     key labels, and the communicative purpose of the visual.
-    4. speaker_note — one sentence: what should the learner take away from this slide?
+    1. title
+       — Maximum 10 words. Engaging, precise, and written as a statement or question
+         that grabs attention. Example: "Mengapa Algoritma Lebih Penting dari Kode?"
+
+    2. body
+       — An array of 3 to 5 items. Each item is a FULL SENTENCE (not a fragment),
+         20 to 40 words long, written in a conversational but accurate tone.
+       — Each bullet should form a mini-explanation of one sub-idea, including a
+         brief "because" or consequence when relevant.
+       — Do NOT use filler phrases. Every sentence must teach something concrete.
+
+    3. explanation
+       — A standalone paragraph of 3 to 5 sentences (60–120 words total).
+       — Written in the Feynman style: imagine explaining this to a smart student
+         who has never seen this concept before. Use analogies and concrete examples.
+       — This is the "narrator's voice" — the richest part of the slide.
+       — Do NOT repeat the bullet points verbatim. Expand, connect, and deepen them.
+
+    4. visual_description
+       — Detailed enough for a designer to implement without any follow-up.
+       — Include: what to depict, layout, key labels, and the communicative purpose.
+       — Be specific: "a two-column table" is better than "a diagram".
+
+    5. example
+       — A short, concrete real-world example or analogy in 1 to 3 sentences.
+       — Grounded in a real scenario (code snippet, system, everyday object).
+       — Optional for visual_hook section, required for all others.
+
+    6. speaker_note
+       — 2 to 3 sentences. Describe what insight the learner should walk away with,
+         and flag one common misconception to address if relevant.
 
     HARD RULES (never violate):
-    - Every slide MUST have a non-empty visual_description (Dual Coding Theory)
-    - Each slide communicates ONE idea only (Cognitive Load Theory)
-    - All content traces back to the concept's core_truth (Pareto Principle)
-    - Never assume knowledge outside the declared dependencies list
-    - slide_number is 1-indexed and continuous across all sections
+    - LANGUAGE: All text must be in the same language as the concept name above.
+    - Every slide MUST have a non-empty visual_description (Dual Coding Theory).
+    - Each slide communicates ONE idea only (Cognitive Load Theory).
+    - All content traces back to the concept's core_truth (Pareto Principle).
+    - Never assume knowledge outside the declared dependencies list.
+    - slide_number is 1-indexed and continuous across all sections.
+
   expected_output: >
     A valid JSON object with keys:
     "concept_id"   : (string) the concept's slug identifier,
@@ -40,10 +75,12 @@ generate_slide_content:
     "slides"       : array of slide objects, each with:
         "slide_number"       : (integer, 1-indexed, continuous),
         "section_type"       : (string: why | core | visual_hook | disasters | opportunities),
-        "title"              : (string, max 8 words),
-        "body"               : (array of strings, max 4 items, each max 15 words),
+        "title"              : (string, max 10 words, same language as input),
+        "body"               : (array of 3–5 strings, each a full sentence 20–40 words),
+        "explanation"        : (string, 3–5 sentence Feynman-style paragraph),
         "visual_description" : (string, detailed and implementable),
-        "speaker_note"       : (string, one sentence)
+        "example"            : (string, 1–3 sentence concrete real-world example),
+        "speaker_note"       : (string, 2–3 sentences with key takeaway and misconception)
     "total_slides" : (integer, equals len(slides))
   agent: slide_content_generator
   output_file: output/slides/{concept_id}_slides.json

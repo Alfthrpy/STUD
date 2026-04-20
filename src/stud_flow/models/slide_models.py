@@ -42,8 +42,10 @@ class SlideItem(BaseModel):
     section_type: str
     title: str
     body: list[str]
-    visual_description: str
-    speaker_note: str
+    explanation: str = ""        # Feynman-style paragraph (new)
+    visual_description: str = ""
+    example: str = ""            # concrete real-world example (new)
+    speaker_note: str = ""
 
 
 class SlideDeck(BaseModel):
@@ -52,3 +54,4 @@ class SlideDeck(BaseModel):
     concept_name: str
     slides: list[SlideItem]
     total_slides: int
+

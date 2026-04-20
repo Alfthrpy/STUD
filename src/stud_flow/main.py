@@ -52,7 +52,7 @@ from stud_flow.models.decomposition_models import ValidatedConcept
 from stud_flow.models.slide_models import PedagogyAuditResult, SlideDeck
 from stud_flow.models.state import StudFlowState
 
-# ── Tunable constants ──────────────────────────────────────────────────────────
+# ── Tunable constants 
 MAX_FRAMING_RETRIES: int = int(os.environ.get("MAX_FRAMING_RETRIES", "3"))
 
 
@@ -64,7 +64,7 @@ class StudFlow(Flow[StudFlowState]):
     the key matches a StudFlowState field name (e.g. course_name, course_description).
     """
 
-    # ── Phase 1 ───────────────────────────────────────────────────────────────
+    # ── Phase 1
 
     @start()
     def decompose_course(self) -> None:
@@ -91,7 +91,7 @@ class StudFlow(Flow[StudFlowState]):
             f"integrity: {self.state.verified_concept_tree.integrity_score:.2f}"
         )
 
-    # ── Phase 2 ───────────────────────────────────────────────────────────────
+    # ── Phase 2
 
     @listen(decompose_course)
     def process_all_concepts(self) -> None:
@@ -126,7 +126,7 @@ class StudFlow(Flow[StudFlowState]):
 
         print(f"\n✅ Phase 2 complete — {len(self.state.slide_decks)} slide decks ready")
 
-    # ── Phase 3: Save ─────────────────────────────────────────────────────────
+    # ── Phase 3: Save 
 
     @listen(process_all_concepts)
     def save_output(self) -> None:
@@ -161,6 +161,20 @@ class StudFlow(Flow[StudFlowState]):
 
     # ── Private helpers ────────────────────────────────────────────────────────
 
+    @property
+    def _course_language(self) -> str:
+        """
+        Detect the language of the course from the description.
+        Uses simple Indonesian keyword heuristic; defaults to English.
+        """
+        _id_markers = ("mata kuliah", "yang", "dan", "atau", "adalah", "dalam")
+        desc_lower = self.state.course_description.lower()
+        return (
+            "Bahasa Indonesia"
+            if any(m in desc_lower for m in _id_markers)
+            else "English"
+        )
+
     def _frame_and_audit(
         self,
         concept: ValidatedConcept,
@@ -179,6 +193,8 @@ class StudFlow(Flow[StudFlowState]):
         """
         audit: Optional[PedagogyAuditResult] = None
         inputs = {
+            "course_name":     self.state.course_name,
+            "course_language": self._course_language,
             "concept_name": concept.name,
             "concept_id": concept.id,
             "concept_description": concept.description,
@@ -231,6 +247,8 @@ class StudFlow(Flow[StudFlowState]):
         print(f"  📝 {label} Generating slide content…")
 
         result = SlideContentCrew().crew().kickoff(inputs={
+            "course_name":     self.state.course_name,
+            "course_language": self._course_language,
             "concept_name": concept.name,
             "concept_id": concept.id,
             "concept_description": concept.description,
@@ -245,7 +263,7 @@ class StudFlow(Flow[StudFlowState]):
         return result.pydantic
 
 
-# ── Entry points ───────────────────────────────────────────────────────────────
+# ── Entry points
 
 def kickoff() -> None:
     """Default entry point — runs the flow with a sample course."""

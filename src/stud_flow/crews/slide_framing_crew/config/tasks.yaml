@@ -5,6 +5,7 @@ frame_slide_outline:
     per section. Do NOT write the actual slide content yet.
 
     ── CONCEPT DATA ──────────────────────────────────────────────────────────
+    Concept ID  : {concept_id}
     Name        : {concept_name}
     Description : {concept_description}
     Core Truth  : {concept_core_truth}
@@ -31,6 +32,9 @@ frame_slide_outline:
     - visual_type   : specific type of visual needed (e.g., flowchart, comparison_table,
                       analogy_illustration, code_example, timeline, diagram)
     - cognitive_load : "low" | "medium" | "high" based on conceptual density
+
+    CRITICAL :
+    - DO NOT CHANGE THE ID THAT GIVEN, RE-USE THE ID IN THE INPUT DATA
   expected_output: >
     A valid JSON object with keys:
     "concept_id"            : (string) slugified concept name,

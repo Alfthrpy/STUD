@@ -1,14 +1,19 @@
 """
 exporter.py — Interactive HTML Viewer Generator
 ================================================
-Converts the pipeline's result JSON into a single, self-contained HTML file
-that users can open in any browser without a web server.
+Converts the pipeline's result JSON into a single, self-contained HTML file.
 
-Layout:
-  - Default view  : concept graph fills the entire screen
-  - On node click : slide presenter panel slides in from the right
-  - Graph         : hierarchical top-down layout, static (no physics)
-  - Slides        : PPT-style card with progress dots, keyboard navigation
+Fixes v2:
+  - ID mismatch: deck lookup now falls back to slugify(concept.name) so every
+    concept finds its slide deck even when concept.id ≠ deck.concept_id.
+  - Slides are now true no-scroll slides: slide-canvas is position:absolute,
+    flex-column, overflow:hidden; content is clamped to fit.
+  - Speaker note lives in normal document flow (flex-shrink:0 at bottom),
+    not position:absolute (which caused content overlap).
+  - Fixed closePanel → closePres in canvas click handler.
+  - Added linkify for 'explanation' and 'example' fields.
+  - Full responsive design: clamp() throughout, mobile media queries,
+    dep chips hidden on narrow screens, columns stack on mobile.
 
 Usage (standalone):
     python -m stud_flow.exporter output/course_result.json
@@ -24,38 +29,33 @@ import sys
 import urllib.request
 from pathlib import Path
 
-# Vis.js Network bundle — downloaded once at generation time and embedded inline
 _VIS_CDN_URL = "https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"
+_VIS_CACHE   = Path("output/_visjs_cache.js")
 
 
 def _fetch_visjs() -> str:
-    """
-    Download the Vis.js minified bundle and return it as a string.
-    Embedded inline so the HTML viewer works fully offline.
-    Any closing </script> tags in the bundle are escaped to prevent
-    premature termination of the surrounding script block.
-    """
-    print("  Downloading Vis.js (once per generation)...")
-    with urllib.request.urlopen(_VIS_CDN_URL, timeout=30) as resp:
-        content = resp.read().decode("utf-8")
+    if _VIS_CACHE.exists() and _VIS_CACHE.stat().st_size > 10_000:
+        print("  Using cached Vis.js ...")
+        content = _VIS_CACHE.read_text(encoding="utf-8")
+    else:
+        print("  Downloading Vis.js (first time only) ...")
+        with urllib.request.urlopen(_VIS_CDN_URL, timeout=30) as resp:
+            content = resp.read().decode("utf-8")
+        _VIS_CACHE.parent.mkdir(parents=True, exist_ok=True)
+        _VIS_CACHE.write_text(content, encoding="utf-8")
+        print("  Cached to", _VIS_CACHE)
     return content.replace("</script>", "<\\/script>")
 
 
 # ── Text helpers ──────────────────────────────────────────────────────────────
 
 def linkify_text(text: str, all_concepts: list[dict]) -> str:
-    """
-    Replace concept name mentions in text with clickable JS links.
-    Longer names are matched first to avoid partial replacements.
-    """
     sorted_concepts = sorted(all_concepts, key=lambda c: len(c["name"]), reverse=True)
     for concept in sorted_concepts:
         name = concept["name"]
         cid  = concept["id"]
         pattern = re.compile(r'\b(' + re.escape(name) + r')\b', re.IGNORECASE)
-        replacement = (
-            f'<a class="concept-link" onclick="loadConcept(\'{cid}\')">{name}</a>'
-        )
+        replacement = f'<a class="concept-link" onclick="loadConcept(\'{cid}\')">{name}</a>'
         text = pattern.sub(replacement, text)
     return text
 
@@ -66,47 +66,38 @@ def _linkify_slides(slide_decks: list[dict], all_concepts: list[dict]) -> list[d
     decks = copy.deepcopy(slide_decks)
     for deck in decks:
         for slide in deck.get("slides", []):
-            slide["title"] = linkify_text(slide.get("title", ""), all_concepts)
-            slide["body"]  = [linkify_text(b, all_concepts) for b in slide.get("body", [])]
+            slide["title"]        = linkify_text(slide.get("title", ""),        all_concepts)
             slide["speaker_note"] = linkify_text(slide.get("speaker_note", ""), all_concepts)
+            slide["explanation"]  = linkify_text(slide.get("explanation", ""),  all_concepts)
+            slide["example"]      = linkify_text(slide.get("example", ""),      all_concepts)
+            slide["body"] = [linkify_text(b, all_concepts) for b in slide.get("body", [])]
     return decks
 
 
 # ── HTML template ─────────────────────────────────────────────────────────────
 
 def _build_html(course_name: str, data_json: str, visjs_src: str) -> str:
-    """
-    Build and return the complete standalone HTML viewer.
-
-    Design:
-      - Graph fullscreen on load, topbar is translucent glassmorphism
-      - Clicking a node opens a slide overlay panel (60% width, slides from right)
-      - Hierarchical top-down layout with physics disabled (clean, static tree)
-      - Slide card with section label, title, bullets, speaker note, progress dots
-      - Keyboard: ArrowLeft/Right navigate slides, Escape closes overlay
-    """
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{course_name} &mdash; Knowledge Explorer</title>
-
-  <!-- Vis.js embedded inline — no internet needed when viewing -->
   <script>{visjs_src}</script>
-
   <style>
     *, *::before, *::after {{ box-sizing: border-box; margin: 0; padding: 0; }}
 
     :root {{
-      --bg:     #0d1117;
-      --panel:  #161b27;
-      --border: #222840;
-      --accent: #7c83f5;
-      --gold:   #f5a623;
-      --text:   #dde3f0;
-      --muted:  #7a82a0;
-      --r:      10px;
+      --bg:       #0b0f19;
+      --panel:    #111827;
+      --card:     #1a2035;
+      --border:   #1e2a42;
+      --accent:   #818cf8;
+      --accent2:  #f59e0b;
+      --text:     #e2e8f0;
+      --muted:    #64748b;
+      --dim:      #334155;
+      --radius:   12px;
     }}
 
     html, body {{
@@ -114,267 +105,491 @@ def _build_html(course_name: str, data_json: str, visjs_src: str) -> str:
       overflow: hidden;
       background: var(--bg);
       color: var(--text);
-      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     }}
 
-    /* ── Topbar ── */
+    /* ═══════════════════════════════════════════
+       TOPBAR
+    ═══════════════════════════════════════════ */
     #topbar {{
-      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-      height: 44px;
-      display: flex; align-items: center; gap: 14px; padding: 0 20px;
-      background: rgba(13,17,23,0.88);
-      backdrop-filter: blur(12px);
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 300; height: 48px;
+      display: flex; align-items: center; gap: clamp(8px, 2vw, 16px);
+      padding: 0 clamp(12px, 3vw, 24px);
+      background: rgba(11,15,25,0.95);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }}
     #topbar h1 {{
-      font-size: 0.9rem; font-weight: 600;
-      color: var(--accent); letter-spacing: 0.02em;
+      font-size: clamp(0.72rem, 1.4vw, 0.95rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), #a78bfa);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      max-width: clamp(120px, 35vw, 400px);
     }}
-    #topbar .sub {{ font-size: 0.75rem; color: var(--muted); }}
-    #topbar .hint {{
-      font-size: 0.75rem; color: var(--muted);
-      margin-left: auto; opacity: 0.65;
+    .topbar-sub {{
+      font-size: 0.68rem; color: var(--muted); white-space: nowrap;
     }}
+    .topbar-hint {{
+      margin-left: auto; font-size: 0.68rem; color: var(--dim);
+      transition: opacity 0.4s; white-space: nowrap;
+    }}
+    @media (max-width: 560px) {{ .topbar-hint {{ display: none; }} }}
 
-    /* ── Graph fullscreen ── */
+    /* ═══════════════════════════════════════════
+       GRAPH
+    ═══════════════════════════════════════════ */
     #graph-wrap {{
-      position: fixed; top: 44px; left: 0; right: 0; bottom: 0;
+      position: fixed; top: 48px; left: 0; right: 0; bottom: 0;
     }}
     #network-container {{ width: 100%; height: 100%; }}
 
-    /* ── Slide overlay (slides in from right) ── */
-    #slide-overlay {{
-      position: fixed; top: 44px; right: 0; bottom: 0;
-      width: 58%;
-      background: var(--panel);
-      border-left: 1px solid var(--border);
-      display: flex; flex-direction: column;
-      transform: translateX(102%);
-      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-      z-index: 100;
-    }}
-    #slide-overlay.open {{
-      transform: translateX(0);
-      box-shadow: -10px 0 50px rgba(0,0,0,0.65);
+    /* ═══════════════════════════════════════════
+       PRESENTATION OVERLAY
+       Full-screen, flex-column, NO scroll at any level
+    ═══════════════════════════════════════════ */
+    #presentation-overlay {{
+      position: fixed; top: 48px; left: 0; right: 0; bottom: 0;
+      background: rgba(11,15,25,0.97);
+      backdrop-filter: blur(12px);
+      z-index: 400;
+      display: none;          /* shown as 'flex' when active */
+      flex-direction: column;
     }}
 
-    /* Overlay header */
-    #overlay-header {{
-      padding: 14px 22px 10px;
-      border-bottom: 1px solid var(--border);
-      display: flex; align-items: flex-start; gap: 12px;
+    /* ── Pres Header ── */
+    #pres-header {{
       flex-shrink: 0;
+      padding: clamp(10px, 1.8vh, 22px) clamp(14px, 4vw, 60px) clamp(8px, 1.2vh, 14px);
+      border-bottom: 1px solid var(--border);
+      display: flex; gap: 12px; align-items: flex-start;
     }}
-    #overlay-header .info {{ flex: 1; min-width: 0; }}
-    #concept-badge {{
-      display: inline-block; font-size: 0.63rem; font-weight: 700;
-      padding: 2px 9px; border-radius: 10px; letter-spacing: 0.05em;
-      margin-bottom: 5px;
+    #pres-header .info {{ flex: 1; min-width: 0; }}
+
+    #panel-badge {{
+      display: inline-block;
+      font-size: 0.62rem; font-weight: 700;
+      padding: 3px 11px; border-radius: 20px;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: clamp(4px, 0.8vh, 8px);
     }}
-    .badge-core {{ background: var(--accent); color: #fff; }}
-    .badge-ext  {{ background: var(--border); color: var(--muted); }}
-    #overlay-title {{
-      font-size: 1.15rem; font-weight: 700;
+    #panel-title {{
+      font-size: clamp(0.95rem, 2.2vw, 1.65rem);
+      font-weight: 700; color: #fff; line-height: 1.2;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }}
-    #overlay-deps {{ display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }}
+    #panel-deps {{
+      display: flex; flex-wrap: wrap; gap: 6px;
+      margin-top: clamp(4px, 0.7vh, 8px);
+    }}
     .dep-chip {{
-      font-size: 0.7rem; padding: 2px 10px;
-      background: var(--bg); border: 1px solid var(--border);
-      border-radius: 12px; cursor: pointer; color: var(--accent);
-      transition: all 0.15s;
+      font-size: 0.66rem; padding: 3px 11px;
+      background: rgba(129,140,248,0.08);
+      border: 1px solid rgba(129,140,248,0.2);
+      border-radius: 20px; cursor: pointer; color: var(--accent);
+      transition: all 0.18s;
     }}
     .dep-chip:hover {{ background: var(--accent); color: #fff; border-color: var(--accent); }}
+
     .close-btn {{
       flex-shrink: 0; align-self: flex-start;
-      background: none; border: 1px solid var(--border);
-      color: var(--muted); border-radius: 6px;
-      padding: 4px 12px; cursor: pointer; font-size: 0.78rem;
-      transition: all 0.15s;
+      background: rgba(129,140,248,0.08); border: 1px solid var(--border);
+      color: var(--muted); border-radius: 8px;
+      width: clamp(30px, 3.5vw, 38px); height: clamp(30px, 3.5vw, 38px);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 0.95rem; transition: all 0.18s;
     }}
-    .close-btn:hover {{ border-color: var(--accent); color: var(--accent); }}
+    .close-btn:hover {{ border-color: #fb7185; background: #fb7185; color: #fff; }}
 
-    /* ── Slide area ── */
-    #slide-area {{
-      flex: 1; display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      padding: 22px 28px 14px; overflow: hidden;
+    @media (max-width: 680px) {{ #panel-deps {{ display: none; }} }}
+
+    /* ── Slide body: fills remaining vertical space ── */
+    #pres-body {{
+      flex: 1;
+      min-height: 0;           /* critical: prevents flex child from overflowing */
+      margin: clamp(8px, 1.4vh, 18px) clamp(12px, 3vw, 50px) 0;
+      position: relative;
     }}
 
-    /* Slide card */
-    #slide-card {{
-      width: 100%; max-width: 660px;
-      flex: 1; max-height: 400px;
-      background: #111827;
+    /* ── THE SLIDE CANVAS ──
+       Absolutely fills #pres-body.
+       flex-column + overflow:hidden = nothing ever scrolls.
+    ── */
+    .slide-canvas {{
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--panel);
       border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: var(--r);
-      padding: 26px 34px 20px;
-      display: flex; flex-direction: column; gap: 12px;
-      box-shadow: 0 6px 28px rgba(0,0,0,0.5);
+      border-radius: var(--radius);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      padding: clamp(16px, 2.2vh, 38px) clamp(18px, 3.2vw, 56px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;       /* nothing leaks out */
+    }}
+
+    /* ── Slide sections (in flow, no absolute positioning) ── */
+
+    .slide-badge {{
+      flex-shrink: 0;
+      color: var(--accent);
+      font-size: clamp(0.56rem, 0.82vw, 0.8rem);
+      letter-spacing: 0.18em; font-weight: 700; text-transform: uppercase;
+      margin-bottom: clamp(4px, 0.7vh, 10px);
+    }}
+
+    .slide-title {{
+      flex-shrink: 0;
+      font-size: clamp(1.05rem, 2vw, 1.9rem);
+      font-weight: 700; color: #fff; line-height: 1.25;
+      margin-bottom: clamp(8px, 1.3vh, 22px);
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }}
+
+    /* Content area — fills all remaining space */
+    .slide-content {{
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      gap: clamp(14px, 2.2vw, 44px);
       overflow: hidden;
     }}
-    .slide-type {{
-      font-size: 0.62rem; text-transform: uppercase;
-      letter-spacing: 0.12em; color: var(--accent); font-weight: 700;
+
+    .slide-col {{
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(8px, 1.2vh, 14px);
+      overflow: hidden;
     }}
-    #slide-title {{ font-size: 1.35rem; font-weight: 700; line-height: 1.2; }}
-    #slide-bullets {{
-      list-style: none; flex: 1;
-      display: flex; flex-direction: column; gap: 9px;
-    }}
-    #slide-bullets li {{
-      font-size: 0.9rem; line-height: 1.55;
-      padding-left: 16px; position: relative; color: var(--text);
-    }}
-    #slide-bullets li::before {{
-      content: '›'; position: absolute; left: 0;
-      color: var(--accent); font-size: 1.05rem;
-    }}
-    #slide-note {{
-      font-size: 0.71rem; font-style: italic; color: var(--muted);
-      border-top: 1px solid var(--border); padding-top: 9px;
-      line-height: 1.5;
+    .slide-col-right {{
+      border-left: 1px dashed rgba(30,42,66,0.8);
+      padding-left: clamp(14px, 2.2vw, 38px);
     }}
 
-    /* Nav row */
-    #slide-nav {{
-      display: flex; align-items: center; gap: 12px;
-      margin-top: 12px; width: 100%; max-width: 660px;
+    /* Speaker note: LAST child in slide-canvas flex column.
+       It's in normal flow — no more absolute overlap. */
+    .slide-speaker-note {{
+      flex-shrink: 0;
+      margin-top: clamp(7px, 1vh, 13px);
+      padding: clamp(6px, 0.9vh, 10px) clamp(10px, 1.5vw, 16px);
+      background: rgba(100,116,139,0.07);
+      border-radius: 6px;
+      border-left: 2px solid rgba(100,116,139,0.3);
+      font-size: clamp(0.64rem, 0.86vw, 0.78rem);
+      color: var(--muted); font-style: italic; line-height: 1.4;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }}
+
+    /* ── Intro slide layout ── */
+    /* core-truth + intro-cards are direct children of slide-canvas */
+
+    .core-truth {{
+      flex-shrink: 0;
+      background: rgba(129,140,248,0.06);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: clamp(10px, 1.5vh, 22px) clamp(14px, 2vw, 28px);
+      font-size: clamp(0.88rem, 1.35vw, 1.2rem);
+      font-style: italic; color: #c7d2fe; line-height: 1.55;
+      margin-bottom: clamp(10px, 1.5vh, 20px);
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+    }}
+
+    .intro-cards {{
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      gap: clamp(10px, 1.8vw, 22px);
+      overflow: hidden;
+    }}
+
+    /* ── Context cards ── */
+    .context-card {{
+      flex: 1;
+      min-height: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(12px, 1.7vh, 22px) clamp(12px, 1.8vw, 22px);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }}
+    .context-card h4 {{
+      flex-shrink: 0;
+      font-size: clamp(0.56rem, 0.8vw, 0.76rem);
+      font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+      margin-bottom: clamp(6px, 0.8vh, 11px);
+    }}
+    .context-card.card-why h4      {{ color: #60a5fa; }}
+    .context-card.card-opp h4      {{ color: #34d399; }}
+    .context-card.card-disaster h4 {{ color: #fb7185; }}
+    .context-card p {{
+      flex: 1; min-height: 0;
+      font-size: clamp(0.74rem, 1.1vw, 0.96rem);
+      line-height: 1.6; color: var(--text);
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 7;
+      -webkit-box-orient: vertical;
+    }}
+
+    /* ── Explanation paragraph ── */
+    .article-para {{
+      font-size: clamp(0.78rem, 1.2vw, 1.02rem);
+      line-height: 1.65; color: #cbd5e1;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 8;
+      -webkit-box-orient: vertical;
+    }}
+
+    /* ── Bullet list ── */
+    .article-bullets {{
+      list-style: none;
+      display: flex; flex-direction: column;
+      gap: clamp(6px, 1vh, 14px);
+      flex: 1; min-height: 0; overflow: hidden;
+    }}
+    .article-bullets li {{
+      font-size: clamp(0.76rem, 1.15vw, 0.98rem);
+      line-height: 1.5;
+      padding-left: clamp(14px, 1.8vw, 22px);
+      position: relative; color: var(--text);
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }}
+    .article-bullets li::before {{
+      content: '';
+      position: absolute; left: 0; top: 8px;
+      width: clamp(6px, 0.9vw, 8px); height: clamp(6px, 0.9vw, 8px);
+      border-radius: 50%; background: var(--accent2); opacity: 0.9;
+    }}
+
+    /* ── Example card ── */
+    .example-card {{
+      flex-shrink: 0;
+      background: rgba(245,158,11,0.06);
+      border: 1px solid rgba(245,158,11,0.2);
+      border-radius: calc(var(--radius) - 2px);
+      padding: clamp(9px, 1.2vh, 15px) clamp(11px, 1.6vw, 19px);
+      overflow: hidden;
+    }}
+    .example-card h4 {{
+      font-size: clamp(0.56rem, 0.8vw, 0.76rem);
+      font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.1em; color: #f59e0b;
+      margin-bottom: clamp(3px, 0.5vh, 6px);
+    }}
+    .example-card p {{
+      font-size: clamp(0.72rem, 1.05vw, 0.88rem);
+      line-height: 1.55; color: var(--text);
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+    }}
+
+    /* Concept links (linkified text) */
+    .concept-link {{
+      color: var(--accent);
+      border-bottom: 1px dashed rgba(129,140,248,0.4);
+      cursor: pointer; transition: all 0.15s; text-decoration: none;
+    }}
+    .concept-link:hover {{ color: var(--accent2); border-color: var(--accent2); }}
+
+    /* ── Paginator footer ── */
+    #pres-footer {{
+      flex-shrink: 0;
+      height: clamp(52px, 8.5vh, 76px);
+      display: flex;
+      justify-content: center; align-items: center;
+      gap: clamp(12px, 2.5vw, 32px);
+      border-top: 1px solid var(--border);
     }}
     .nav-btn {{
-      background: var(--bg); border: 1px solid var(--border);
-      color: var(--text); border-radius: 8px;
-      padding: 6px 18px; cursor: pointer; font-size: 0.82rem;
-      transition: all 0.15s;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border); color: #fff;
+      padding: clamp(7px, 1vh, 12px) clamp(12px, 2vw, 26px);
+      border-radius: 40px; cursor: pointer;
+      font-size: clamp(0.78rem, 1vw, 0.98rem);
+      font-weight: 600;
+      min-width: clamp(70px, 9vw, 125px);
+      transition: all 0.2s;
     }}
     .nav-btn:hover:not(:disabled) {{
-      background: var(--accent); border-color: var(--accent); color: #fff;
+      background: var(--accent); border-color: var(--accent);
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(129,140,248,0.28);
     }}
-    .nav-btn:disabled {{ opacity: 0.22; cursor: default; }}
-    #slide-counter {{
-      flex: 1; text-align: center; font-size: 0.78rem; color: var(--muted);
-    }}
+    .nav-btn:disabled {{ opacity: 0.18; cursor: not-allowed; transform: none; }}
 
-    /* Progress dots */
-    #slide-dots {{ display: flex; gap: 5px; justify-content: center; margin-top: 8px; }}
+    #slide-dots {{
+      display: flex; gap: clamp(6px, 1vw, 10px); align-items: center;
+      flex-wrap: wrap; justify-content: center; max-width: 40vw;
+    }}
     .dot {{
-      width: 5px; height: 5px; border-radius: 50%;
-      background: var(--border); cursor: pointer; transition: background 0.2s;
+      width: clamp(7px, 0.9vw, 11px); height: clamp(7px, 0.9vw, 11px);
+      border-radius: 50%; background: var(--border); cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      flex-shrink: 0;
     }}
-    .dot.active {{ background: var(--accent); }}
-
-    /* Concept links inside slide text */
-    .concept-link {{
-      color: var(--accent); border-bottom: 1px dashed var(--accent);
-      cursor: pointer; transition: color 0.15s;
+    .dot.active {{
+      background: var(--accent); transform: scale(1.5);
+      box-shadow: 0 0 10px var(--accent);
     }}
-    .concept-link:hover {{ color: var(--gold); border-color: var(--gold); }}
 
-    ::-webkit-scrollbar {{ width: 5px; }}
-    ::-webkit-scrollbar-track {{ background: transparent; }}
-    ::-webkit-scrollbar-thumb {{ background: var(--border); border-radius: 3px; }}
+    /* ═══════════════════════════════════════════
+       MOBILE OVERRIDES  (≤ 720px)
+    ═══════════════════════════════════════════ */
+    @media (max-width: 720px) {{
+      #pres-header {{ padding: 9px 12px 7px; gap: 8px; }}
+      #pres-body {{ margin: 7px 8px 0; }}
+      .slide-canvas {{ padding: 12px 14px; border-radius: 8px; }}
+
+      /* Stack slide columns */
+      .slide-content {{ flex-direction: column; gap: 10px; }}
+      .slide-col-right {{
+        border-left: none; padding-left: 0;
+        border-top: 1px dashed rgba(30,42,66,0.6);
+        padding-top: 10px;
+      }}
+
+      /* Stack intro cards */
+      .intro-cards {{ flex-direction: column; gap: 8px; }}
+
+      /* Tighten line clamps */
+      .article-para   {{ -webkit-line-clamp: 4; }}
+      .context-card p {{ -webkit-line-clamp: 4; }}
+      .article-bullets li {{ -webkit-line-clamp: 3; }}
+      .slide-speaker-note {{ -webkit-line-clamp: 1; }}
+      .core-truth {{ -webkit-line-clamp: 2; }}
+    }}
   </style>
 </head>
-
 <body>
 
-<!-- Topbar -->
+<!-- ── Topbar ── -->
 <div id="topbar">
   <h1>{course_name}</h1>
-  <span class="sub" id="integrity-display"></span>
-  <span class="hint">Click a node to open its slides</span>
+  <span class="topbar-sub" id="integrity-display"></span>
+  <span class="topbar-hint" id="hint-text">Click any concept to explore</span>
 </div>
 
-<!-- Fullscreen graph -->
+<!-- ── Fullscreen graph ── -->
 <div id="graph-wrap">
   <div id="network-container"></div>
 </div>
 
-<!-- Slide overlay -->
-<div id="slide-overlay">
+<!-- ── Presentation Overlay ── -->
+<div id="presentation-overlay">
 
-  <div id="overlay-header">
+  <div id="pres-header">
     <div class="info">
-      <span id="concept-badge"></span>
-      <div id="overlay-title"></div>
-      <div id="overlay-deps"></div>
+      <span id="panel-badge"></span>
+      <div id="panel-title"></div>
+      <div id="panel-deps"></div>
     </div>
-    <button class="close-btn" onclick="closeSlideover()">&#x2715; Close</button>
+    <button class="close-btn" onclick="closePres()" title="Close (Esc)">&#x2715;</button>
   </div>
 
-  <div id="slide-area">
-    <div id="slide-card">
-      <div class="slide-type" id="slide-label"></div>
-      <div id="slide-title"></div>
-      <ul id="slide-bullets"></ul>
-      <div id="slide-note"></div>
-    </div>
-    <div id="slide-nav">
-      <button class="nav-btn" id="prev-btn" onclick="changeSlide(-1)">&larr; Prev</button>
-      <span id="slide-counter"></span>
-      <button class="nav-btn" id="next-btn" onclick="changeSlide(1)">Next &rarr;</button>
-    </div>
+  <div id="pres-body">
+    <!-- slide-canvas filled by JS -->
+    <div id="slide-canvas" class="slide-canvas"></div>
+  </div>
+
+  <div id="pres-footer">
+    <button id="btn-prev" class="nav-btn" onclick="prevSlide()">&#8592; Prev</button>
     <div id="slide-dots"></div>
+    <button id="btn-next" class="nav-btn" onclick="nextSlide()">Next &#8594;</button>
   </div>
 
 </div>
 
-<!-- Course data (baked in at generation time) -->
-<script>
-  window.COURSE_DATA = {data_json};
-</script>
+<!-- ── Injected data ── -->
+<script>window.COURSE_DATA = {data_json};</script>
 
-<!-- App logic -->
+<!-- ── App logic ── -->
 <script>
 (function () {{
   "use strict";
 
-  const data     = window.COURSE_DATA;
-  const concepts = data.concept_tree.verified_concept_tree;
-  const decks    = data.slide_decks;
+  const DATA     = window.COURSE_DATA;
+  const concepts = DATA.concept_tree.verified_concept_tree;
+  const decks    = DATA.slide_decks;
 
-  // Quick lookups
+  // ── Lookup maps ─────────────────────────────────────────────────────────
   const conceptById = {{}};
-  const deckById    = {{}};
   concepts.forEach(c => conceptById[c.id] = c);
-  decks.forEach(d    => deckById[d.concept_id] = d);
+
+  // FIX: deck.concept_id is slugified from concept.name, NOT from concept.id.
+  // Build index by deck's own concept_id, then fall back to slugify(concept.name).
+  function slugify(s) {{
+    return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }}
+  const deckByConceptId = {{}};
+  decks.forEach(d => deckByConceptId[d.concept_id] = d);
+
+  function findDeck(concept) {{
+    return deckByConceptId[concept.id]           // exact id match
+        || deckByConceptId[slugify(concept.name)] // slug(name) fallback
+        || null;
+  }}
 
   // Integrity display
   document.getElementById('integrity-display').textContent =
-    'Integrity: ' + (data.integrity_score * 100).toFixed(0) + '%';
+    'Integrity ' + (DATA.integrity_score * 100).toFixed(0) + '%';
 
-  // ── Build Vis.js graph ───────────────────────────────────────────────────
+  // ── Vis.js ──────────────────────────────────────────────────────────────
+  const CORE_BG  = 'rgba(99,102,241,0.85)';
+  const CORE_BD  = 'rgba(129,140,248,0.9)';
+  const EXT_BG   = 'rgba(51,65,85,0.7)';
+  const EXT_BD   = 'rgba(71,85,105,0.6)';
+  const DIM_BG   = 'rgba(30,42,66,0.15)';
+  const DIM_BD   = 'rgba(30,42,66,0.1)';
+  const DIM_FONT = 'rgba(100,116,139,0.15)';
+  const DIM_EDGE = 'rgba(30,42,66,0.06)';
+
   const visNodes = new vis.DataSet(concepts.map(c => ({{
     id:    c.id,
     label: c.name,
     color: {{
-      background: c.is_core ? '#3d4a9e' : '#1e2540',
-      border:     c.is_core ? '#7c83f5' : '#3a4470',
-      highlight:  {{ background: '#f5a623', border: '#ffc55a' }},
-      hover:      {{ background: '#565dc0', border: '#9098ff' }},
+      background: c.is_core ? CORE_BG : EXT_BG,
+      border:     c.is_core ? CORE_BD : EXT_BD,
+      highlight: {{ background: 'rgba(245,158,11,0.9)', border: 'rgba(251,191,36,1)' }},
+      hover:     {{ background: 'rgba(129,140,248,0.95)', border: 'rgba(165,180,252,1)' }},
     }},
-    font: {{
-      color: '#dde3f0',
-      size:  c.is_core ? 14 : 12,
-      face:  'Segoe UI, system-ui, sans-serif',
-    }},
-    borderWidth:         c.is_core ? 2 : 1,
+    font: {{ color: '#e2e8f0', size: c.is_core ? 14 : 12, face: "'Segoe UI', system-ui, sans-serif" }},
+    borderWidth: c.is_core ? 2 : 1,
     borderWidthSelected: 3,
-    shape:  'box',
-    margin: {{ top: 8, bottom: 8, left: 14, right: 14 }},
+    shape: 'box',
+    margin: {{ top: 10, bottom: 10, left: 16, right: 16 }},
   }})));
 
   const visEdges = new vis.DataSet([]);
   concepts.forEach(c => {{
-    c.depends_on.forEach(depId => {{
+    (c.depends_on || []).forEach(depId => {{
       visEdges.add({{
-        from:   depId,
-        to:     c.id,
-        arrows: {{ to: {{ enabled: true, scaleFactor: 0.65 }} }},
-        color:  {{ color: '#2a3260', highlight: '#7c83f5', hover: '#565dc0' }},
-        smooth: {{ type: 'cubicBezier', forceDirection: 'vertical', roundness: 0.4 }},
-        width:  1,
+        id:     depId + '->' + c.id,
+        from:   depId, to: c.id,
+        arrows: {{ to: {{ enabled: true, scaleFactor: 0.5, type: 'arrow' }} }},
+        color:  {{ color: 'rgba(71,85,105,0.25)', highlight: 'rgba(129,140,248,0.8)' }},
+        smooth: {{ type: 'continuous' }},
+        width: 1,
       }});
     }});
   }});
@@ -383,143 +598,284 @@ def _build_html(course_name: str, data_json: str, visjs_src: str) -> str:
     document.getElementById('network-container'),
     {{ nodes: visNodes, edges: visEdges }},
     {{
-      layout: {{
-        hierarchical: {{
-          enabled:         true,
-          direction:       'UD',        // top → down (dependencies are parents)
-          sortMethod:      'directed',
-          nodeSpacing:     150,
-          levelSeparation: 110,
+      layout: {{ improvedLayout: true, randomSeed: 42 }},
+      physics: {{
+        enabled: true,
+        forceAtlas2Based: {{
+          gravitationalConstant: -36,
+          centralGravity: 0.008,
+          springLength: 160,
+          springConstant: 0.04,
+          damping: 0.85,
         }},
+        solver: 'forceAtlas2Based',
+        stabilization: {{ enabled: true, iterations: 300, fit: true }},
+        maxVelocity: 25, minVelocity: 0.5,
       }},
-      physics:     {{ enabled: false }},    // static layout, no jiggling
       interaction: {{
-        hover:        true,
-        tooltipDelay: 150,
-        zoomView:     true,
-        dragView:     true,
+        hover: true, tooltipDelay: 200,
+        zoomView: true, dragView: true, dragNodes: true,
+        multiselect: false, navigationButtons: false,
       }},
+      nodes: {{ shapeProperties: {{ borderRadius: 8 }} }},
     }}
   );
 
-  // Give the container a moment to reach its real dimensions, then fit
-  setTimeout(() => {{
-    network.fit({{ animation: {{ duration: 700, easingFunction: 'easeInOutQuad' }} }});
-  }}, 250);
-
-  // Node click → open slide overlay
-  network.on('click', params => {{
-    if (params.nodes.length) openConcept(params.nodes[0]);
+  network.on('stabilized', () => network.setOptions({{ physics: {{ enabled: false }} }}));
+  network.once('afterDrawing', () => {{
+    setTimeout(() => network.fit({{ animation: {{ duration: 800, easingFunction: 'easeInOutQuad' }} }}), 300);
   }});
 
-  // ── Slide state ──────────────────────────────────────────────────────────
-  let currentSlides = [];
-  let slideIndex    = 0;
+  // ── Zen Mode ────────────────────────────────────────────────────────────
+  let zenActive = false;
 
-  // ── openConcept ─────────────────────────────────────────────────────────
-  // Exposed globally so linkified text links can call it too.
+  function getNeighbourIds(nodeId) {{
+    const s = new Set([nodeId]);
+    const c = conceptById[nodeId];
+    if (c) (c.depends_on || []).forEach(d => s.add(d));
+    concepts.forEach(c2 => {{ if ((c2.depends_on || []).includes(nodeId)) s.add(c2.id); }});
+    return s;
+  }}
+
+  function activateZen(nodeId) {{
+    zenActive = true;
+    const nb = getNeighbourIds(nodeId);
+    const nu = concepts.map(c => {{
+      const bright = nb.has(c.id);
+      return {{
+        id: c.id,
+        color: bright
+          ? {{ background: c.is_core ? CORE_BG : EXT_BG, border: c.is_core ? CORE_BD : EXT_BD,
+               highlight: {{ background: 'rgba(245,158,11,0.9)', border: 'rgba(251,191,36,1)' }},
+               hover: {{ background: 'rgba(129,140,248,0.95)', border: 'rgba(165,180,252,1)' }} }}
+          : {{ background: DIM_BG, border: DIM_BD,
+               highlight: {{ background: DIM_BG, border: DIM_BD }},
+               hover:     {{ background: DIM_BG, border: DIM_BD }} }},
+        font: {{ color: bright ? '#e2e8f0' : DIM_FONT, size: c.is_core ? 14 : 12 }},
+      }};
+    }});
+    const eu = [];
+    visEdges.forEach(e => {{
+      const ok = nb.has(e.from) && nb.has(e.to);
+      eu.push({{ id: e.id, color: {{ color: ok ? 'rgba(129,140,248,0.5)' : DIM_EDGE }}, width: ok ? 2 : 0.5 }});
+    }});
+    visNodes.update(nu);
+    visEdges.update(eu);
+    network.selectNodes([nodeId]);
+  }}
+
+  function deactivateZen() {{
+    if (!zenActive) return;
+    zenActive = false;
+    const nu = concepts.map(c => ({{
+      id: c.id,
+      color: {{
+        background: c.is_core ? CORE_BG : EXT_BG,
+        border:     c.is_core ? CORE_BD : EXT_BD,
+        highlight: {{ background: 'rgba(245,158,11,0.9)', border: 'rgba(251,191,36,1)' }},
+        hover:     {{ background: 'rgba(129,140,248,0.95)', border: 'rgba(165,180,252,1)' }},
+      }},
+      font: {{ color: '#e2e8f0', size: c.is_core ? 14 : 12 }},
+    }}));
+    const eu = [];
+    visEdges.forEach(e => eu.push({{ id: e.id, color: {{ color: 'rgba(71,85,105,0.25)' }}, width: 1 }}));
+    visNodes.update(nu);
+    visEdges.update(eu);
+    network.unselectAll();
+  }}
+
+  // ── Graph click: FIX — was calling closePanel (undefined), now closePres ──
+  network.on('click', params => {{
+    if (params.nodes.length) openConcept(params.nodes[0]);
+    else closePres();
+  }});
+
+  // ── Presentation engine ──────────────────────────────────────────────────
   window.loadConcept = openConcept;
+  let presSlides = [], presIndex = 0;
 
   function openConcept(conceptId) {{
     const concept = conceptById[conceptId];
-    const deck    = deckById[conceptId];
     if (!concept) return;
+    const deck = findDeck(concept);  // FIX: use findDeck instead of deckById
 
-    // Highlight in graph
-    network.selectNodes([conceptId]);
+    activateZen(conceptId);
 
-    // Header: badge + title
-    const badge = document.getElementById('concept-badge');
-    badge.textContent = concept.is_core ? 'Core' : 'Extended';
-    badge.className   = concept.is_core ? 'badge-core' : 'badge-ext';
+    // Header: badge
+    const badge = document.getElementById('panel-badge');
+    badge.textContent = concept.is_core ? 'Core Concept' : 'Extended';
+    if (concept.is_core) {{
+      badge.style.cssText = 'color:var(--accent);background:rgba(129,140,248,0.15);border:1px solid rgba(129,140,248,0.3);display:inline-block;font-size:0.62rem;font-weight:700;padding:3px 11px;border-radius:20px;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px;';
+    }} else {{
+      badge.style.cssText = 'color:var(--muted);background:rgba(100,116,139,0.15);border:1px solid rgba(100,116,139,0.2);display:inline-block;font-size:0.62rem;font-weight:700;padding:3px 11px;border-radius:20px;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px;';
+    }}
 
-    document.getElementById('overlay-title').textContent = concept.name;
+    // Header: title
+    document.getElementById('panel-title').textContent = concept.name;
 
-    // Dependency chips
-    const depsEl = document.getElementById('overlay-deps');
+    // Header: dependency chips
+    const depsEl = document.getElementById('panel-deps');
     depsEl.innerHTML = '';
     (concept.depends_on || []).forEach(depId => {{
       const dep = conceptById[depId];
       if (!dep) return;
       const chip = document.createElement('span');
-      chip.className   = 'dep-chip';
+      chip.className = 'dep-chip';
       chip.textContent = dep.name;
-      chip.onclick     = () => openConcept(depId);
+      chip.onclick = () => openConcept(depId);
       depsEl.appendChild(chip);
     }});
 
-    // Load slide deck for this concept
-    currentSlides = (deck && deck.slides) ? deck.slides : [];
-    slideIndex    = 0;
-    renderSlide();
+    // ── Build slides array ──────────────────────────────────────────────
 
-    // Slide overlay in
-    document.getElementById('slide-overlay').classList.add('open');
-  }}
+    presSlides = [];
 
-  // ── closeSlideover ───────────────────────────────────────────────────────
-  window.closeSlideover = function () {{
-    document.getElementById('slide-overlay').classList.remove('open');
-    network.unselectAll();
-  }};
+    // Slide 0: Intro — core truth + context cards
+    let introHtml = '';
+    if (concept.core_truth) {{
+      introHtml += '<div class="core-truth">' + escHtml(concept.core_truth) + '</div>';
+    }}
+    const hasIntroCards = concept.why || concept.opportunities || concept.disasters;
+    if (hasIntroCards) {{
+      introHtml += '<div class="intro-cards">';
+      if (concept.why)           introHtml += '<div class="context-card card-why"><h4>Mengapa Penting?</h4><p>'        + concept.why           + '</p></div>';
+      if (concept.opportunities) introHtml += '<div class="context-card card-opp"><h4>Peluang &amp; Aplikasi</h4><p>' + concept.opportunities  + '</p></div>';
+      if (concept.disasters)     introHtml += '<div class="context-card card-disaster"><h4>Risiko Jika Diabaikan</h4><p>' + concept.disasters  + '</p></div>';
+      introHtml += '</div>';
+    }}
 
-  // ── renderSlide ──────────────────────────────────────────────────────────
-  function renderSlide() {{
-    if (!currentSlides.length) return;
-    const slide = currentSlides[slideIndex];
-    const total = currentSlides.length;
-
-    // Section label (e.g. WHY / CORE / VISUAL HOOK)
-    document.getElementById('slide-label').textContent =
-      (slide.section_type || '').replace(/_/g, ' ').toUpperCase();
-
-    // Title and bullets
-    document.getElementById('slide-title').innerHTML = slide.title || '';
-
-    const ul = document.getElementById('slide-bullets');
-    ul.innerHTML = '';
-    (slide.body || []).forEach(line => {{
-      const li = document.createElement('li');
-      li.innerHTML = line;
-      ul.appendChild(li);
+    presSlides.push({{
+      badge: '— PENGANTAR KONSEPTUAL —',
+      title: concept.name,
+      html: introHtml,
+      speakerNote: '',
     }});
 
-    // Speaker note
-    document.getElementById('slide-note').innerHTML = slide.speaker_note || '';
+    // Content slides from deck
+    if (deck && deck.slides) {{
+      deck.slides.forEach(s => {{
+        const hasLeft = s.explanation || s.example;
+        const hasBullets = s.body && s.body.length;
 
-    // Counter + button states
-    document.getElementById('slide-counter').textContent =
-      (slideIndex + 1) + ' / ' + total;
-    document.getElementById('prev-btn').disabled = (slideIndex === 0);
-    document.getElementById('next-btn').disabled = (slideIndex === total - 1);
+        let sHtml = '<div class="slide-content">';
 
-    // Progress dots (clickable)
-    const dotsEl = document.getElementById('slide-dots');
-    dotsEl.innerHTML = '';
-    for (let i = 0; i < total; i++) {{
-      const dot = document.createElement('div');
-      dot.className = 'dot' + (i === slideIndex ? ' active' : '');
-      // IIFE captures correct index value for each dot
-      (function (idx) {{
-        dot.onclick = () => {{ slideIndex = idx; renderSlide(); }};
-      }})(i);
-      dotsEl.appendChild(dot);
+        // Left column: Feynman explanation + example
+        if (hasLeft) {{
+          sHtml += '<div class="slide-col">';
+          if (s.explanation) {{
+            sHtml += '<div class="article-para">' + (s.explanation || '') + '</div>';
+          }}
+          if (s.example) {{
+            sHtml += '<div class="example-card"><h4>Contoh Nyata</h4><p>' + s.example + '</p></div>';
+          }}
+          sHtml += '</div>';
+        }}
+
+        // Right column: bullets
+        if (hasBullets) {{
+          sHtml += '<div class="slide-col' + (hasLeft ? ' slide-col-right' : '') + '">';
+          sHtml += '<ul class="article-bullets">';
+          s.body.forEach(b => {{ sHtml += '<li>' + b + '</li>'; }});
+          sHtml += '</ul></div>';
+        }}
+
+        sHtml += '</div>'; // /slide-content
+
+        presSlides.push({{
+          badge: formatSectionType(s.section_type),
+          title: s.title || '',
+          html: sHtml,
+          speakerNote: s.speaker_note || '',
+        }});
+      }});
     }}
+
+    presIndex = 0;
+    renderSlide();
+
+    document.getElementById('presentation-overlay').style.display = 'flex';
+    document.getElementById('hint-text').style.opacity = '0';
   }}
 
-  // ── changeSlide (called by nav buttons) ─────────────────────────────────
-  window.changeSlide = function (dir) {{
-    const next = slideIndex + dir;
-    if (next < 0 || next >= currentSlides.length) return;
-    slideIndex = next;
-    renderSlide();
+  // ── Render one slide ─────────────────────────────────────────────────────
+  function renderSlide() {{
+    if (!presSlides.length) return;
+    const s = presSlides[presIndex];
+    const canvas = document.getElementById('slide-canvas');
+
+    // Build HTML: badge → title → content → speaker note (all in flow)
+    let html = '<div class="slide-badge">' + s.badge + '</div>';
+    if (s.title) html += '<div class="slide-title">' + s.title + '</div>';
+    html += s.html;
+    // Speaker note is the LAST element — no absolute positioning, just flex-shrink:0
+    if (s.speakerNote) {{
+      html += '<div class="slide-speaker-note">💡 ' + escHtml(s.speakerNote) + '</div>';
+    }}
+
+    // Fade transition
+    canvas.style.transition = 'none';
+    canvas.style.opacity = '0';
+    canvas.style.transform = 'translateY(7px)';
+    setTimeout(() => {{
+      canvas.innerHTML = html;
+      canvas.style.transition = 'opacity 0.22s ease, transform 0.22s ease';
+      canvas.style.opacity = '1';
+      canvas.style.transform = 'translateY(0)';
+    }}, 140);
+
+    // Nav state
+    document.getElementById('btn-prev').disabled = (presIndex === 0);
+    document.getElementById('btn-next').disabled = (presIndex === presSlides.length - 1);
+
+    // Dots
+    const dotsEl = document.getElementById('slide-dots');
+    dotsEl.innerHTML = '';
+    presSlides.forEach((_, i) => {{
+      const d = document.createElement('div');
+      d.className = 'dot' + (i === presIndex ? ' active' : '');
+      d.onclick = () => {{ presIndex = i; renderSlide(); }};
+      dotsEl.appendChild(d);
+    }});
+  }}
+
+  window.nextSlide = function() {{ if (presIndex < presSlides.length - 1) {{ presIndex++; renderSlide(); }} }};
+  window.prevSlide = function() {{ if (presIndex > 0) {{ presIndex--; renderSlide(); }} }};
+
+  window.closePres = function() {{
+    const overlay = document.getElementById('presentation-overlay');
+    overlay.style.transition = 'opacity 0.22s ease';
+    overlay.style.opacity = '0';
+    setTimeout(() => {{
+      overlay.style.display = 'none';
+      overlay.style.opacity = '';
+      overlay.style.transition = '';
+    }}, 240);
+    document.getElementById('hint-text').style.opacity = '1';
+    deactivateZen();
   }};
 
-  // ── Keyboard shortcuts ───────────────────────────────────────────────────
+  // ── Helpers ──────────────────────────────────────────────────────────────
+  function escHtml(str) {{
+    const d = document.createElement('div');
+    d.textContent = str;
+    return d.innerHTML;
+  }}
+
+  function formatSectionType(type) {{
+    const map = {{
+      'why': '— WHY —', 'core': '— CORE —',
+      'visual_hook': '— ANALOGI —', 'disasters': '— RISIKO —',
+      'opportunities': '— PENERAPAN —',
+    }};
+    return map[type] || '— ' + (type || '').replace(/_/g, ' ').toUpperCase() + ' —';
+  }}
+
+  // ── Keyboard shortcuts ────────────────────────────────────────────────────
   document.addEventListener('keydown', e => {{
-    if (e.key === 'ArrowRight') changeSlide(1);
-    if (e.key === 'ArrowLeft')  changeSlide(-1);
-    if (e.key === 'Escape')     closeSlideover();
+    if (document.getElementById('presentation-overlay').style.display !== 'flex') return;
+    if (e.key === 'Escape') closePres();
+    if (e.key === 'ArrowRight' || e.key === ' ') {{ e.preventDefault(); nextSlide(); }}
+    if (e.key === 'ArrowLeft') {{ e.preventDefault(); prevSlide(); }}
   }});
 
 }})();
@@ -533,16 +889,6 @@ def _build_html(course_name: str, data_json: str, visjs_src: str) -> str:
 # ── Main generator function ───────────────────────────────────────────────────
 
 def generate_viewer(result_json_path: str, output_html_path: str) -> None:
-    """
-    Read the pipeline's result JSON and write a self-contained HTML viewer.
-
-    Parameters
-    ----------
-    result_json_path : str
-        Path to the *_result.json produced by the flow.
-    output_html_path : str
-        Destination for the generated HTML file.
-    """
     result_json_path = Path(result_json_path)
     output_html_path = Path(output_html_path)
 
@@ -551,14 +897,11 @@ def generate_viewer(result_json_path: str, output_html_path: str) -> None:
 
     all_concepts = data["concept_tree"]["verified_concept_tree"]
 
-    # Linkify slide text so concept names become in-text clickable links
+    # Linkify all text fields in slides (including explanation + example)
     data["slide_decks"] = _linkify_slides(data["slide_decks"], all_concepts)
 
-    # Fetch Vis.js once and embed it inline — HTML is fully self-contained
     visjs_src = _fetch_visjs()
 
-    # Serialize data and escape "</" so the browser HTML parser never sees
-    # a closing </script> tag inside the data block (would crash the page).
     data_json = json.dumps(data, ensure_ascii=False, indent=None)
     data_json = data_json.replace("</", "<\\/")
 

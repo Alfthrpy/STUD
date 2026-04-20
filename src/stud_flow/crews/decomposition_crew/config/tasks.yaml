@@ -42,8 +42,11 @@ extract_atomic_concepts:
 
     Apply two filters simultaneously:
     FILTER 1 — First Principles: every concept must be traceable to at least one
-    irreducible truth from the previous output. Do not include any concept that
-    only traces back to convention or tradition.
+    irreducible truth from the previous output. However, do NOT copy-paste the
+    broad irreducible truth directly. You must derive a UNIQUE, concept-specific
+    axiom (core_truth) for each concept. No two concepts should share the exact
+    same core_truth string. Do not include any concept that only traces back to
+    convention or tradition.
 
     FILTER 2 — Pareto Principle: mark each concept as "core" (part of the vital 20%
     that delivers 80% of understanding) or "extended" (valuable but not essential
@@ -61,7 +64,8 @@ extract_atomic_concepts:
       "id" (string: short slug, e.g., "time-complexity"),
       "name" (string: precise concept name),
       "description" (string: one-sentence definition grounded in a first principle),
-      "core_truth" (string: the irreducible truth this concept is built upon),
+      "core_truth" (string: a unique, specific axiom for THIS concept, derived from
+        a broader irreducible truth but articulated specifically for this atomic unit),
       "is_core" (boolean: true if in the vital 20%)
   agent: decomposition_concept_agent
   context:
