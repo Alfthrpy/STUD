@@ -79,6 +79,7 @@ class StudFlow(Flow[StudFlowState]):
         result = DecompositionCrew().crew().kickoff(inputs={
             "course_name": self.state.course_name,
             "course_description": self.state.course_description,
+            "course_language": self._course_language,
         })
 
         self.state.verified_concept_tree = result.pydantic

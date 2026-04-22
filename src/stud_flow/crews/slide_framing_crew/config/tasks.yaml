@@ -35,6 +35,11 @@ frame_slide_outline:
 
     CRITICAL :
     - DO NOT CHANGE THE ID THAT GIVEN, RE-USE THE ID IN THE INPUT DATA
+
+    CRITICAL LANGUAGE INSTRUCTION:
+    You MUST write ALL output text in {course_language}.
+    The course name is "{course_name}", so deduce the context.
+    Technical terms may remain in English, but the core narrative, explanations, sentences, and structures MUST be entirely in {course_language}.
   expected_output: >
     A valid JSON object with keys:
     "concept_id"            : (string) slugified concept name,
@@ -78,6 +83,11 @@ audit_pedagogy_compliance:
     If ALL dimensions ≥ 0.8: set passed = true, output the outline as-is.
     If ANY dimension < 0.8: set passed = false, write specific revision_notes,
     and output a CORRECTED version of the outline that addresses the issues.
+
+    CRITICAL LANGUAGE INSTRUCTION:
+    You MUST write ALL revision notes and corrected text in {course_language}.
+    The course name is "{course_name}", so deduce the context.
+    Technical terms may remain in English, but the core narrative, explanations, sentences, and structures MUST be entirely in {course_language}.
   expected_output: >
     A valid JSON object with keys:
     "compliance_scores": object with float fields:

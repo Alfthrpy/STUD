@@ -21,6 +21,11 @@ analyze_course_assumptions:
 
     These irreducible truths will be used in the next task to reconstruct the
     concept map from zero.
+
+    CRITICAL LANGUAGE INSTRUCTION:
+    You MUST write ALL output text in {course_language}.
+    The course name is "{course_name}", so deduce the context.
+    Technical terms may remain in English, but the core narrative, explanations, sentences, and structures MUST be entirely in {course_language}.
   expected_output: >
     A valid JSON object with exactly two keys:
     "assumptions": array of objects, each with:
@@ -58,6 +63,11 @@ extract_atomic_concepts:
     - NAMED PRECISELY: not a chapter title, but an actual knowledge unit
       (e.g., "Time Complexity" is better than "Algorithm Analysis")
     - GROUNDED: the description must reference the irreducible truth it is built on
+
+    CRITICAL LANGUAGE INSTRUCTION:
+    You MUST write ALL output text in {course_language} language.
+    The course name is "{course_name}", so deduce the context.
+    Technical terms may remain in English, but the core narrative, explanations, sentences, and structures MUST be entirely in {course_language}.
   expected_output: >
     A valid JSON object with key:
     "concepts": array of objects, each with:
@@ -96,6 +106,11 @@ validate_concept_graph:
       OPPORTUNITIES: where is this concept applied in the real world? Be specific.
       DISASTERS: what goes catastrophically wrong when this concept is misunderstood?
         Include technical failures, design errors, or conceptual traps.
+
+    CRITICAL LANGUAGE INSTRUCTION:
+    You MUST write ALL output text in {course_language}.
+    The course name is "{course_name}", so deduce the context.
+    Technical terms may remain in English, but the core narrative, explanations, sentences, and structures MUST be entirely in {course_language}.
   expected_output: >
     A valid JSON object with keys:
     "validated_concepts": array of objects, each with:
@@ -141,6 +156,11 @@ verify_content_accuracy:
     it to "is_core: false".
 
     Correct inaccuracies directly. Document every correction in the corrections_log.
+
+    CRITICAL LANGUAGE INSTRUCTION:
+    You MUST write ALL output text in {course_language}.
+    The course name is "{course_name}", so deduce the context.
+    Technical terms may remain in English, but the core narrative, explanations, sentences, and structures MUST be entirely in {course_language}.
   expected_output: >
     A valid JSON object with keys:
     "verified_concept_tree": array of fully verified concept objects (same schema
