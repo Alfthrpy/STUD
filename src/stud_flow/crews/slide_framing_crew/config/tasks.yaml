@@ -19,11 +19,11 @@ frame_slide_outline:
     every section must earn its place.
 
     MANDATORY SECTIONS (in this order):
-    1. why          — motivational hook: why invest time in this concept?
-    2. core         — ground-truth definition and irreducible explanation
+    1. why          — Reconstruction from Zero: define the universal problem that forces this concept to exist. Why did humanity/industry invent this?
+    2. core         — Irreducible Truth: the raw, ground-truth definition stripped of all jargon, analogies, and industry conventions.
     3. visual_hook  — primary visual metaphor or diagram for dual coding anchor
-    4. disasters    — common misconceptions and failure modes
-    5. opportunities — specific real-world implementations
+    4. disasters    — Assumption Autopsy: what disasters occur when people operate on unquestioned assumptions or blindly follow conventions without grasping the core truth?
+    5. opportunities — The Aristotelian Move: what high-leverage action/advantage is unlocked by abandoning consensus and understanding the true first principle?
 
     For each section, specify:
     - key_points    : structural markers — short strings, NOT full content sentences,

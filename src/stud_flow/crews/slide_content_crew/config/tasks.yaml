@@ -35,14 +35,15 @@ generate_slide_content:
     2. body
        — An array of 3 to 5 items. Each item is a FULL SENTENCE (not a fragment),
          20 to 40 words long, written in a conversational but accurate tone.
-       — Each bullet should form a mini-explanation of one sub-idea, including a
-         brief "because" or consequence when relevant.
-       — Do NOT use filler phrases. Every sentence must teach something concrete.
+       — Each bullet should form a pure assertion of truth or a mini-explanation of one 
+         sub-idea. Do NOT rely on "best practices" or "industry standards" as justification.
+       — Do NOT use filler phrases or hedging. Every sentence must teach something concrete.
 
     3. explanation
        — A standalone paragraph of 3 to 5 sentences (60–120 words total).
        — Written in the Feynman style: imagine explaining this to a smart student
-         who has never seen this concept before. Use analogies and concrete examples.
+         who has never seen this concept before. Connect the dots rationally from the 
+         ground up, avoiding inherited assumptions. Use analogies and concrete examples.
        — This is the "narrator's voice" — the richest part of the slide.
        — Do NOT repeat the bullet points verbatim. Expand, connect, and deepen them.
 
