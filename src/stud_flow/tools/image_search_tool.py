@@ -1,28 +1,30 @@
 """
-CrewAI-compatible Wikimedia Commons Image Search Tool.
+CrewAI-compatible Image Search Tool.
 
-Searches Wikimedia Commons for educational images with proper attribution.
-Free API, no key required. Includes rate limiting and call caps.
+Supports searching for educational images via Wikimedia Commons (free)
+or Google Images via Serper.dev (requires SERPER_API_KEY).
 """
 
 from stud_flow.tools.search_cache import get_cache
 import logging
 import time
 import requests
+import os
+import re
+from typing import Literal
 from crewai.tools import BaseTool
 from pydantic import Field, PrivateAttr
-
 
 logger = logging.getLogger(__name__)
 
 WIKIMEDIA_API = "https://commons.wikimedia.org/w/api.php"
+SERPER_API = "https://google.serper.dev/images"
 
 # Rate limiter (shared state)
 _last_request_time = 0.0
 
-
 def _rate_limit():
-    """Ensure at least 1.5 seconds between Wikimedia API requests."""
+    """Ensure at least 1.5 seconds between API requests."""
     global _last_request_time
     now = time.time()
     elapsed = now - _last_request_time
@@ -30,23 +32,14 @@ def _rate_limit():
         time.sleep(1.5 - elapsed)
     _last_request_time = time.time()
 
-
-def search_wikimedia_images(query: str, limit: int = 3, use_cache:bool = True) -> list[dict]:
-    """Search Wikimedia Commons for images matching the query.
-
-    Args:
-        query: Search terms for finding images.
-        limit: Maximum number of results to return.
-
-    Returns:
-        List of dicts with keys: title, thumb_url, page_url, attribution.
-    """
+def search_wikimedia_images(query: str, limit: int = 3, use_cache: bool = True) -> list[dict]:
+    """Search Wikimedia Commons for images matching the query."""
     cache = get_cache(namespace="wikimedia_images")
     cache_key = cache._make_key(query, limit) if hasattr(cache, '_make_key') else None
     if use_cache and cache_key:
         cached = cache.get(cache_key)
         if cached is not None:
-            print(f"   💾 Cache hit for: {query[:50]}...")
+            logger.debug(f"[CACHE HIT WIKIMEDIA] {query[:50]}...")
             return cached.get("results", [])
 
     _rate_limit()
@@ -85,31 +78,25 @@ def search_wikimedia_images(query: str, limit: int = 3, use_cache:bool = True) -
     results = []
     for page_id, page in pages.items():
         if int(page_id) < 0:
-            continue  # Skip missing pages
+            continue
 
         imageinfo = page.get("imageinfo", [{}])[0]
         mime = imageinfo.get("mime", "")
 
-        # Only include actual images
         if not mime.startswith("image/"):
             continue
 
-        # Extract metadata
         extmeta = imageinfo.get("extmetadata", {})
         artist = extmeta.get("Artist", {}).get("value", "Unknown")
         license_name = extmeta.get("LicenseShortName", {}).get("value", "")
         description = extmeta.get("ImageDescription", {}).get("value", "")
 
-        # Clean HTML from artist/description
-        import re
         artist = re.sub(r"<[^>]+>", "", artist).strip()
         description = re.sub(r"<[^>]+>", "", description).strip()
 
-        # Prefer thumbnail URL, fallback to full URL
         thumb_url = imageinfo.get("thumburl", imageinfo.get("url", ""))
         page_url = imageinfo.get("descriptionurl", "")
 
-        # Build attribution string
         attribution_parts = []
         if artist and artist != "Unknown":
             attribution_parts.append(artist)
@@ -125,31 +112,92 @@ def search_wikimedia_images(query: str, limit: int = 3, use_cache:bool = True) -
             "attribution": attribution,
             "description": description[:200] if description else "",
         })
-        cache.set(cache_key, results, query) if cache_key else None
+
+    if use_cache and cache_key and results:
+        cache.set(cache_key, results, query)
 
     return results
 
+def  search_serper_images(query: str, limit: int = 3, use_cache: bool = True) -> list[dict]:
+    """Search Google Images via Serper.dev for the query."""
+    api_key = os.environ.get("SERPER_API_KEY") or os.environ.get("SERPER_DEV_API_KEY")
+    if not api_key:
+        logger.error("SERPER_API_KEY or SERPER_DEV_API_KEY environment variable is missing.")
+        return []
 
-class WikimediaSearchTool(BaseTool):
-    """Search Wikimedia Commons for educational images (rate-limited).
+    cache = get_cache(namespace="serper_images")
+    cache_key = cache._make_key(query, limit) if hasattr(cache, '_make_key') else None
+    if use_cache and cache_key:
+        cached = cache.get(cache_key)
+        if cached is not None:
+            logger.debug(f"[CACHE HIT SERPER] {query[:50]}...")
+            return cached.get("results", [])
 
-    The agent can use this to find relevant images for concepts that
-    benefit from visual representation. Each call returns up to 3 images
-    with proper attribution. Limited number of calls per task.
-    """
+    _rate_limit()
 
-    name: str = "search_wikimedia_image"
+    try:
+        payload = {"q": query}
+        headers = {
+            'X-API-KEY': api_key,
+            'Content-Type': 'application/json'
+        }
+        response = requests.post(
+            SERPER_API,
+            json=payload,
+            headers=headers,
+            timeout=15
+        )
+        response.raise_for_status()
+        data = response.json()
+    except requests.RequestException as e:
+        logger.error(f"Serper search failed: {e}")
+        return []
+
+    images = data.get("images", [])
+    if not images:
+        return []
+
+    results = []
+    for img in images[:limit]:
+        title = img.get("title", "")
+        thumb_url = img.get("imageUrl", "")  # Serper gives imageUrl and link
+        page_url = img.get("link", "")
+        source = img.get("source", "Unknown Source")
+        
+        attribution = f"Image via {source} (Google Images)"
+        
+        results.append({
+            "title": title,
+            "thumb_url": thumb_url,
+            "page_url": page_url,
+            "attribution": attribution,
+            "description": title[:200],
+        })
+
+    if use_cache and cache_key and results:
+        cache.set(cache_key, results, query)
+
+    return results
+
+class ImageSearchTool(BaseTool):
+    """Search for educational images using specified service (Wikimedia or Serper)."""
+
+    name: str = "search_image"
     description: str = (
-        "Search Wikimedia Commons for educational images related to a concept. "
+        "Search for educational images related to a concept. "
         "Returns image URL, attribution, and description. "
         "Use this when a concept would benefit from a visual illustration "
         "(e.g., diagrams, photos of hardware, scientific visualizations). "
         "⚠️ You have a LIMITED number of image searches — use them wisely! "
         "Only search for nodes where a real photo/image truly aids understanding. "
-        "For process flows or relationships, use Mermaid diagrams in content instead."
-        "use english for query and choose keywords that are likely to yield good results (e.g., 'Von Neumann Architecture Diagram' instead of just 'Von Neumann')."
+        "For process flows or relationships, use Mermaid diagrams in content instead. "
+        "Use simple English for query and choose broad keywords that are likely to yield good results (e.g., 'Server network', 'Microprocessor', 'Algorithm flowchart'). Avoid long descriptive phrases."
     )
 
+    service: Literal["wikimedia", "serper"] = Field(
+        default="wikimedia",
+        description="The image search service to use."
+    )
     max_calls: int = Field(
         default=10,
         description="Maximum number of image search calls per task."
@@ -162,7 +210,7 @@ class WikimediaSearchTool(BaseTool):
     _call_count: int = PrivateAttr(default=0)
 
     def _run(self, query: str) -> str:
-        """Execute a Wikimedia Commons image search.
+        """Execute an image search.
 
         Args:
             query: Search query for finding educational images.
@@ -182,11 +230,14 @@ class WikimediaSearchTool(BaseTool):
         remaining = self.max_calls - self._call_count
 
         logger.info(
-            f"🖼️ Image search {self._call_count}/{self.max_calls} "
-            f"(remaining: {remaining}): {query[:80]}"
+            f"[IMG SEARCH] {self._call_count}/{self.max_calls} "
+            f"(remaining: {remaining}) using {self.service}: {query[:80]}"
         )
 
-        images = search_wikimedia_images(query, limit=self.results_per_query)
+        if self.service == "serper":
+            images = search_serper_images(query, limit=self.results_per_query)
+        else:
+            images = search_wikimedia_images(query, limit=self.results_per_query)
 
         if not images:
             return (
@@ -195,7 +246,7 @@ class WikimediaSearchTool(BaseTool):
                 f"({remaining} image searches remaining)"
             )
 
-        lines = [f"🖼️ Found {len(images)} images ({remaining} searches remaining):"]
+        lines = [f"Found {len(images)} images ({remaining} searches remaining):"]
         lines.append("")
 
         for i, img in enumerate(images, 1):
@@ -208,9 +259,9 @@ class WikimediaSearchTool(BaseTool):
             lines.append("")
 
         lines.append(
-            "To use an image, set the node's `illustration_url` to the Image URL, "
-            "`illustration_caption` to a descriptive caption, and "
-            "`illustration_attribution` to the Attribution string."
+            "To use an image: set `illustration_url` = Image URL, "
+            "`illustration_caption` = descriptive caption, "
+            "`illustration_attribution` = Attribution string."
         )
 
         return "\n".join(lines)

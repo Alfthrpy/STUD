@@ -61,6 +61,14 @@ generate_slide_content:
        — 2 to 3 sentences. Describe what insight the learner should walk away with,
          and flag one common misconception to address if relevant.
 
+    ── IMAGE SEARCH INSTRUCTIONS ─────────────────────────────────────────────────
+    You have access to the `search_image` tool.
+    Use it ONLY when the slide's visual_description would genuinely benefit from a real photo, 
+    diagram, or historical image. Do not use it for abstract concepts where a mermaid diagram is better.
+    If you find a suitable image, populate `illustration_url`, `illustration_caption`, 
+    and `illustration_attribution`.
+    If no image is needed, leave those fields as empty strings ("").
+
     HARD RULES (never violate):
     - LANGUAGE: All text must be in the same language as the concept name above.
     - Every slide MUST have a non-empty visual_description (Dual Coding Theory).
@@ -81,7 +89,10 @@ generate_slide_content:
         "explanation"        : (string, 3–5 sentence Feynman-style paragraph),
         "visual_description" : (string, detailed and implementable),
         "example"            : (string, 1–3 sentence concrete real-world example),
-        "speaker_note"       : (string, 2–3 sentences with key takeaway and misconception)
+        "speaker_note"       : (string, 2–3 sentences with key takeaway and misconception),
+        "illustration_url"   : (string, the image URL if fetched, or empty string),
+        "illustration_caption": (string, brief description of the image, or empty string),
+        "illustration_attribution": (string, Wikipedia attribution, or empty string)
     "total_slides" : (integer, equals len(slides))
   agent: slide_content_generator
   output_file: output/slides/{concept_id}_slides.json

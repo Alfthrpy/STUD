@@ -373,12 +373,74 @@ def _build_html(course_name: str, data_json: str, visjs_src: str) -> str:
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
     }}
+    /* Image-slide variant: more lines per bullet, no explanation to compete with */
+    .article-bullets--img li {{
+      -webkit-line-clamp: 3;
+      font-size: clamp(0.8rem, 1.2vw, 1.02rem);
+      line-height: 1.55;
+    }}
     .article-bullets li::before {{
       content: '';
       position: absolute; left: 0; top: 8px;
       width: clamp(6px, 0.9vw, 8px); height: clamp(6px, 0.9vw, 8px);
       border-radius: 50%; background: var(--accent2); opacity: 0.9;
     }}
+    /* Image column: slightly wider to give image room */
+    .slide-col--img {{
+      flex: 0 0 42%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(8px, 1.2vh, 14px);
+      overflow: hidden;
+    }}
+
+    /* ── Illustration ── */
+    /* Default (legacy): inline thumbnail inside a column */
+    .slide-illustration {{
+      flex-shrink: 0;
+      width: 100%;
+      max-height: clamp(140px, 22vh, 220px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: rgba(11, 15, 25, 0.4);
+      border: 1px dashed rgba(129, 140, 248, 0.2);
+      border-radius: var(--radius);
+      padding: clamp(4px, 0.6vh, 8px);
+      margin-bottom: clamp(10px, 1.5vh, 16px);
+      overflow: hidden;
+    }}
+    /* Panel variant: fills right column entirely */
+    .slide-illustration--panel {{
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(11, 15, 25, 0.4);
+      border: 1px dashed rgba(129, 140, 248, 0.2);
+      border-radius: var(--radius);
+      padding: clamp(6px, 1vh, 12px);
+      overflow: hidden;
+    }}
+    .slide-img {{
+      max-width: 100%;
+      height: 100%;
+      min-height: 0;
+      flex: 1;
+      object-fit: contain;
+      border-radius: calc(var(--radius) - 4px);
+    }}
+    .slide-img-caption {{
+      flex-shrink: 0;
+      margin-top: 4px;
+      font-size: clamp(0.55rem, 0.75vw, 0.7rem);
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.3;
+    }}
+    .slide-img-attr {{ font-style: italic; opacity: 0.8; }}
 
     /* ── Example card ── */
     .example-card {{
@@ -697,7 +759,7 @@ def _build_html(course_name: str, data_json: str, visjs_src: str) -> str:
   function openConcept(conceptId) {{
     const concept = conceptById[conceptId];
     if (!concept) return;
-    const deck = findDeck(concept);  // FIX: use findDeck instead of deckById
+    const deck = findDeck(concept);
 
     activateZen(conceptId);
 
@@ -754,29 +816,58 @@ def _build_html(course_name: str, data_json: str, visjs_src: str) -> str:
     // Content slides from deck
     if (deck && deck.slides) {{
       deck.slides.forEach(s => {{
-        const hasLeft = s.explanation || s.example;
-        const hasBullets = s.body && s.body.length;
+        const hasIllustration = !!s.illustration_url;
+        const hasBullets     = s.body && s.body.length;
+        const hasText        = s.explanation || s.example;
 
         let sHtml = '<div class="slide-content">';
 
-        // Left column: Feynman explanation + example
-        if (hasLeft) {{
+        if (hasIllustration) {{
+          // ── OPTION A LAYOUT: image slides ─────────────────────────────
+          // Left col : bullets (line-clamp 3) + example card only
+          //            (no explanation — image IS the visual explanation)
+          // Right col: image panel, 42% width, fills full column height
+
+          // Left: bullets + example only
           sHtml += '<div class="slide-col">';
-          if (s.explanation) {{
-            sHtml += '<div class="article-para">' + (s.explanation || '') + '</div>';
+          if (hasBullets) {{
+            sHtml += '<ul class="article-bullets article-bullets--img">';
+            s.body.forEach(b => {{ sHtml += '<li>' + b + '</li>'; }});
+            sHtml += '</ul>';
           }}
           if (s.example) {{
             sHtml += '<div class="example-card"><h4>Contoh Nyata</h4><p>' + s.example + '</p></div>';
           }}
           sHtml += '</div>';
-        }}
 
-        // Right column: bullets
-        if (hasBullets) {{
-          sHtml += '<div class="slide-col' + (hasLeft ? ' slide-col-right' : '') + '">';
-          sHtml += '<ul class="article-bullets">';
-          s.body.forEach(b => {{ sHtml += '<li>' + b + '</li>'; }});
-          sHtml += '</ul></div>';
+          // Right: image panel (42% width)
+          sHtml += '<div class="slide-col--img slide-col-right">';
+          sHtml += '<div class="slide-illustration--panel">';
+          sHtml += '<img src="' + escHtml(s.illustration_url) + '" class="slide-img" loading="lazy" />';
+          let capHTML = '';
+          if (s.illustration_caption)    capHTML += escHtml(s.illustration_caption);
+          if (s.illustration_attribution) capHTML += '<br><span class="slide-img-attr">' + escHtml(s.illustration_attribution) + '</span>';
+          if (capHTML) sHtml += '<div class="slide-img-caption">' + capHTML + '</div>';
+          sHtml += '</div>';
+          sHtml += '</div>';
+
+        }} else {{
+          // ── NORMAL LAYOUT: no image ────────────────────────────────────
+          // Left col: explanation + example
+          // Right col: bullets
+
+          if (hasText) {{
+            sHtml += '<div class="slide-col">';
+            if (s.explanation) sHtml += '<div class="article-para">' + s.explanation + '</div>';
+            if (s.example)     sHtml += '<div class="example-card"><h4>Contoh Nyata</h4><p>' + s.example + '</p></div>';
+            sHtml += '</div>';
+          }}
+          if (hasBullets) {{
+            sHtml += '<div class="slide-col' + (hasText ? ' slide-col-right' : '') + '">';
+            sHtml += '<ul class="article-bullets">';
+            s.body.forEach(b => {{ sHtml += '<li>' + b + '</li>'; }});
+            sHtml += '</ul></div>';
+          }}
         }}
 
         sHtml += '</div>'; // /slide-content

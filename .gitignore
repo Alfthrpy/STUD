@@ -5,3 +5,5 @@ lib/
 
 /output
 *.zip
+
+/src/cache

@@ -79,7 +79,6 @@ class JSONFileCache(CacheBackend):
 
         # Check TTL
         cached_at = entry.get("cached_at", 0)
-        print(cached_at)
         if time.time() - cached_at > self.ttl:
             filepath.unlink(missing_ok=True)
             return None

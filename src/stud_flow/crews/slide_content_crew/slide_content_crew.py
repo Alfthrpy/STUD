@@ -6,6 +6,7 @@ from crewai.agents.agent_builder.base_agent import BaseAgent
 from crewai.project import CrewBase, agent, crew, task
 
 from stud_flow.models.slide_models import SlideDeck
+from stud_flow.tools.image_search_tool import ImageSearchTool
 
 
 @CrewBase
@@ -31,6 +32,7 @@ class SlideContentCrew:
     def slide_content_generator(self) -> Agent:
         return Agent(
             config=self.agents_config["slide_content_generator"],  # type: ignore[index]
+            tools=[ImageSearchTool(service="serper")],
             llm=LLM(
                 model=os.environ.get("GENERATOR_AGENT_MODEL", "openrouter/google/gemma-3-27b-it"),
                 max_tokens=8192

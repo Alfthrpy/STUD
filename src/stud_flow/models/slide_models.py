@@ -46,6 +46,9 @@ class SlideItem(BaseModel):
     visual_description: str = ""
     example: str = ""            # concrete real-world example (new)
     speaker_note: str = ""
+    illustration_url: str = ""
+    illustration_caption: str = ""
+    illustration_attribution: str = ""
 
 
 class SlideDeck(BaseModel):
