@@ -7,3 +7,10 @@ lib/
 *.zip
 
 /src/cache
+
+# RAG Knowledge Store — Persistent ChromaDB (besar, jangan di-commit)
+/knowledge_store
+
+# Buku referensi PDF (hak cipta, jangan di-commit)
+/references/*.pdf
+/references/*.epub

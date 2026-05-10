@@ -11,6 +11,8 @@ from stud_flow.models.decomposition_models import (
     ValidatedConceptGraph,
     VerifiedConceptTree,
 )
+from stud_flow.tools.toc_tool import TOCSearchTool
+from stud_flow.tools.ir_search_tool import IRSearchTool
 
 
 @CrewBase
@@ -38,6 +40,7 @@ class DecompositionCrew:
     def decomposition_concept_agent(self) -> Agent:
         return Agent(
             config=self.agents_config["decomposition_concept_agent"],  # type: ignore[index]
+            tools=[TOCSearchTool()],
             llm=LLM(
                 model=os.environ.get("DECOMPOSITION_AGENT_MODEL", "openrouter/google/gemma-3-27b-it"),
                 max_tokens=8192
@@ -60,6 +63,7 @@ class DecompositionCrew:
     def verification_content_agent(self) -> Agent:
         return Agent(
             config=self.agents_config["verification_content_agent"],  # type: ignore[index]
+            tools=[IRSearchTool()],
             llm=LLM(
                 model=os.environ.get("VERIFICATION_CONTENT_MODEL", "openrouter/google/gemma-3-27b-it"),
                 max_tokens=8192
