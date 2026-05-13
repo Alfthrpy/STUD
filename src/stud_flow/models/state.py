@@ -34,4 +34,5 @@ class StudFlowState(BaseModel):
     current_audit: Optional[PedagogyAuditResult] = None
 
     # ── Accumulated results ───────────────────────────────────────────────────
+    gateway_deck: Optional[SlideDeck] = None
     slide_decks: list[SlideDeck] = Field(default_factory=list)

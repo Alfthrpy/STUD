@@ -590,9 +590,10 @@ def _build_html(course_name: str, data_json: str, visjs_src: str) -> str:
 (function () {{
   "use strict";
 
-  const DATA     = window.COURSE_DATA;
-  const concepts = DATA.concept_tree.verified_concept_tree;
-  const decks    = DATA.slide_decks;
+  const DATA        = window.COURSE_DATA;
+  const concepts    = DATA.concept_tree.verified_concept_tree;
+  const decks       = DATA.slide_decks;
+  const gatewayDeck = DATA.gateway_deck || null;
 
   // ── Lookup maps ─────────────────────────────────────────────────────────
   const conceptById = {{}};
@@ -617,6 +618,7 @@ def _build_html(course_name: str, data_json: str, visjs_src: str) -> str:
     'Integrity ' + (DATA.integrity_score * 100).toFixed(0) + '%';
 
   // ── Vis.js ──────────────────────────────────────────────────────────────
+  // ── Constants ────────────────────────────────────────────────────────
   const CORE_BG  = 'rgba(99,102,241,0.85)';
   const CORE_BD  = 'rgba(129,140,248,0.9)';
   const EXT_BG   = 'rgba(51,65,85,0.7)';
@@ -625,8 +627,28 @@ def _build_html(course_name: str, data_json: str, visjs_src: str) -> str:
   const DIM_BD   = 'rgba(30,42,66,0.1)';
   const DIM_FONT = 'rgba(100,116,139,0.15)';
   const DIM_EDGE = 'rgba(30,42,66,0.06)';
+  const GW_ID    = '__course_gateway__';   // gateway node id
 
-  const visNodes = new vis.DataSet(concepts.map(c => ({{
+  // ── Gateway node ─────────────────────────────────────────────────
+  const gatewayNodeDef = {{
+    id:    GW_ID,
+    label: DATA.course_name,
+    level: 0,
+    color: {{
+      background: 'rgba(139,92,246,0.88)',
+      border:     'rgba(196,181,253,1)',
+      highlight:  {{ background: 'rgba(167,139,250,1)',  border: '#fff' }},
+      hover:      {{ background: 'rgba(167,139,250,0.95)', border: '#fff' }},
+    }},
+    font:        {{ color: '#fff', size: 16, bold: true, face: "'Segoe UI', system-ui, sans-serif" }},
+    borderWidth: 3,
+    borderWidthSelected: 4,
+    shape:  'box',
+    margin: {{ top: 14, bottom: 14, left: 22, right: 22 }},
+    shadow: {{ enabled: true, color: 'rgba(139,92,246,0.45)', size: 18, x: 0, y: 4 }},
+  }};
+
+  const visNodes = new vis.DataSet([gatewayNodeDef, ...concepts.map(c => ({{
     id:    c.id,
     label: c.name,
     color: {{
@@ -640,19 +662,35 @@ def _build_html(course_name: str, data_json: str, visjs_src: str) -> str:
     borderWidthSelected: 3,
     shape: 'box',
     margin: {{ top: 10, bottom: 10, left: 16, right: 16 }},
-  }})));
+  }})]);
 
   const visEdges = new vis.DataSet([]);
+
+  // Concept dependency edges (prerequisite → dependent)
   concepts.forEach(c => {{
     (c.depends_on || []).forEach(depId => {{
       visEdges.add({{
         id:     depId + '->' + c.id,
         from:   depId, to: c.id,
-        arrows: {{ to: {{ enabled: true, scaleFactor: 0.5, type: 'arrow' }} }},
-        color:  {{ color: 'rgba(71,85,105,0.25)', highlight: 'rgba(129,140,248,0.8)' }},
-        smooth: {{ type: 'continuous' }},
-        width: 1,
+        arrows: {{ to: {{ enabled: true, scaleFactor: 0.6, type: 'arrow' }} }},
+        color:  {{ color: 'rgba(99,102,241,0.35)', highlight: 'rgba(129,140,248,0.85)' }},
+        smooth: {{ type: 'cubicBezier', forceDirection: 'vertical', roundness: 0.4 }},
+        width: 1.5,
       }});
+    }});
+  }});
+
+  // Gateway → root concept edges (dashed violet — "recommended entry")
+  const rootConcepts = concepts.filter(c => !c.depends_on || c.depends_on.length === 0);
+  rootConcepts.forEach(c => {{
+    visEdges.add({{
+      id:     GW_ID + '->' + c.id,
+      from:   GW_ID, to: c.id,
+      arrows: {{ to: {{ enabled: true, scaleFactor: 0.7, type: 'arrow' }} }},
+      color:  {{ color: 'rgba(139,92,246,0.5)', highlight: 'rgba(196,181,253,0.9)' }},
+      dashes: [8, 5],
+      smooth: {{ type: 'cubicBezier', forceDirection: 'vertical', roundness: 0.35 }},
+      width: 2,
     }});
   }});
 
@@ -660,19 +698,31 @@ def _build_html(course_name: str, data_json: str, visjs_src: str) -> str:
     document.getElementById('network-container'),
     {{ nodes: visNodes, edges: visEdges }},
     {{
-      layout: {{ improvedLayout: true, randomSeed: 42 }},
+      layout: {{
+        hierarchical: {{
+          enabled:              true,
+          direction:            'UD',
+          sortMethod:           'directed',
+          levelSeparation:      130,
+          nodeSpacing:          110,
+          treeSpacing:          200,
+          parentCentralization: true,
+          edgeMinimization:     true,
+          blockShifting:        true,
+          shakeTowards:         'leaves',
+        }},
+      }},
       physics: {{
         enabled: true,
-        forceAtlas2Based: {{
-          gravitationalConstant: -36,
-          centralGravity: 0.008,
-          springLength: 160,
-          springConstant: 0.04,
-          damping: 0.85,
+        hierarchicalRepulsion: {{
+          nodeDistance:   120,
+          centralGravity: 0.0,
+          springLength:   110,
+          springConstant: 0.01,
+          damping:        0.09,
         }},
-        solver: 'forceAtlas2Based',
-        stabilization: {{ enabled: true, iterations: 300, fit: true }},
-        maxVelocity: 25, minVelocity: 0.5,
+        solver: 'hierarchicalRepulsion',
+        stabilization: {{ enabled: true, iterations: 120, fit: true }},
       }},
       interaction: {{
         hover: true, tooltipDelay: 200,
@@ -739,22 +789,128 @@ def _build_html(course_name: str, data_json: str, visjs_src: str) -> str:
       }},
       font: {{ color: '#e2e8f0', size: c.is_core ? 14 : 12 }},
     }}));
+    // Restore gateway node style
+    visNodes.update([{{ id: GW_ID,
+      color: {{ background: 'rgba(139,92,246,0.88)', border: 'rgba(196,181,253,1)',
+                highlight: {{ background: 'rgba(167,139,250,1)', border: '#fff' }},
+                hover: {{ background: 'rgba(167,139,250,0.95)', border: '#fff' }} }} }}]);
     const eu = [];
-    visEdges.forEach(e => eu.push({{ id: e.id, color: {{ color: 'rgba(71,85,105,0.25)' }}, width: 1 }}));
+    visEdges.forEach(e => {{
+      const isGw = e.from === GW_ID || e.to === GW_ID;
+      eu.push({{ id: e.id,
+        color: {{ color: isGw ? 'rgba(139,92,246,0.5)' : 'rgba(99,102,241,0.35)' }},
+        width: isGw ? 2 : 1.5 }});
+    }});
     visNodes.update(nu);
     visEdges.update(eu);
     network.unselectAll();
   }}
 
-  // ── Graph click: FIX — was calling closePanel (undefined), now closePres ──
+  // ── Gateway zen: highlight only root concepts ─────────────────────────────
+  function activateGatewayZen() {{
+    zenActive = true;
+    const rootIds = new Set(rootConcepts.map(c => c.id));
+    rootIds.add(GW_ID);
+    const nu = concepts.map(c => {{
+      const bright = rootIds.has(c.id);
+      return {{
+        id: c.id,
+        color: bright
+          ? {{ background: c.is_core ? CORE_BG : EXT_BG, border: c.is_core ? CORE_BD : EXT_BD,
+               highlight: {{ background: 'rgba(245,158,11,0.9)', border: 'rgba(251,191,36,1)' }},
+               hover: {{ background: 'rgba(129,140,248,0.95)', border: 'rgba(165,180,252,1)' }} }}
+          : {{ background: DIM_BG, border: DIM_BD,
+               highlight: {{ background: DIM_BG, border: DIM_BD }},
+               hover:     {{ background: DIM_BG, border: DIM_BD }} }},
+        font: {{ color: bright ? '#e2e8f0' : DIM_FONT, size: c.is_core ? 14 : 12 }},
+      }};
+    }});
+    const eu = [];
+    visEdges.forEach(e => {{
+      const isGwEdge = e.from === GW_ID && rootIds.has(e.to);
+      eu.push({{ id: e.id,
+        color: {{ color: isGwEdge ? 'rgba(196,181,253,0.85)' : DIM_EDGE }},
+        width: isGwEdge ? 2.5 : 0.4 }});
+    }});
+    visNodes.update(nu);
+    visEdges.update(eu);
+    network.selectNodes([GW_ID]);
+  }}
+
+  // ── Graph click ──────────────────────────────────────────────────────
   network.on('click', params => {{
-    if (params.nodes.length) openConcept(params.nodes[0]);
-    else closePres();
+    if (params.nodes.length) {{
+      const nodeId = params.nodes[0];
+      if (nodeId === GW_ID) openGatewayDeck();
+      else openConcept(nodeId);
+    }} else {{
+      closePres();
+    }}
   }});
 
   // ── Presentation engine ──────────────────────────────────────────────────
   window.loadConcept = openConcept;
   let presSlides = [], presIndex = 0;
+
+  // ── Shared: build HTML for one deck slide object ───────────────────────
+  function buildDeckSlideHtml(s) {{
+    const hasIllustration = !!s.illustration_url;
+    const hasBullets      = s.body && s.body.length;
+    const hasText         = s.explanation || s.example;
+    let html = '<div class="slide-content">';
+    if (hasIllustration) {{
+      html += '<div class="slide-col">';
+      if (hasBullets) {{
+        html += '<ul class="article-bullets article-bullets--img">';
+        s.body.forEach(b => {{ html += '<li>' + b + '</li>'; }});
+        html += '</ul>';
+      }}
+      if (s.example) html += '<div class="example-card"><h4>Contoh Nyata</h4><p>' + s.example + '</p></div>';
+      html += '</div>';
+      html += '<div class="slide-col--img slide-col-right"><div class="slide-illustration--panel">';
+      html += '<img src="' + escHtml(s.illustration_url) + '" class="slide-img" loading="lazy" />';
+      let cap = '';
+      if (s.illustration_caption)     cap += escHtml(s.illustration_caption);
+      if (s.illustration_attribution) cap += '<br><span class="slide-img-attr">' + escHtml(s.illustration_attribution) + '</span>';
+      if (cap) html += '<div class="slide-img-caption">' + cap + '</div>';
+      html += '</div></div>';
+    }} else {{
+      if (hasText) {{
+        html += '<div class="slide-col">';
+        if (s.explanation) html += '<div class="article-para">'  + s.explanation + '</div>';
+        if (s.example)     html += '<div class="example-card"><h4>Contoh Nyata</h4><p>' + s.example + '</p></div>';
+        html += '</div>';
+      }}
+      if (hasBullets) {{
+        html += '<div class="slide-col' + (hasText ? ' slide-col-right' : '') + '">';
+        html += '<ul class="article-bullets">';
+        s.body.forEach(b => {{ html += '<li>' + b + '</li>'; }});
+        html += '</ul></div>';
+      }}
+    }}
+    return html + '</div>';
+  }}
+
+  // ── Gateway deck open ───────────────────────────────────────────────
+  function openGatewayDeck() {{
+    if (!gatewayDeck) return;
+    activateGatewayZen();
+    const badge = document.getElementById('panel-badge');
+    badge.textContent = 'Pengantar Kursus';
+    badge.style.cssText = 'color:#8b5cf6;background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.35);display:inline-block;font-size:0.62rem;font-weight:700;padding:3px 11px;border-radius:20px;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px;';
+    document.getElementById('panel-title').textContent = DATA.course_name;
+    document.getElementById('panel-deps').innerHTML = '';
+    presSlides = gatewayDeck.slides.map(s => ({{
+      badge:       formatSectionType(s.section_type),
+      title:       s.title || '',
+      html:        buildDeckSlideHtml(s),
+      speakerNote: s.speaker_note || '',
+    }}));
+    presIndex = 0;
+    renderSlide();
+    document.getElementById('presentation-overlay').style.display = 'flex';
+    document.getElementById('hint-text').style.opacity = '0';
+  }}
 
   function openConcept(conceptId) {{
     const concept = conceptById[conceptId];
@@ -816,66 +972,10 @@ def _build_html(course_name: str, data_json: str, visjs_src: str) -> str:
     // Content slides from deck
     if (deck && deck.slides) {{
       deck.slides.forEach(s => {{
-        const hasIllustration = !!s.illustration_url;
-        const hasBullets     = s.body && s.body.length;
-        const hasText        = s.explanation || s.example;
-
-        let sHtml = '<div class="slide-content">';
-
-        if (hasIllustration) {{
-          // ── OPTION A LAYOUT: image slides ─────────────────────────────
-          // Left col : bullets (line-clamp 3) + example card only
-          //            (no explanation — image IS the visual explanation)
-          // Right col: image panel, 42% width, fills full column height
-
-          // Left: bullets + example only
-          sHtml += '<div class="slide-col">';
-          if (hasBullets) {{
-            sHtml += '<ul class="article-bullets article-bullets--img">';
-            s.body.forEach(b => {{ sHtml += '<li>' + b + '</li>'; }});
-            sHtml += '</ul>';
-          }}
-          if (s.example) {{
-            sHtml += '<div class="example-card"><h4>Contoh Nyata</h4><p>' + s.example + '</p></div>';
-          }}
-          sHtml += '</div>';
-
-          // Right: image panel (42% width)
-          sHtml += '<div class="slide-col--img slide-col-right">';
-          sHtml += '<div class="slide-illustration--panel">';
-          sHtml += '<img src="' + escHtml(s.illustration_url) + '" class="slide-img" loading="lazy" />';
-          let capHTML = '';
-          if (s.illustration_caption)    capHTML += escHtml(s.illustration_caption);
-          if (s.illustration_attribution) capHTML += '<br><span class="slide-img-attr">' + escHtml(s.illustration_attribution) + '</span>';
-          if (capHTML) sHtml += '<div class="slide-img-caption">' + capHTML + '</div>';
-          sHtml += '</div>';
-          sHtml += '</div>';
-
-        }} else {{
-          // ── NORMAL LAYOUT: no image ────────────────────────────────────
-          // Left col: explanation + example
-          // Right col: bullets
-
-          if (hasText) {{
-            sHtml += '<div class="slide-col">';
-            if (s.explanation) sHtml += '<div class="article-para">' + s.explanation + '</div>';
-            if (s.example)     sHtml += '<div class="example-card"><h4>Contoh Nyata</h4><p>' + s.example + '</p></div>';
-            sHtml += '</div>';
-          }}
-          if (hasBullets) {{
-            sHtml += '<div class="slide-col' + (hasText ? ' slide-col-right' : '') + '">';
-            sHtml += '<ul class="article-bullets">';
-            s.body.forEach(b => {{ sHtml += '<li>' + b + '</li>'; }});
-            sHtml += '</ul></div>';
-          }}
-        }}
-
-        sHtml += '</div>'; // /slide-content
-
         presSlides.push({{
           badge: formatSectionType(s.section_type),
           title: s.title || '',
-          html: sHtml,
+          html:  buildDeckSlideHtml(s),
           speakerNote: s.speaker_note || '',
         }});
       }});
@@ -954,9 +1054,15 @@ def _build_html(course_name: str, data_json: str, visjs_src: str) -> str:
 
   function formatSectionType(type) {{
     const map = {{
-      'why': '— WHY —', 'core': '— CORE —',
-      'visual_hook': '— ANALOGI —', 'disasters': '— RISIKO —',
-      'opportunities': '— PENERAPAN —',
+      'why':               '— WHY —',
+      'core':              '— CORE —',
+      'visual_hook':       '— ANALOGI —',
+      'disasters':         '— RISIKO —',
+      'opportunities':     '— PENERAPAN —',
+      'course_intro':      '— PENGANTAR —',
+      'irreducible_truths':'— FONDASI —',
+      'learning_map':      '— PETA BELAJAR —',
+      'starting_points':   '— MULAI DARI SINI —',
     }};
     return map[type] || '— ' + (type || '').replace(/_/g, ' ').toUpperCase() + ' —';
   }}

@@ -1,3 +1,34 @@
+fetch_toc:
+  description: >
+    Your job is to retrieve the relevant Table of Contents structure from the reference
+    textbook for the course "{course_name}".
+
+    Step 1 — Identify 3 to 5 core topic keywords that cover the major areas of
+    "{course_name}". Think about the main sub-disciplines, not broad synonyms.
+    For "Algoritma dan Struktur Data", good keywords are: "sorting", "tree", "graph",
+    "linked list", "searching" — NOT "algorithms" (too broad, likely in every title).
+
+    Step 2 — Call the "Search Textbook Table of Contents" tool once for each keyword
+    with max_depth=2. Do NOT call it with a single broad keyword.
+
+    Step 3 — Combine the results. Remove any duplicate entries (same chapter title
+    and page number). Preserve the original formatting (indentation, page numbers).
+    Do NOT interpret, analyze, or rephrase anything. Your job is structured retrieval,
+    not analysis.
+  expected_output: >
+    A clean, deduplicated list of TOC entries from the reference textbook, grouped by
+    keyword search. Format:
+
+    [Keyword: sorting]
+    ▶ Chapter Title (page N)
+      ◦ Sub-chapter (page N)
+
+    [Keyword: tree]
+    ...
+
+    No analysis, no commentary. Only the raw TOC structure from the tool calls.
+  agent: toc_scout_agent
+
 analyze_course_assumptions:
   description: >
     Perform a complete First Principles Assumption Autopsy on the course "{course_name}".
@@ -5,10 +36,14 @@ analyze_course_assumptions:
     Context about this course:
     {course_description}
 
+    The textbook Table of Contents has been pre-fetched for you by the previous agent
+    and is available in your context. Use it as your primary evidence for identifying
+    conventional structural assumptions embedded in how this course is typically taught.
+
     Execute Phase 1 — Assumption Autopsy:
-    Identify every assumption embedded in how "{course_name}" is conventionally
-    taught and structured. List each assumption explicitly. For each assumption,
-    classify its source:
+    Using the TOC structure from the context and the course description above, identify
+    every assumption embedded in how "{course_name}" is conventionally taught and
+    structured. List each assumption explicitly. For each assumption, classify its source:
       - "convention": adopted because "this is how it has always been taught"
       - "tradition": inherited from a specific textbook or academic tradition
       - "industry_norm": reflects how practitioners do it, not how learners grasp it
@@ -38,6 +73,8 @@ analyze_course_assumptions:
     about this field — foundational facts that cannot be deduced from anything
     else and would remain true regardless of how the course is structured.
   agent: decomposition_concept_agent
+  context:
+    - fetch_toc
   output_file: output/decomposition/01_assumptions.json
 
 extract_atomic_concepts:

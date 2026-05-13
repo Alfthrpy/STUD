@@ -47,12 +47,29 @@ class SlideContentCrew:
             output_pydantic=SlideDeck,
         )
 
+    @task
+    def generate_course_intro(self) -> Task:
+        return Task(
+            config=self.tasks_config["generate_course_intro"],  # type: ignore[index]
+            output_pydantic=SlideDeck,
+        )
+
     @crew
     def crew(self) -> Crew:
-        """Creates the Slide Content Crew."""
+        """Creates the Slide Content Crew (per-concept deck generation)."""
         return Crew(
             agents=self.agents,
             tasks=self.tasks,
+            process=Process.sequential,
+            verbose=True,
+        )
+
+    @crew
+    def intro_crew(self) -> Crew:
+        """Creates the Course Intro Crew (gateway deck — one task only)."""
+        return Crew(
+            agents=[self.slide_content_generator()],
+            tasks=[self.generate_course_intro()],
             process=Process.sequential,
             verbose=True,
         )

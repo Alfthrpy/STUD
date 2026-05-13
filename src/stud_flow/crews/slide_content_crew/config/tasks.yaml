@@ -96,3 +96,83 @@ generate_slide_content:
     "total_slides" : (integer, equals len(slides))
   agent: slide_content_generator
   output_file: output/slides/{concept_id}_slides.json
+
+generate_course_intro:
+  description: >
+    Generate a complete, rich course introduction slide deck for the course "{course_name}".
+    This deck is the GATEWAY — the first thing learners see before exploring any concept.
+    It must orient, motivate, and guide them through the knowledge map.
+
+    ── LANGUAGE RULE (MANDATORY) ─────────────────────────────────────────────────
+    CRITICAL: You MUST write ALL output in {course_language}.
+    ALL slide content — title, body, explanation, example, speaker_note — must be
+    written entirely in {course_language}. This rule overrides everything else.
+
+    ── COURSE DATA ───────────────────────────────────────────────────────────────
+    Course Name        : {course_name}
+    Course Description : {course_description}
+    Total Concepts     : {total_concepts}
+    Core Concepts      : {core_concepts_count}
+
+    ── ROOT CONCEPTS (Natural Entry Points) ──────────────────────────────────────
+    These concepts have no prerequisites — they are where learners should begin:
+    {root_concepts_json}
+
+    ── CONCEPT TREE SUMMARY ──────────────────────────────────────────────────────
+    {concept_tree_summary}
+
+    ── REQUIRED SLIDE STRUCTURE ──────────────────────────────────────────────────
+    Generate EXACTLY 4 slides in this order:
+
+    SLIDE 1 — section_type: "course_intro"
+    Write WHY this course matters. What can a learner do after mastering it that they
+    cannot do now? Be concrete and direct. No abstract justifications.
+
+    SLIDE 2 — section_type: "irreducible_truths"
+    What are the deepest, most fundamental truths of this field?
+    Not facts to memorize — the underlying principles that make everything make sense.
+    Ground this in the course description and the concepts listed.
+
+    SLIDE 3 — section_type: "learning_map"
+    Explain the shape of the knowledge graph for this course.
+    How are concepts connected? Which are foundational vs advanced?
+    Help the learner mentally model the structure before diving in.
+
+    SLIDE 4 — section_type: "starting_points"
+    Based on the root concepts listed above, recommend where to start and explain
+    the pedagogical rationale. The learner can choose freely — this is a guide.
+
+    ── OUTPUT RULES ──────────────────────────────────────────────────────────────
+    For each slide produce ALL of:
+    - title: max 10 words, direct and engaging
+    - body: array of 3–5 full sentences (20–40 words each), no fragments
+    - explanation: 3–5 sentence Feynman-style paragraph (60–120 words)
+    - visual_description: detailed enough for a designer to implement without follow-up
+    - example: 1–3 sentence concrete real-world example or analogy
+    - speaker_note: 2–3 sentences with key takeaway
+
+    HARD RULES:
+    - concept_id MUST be exactly: "__course_gateway__"
+    - concept_name MUST be: "{course_name}"
+    - slide_number is 1-indexed (1, 2, 3, 4)
+    - illustration_url, illustration_caption, illustration_attribution: leave as ""
+
+  expected_output: >
+    A valid JSON object with keys:
+    "concept_id"   : "__course_gateway__",
+    "concept_name" : "{course_name}",
+    "slides"       : array of exactly 4 slide objects, each with:
+        "slide_number"            : (integer, 1–4),
+        "section_type"            : (string: course_intro | irreducible_truths | learning_map | starting_points),
+        "title"                   : (string, max 10 words),
+        "body"                    : (array of 3–5 strings, full sentences 20–40 words),
+        "explanation"             : (string, Feynman-style paragraph 3–5 sentences),
+        "visual_description"      : (string, detailed and implementable),
+        "example"                 : (string, 1–3 sentence concrete example),
+        "speaker_note"            : (string, 2–3 sentences),
+        "illustration_url"        : "",
+        "illustration_caption"    : "",
+        "illustration_attribution": ""
+    "total_slides" : 4
+  agent: slide_content_generator
+  output_file: output/slides/__course_gateway___slides.json

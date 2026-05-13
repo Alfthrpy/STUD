@@ -92,9 +92,50 @@ class StudFlow(Flow[StudFlowState]):
             f"integrity: {self.state.verified_concept_tree.integrity_score:.2f}"
         )
 
-    # ── Phase 2
+    # ── Phase 1.5
 
     @listen(decompose_course)
+    def generate_gateway_deck(self) -> None:
+        """
+        Run SlideContentCrew.intro_crew() to produce an AI-generated SlideDeck
+        for the gateway node.  Runs concurrently with (or before) Phase 2 since
+        it only needs the verified_concept_tree from Phase 1.
+        """
+        print(f"\n{'='*60}")
+        print(f"  PHASE 1.5 — Generating gateway intro deck")
+        print(f"{'='*60}")
+
+        concepts  = self.state.verified_concept_tree.verified_concept_tree
+        core_concepts  = [c for c in concepts if c.is_core]
+        root_concepts  = [c for c in concepts if not c.depends_on]
+
+        # Build a concise concept tree summary (cap at 20 to stay within tokens)
+        concept_tree_summary = "\n".join(
+            f"- [{c.id}] {c.name}: {c.description[:120]}"
+            for c in concepts[:20]
+        )
+
+        root_concepts_json = json.dumps(
+            [{"id": c.id, "name": c.name, "description": c.description} for c in root_concepts],
+            ensure_ascii=False,
+        )
+
+        result = SlideContentCrew().intro_crew().kickoff(inputs={
+            "course_name":          self.state.course_name,
+            "course_language":      self._course_language,
+            "course_description":   self.state.course_description,
+            "total_concepts":       len(concepts),
+            "core_concepts_count":  len(core_concepts),
+            "root_concepts_json":   root_concepts_json,
+            "concept_tree_summary": concept_tree_summary,
+        })
+
+        self.state.gateway_deck = result.pydantic
+        print(f"  ✅ Gateway deck ready — {self.state.gateway_deck.total_slides} slides")
+
+    # ── Phase 2
+
+    @listen(generate_gateway_deck)
     def process_all_concepts(self) -> None:
         """
         Iterate through every concept in the verified tree (sequential).
@@ -137,11 +178,12 @@ class StudFlow(Flow[StudFlowState]):
         output_path = f"output/{slug}_result.json"
 
         payload = {
-            "course_name": self.state.course_name,
+            "course_name":        self.state.course_name,
             "course_description": self.state.course_description,
-            "integrity_score": self.state.verified_concept_tree.integrity_score,
-            "concept_tree": self.state.verified_concept_tree.model_dump(),
-            "slide_decks": [deck.model_dump() for deck in self.state.slide_decks],
+            "integrity_score":    self.state.verified_concept_tree.integrity_score,
+            "concept_tree":       self.state.verified_concept_tree.model_dump(),
+            "gateway_deck":       self.state.gateway_deck.model_dump() if self.state.gateway_deck else None,
+            "slide_decks":        [deck.model_dump() for deck in self.state.slide_decks],
         }
 
         with open(output_path, "w", encoding="utf-8") as f:

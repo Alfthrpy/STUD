@@ -1,18 +1,18 @@
 """
 toc_tool.py — Table of Contents Search Tool
 ============================================
-Alat ini membaca Daftar Isi (TOC) dari buku referensi PDF menggunakan PyMuPDF.
-Digunakan oleh Decomposition/Planning Crew agar urutan materi mengikuti
-struktur pedagogis asli buku — bukan struktur yang dikarang agent sendiri.
+This tool reads the Table of Contents (TOC) from PDF reference books using PyMuPDF.
+It is designed for the Decomposition/Planning Crew to ensure that the sequence of materials 
+strictly follows the original pedagogical structure of the textbook, rather than an AI-hallucinated structure.
 
-Cara Kerja:
-  - Baca metadata TOC bawaan PDF (bookmarks/outline) via fitz.get_toc()
-  - Filter entri yang relevan dengan keyword yang diberikan
-  - Sertakan sub-bab di bawah entri yang cocok
+How it works:
+  - Reads the built-in TOC metadata (bookmarks/outline) of the PDF via fitz.get_toc().
+  - Filters entries relevant to the provided keyword.
+  - Automatically includes sub-chapters under the matched entries for context.
 
-Catatan:
-  - Hanya berfungsi pada PDF yang memiliki bookmark digital (bukan scan)
-  - Untuk detail konten, gunakan RAGSearchTool — bukan tool ini
+Notes:
+  - This tool only works on PDFs with digital bookmarks (not flat scanned images).
+  - For detailed content extraction (reading paragraphs/text), use the RAGSearchTool, NOT this tool.
 """
 
 from pathlib import Path
@@ -22,21 +22,21 @@ import fitz  # PyMuPDF
 from crewai.tools import BaseTool
 from pydantic import BaseModel, Field
 
-# ─── Konfigurasi ──────────────────────────────────────────────────────────────
+# ─── Configuration ────────────────────────────────────────────────────────────
 _REFERENCES_DIR = Path(__file__).parents[3] / "references"
 
 
-# ─── Helper ───────────────────────────────────────────────────────────────────
+# ─── Helpers ──────────────────────────────────────────────────────────────────
 def _format_toc_entry(level: int, title: str, page: int, is_match: bool) -> str:
     indent = "  " * (level - 1)
     marker = "▶" if is_match else "◦"
-    return f"{indent}{marker} {title} (hal. {page})"
+    return f"{indent}{marker} {title} (page {page})"
 
 
 def _search_toc(toc: list, keyword: str, max_depth: int) -> list[tuple]:
     """
-    Cari entri TOC yang mengandung keyword, beserta sub-entri di bawahnya.
-    Kembalikan list of (level, title, page, is_match).
+    Search for TOC entries containing the keyword, including their sub-entries.
+    Returns a list of tuples: (level, title, page, is_match).
     """
     keyword_lower = keyword.lower()
     matched       = []
@@ -53,13 +53,14 @@ def _search_toc(toc: list, keyword: str, max_depth: int) -> list[tuple]:
             seen.add(key)
             matched.append((level, title, page, True))
 
-        # Sertakan sub-entri langsung di bawah entri yang cocok
+        # Include direct sub-entries under the matched chapter
         for j in range(i + 1, min(i + 20, len(toc))):
             sub_level, sub_title, sub_page = toc[j]
             if sub_level <= level:
-                break  # Sudah keluar dari scope bab ini
+                break  # Reached the end of the current chapter's scope
             if sub_level > max_depth:
                 continue
+            
             sub_key = (sub_level, sub_title, sub_page)
             if sub_key not in seen:
                 seen.add(sub_key)
@@ -70,55 +71,53 @@ def _search_toc(toc: list, keyword: str, max_depth: int) -> list[tuple]:
 
 # ─── Input Schema ─────────────────────────────────────────────────────────────
 class TOCSearchInput(BaseModel):
-    """Input schema untuk TOCSearchTool."""
+    """Input schema for tableContentSearchTool."""
 
     topic_keyword: str = Field(
         ...,
         description=(
-            "Kata kunci topik yang ingin dicari di Daftar Isi buku referensi. "
-            "Contoh: 'sorting', 'graph', 'dynamic programming', 'quicksort'. "
-            "Gunakan kata kunci tunggal atau frasa singkat, bukan kalimat panjang."
+            "The target topic keyword to search for in the textbook's Table of Contents. "
+            "Example: 'sorting', 'graph', 'dynamic programming', 'quicksort'. "
+            "MUST be a single keyword or a short phrase. DO NOT use long sentences."
         ),
     )
     max_depth: int = Field(
         default=3,
-        description="Kedalaman hierarki TOC (1=Bab saja, 2=Sub-bab, 3=Sub-sub-bab).",
+        description="Depth of the TOC hierarchy to retrieve (1=Chapters only, 2=Sub-chapters, 3=Sub-sub-chapters).",
     )
 
 
 # ─── Tool Class ───────────────────────────────────────────────────────────────
-class TOCSearchTool(BaseTool):
+class TableContentSearchTool(BaseTool):
     """
-    Mencari bagian Daftar Isi (TOC) buku referensi yang relevan dengan topik tertentu.
-
-    Gunakan tool ini di AWAL proses perencanaan materi untuk mendapatkan:
-    - Urutan pedagogis yang benar dari buku referensi
-    - Nomor halaman setiap bab sebagai acuan untuk RAGSearchTool
-    - Hierarki konsep (Bab → Sub-Bab → Sub-Sub-Bab)
-
-    JANGAN gunakan untuk mencari penjelasan detail konten.
-    Gunakan RAGSearchTool untuk mengambil isi materi.
+    Searches the Table of Contents (TOC) of reference books for a specific topic.
+    
+    This should be used EARLY in the material decomposition/planning phase to establish 
+    a valid pedagogical hierarchy (Chapter → Sub-Chapter) and obtain page coordinates.
     """
 
     name: str = "Search Textbook Table of Contents"
     description: str = (
-        "Cari bagian Daftar Isi (Table of Contents) dari buku referensi berdasarkan kata kunci topik. "
-        "Gunakan ini PERTAMA KALI saat merencanakan materi untuk mengetahui urutan bab dan halaman. "
-        "Input: kata kunci topik (contoh: 'sorting algorithms'). "
-        "Output: daftar bab dan sub-bab yang relevan beserta nomor halaman."
+        "Search the Table of Contents (TOC) of a reference textbook for a given topic keyword. "
+        "Use this tool FIRST during the material planning phase to map out the correct pedagogical order "
+        "of chapters and to obtain accurate page numbers. "
+        "Input: A short topic keyword (e.g., 'sorting algorithms'). "
+        "Output: A structured list of relevant chapters, sub-chapters, and their exact page numbers. "
+        "WARNING: This tool DOES NOT extract the actual reading content. It ONLY returns the TOC structure. "
+        "To read the actual content, pass the page numbers found here to the RAGSearchTool."
     )
     args_schema: Type[BaseModel] = TOCSearchInput
 
     def _run(self, topic_keyword: str, max_depth: int = 3) -> str:
         if not _REFERENCES_DIR.exists():
             return (
-                f"[ERROR] Folder references/ tidak ditemukan di {_REFERENCES_DIR}. "
-                "Pastikan buku referensi sudah diletakkan di folder references/."
+                f"[ERROR] The references/ directory was not found at {_REFERENCES_DIR}. "
+                "Please ensure the reference textbooks are placed in the references/ folder."
             )
 
         pdf_files = list(_REFERENCES_DIR.glob("*.pdf"))
         if not pdf_files:
-            return "[ERROR] Tidak ada file PDF di folder references/."
+            return "[ERROR] No PDF files found in the references/ folder."
 
         all_results = []
 
@@ -128,34 +127,37 @@ class TOCSearchTool(BaseTool):
                 toc = doc.get_toc()
                 doc.close()
             except Exception as e:
-                all_results.append(f"[{pdf_path.name}] ❌ Gagal membaca TOC: {e}")
+                all_results.append(f"[{pdf_path.name}] ❌ Failed to read TOC: {e}")
                 continue
 
             if not toc:
                 all_results.append(
-                    f"[{pdf_path.name}] ⚠️  PDF ini tidak memiliki bookmark TOC digital."
+                    f"[{pdf_path.name}] ⚠️ This PDF does not have digital TOC bookmarks."
                 )
                 continue
 
             matched = _search_toc(toc, topic_keyword, max_depth)
 
             if not matched:
-                # Fallback: tampilkan bab-bab utama sebagai panduan navigasi
-                top_chapters = [
-                    f"  Bab {i+1}: {t} (hal. {p})"
-                    for i, (l, t, p) in enumerate(toc)
-                    if l == 1
+                # Compact fallback: one-liner with available section names only.
+                # Filter out boilerplate entries so the hint is actually useful.
+                _skip = {"copyright", "preface", "index", "bibliography", "contents",
+                         "appendix", "about", "acknowledgment", "acknowledgement"}
+                sections = [
+                    t for l, t, p in toc
+                    if l == 1 and t.lower() not in _skip and not t.lower().startswith("appendix")
                 ]
+                hint = " | ".join(f'"{s}"' for s in sections[:6])
                 all_results.append(
-                    f"[{pdf_path.name}] Tidak ada bab yang cocok dengan '{topic_keyword}'.\n"
-                    f"Daftar Bab Utama:\n" + "\n".join(top_chapters)
+                    f"[{pdf_path.name}] No match for '{topic_keyword}'. "
+                    f"Available sections: {hint}"
                 )
                 continue
 
-            lines = [f"📚 [{pdf_path.name}] — Bagian TOC relevan untuk '{topic_keyword}':\n"]
+            lines = [f"📚 [{pdf_path.name}] — Relevant TOC sections for '{topic_keyword}':\n"]
             lines.extend(_format_toc_entry(l, t, p, m) for l, t, p, m in matched)
             all_results.append("\n".join(lines))
 
         return "\n\n".join(all_results) if all_results else (
-            f"Tidak ditemukan bagian yang relevan dengan '{topic_keyword}'."
+            f"No relevant TOC sections found for the keyword '{topic_keyword}'."
         )
