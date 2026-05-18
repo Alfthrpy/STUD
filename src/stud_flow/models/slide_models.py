@@ -42,11 +42,14 @@ class SlideItem(BaseModel):
     section_type: str
     title: str
     body: list[str]
-    explanation: str = ""        # Feynman-style paragraph (new)
+    explanation: str = ""        # Feynman-style paragraph
     visual_description: str = ""
-    example: str = ""            # concrete real-world example (new)
+    example: str = ""            # concrete real-world example
     speaker_note: str = ""
-    illustration_url: str = ""
+    # ── Visual assets (mermaid takes priority over illustration) ──────────
+    mermaid_diagram: str = ""    # Mermaid DSL string; non-empty = render diagram
+    mermaid_caption: str = ""    # Short caption below diagram (≤ 10 words)
+    illustration_url: str = ""   # Fallback photo URL (only used if mermaid_diagram is empty)
     illustration_caption: str = ""
     illustration_attribution: str = ""
 

@@ -7,6 +7,7 @@ from crewai.project import CrewBase, agent, crew, task
 
 from stud_flow.models.slide_models import SlideDeck
 from stud_flow.tools.image_search_tool import ImageSearchTool
+from stud_flow.tools.mermaid_tool import GenerateMermaidDiagramTool
 
 
 @CrewBase
@@ -18,6 +19,7 @@ class SlideContentCrew:
     and produces a fully populated SlideDeck with title, body, visual description,
     and speaker note for every slide.
 
+    Visuals: agent uses generate_mermaid_diagram (primary) or search_image (fallback).
     Single task: generate_slide_content → SlideDeck
     LLM model configurable via GENERATOR_AGENT_MODEL env var.
     """
@@ -32,7 +34,9 @@ class SlideContentCrew:
     def slide_content_generator(self) -> Agent:
         return Agent(
             config=self.agents_config["slide_content_generator"],  # type: ignore[index]
-            tools=[ImageSearchTool(service="serper")],
+            tools=[
+                GenerateMermaidDiagramTool(),
+            ],
             llm=LLM(
                 model=os.environ.get("GENERATOR_AGENT_MODEL", "openrouter/google/gemma-3-27b-it"),
                 max_tokens=8192
@@ -47,13 +51,6 @@ class SlideContentCrew:
             output_pydantic=SlideDeck,
         )
 
-    @task
-    def generate_course_intro(self) -> Task:
-        return Task(
-            config=self.tasks_config["generate_course_intro"],  # type: ignore[index]
-            output_pydantic=SlideDeck,
-        )
-
     @crew
     def crew(self) -> Crew:
         """Creates the Slide Content Crew (per-concept deck generation)."""
@@ -64,12 +61,46 @@ class SlideContentCrew:
             verbose=True,
         )
 
+
+@CrewBase
+class CourseIntroCrew:
+    """
+    Generates the gateway deck for the course.
+    """
+
+    agents: List[BaseAgent]
+    tasks: List[Task]
+
+    agents_config = "config/agents.yaml"
+    tasks_config = "config/tasks.yaml"
+
+    @agent
+    def slide_content_generator(self) -> Agent:
+        return Agent(
+            config=self.agents_config["slide_content_generator"],  # type: ignore[index]
+            tools=[
+                GenerateMermaidDiagramTool(),
+            ],
+            llm=LLM(
+                model=os.environ.get("GENERATOR_AGENT_MODEL", "openrouter/google/gemma-3-27b-it"),
+                max_tokens=8192
+            ),
+            verbose=True,
+        )
+
+    @task
+    def generate_course_intro(self) -> Task:
+        return Task(
+            config=self.tasks_config["generate_course_intro"],  # type: ignore[index]
+            output_pydantic=SlideDeck,
+        )
+
     @crew
-    def intro_crew(self) -> Crew:
-        """Creates the Course Intro Crew (gateway deck — one task only)."""
+    def crew(self) -> Crew:
+        """Creates the Course Intro Crew."""
         return Crew(
-            agents=[self.slide_content_generator()],
-            tasks=[self.generate_course_intro()],
+            agents=self.agents,
+            tasks=self.tasks,
             process=Process.sequential,
             verbose=True,
         )

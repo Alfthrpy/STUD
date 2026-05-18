@@ -28,6 +28,7 @@ fetch_toc:
 
     No analysis, no commentary. Only the raw TOC structure from the tool calls.
   agent: toc_scout_agent
+  output_file: output/decomposition/00_toc.json
 
 analyze_course_assumptions:
   description: >
@@ -176,6 +177,7 @@ verify_content_accuracy:
     PASS 1 — Factual Accuracy:
     Is every concept description and core_truth factually correct for "{course_name}"?
     Are there any statements that would be contested by domain experts?
+    Use tool SearchTextbookReference to verify the facts.
 
     PASS 2 — Contextual Integrity:
     Is every WHY, OPPORTUNITIES, and DISASTERS segment factually accurate?

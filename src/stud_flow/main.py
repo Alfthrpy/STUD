@@ -45,7 +45,7 @@ from typing import Optional
 from crewai.flow import Flow, listen, start
 
 from stud_flow.crews.decomposition_crew.decomposition_crew import DecompositionCrew
-from stud_flow.crews.slide_content_crew.slide_content_crew import SlideContentCrew
+from stud_flow.crews.slide_content_crew.slide_content_crew import CourseIntroCrew, SlideContentCrew
 from stud_flow.crews.slide_framing_crew.slide_framing_crew import SlideFramingCrew
 from stud_flow.exporter import generate_viewer
 from stud_flow.models.decomposition_models import ValidatedConcept
@@ -120,10 +120,11 @@ class StudFlow(Flow[StudFlowState]):
             ensure_ascii=False,
         )
 
-        result = SlideContentCrew().intro_crew().kickoff(inputs={
+        result = CourseIntroCrew().crew().kickoff(inputs={
             "course_name":          self.state.course_name,
             "course_language":      self._course_language,
             "course_description":   self.state.course_description,
+            "concept_name":         "Course Introduction",
             "total_concepts":       len(concepts),
             "core_concepts_count":  len(core_concepts),
             "root_concepts_json":   root_concepts_json,
