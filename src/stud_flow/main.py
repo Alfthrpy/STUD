@@ -76,11 +76,15 @@ class StudFlow(Flow[StudFlowState]):
         print(f"  PHASE 1 — Decomposing: {self.state.course_name!r}")
         print(f"{'='*60}")
 
+        os.environ["IR_CREW_NAME"] = "DecompositionCrew"
+        os.environ["IR_TASK_NAME"] = "verify_content_accuracy"
         result = DecompositionCrew().crew().kickoff(inputs={
             "course_name": self.state.course_name,
             "course_description": self.state.course_description,
             "course_language": self._course_language,
         })
+        os.environ.pop("IR_CREW_NAME", None)
+        os.environ.pop("IR_TASK_NAME", None)
 
         self.state.verified_concept_tree = result.pydantic
 
@@ -290,6 +294,8 @@ class StudFlow(Flow[StudFlowState]):
         """
         print(f"  📝 {label} Generating slide content…")
 
+        os.environ["IR_CREW_NAME"] = "SlideContentCrew"
+        os.environ["IR_TASK_NAME"] = "generate_slide_content"
         result = SlideContentCrew().crew().kickoff(inputs={
             "course_name":     self.state.course_name,
             "course_language": self._course_language,
@@ -303,6 +309,8 @@ class StudFlow(Flow[StudFlowState]):
             "concept_dependencies": json.dumps(concept.depends_on),
             "approved_outline_json": audit.slide_outline.model_dump_json(indent=2),
         })
+        os.environ.pop("IR_CREW_NAME", None)
+        os.environ.pop("IR_TASK_NAME", None)
 
         return result.pydantic
 

@@ -61,27 +61,41 @@ generate_slide_content:
        — 2 to 3 sentences. Describe what insight the learner should walk away with,
          and flag one common misconception to address if relevant.
 
-    ── VISUAL STRATEGY (READ THIS CAREFULLY) ────────────────────────────────────
-    Every slide MUST have a visual — either a Mermaid diagram OR a real photo.
-    Priority order: Mermaid diagram > real photo > leave visual empty (last resort only).
+    ── VISUAL STRATEGY — DUAL CODING THEORY + FIRST PRINCIPLES ─────────────────
+    Visuals are NOT mandatory on every slide. A diagram or photo is only added when
+    it genuinely activates a SECOND cognitive channel that text alone cannot.
 
-    ── MERMAID DIAGRAM INSTRUCTIONS (PRIMARY VISUAL) ────────────────────────────
-    You have access to the `generate_mermaid_diagram` tool.
-    Use it for ANY slide where the visual can be expressed as a diagram, including:
+    Before adding any visual, answer this First Principles question:
+      "Does the core idea of this slide contain a STRUCTURE, RELATIONSHIP, PROCESS,
+       or HIERARCHY that a learner must mentally model — and which would be harder
+       to construct from text alone?"
 
-    FORMAL DIAGRAMS:
-    - Process flows (request lifecycle, compilation steps, algorithm execution)
-    - Sequences (API call chains, protocol handshakes, event streams)
-    - State machines (lifecycle phases, FSM transitions)
+    If YES  → add a Mermaid diagram (preferred) or photo (if real-world object needed).
+    If NO   → leave all visual fields empty (""). A well-written explanation IS the
+              visual for slides whose core idea is a definition, assertion, or analogy
+              that already produces a clear mental image through language.
+
+    ── WHEN TO USE A MERMAID DIAGRAM ────────────────────────────────────────────
+    A Mermaid diagram earns its place ONLY when the slide's idea has one of:
+
+    PROCESS / SEQUENCE — the ORDER of steps matters and is hard to track in prose:
+    - Algorithm execution steps, compilation pipeline, request lifecycle
+    - API call chains, protocol handshakes, event streams
+
+    STRUCTURE / HIERARCHY — relationships between components are the main insight:
+    - Data structure internals (tree, linked list, stack push/pop)
     - Class/entity relationships (inheritance, composition, DB schema)
+    - State transitions (lifecycle phases, FSM)
 
-    INFORMAL / CREATIVE DIAGRAMS (equally valid — use these liberally):
-    - Analogy illustrations ("memory as a desk" as a mindmap)
-    - Data structure visualisations (stack push/pop as flowchart, tree traversal)
-    - Concept maps (mindmap showing a concept's sub-ideas and connections)
-    - Comparisons (quadrantChart for trade-off matrices, 2×2 grids)
-    - Timelines (evolution of a technology, historical sequence)
-    - Proportional breakdowns (pie chart for resource allocation analogies)
+    COMPARISON / TRADE-OFF — two or more options must be evaluated spatially:
+    - 2x2 quadrant (e.g., time vs. space complexity trade-offs)
+    - Side-by-side cause to effect chains
+
+    DO NOT use a diagram for:
+    - Slides whose body already makes the structure clear in words
+    - Definitions or single-concept assertions (text IS the best medium)
+    - Analogies that read fine as prose without a visual scaffold
+    - Any slide where you would have to force-fit the idea into a diagram shape
 
     When calling `generate_mermaid_diagram`:
     - Write a rich `diagram_description` in natural language (include nodes, edges, labels)
@@ -90,12 +104,19 @@ generate_slide_content:
     - Write a short `mermaid_caption` (max 10 words) describing what the diagram shows
     - Leave `illustration_url`, `illustration_caption`, `illustration_attribution` as ""
 
-    ── PHOTO SEARCH INSTRUCTIONS (FALLBACK ONLY) ────────────────────────────────
-    Use `search_image` ONLY when:
-    - The slide specifically needs a real-world photo (historical event, physical object)
-    - A diagram would NOT convey the same meaning
-    Do NOT use it for abstract concepts, processes, or structures — use Mermaid instead.
-    If you use a photo, leave `mermaid_diagram` and `mermaid_caption` as "".
+    ── WHEN TO USE A PHOTO (FALLBACK) ───────────────────────────────────────────
+    Use `search_image` ONLY when the slide needs a REAL-WORLD OBJECT or SCENE that
+    grounds an abstract concept in the physical world (e.g., a physical hard drive
+    for a slide about storage, a traffic junction for a slide about network routing).
+    - A diagram would NOT carry the same grounding effect
+    - Leave `mermaid_diagram` and `mermaid_caption` as "" when using a photo
+
+    ── NO VISUAL IS ALSO A VALID CHOICE ─────────────────────────────────────────
+    If neither a diagram nor a photo passes the First Principles test above,
+    leave `mermaid_diagram`, `mermaid_caption`, `illustration_url`,
+    `illustration_caption`, and `illustration_attribution` all as "".
+    A slide with strong text and no visual is better than a slide with a
+    forced diagram that adds visual noise without adding understanding.
 
     HARD RULES (never violate):
     - LANGUAGE: All text must be in the same language as the concept name above.

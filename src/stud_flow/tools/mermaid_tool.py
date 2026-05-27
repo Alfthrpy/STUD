@@ -121,9 +121,18 @@ class GenerateMermaidDiagramTool(BaseTool):
     name: str = "generate_mermaid_diagram"
     description: str = (
         "Generates a valid Mermaid diagram from a natural language description. "
-        "Use this for any slide that would benefit from a visual diagram — including "
-        "process flows, concept maps, analogies, data structure illustrations, "
-        "comparisons, timelines, and state machines. "
+        "Call this tool ONLY when the slide's core idea has an inherent STRUCTURE, "
+        "SEQUENCE, or RELATIONSHIP that a learner must mentally model — and that "
+        "would be significantly harder to grasp from text alone (Dual Coding Theory: "
+        "adding a visual channel only helps when it carries information the verbal "
+        "channel cannot carry equally well). "
+        "GOOD USE CASES: process flows with ordered steps (algorithm execution, "
+        "request lifecycle), structural hierarchies (tree/graph data structures, "
+        "class relationships, FSM states), and spatial comparisons (trade-off quadrants). "
+        "DO NOT CALL for: definitions, single-concept assertions, analogies that read "
+        "clearly as prose, or any slide where the diagram would just restate what the "
+        "text already says. When in doubt, skip the diagram — a clear explanation "
+        "is always better than a forced visual. "
         "Returns ready-to-embed Mermaid DSL. "
         "Do NOT call this for slides that use a real photo (illustration_url)."
     )
@@ -217,7 +226,7 @@ Output now:"""
 
     def _clean_and_validate(self, raw: str) -> str:
         """
-        Strips markdown fences and validates basic structural correctness.
+        Strips markdown fences, auto-corrects minor issues, and validates syntax.
 
         Raises:
             ValueError: With a descriptive message that will be fed back to the LLM.
@@ -233,28 +242,140 @@ Output now:"""
         if not cleaned:
             raise ValueError("Output was only markdown fences with no content.")
 
+        # Heuristic: detect if LLM accidentally included prose after the diagram
+        # (common when it adds "This diagram shows..." after the DSL)
+        cleaned = self._trim_trailing_prose(cleaned)
+
         # Validate: must start with a recognised Mermaid keyword
-        first_token = cleaned.split()[0] if cleaned.split() else ""
-        if not any(cleaned.startswith(kw) for kw in _VALID_STARTS):
+        lines_raw = [ln.strip() for ln in cleaned.splitlines() if ln.strip()]
+        if not lines_raw:
+            raise ValueError("No content lines found in diagram.")
+            
+        header = lines_raw[0]
+        if not any(header.startswith(kw) for kw in _VALID_STARTS):
+            first_token = header.split()[0] if header.split() else ""
             raise ValueError(
                 f"Output does not start with a valid Mermaid diagram keyword. "
                 f"Got first token: '{first_token}'. "
                 f"Must start with one of: {', '.join(_VALID_STARTS[:8])}..."
             )
 
-        # Validate: must have at least 2 lines (type declaration + at least one node)
-        lines = [ln for ln in cleaned.splitlines() if ln.strip()]
-        if len(lines) < 2:
+        if len(lines_raw) < 2:
             raise ValueError(
                 "Diagram has only one line — too short to be a valid diagram. "
                 "Add at least one node or relationship."
             )
 
-        # Heuristic: detect if LLM accidentally included prose after the diagram
-        # (common when it adds "This diagram shows..." after the DSL)
-        cleaned = self._trim_trailing_prose(cleaned)
+        # Apply auto-corrections (minor issues like arrow fixes)
+        cleaned = self._auto_correct(cleaned)
+
+        # Strictly validate syntax
+        self._validate_syntax(cleaned)
 
         return cleaned
+
+    def _auto_correct(self, dsl: str) -> str:
+        lines = dsl.splitlines()
+        corrected_lines = []
+        
+        # Identify diagram type
+        first_line = ""
+        for line in lines:
+            if line.strip():
+                first_line = line.strip()
+                break
+                
+        is_flowchart = any(first_line.startswith(kw) for kw in ["flowchart", "graph"])
+        
+        for line in lines:
+            stripped = line.strip()
+            if not stripped:
+                corrected_lines.append(line)
+                continue
+                
+            # 1. Strip raw HTML tags (e.g. <br>, <b>, <i>, <span>...)
+            line_clean = re.sub(r"<br\s*/?>", " ", line, flags=re.IGNORECASE)
+            line_clean = re.sub(r"<[^>]+>", "", line_clean)
+            
+            # 2. Flowchart-specific corrections
+            if is_flowchart:
+                # Auto-correct invalid arrow "->" to "-->" (only single dash)
+                line_clean = re.sub(r"(?<![-])->\|", "-->|", line_clean)
+                line_clean = re.sub(r"(?<![-])->(?![->])", "-->", line_clean)
+                
+            corrected_lines.append(line_clean)
+            
+        return "\n".join(corrected_lines)
+
+    def _validate_syntax(self, dsl: str):
+        lines = [ln.strip() for ln in dsl.splitlines() if ln.strip()]
+        header = lines[0]
+        is_flowchart = any(header.startswith(kw) for kw in ["flowchart", "graph"])
+        
+        for idx, line in enumerate(lines, 1):
+            # Count double quotes (excluding escaped ones)
+            quotes_count = len(re.findall(r'(?<!\\)"', line))
+            if quotes_count % 2 != 0:
+                raise ValueError(
+                    f"Line {idx}: Unclosed double quotes detected. "
+                    f"Line content: '{line}'"
+                )
+                
+            if is_flowchart:
+                # Helper to check if a label has special chars and isn't quoted
+                def check_label(node_id, label, open_sym, close_sym):
+                    label_stripped = label.strip()
+                    if not label_stripped.startswith('"'):
+                        if any(c in label_stripped for c in ['(', ')', '[', ']', '{', '}', ':', ',', '/']):
+                            raise ValueError(
+                                f"Line {idx}: Node '{node_id}' has a label '{label_stripped}' containing special characters "
+                                f"(parentheses, brackets, colons, slashes, or commas) but is not wrapped in double quotes. "
+                                f"In Mermaid, you must wrap labels with special characters in double quotes. "
+                                f"Correct format: {node_id}{open_sym}\"{label_stripped}\"{close_sym}"
+                            )
+
+                # Node ID: alphanumeric + underscores/dashes
+                # 1. Double brackets [[ ... ]]
+                for match in re.finditer(r'\b([a-zA-Z0-9_-]+)\s*\[\[([^"]*?)\]\]', line):
+                    check_label(match.group(1), match.group(2), "[[", "]]")
+                    
+                # 2. Cylinder [( ... )]
+                for match in re.finditer(r'\b([a-zA-Z0-9_-]+)\s*\[\(([^"]*?)\)\]', line):
+                    check_label(match.group(1), match.group(2), "[(", ")]")
+                    
+                # 3. Round-rect ([ ... ])
+                for match in re.finditer(r'\b([a-zA-Z0-9_-]+)\s*\(\[([^"]*?)\]\)', line):
+                    check_label(match.group(1), match.group(2), "([", "])")
+                    
+                # 4. Circle (( ... ))
+                for match in re.finditer(r'\b([a-zA-Z0-9_-]+)\s*\(\(([^"]*?)\)\)', line):
+                    check_label(match.group(1), match.group(2), "((", "))")
+                    
+                # 5. Standard bracket [ ... ]
+                for match in re.finditer(r'\b([a-zA-Z0-9_-]+)\s*(?<!\()\[([^"\(\]]*?.*?)\](?!\))', line):
+                    raw_match = match.group(0)
+                    if "[[" in raw_match or "]]" in raw_match:
+                        continue
+                    check_label(match.group(1), match.group(2), "[", "]")
+                    
+                # 6. Standard paren ( ... )
+                for match in re.finditer(r'\b([a-zA-Z0-9_-]+)\s*(?<!\[)\(([^"\[\)]*?.*?)\)(?!\])', line):
+                    raw_match = match.group(0)
+                    if "((" in raw_match or "))" in raw_match:
+                        continue
+                    check_label(match.group(1), match.group(2), "(", ")")
+                    
+                # 7. Braces { ... }
+                for match in re.finditer(r'\b([a-zA-Z0-9_-]+)\s*\{([^"]*?)\}', line):
+                    check_label(match.group(1), match.group(2), "{", "}")
+                        
+                # Check for invalid flowchart arrow ->
+                invalid_arrow_match = re.search(r'(?<![-.])-(?![-.])>(?!>)', line)
+                if invalid_arrow_match:
+                    raise ValueError(
+                        f"Line {idx}: Invalid arrow syntax '->' detected. "
+                        f"In Mermaid flowcharts, use '-->' (solid), '-.->' (dotted), or '==>' (thick) instead."
+                    )
 
     @staticmethod
     def _trim_trailing_prose(dsl: str) -> str:

@@ -7,6 +7,7 @@ from crewai.project import CrewBase, agent, crew, task
 
 from stud_flow.models.slide_models import SlideDeck
 from stud_flow.tools.image_search_tool import ImageSearchTool
+from stud_flow.tools.ir_search_tool import IRSearchTool
 from stud_flow.tools.mermaid_tool import GenerateMermaidDiagramTool
 
 
@@ -36,6 +37,7 @@ class SlideContentCrew:
             config=self.agents_config["slide_content_generator"],  # type: ignore[index]
             tools=[
                 GenerateMermaidDiagramTool(),
+                IRSearchTool(),
             ],
             llm=LLM(
                 model=os.environ.get("GENERATOR_AGENT_MODEL", "openrouter/google/gemma-3-27b-it"),

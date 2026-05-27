@@ -28,7 +28,7 @@ fetch_toc:
 
     No analysis, no commentary. Only the raw TOC structure from the tool calls.
   agent: toc_scout_agent
-  output_file: output/decomposition/00_toc.json
+  output_file: output/decomposition/00_toc.md
 
 analyze_course_assumptions:
   description: >

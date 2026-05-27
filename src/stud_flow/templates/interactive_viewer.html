@@ -127,6 +127,127 @@
       height: 100%;
     }
 
+    #focus-panel {
+      position: absolute;
+      top: clamp(14px, 2vw, 24px);
+      right: clamp(14px, 2vw, 24px);
+      z-index: 120;
+      width: min(360px, calc(100vw - 28px));
+      max-height: calc(100% - 28px);
+      overflow: hidden;
+      background: rgba(17, 24, 39, 0.88);
+      border: 1px solid rgba(129, 140, 248, 0.18);
+      border-radius: var(--radius);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.36);
+      backdrop-filter: blur(16px);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .focus-kicker {
+      color: var(--accent2);
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .focus-title {
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .focus-copy {
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 5;
+      -webkit-box-orient: vertical;
+    }
+
+    .focus-section {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .focus-section h3 {
+      color: var(--muted);
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .focus-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .focus-chip {
+      border: 1px solid rgba(129, 140, 248, 0.22);
+      background: rgba(129, 140, 248, 0.08);
+      color: #c7d2fe;
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 0.68rem;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+
+    .focus-chip:hover {
+      background: rgba(129, 140, 248, 0.22);
+      border-color: rgba(129, 140, 248, 0.55);
+      color: #fff;
+    }
+
+    .focus-actions {
+      display: flex;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    .focus-btn {
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.12);
+      color: #fde68a;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+
+    .focus-btn:hover {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: rgba(245, 158, 11, 0.65);
+      color: #fff;
+    }
+
+    @media (max-width: 760px) {
+      #focus-panel {
+        top: auto;
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        width: auto;
+        max-height: 38%;
+        padding: 12px;
+      }
+
+      .focus-copy {
+        -webkit-line-clamp: 3;
+      }
+    }
+
     /* ═══════════════════════════════════════════
        PRESENTATION OVERLAY
        Full-screen, flex-column, NO scroll at any level
@@ -752,12 +873,13 @@
   <div id="topbar">
     <h1>{course_name}</h1>
     <span class="topbar-sub" id="integrity-display"></span>
-    <span class="topbar-hint" id="hint-text">Click any concept to explore</span>
+    <span class="topbar-hint" id="hint-text">Learning path view</span>
   </div>
 
   <!-- ── Fullscreen graph ── -->
   <div id="graph-wrap">
     <div id="network-container"></div>
+    <aside id="focus-panel"></aside>
   </div>
 
   <!-- ── Presentation Overlay ── -->
@@ -851,51 +973,156 @@
         shadow: { enabled: true, color: 'rgba(139,92,246,0.45)', size: 18, x: 0, y: 4 },
       };
 
-      const visNodes = new vis.DataSet([gatewayNodeDef, ...concepts.map(c => ({
-        id: c.id,
-        label: c.name,
-        color: {
-          background: c.is_core ? CORE_BG : EXT_BG,
-          border: c.is_core ? CORE_BD : EXT_BD,
-          highlight: { background: 'rgba(245,158,11,0.9)', border: 'rgba(251,191,36,1)' },
-          hover: { background: 'rgba(129,140,248,0.95)', border: 'rgba(165,180,252,1)' },
-        },
-        font: { color: '#e2e8f0', size: c.is_core ? 14 : 12, face: "'Segoe UI', system-ui, sans-serif" },
-        borderWidth: c.is_core ? 2 : 1,
-        borderWidthSelected: 3,
-        shape: 'box',
-        margin: { top: 10, bottom: 10, left: 16, right: 16 },
-      }))]);
+      function computeConceptLevels(items) {
+        const byId = {};
+        items.forEach(c => { byId[c.id] = c; });
+
+        const levels = {};
+        items.forEach(c => {
+          const deps = (c.depends_on || []).filter(depId => byId[depId] && depId !== c.id);
+          if (!deps.length) levels[c.id] = 1;
+        });
+
+        for (let pass = 0; pass < items.length; pass++) {
+          let changed = false;
+          items.forEach(c => {
+            if (levels[c.id] != null) return;
+            const deps = (c.depends_on || []).filter(depId => byId[depId] && depId !== c.id);
+            const knownDeps = deps.filter(depId => levels[depId] != null);
+            if (!knownDeps.length) return;
+
+            levels[c.id] = Math.min(5, Math.max(...knownDeps.map(depId => levels[depId])) + 1);
+            changed = true;
+          });
+          if (!changed) break;
+        }
+
+        items.forEach(c => {
+          if (levels[c.id] == null) levels[c.id] = c.is_core ? 2 : 3;
+        });
+
+        return levels;
+      }
+
+      const conceptLevels = computeConceptLevels(concepts);
+      const rootConcepts = concepts.filter(c => !c.depends_on || c.depends_on.length === 0);
+
+      function wrapLabel(label) {
+        const words = String(label || '').split(/\s+/);
+        const lines = [];
+        let line = '';
+        words.forEach(word => {
+          const next = line ? line + ' ' + word : word;
+          if (next.length > 18 && line) {
+            lines.push(line);
+            line = word;
+          } else {
+            line = next;
+          }
+        });
+        if (line) lines.push(line);
+        return lines.slice(0, 3).join('\n');
+      }
+
+      function nodeStyle(c, state = 'default') {
+        const dim = state === 'dim';
+        const focus = state === 'focus';
+        return {
+          id: c.id,
+          label: wrapLabel(c.name),
+          level: conceptLevels[c.id] || 1,
+          color: dim
+            ? {
+              background: DIM_BG, border: DIM_BD,
+              highlight: { background: DIM_BG, border: DIM_BD },
+              hover: { background: DIM_BG, border: DIM_BD },
+            }
+            : {
+              background: c.is_core ? CORE_BG : EXT_BG,
+              border: focus ? 'rgba(251,191,36,1)' : (c.is_core ? CORE_BD : EXT_BD),
+              highlight: { background: 'rgba(245,158,11,0.9)', border: 'rgba(251,191,36,1)' },
+              hover: { background: 'rgba(129,140,248,0.95)', border: 'rgba(165,180,252,1)' },
+            },
+          font: {
+            color: dim ? DIM_FONT : '#e2e8f0',
+            size: focus ? 15 : (c.is_core ? 14 : 12),
+            bold: focus || c.is_core,
+            face: "'Segoe UI', system-ui, sans-serif",
+          },
+          borderWidth: focus ? 3 : (c.is_core ? 2 : 1),
+          borderWidthSelected: 4,
+          shape: 'box',
+          margin: { top: 10, bottom: 10, left: 16, right: 16 },
+          widthConstraint: { maximum: c.is_core ? 170 : 155 },
+        };
+      }
+
+      const visNodes = new vis.DataSet([gatewayNodeDef, ...concepts.map(c => nodeStyle(c))]);
 
       const visEdges = new vis.DataSet([]);
 
-      // Concept dependency edges (prerequisite → dependent)
+      function setVisibleEdges(edges) {
+        const ids = visEdges.getIds();
+        if (ids.length) visEdges.remove(ids);
+        visEdges.add(edges);
+      }
+
+      const allDependencyEdges = [];
       concepts.forEach(c => {
         (c.depends_on || []).forEach(depId => {
-          visEdges.add({
+          if (!conceptById[depId] || depId === c.id) return;
+          allDependencyEdges.push({
             id: depId + '->' + c.id,
             from: depId, to: c.id,
             arrows: { to: { enabled: true, scaleFactor: 0.6, type: 'arrow' } },
-            color: { color: 'rgba(99,102,241,0.35)', highlight: 'rgba(129,140,248,0.85)' },
-            smooth: { type: 'cubicBezier', forceDirection: 'vertical', roundness: 0.4 },
-            width: 1.5,
+            color: { color: 'rgba(99,102,241,0.16)', highlight: 'rgba(129,140,248,0.85)' },
+            smooth: { type: 'cubicBezier', forceDirection: 'horizontal', roundness: 0.35 },
+            width: 1,
           });
         });
       });
 
-      // Gateway → root concept edges (dashed violet — "recommended entry")
-      const rootConcepts = concepts.filter(c => !c.depends_on || c.depends_on.length === 0);
+      function choosePrimaryParent(concept) {
+        const deps = (concept.depends_on || []).filter(depId => conceptById[depId]);
+        if (!deps.length) return null;
+        return deps
+          .slice()
+          .sort((a, b) => {
+            const ca = conceptById[a], cb = conceptById[b];
+            const levelDelta = (conceptLevels[b] || 1) - (conceptLevels[a] || 1);
+            if (levelDelta !== 0) return levelDelta;
+            return Number(!!cb.is_core) - Number(!!ca.is_core);
+          })[0];
+      }
+
+      const learningEdges = [];
       rootConcepts.forEach(c => {
-        visEdges.add({
+        learningEdges.push({
           id: GW_ID + '->' + c.id,
           from: GW_ID, to: c.id,
           arrows: { to: { enabled: true, scaleFactor: 0.7, type: 'arrow' } },
-          color: { color: 'rgba(139,92,246,0.5)', highlight: 'rgba(196,181,253,0.9)' },
+          color: { color: 'rgba(139,92,246,0.55)', highlight: 'rgba(196,181,253,0.9)' },
           dashes: [8, 5],
-          smooth: { type: 'cubicBezier', forceDirection: 'vertical', roundness: 0.35 },
+          smooth: { type: 'cubicBezier', forceDirection: 'horizontal', roundness: 0.35 },
           width: 2,
         });
       });
+
+      concepts.forEach(c => {
+        const parentId = choosePrimaryParent(c);
+        if (!parentId) return;
+        learningEdges.push({
+          id: parentId + '->' + c.id,
+          from: parentId, to: c.id,
+          arrows: { to: { enabled: true, scaleFactor: 0.6, type: 'arrow' } },
+          color: { color: 'rgba(99,102,241,0.34)', highlight: 'rgba(129,140,248,0.9)' },
+          smooth: { type: 'cubicBezier', forceDirection: 'horizontal', roundness: 0.35 },
+          width: c.is_core ? 1.8 : 1.25,
+        });
+      });
+
+      const learningEdgeIds = new Set(learningEdges.map(e => e.id));
+      visEdges.add(learningEdges);
 
       const network = new vis.Network(
         document.getElementById('network-container'),
@@ -904,11 +1131,11 @@
           layout: {
             hierarchical: {
               enabled: true,
-              direction: 'UD',
+              direction: 'LR',
               sortMethod: 'directed',
-              levelSeparation: 130,
-              nodeSpacing: 110,
-              treeSpacing: 200,
+              levelSeparation: 240,
+              nodeSpacing: 135,
+              treeSpacing: 230,
               parentCentralization: true,
               edgeMinimization: true,
               blockShifting: true,
@@ -918,9 +1145,9 @@
           physics: {
             enabled: true,
             hierarchicalRepulsion: {
-              nodeDistance: 120,
+              nodeDistance: 150,
               centralGravity: 0.0,
-              springLength: 110,
+              springLength: 130,
               springConstant: 0.01,
               damping: 0.09,
             },
@@ -1064,16 +1291,112 @@
         network.selectNodes([GW_ID]);
       }
 
+      // ── Learning Path + Focus Mode ─────────────────────────────────────────
+      function chipsFor(ids) {
+        if (!ids.length) return '<span class="focus-copy">Tidak ada.</span>';
+        return ids.map(id => {
+          const c = conceptById[id];
+          if (!c) return '';
+          return '<button class="focus-chip" onclick="focusConceptFromPanel(\'' + id + '\')">' + escHtml(c.name) + '</button>';
+        }).join('');
+      }
+
+      function renderCourseFocusPanel() {
+        const coreIds = concepts.filter(c => c.is_core).map(c => c.id);
+        document.getElementById('focus-panel').innerHTML =
+          '<div class="focus-kicker">Learning Path</div>' +
+          '<div class="focus-title">' + escHtml(DATA.course_name) + '</div>' +
+          '<div class="focus-copy">' + escHtml(DATA.course_description || '') + '</div>' +
+          '<div class="focus-section"><h3>Konsep Inti</h3><div class="focus-chips">' + chipsFor(coreIds) + '</div></div>' +
+          (gatewayDeck ? '<div class="focus-actions"><button class="focus-btn" onclick="openGatewayDeck()">Buka Pengantar</button></div>' : '');
+      }
+
+      function renderConceptFocusPanel(concept) {
+        const prereqIds = (concept.depends_on || []).filter(id => conceptById[id]);
+        const nextIds = concepts.filter(c => (c.depends_on || []).includes(concept.id)).map(c => c.id);
+        document.getElementById('focus-panel').innerHTML =
+          '<div class="focus-kicker">' + (concept.is_core ? 'Konsep Inti' : 'Konsep Pendukung') + '</div>' +
+          '<div class="focus-title">' + escHtml(concept.name) + '</div>' +
+          '<div class="focus-copy">' + escHtml(concept.core_truth || concept.description || '') + '</div>' +
+          '<div class="focus-section"><h3>Prasyarat</h3><div class="focus-chips">' + chipsFor(prereqIds) + '</div></div>' +
+          '<div class="focus-section"><h3>Lanjutan</h3><div class="focus-chips">' + chipsFor(nextIds) + '</div></div>' +
+          '<div class="focus-actions"><button class="focus-btn" onclick="openConcept(\'' + concept.id + '\')">Buka Materi</button></div>';
+      }
+
+      function restoreLearningPath() {
+        setVisibleEdges(learningEdges);
+        visNodes.update(concepts.map(c => nodeStyle(c)));
+        visNodes.update([gatewayNodeDef]);
+        network.unselectAll();
+        renderCourseFocusPanel();
+      }
+
+      function activateFocus(nodeId) {
+        if (nodeId === GW_ID) {
+          restoreLearningPath();
+          network.selectNodes([GW_ID]);
+          return;
+        }
+
+        const concept = conceptById[nodeId];
+        if (!concept) return;
+
+        const nb = getNeighbourIds(nodeId);
+        const localEdges = allDependencyEdges
+          .filter(e => e.from === nodeId || e.to === nodeId)
+          .map(e => ({
+            ...e,
+            color: { color: 'rgba(245,158,11,0.78)', highlight: 'rgba(251,191,36,1)' },
+            width: 2.4,
+          }));
+
+        const mergedEdges = [...learningEdges];
+        localEdges.forEach(e => {
+          const idx = mergedEdges.findIndex(existing => existing.id === e.id);
+          if (idx >= 0) mergedEdges[idx] = e;
+          else mergedEdges.push(e);
+        });
+
+        setVisibleEdges(mergedEdges.map(e => {
+          if (localEdges.some(le => le.id === e.id)) return e;
+          return {
+            ...e,
+            color: { color: learningEdgeIds.has(e.id) ? 'rgba(99,102,241,0.16)' : DIM_EDGE },
+            width: learningEdgeIds.has(e.id) ? 0.9 : 0.4,
+          };
+        }));
+
+        visNodes.update(concepts.map(c => {
+          if (c.id === nodeId) return nodeStyle(c, 'focus');
+          return nodeStyle(c, nb.has(c.id) ? 'default' : 'dim');
+        }));
+        network.selectNodes([nodeId]);
+        network.focus(nodeId, {
+          scale: 0.95,
+          animation: { duration: 550, easingFunction: 'easeInOutQuad' }
+        });
+        renderConceptFocusPanel(concept);
+      }
+
       // ── Graph click ──────────────────────────────────────────────────────
       network.on('click', params => {
         if (params.nodes.length) {
           const nodeId = params.nodes[0];
-          if (nodeId === GW_ID) openGatewayDeck();
-          else openConcept(nodeId);
+          activateFocus(nodeId);
         } else {
-          closePres();
+          restoreLearningPath();
         }
       });
+
+      network.on('doubleClick', params => {
+        if (!params.nodes.length) return;
+        const nodeId = params.nodes[0];
+        if (nodeId === GW_ID) openGatewayDeck();
+        else openConcept(nodeId);
+      });
+
+      window.focusConceptFromPanel = activateFocus;
+      renderCourseFocusPanel();
 
       // ── Presentation engine ──────────────────────────────────────────────────
       window.loadConcept = openConcept;
@@ -1183,7 +1506,7 @@
         if (!concept) return;
         const deck = findDeck(concept);
 
-        activateZen(conceptId);
+        activateFocus(conceptId);
 
         // Header: badge
         const badge = document.getElementById('panel-badge');

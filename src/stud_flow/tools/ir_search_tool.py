@@ -12,8 +12,15 @@ Cara Kerja:
 Konfigurasi (via .env):
   IR_EMBEDDER=local        → Jina lokal (default, pakai GPU jika tersedia)
   IR_EMBEDDER=openrouter   → Nemotron via OpenRouter API
+
+Logging:
+  Setiap pemanggilan tool di-log ke output/ir_search_log.jsonl (1 JSON per baris).
+  Set env var IR_CREW_NAME dan IR_TASK_NAME sebelum kickoff jika ingin konteks crew/task.
 """
 
+import json
+import os
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Type
 
@@ -21,6 +28,35 @@ from crewai.tools import BaseTool
 from pydantic import BaseModel, Field
 
 from stud_flow.ir.store import get_collection
+
+
+# ─── Logging ──────────────────────────────────────────────────────────────────
+_LOG_PATH = Path("output") / "ir_search_log.jsonl"
+
+def _log_ir_call(
+    query: str,
+    top_k: int,
+    content_type: str | None,
+    n_results: int,
+    scores: list[float],
+) -> None:
+    """Append one JSON line to the IR execution log."""
+    record = {
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "crew":         os.environ.get("IR_CREW_NAME",  "unknown_crew"),
+        "task":         os.environ.get("IR_TASK_NAME",  "unknown_task"),
+        "query":        query,
+        "top_k":        top_k,
+        "content_type": content_type,
+        "n_results":    n_results,
+        "scores":       [round(s, 4) for s in scores],
+    }
+    try:
+        _LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+        with _LOG_PATH.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(record, ensure_ascii=False) + "\n")
+    except Exception:
+        pass  # Logging failure should never crash the pipeline
 
 
 # ─── Input Schema ─────────────────────────────────────────────────────────────
@@ -134,6 +170,7 @@ class IRSearchTool(BaseTool):
 
         if not filtered:
             best = max(1 - d for d in distances) if distances else 0
+            _log_ir_call(query, top_k, content_type, 0, [])
             return (
                 f"No relevant content found for query: '{query}'\n"
                 f"(Threshold: {min_score:.0%}, highest score: {best:.1%})\n"
@@ -174,4 +211,5 @@ class IRSearchTool(BaseTool):
             f"hal. {last_meta.get('page','?')})"
         )
 
+        _log_ir_call(query, top_k, content_type, len(filtered), [s for _, _, s in filtered])
         return "\n".join(lines)
