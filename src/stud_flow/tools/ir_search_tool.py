@@ -140,8 +140,8 @@ class IRSearchTool(BaseTool):
 
         try:
             collection = get_collection()
-        except RuntimeError as e:
-            return f"[ERROR] {e}"
+        except Exception as e:
+            return f"[ERROR] IR index unavailable: {e}"
 
         where = {"content_type": content_type} if content_type else None
 

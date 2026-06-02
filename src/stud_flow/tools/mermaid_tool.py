@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import os
 import re
+import logging
 from typing import ClassVar
 
 from crewai import LLM
@@ -28,6 +29,7 @@ from pydantic import BaseModel, Field
 # ── Constants ──────────────────────────────────────────────────────────────────
 
 MAX_RETRIES: int = 3
+logger = logging.getLogger(__name__)
 
 # All Mermaid diagram type keywords that a valid diagram may start with.
 # Includes both formal (UML-style) and informal/creative types.
@@ -162,7 +164,20 @@ class GenerateMermaidDiagramTool(BaseTool):
 
         last_error: str | None = None
         for attempt in range(1, MAX_RETRIES + 1):
-            raw = self._call_llm(llm, diagram_description, diagram_type, last_error)
+            try:
+                raw = self._call_llm(llm, diagram_description, diagram_type, last_error)
+            except Exception as exc:
+                last_error = str(exc)
+                logger.warning(
+                    "[GenerateMermaidDiagramTool] LLM call failed on attempt %s/%s: %s",
+                    attempt,
+                    MAX_RETRIES,
+                    exc,
+                )
+                if attempt < MAX_RETRIES:
+                    continue
+                return ""
+
             try:
                 dsl = self._clean_and_validate(raw)
                 return dsl
@@ -171,11 +186,15 @@ class GenerateMermaidDiagramTool(BaseTool):
                 if attempt < MAX_RETRIES:
                     continue  # retry with error feedback
 
-        raise RuntimeError(
-            f"[GenerateMermaidDiagramTool] Failed to generate valid Mermaid DSL "
-            f"after {MAX_RETRIES} attempts. Last error: {last_error}\n"
-            f"Description: {diagram_description}"
+        logger.warning(
+            "[GenerateMermaidDiagramTool] Failed to generate valid Mermaid DSL "
+            "after %s attempts. Dropping diagram instead of failing the run. "
+            "Last error: %s | Description: %s",
+            MAX_RETRIES,
+            last_error,
+            diagram_description,
         )
+        return ""
 
     # ── Internal helpers ───────────────────────────────────────────────────
 
@@ -302,10 +321,70 @@ Output now:"""
                 # Auto-correct invalid arrow "->" to "-->" (only single dash)
                 line_clean = re.sub(r"(?<![-])->\|", "-->|", line_clean)
                 line_clean = re.sub(r"(?<![-])->(?![->])", "-->", line_clean)
+                line_clean = self._quote_special_flowchart_labels(line_clean)
                 
             corrected_lines.append(line_clean)
             
         return "\n".join(corrected_lines)
+
+    @staticmethod
+    def _quote_special_flowchart_labels(line: str) -> str:
+        """
+        Mermaid accepts labels with punctuation when they are quoted, e.g.
+        A["Sel 1002: 7"]. Some models emit A[Sel 1002: 7], so normalize it
+        before validation instead of forcing a costly LLM retry.
+        """
+        special_chars = re.compile(r"[\(\)\[\]\{\}:,\/]")
+
+        def needs_quote(label: str) -> bool:
+            stripped = label.strip()
+            return bool(stripped and not stripped.startswith('"') and special_chars.search(stripped))
+
+        def quote(label: str) -> str:
+            escaped = label.strip().replace('"', r"\"")
+            return f'"{escaped}"'
+
+        def replace(pattern: str, template):
+            def repl(match: re.Match) -> str:
+                node_id = match.group("id")
+                label = match.group("label")
+                if not needs_quote(label):
+                    return match.group(0)
+                return template(node_id, quote(label))
+
+            return re.sub(pattern, repl, line)
+
+        # More specific shapes first so standard bracket/paren patterns do not
+        # partially rewrite them.
+        line = replace(
+            r'\b(?P<id>[a-zA-Z0-9_-]+)\s*\[\[(?P<label>[^"\]]*?)\]\]',
+            lambda node_id, label: f"{node_id}[[{label}]]",
+        )
+        line = replace(
+            r'\b(?P<id>[a-zA-Z0-9_-]+)\s*\[\((?P<label>[^"\)]*?)\)\]',
+            lambda node_id, label: f"{node_id}[({label})]",
+        )
+        line = replace(
+            r'\b(?P<id>[a-zA-Z0-9_-]+)\s*\(\[(?P<label>[^"\]]*?)\]\)',
+            lambda node_id, label: f"{node_id}([{label}])",
+        )
+        line = replace(
+            r'\b(?P<id>[a-zA-Z0-9_-]+)\s*\(\((?P<label>[^"\)]*?)\)\)',
+            lambda node_id, label: f"{node_id}(({label}))",
+        )
+        line = replace(
+            r'\b(?P<id>[a-zA-Z0-9_-]+)\s*\[(?P<label>[^"\[\]]*?[\(\)\{\}:,\/][^"\[\]]*?)\]',
+            lambda node_id, label: f"{node_id}[{label}]",
+        )
+        line = replace(
+            r'\b(?P<id>[a-zA-Z0-9_-]+)\s*\((?P<label>[^"\(\)]*?[\[\]\{\}:,\/][^"\(\)]*?)\)',
+            lambda node_id, label: f"{node_id}({label})",
+        )
+        line = replace(
+            r'\b(?P<id>[a-zA-Z0-9_-]+)\s*\{(?P<label>[^"\{\}]*?)\}',
+            lambda node_id, label: f"{node_id}{{{label}}}",
+        )
+        return line
 
     def _validate_syntax(self, dsl: str):
         lines = [ln.strip() for ln in dsl.splitlines() if ln.strip()]

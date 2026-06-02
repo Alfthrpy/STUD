@@ -1,7 +1,11 @@
 """Pydantic output models for SlideFramingCrew and SlideContentCrew tasks."""
 from __future__ import annotations
 
-from pydantic import BaseModel, Field
+import logging
+
+from pydantic import BaseModel, Field, field_validator
+
+logger = logging.getLogger(__name__)
 
 
 class SlideSection(BaseModel):
@@ -45,13 +49,28 @@ class SlideItem(BaseModel):
     explanation: str = ""        # Feynman-style paragraph
     visual_description: str = ""
     example: str = ""            # concrete real-world example
-    speaker_note: str = ""
     # ── Visual assets (mermaid takes priority over illustration) ──────────
     mermaid_diagram: str = ""    # Mermaid DSL string; non-empty = render diagram
     mermaid_caption: str = ""    # Short caption below diagram (≤ 10 words)
     illustration_url: str = ""   # Fallback photo URL (only used if mermaid_diagram is empty)
     illustration_caption: str = ""
     illustration_attribution: str = ""
+
+    @field_validator("mermaid_diagram")
+    @classmethod
+    def validate_mermaid_diagram(cls, value: str) -> str:
+        """Normalize Mermaid when possible; drop invalid diagrams without failing the deck."""
+        dsl = (value or "").strip()
+        if not dsl:
+            return ""
+
+        from stud_flow.tools.mermaid_tool import GenerateMermaidDiagramTool
+
+        try:
+            return GenerateMermaidDiagramTool()._clean_and_validate(dsl)
+        except Exception as exc:
+            logger.warning("Dropping invalid Mermaid DSL instead of failing SlideDeck: %s", exc)
+            return ""
 
 
 class SlideDeck(BaseModel):
@@ -60,4 +79,3 @@ class SlideDeck(BaseModel):
     concept_name: str
     slides: list[SlideItem]
     total_slides: int
-

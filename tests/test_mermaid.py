@@ -1,5 +1,6 @@
 # No pytest imports
 from stud_flow.tools.mermaid_tool import GenerateMermaidDiagramTool
+from stud_flow.models.slide_models import SlideItem
 
 def test_auto_correct_arrow():
     tool = GenerateMermaidDiagramTool()
@@ -53,6 +54,20 @@ def test_unclosed_quotes_throws():
     except ValueError as e:
         assert "Unclosed double quotes" in str(e)
 
+def test_slide_item_rejects_invalid_mermaid():
+    base = {
+        "slide_number": 1,
+        "section_type": "core",
+        "title": "Example",
+        "body": ["A short test body."],
+        "visual_description": "A simple diagram.",
+    }
+    try:
+        SlideItem(**base, mermaid_diagram="flowchart LR\nA[Bad/Label] --> B")
+        assert False, "Should have raised ValueError"
+    except ValueError as e:
+        assert "Invalid Mermaid DSL" in str(e)
+
 if __name__ == "__main__":
     import sys
     # Run the tests directly if executed
@@ -62,6 +77,7 @@ if __name__ == "__main__":
         test_valid_syntax_passes()
         test_unquoted_special_chars_throws()
         test_unclosed_quotes_throws()
+        test_slide_item_rejects_invalid_mermaid()
         print("All GenerateMermaidDiagramTool tests passed successfully!")
     except Exception as e:
         print("Test failed:", e)
