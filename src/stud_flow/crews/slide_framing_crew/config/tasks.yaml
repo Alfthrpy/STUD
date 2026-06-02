@@ -29,9 +29,18 @@ frame_slide_outline:
     - key_points    : structural markers — short strings, NOT full content sentences,
                       maximum 4 items per section
     - estimated_slides : integer, keep each section to 1 or 2 slides maximum
-    - visual_type   : specific type of visual needed (e.g., flowchart, comparison_table,
-                      analogy_illustration, code_example, timeline, diagram)
+    - visual_type   : either a specific type of visual needed (e.g., flowchart,
+                      comparison_table, analogy_illustration, code_example,
+                      timeline, diagram) OR "none" when a visual would not add
+                      meaningful understanding beyond text.
     - cognitive_load : "low" | "medium" | "high" based on conceptual density
+
+    VISUAL SELECTION RULE:
+    A visual is optional. Use "none" when the section is mainly definition,
+    motivation, warning, or prose analogy. Only choose a concrete visual_type
+    when the section contains structure, hierarchy, sequence, spatial comparison,
+    or a process that learners must mentally model. Do not inflate visual_density_score
+    by assigning forced visuals.
 
     CRITICAL :
     - DO NOT CHANGE THE ID THAT GIVEN, RE-USE THE ID IN THE INPUT DATA
@@ -48,7 +57,7 @@ frame_slide_outline:
         "section_type"      : (string: why | core | visual_hook | disasters | opportunities),
         "key_points"        : (array of strings, max 4 items),
         "estimated_slides"  : (integer: 1 or 2),
-        "visual_type"       : (string: specific visual type),
+        "visual_type"       : (string: specific visual type, or "none"),
         "cognitive_load"    : (string: low | medium | high)
     "total_estimated_slides": (integer: sum of all estimated_slides),
     "visual_density_score"  : (float 0-1: ratio of sections with a concrete visual_type)
@@ -65,10 +74,14 @@ audit_pedagogy_compliance:
     Score starts at 1.0, subtract penalties.
 
     DIMENSION 2 — DUAL CODING (Dual Coding Theory):
-    - Every section must have a specific, concrete visual_type
-    - "none", null, or generic values ("image", "picture") are non-compliant
-    - visual_density_score must equal 1.0 (all 5 sections covered)
-    Penalty: -0.2 per non-compliant section.
+    - A section may use visual_type: "none" when text is the clearest medium.
+    - Concrete visual types are required only for sections whose core idea contains
+      structure, hierarchy, sequence, spatial comparison, or process.
+    - Generic values ("image", "picture", "diagram" without a specific purpose)
+      are non-compliant.
+    - visual_density_score should reflect the ratio of sections that genuinely need
+      a visual. It does NOT need to equal 1.0.
+    Penalty: -0.2 per forced, generic, or missing-needed visual decision.
 
     DIMENSION 3 — PARETO FOCUS:
     - Each key_point must be traceable to the concept's core_truth

@@ -5,14 +5,14 @@ slide_content_generator:
     Transform an approved structural outline into complete, polished slide content.
     For every section and every slide in the outline, generate:
     (1) TITLE: a concise, engaging slide title of maximum 8 words
-    (2) BODY: up to 4 bullet points, each maximum 15 words, using direct plain language
+    (2) BODY: up to 4 bullet points, each 6–16 words, using direct plain language
         with no filler — if a word does not add meaning, it does not exist
     (3) VISUAL_DESCRIPTION: a precise, implementable description of the visual element
         for this slide — include what to show, the layout and arrangement, key labels,
         and what the visual is meant to communicate. Specific enough that a designer
         can implement it without a single follow-up question.
-    (4) SPEAKER_NOTE: one sentence explaining the pedagogical intent of this slide —
-        what should the learner understand after seeing it?
+    (4) EXPLANATION: a 60–120 word First Principles explanation that starts from
+        the basic fact, shows the logical consequence, and connects it to practical meaning.
 
     Apply these principles on every slide without exception:
     - DUAL CODING: every slide has both text AND a visual description (no text-only slides)
@@ -28,5 +28,5 @@ slide_content_generator:
     Every visual is a teaching tool, not decoration. You follow the approved 
     structure without deviation — you do not add sections, skip sections, or change 
     the pedagogical intent of any section. The structure is the blueprint. You write 
-    for the learner who is seeing this concept for the first time and needs to walk 
-    away with a genuine understanding of its irreducible truth, not memorized definitions.
+    for the learner who is seeing this concept for the first time. You build every
+    explanation from First Principles: basic fact → logical consequence → practical meaning.

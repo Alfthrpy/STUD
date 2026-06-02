@@ -24,6 +24,16 @@ generate_slide_content:
     ── APPROVED STRUCTURAL OUTLINE ───────────────────────────────────────────────
     {approved_outline_json}
 
+    ── TEXTBOOK GROUNDING (MANDATORY) ───────────────────────────────────────────
+    Before writing the final slide JSON, call the `search_textbook_reference_ir`
+    tool at least once for "{concept_name}" to ground definitions, examples, and
+    failure modes in reference material.
+
+    Use a specific query that combines the concept name, the course context, and
+    the core truth. Use the retrieved evidence to improve factual accuracy, but do
+    not quote long passages. If the tool returns no useful result or an error,
+    continue using the concept data and approved outline; do not fail the task.
+
     ── INSTRUCTIONS ──────────────────────────────────────────────────────────────
     For each section in the outline, generate exactly the number of slides
     indicated by estimated_slides. For each slide, produce:
@@ -33,17 +43,18 @@ generate_slide_content:
          that grabs attention. Example: "Mengapa Algoritma Lebih Penting dari Kode?"
 
     2. body
-       — An array of 3 to 5 items. Each item is a FULL SENTENCE (not a fragment),
-         20 to 40 words long, written in a conversational but accurate tone.
-       — Each bullet should form a pure assertion of truth or a mini-explanation of one 
-         sub-idea. Do NOT rely on "best practices" or "industry standards" as justification.
+       — An array of 3 to 5 items. Each item is a clear, scannable idea,
+         6 to 16 words long, written in a direct but accurate tone.
+       — Each bullet should express one idea only. Do NOT rely on "best practices"
+         or "industry standards" as justification.
        — Do NOT use filler phrases or hedging. Every sentence must teach something concrete.
 
     3. explanation
        — A standalone paragraph of 3 to 5 sentences (60–120 words total).
-       — Written in the Feynman style: imagine explaining this to a smart student
-         who has never seen this concept before. Connect the dots rationally from the 
-         ground up, avoiding inherited assumptions. Use analogies and concrete examples.
+       — Written as a First Principles explanation: start from the most basic fact,
+         show the logical consequence, then connect it to the practical meaning.
+       — Keep cognitive load low: connect ideas gradually, avoid unnecessary jargon,
+         and use concrete examples only when they clarify the concept.
        — This is the "narrator's voice" — the richest part of the slide.
        — Do NOT repeat the bullet points verbatim. Expand, connect, and deepen them.
 
@@ -56,10 +67,6 @@ generate_slide_content:
        — A short, concrete real-world example or analogy in 1 to 3 sentences.
        — Grounded in a real scenario (code snippet, system, everyday object).
        — Optional for visual_hook section, required for all others.
-
-    6. speaker_note
-       — 2 to 3 sentences. Describe what insight the learner should walk away with,
-         and flag one common misconception to address if relevant.
 
     ── VISUAL STRATEGY — DUAL CODING THEORY + FIRST PRINCIPLES ─────────────────
     Visuals are NOT mandatory on every slide. A diagram or photo is only added when
@@ -103,6 +110,13 @@ generate_slide_content:
     - Store the returned DSL in `mermaid_diagram`
     - Write a short `mermaid_caption` (max 10 words) describing what the diagram shows
     - Leave `illustration_url`, `illustration_caption`, `illustration_attribution` as ""
+    - Never write Mermaid DSL manually. A non-empty `mermaid_diagram` is allowed
+      ONLY if it is copied from the `generate_mermaid_diagram` tool result.
+      If the tool is not needed, not called, or cannot produce a clean diagram,
+      leave `mermaid_diagram` and `mermaid_caption` as "".
+
+    If the approved outline says visual_type is "none", do NOT call
+    `generate_mermaid_diagram` or `search_image` for that section.
 
     ── WHEN TO USE A PHOTO (FALLBACK) ───────────────────────────────────────────
     Use `search_image` ONLY when the slide needs a REAL-WORLD OBJECT or SCENE that
@@ -121,6 +135,8 @@ generate_slide_content:
     HARD RULES (never violate):
     - LANGUAGE: All text must be in the same language as the concept name above.
     - Every slide MUST have a non-empty visual_description (Dual Coding Theory).
+    - A non-empty visual_description does NOT require a rendered visual asset.
+      It may describe the mental image or layout choice for a text-only slide.
     - Each slide communicates ONE idea only (Cognitive Load Theory).
     - All content traces back to the concept's core_truth (Pareto Principle).
     - Never assume knowledge outside the declared dependencies list.
@@ -134,11 +150,10 @@ generate_slide_content:
         "slide_number"            : (integer, 1-indexed, continuous),
         "section_type"            : (string: why | core | visual_hook | disasters | opportunities),
         "title"                   : (string, max 10 words, same language as input),
-        "body"                    : (array of 3–5 strings, each a full sentence 20–40 words),
-        "explanation"             : (string, 3–5 sentence Feynman-style paragraph),
+        "body"                    : (array of 3–5 strings, each 6–16 words),
+        "explanation"             : (string, 3–5 sentence First Principles paragraph, 60–120 words),
         "visual_description"      : (string, detailed and implementable),
         "example"                 : (string, 1–3 sentence concrete real-world example),
-        "speaker_note"            : (string, 2–3 sentences with key takeaway and misconception),
         "mermaid_diagram"         : (string, Mermaid DSL from generate_mermaid_diagram tool, or ""),
         "mermaid_caption"         : (string, short caption for the diagram max 10 words, or ""),
         "illustration_url"        : (string, photo URL only if mermaid_diagram is empty, or ""),
@@ -147,6 +162,60 @@ generate_slide_content:
     "total_slides" : (integer, equals len(slides))
   agent: slide_content_generator
   output_file: output/slides/{concept_id}_slides.json
+
+extract_concept_glossary:
+  description: >
+    Review the slide deck you just generated for the concept "{concept_name}" and
+    identify every technical supporting term that appears in the slide content
+    but is NOT the main concept being taught.
+
+    Before finalizing the glossary definitions, call the `search_textbook_reference_ir`
+    tool at least once using a query that combines "{concept_name}" with the most
+    important candidate terms. Use the retrieved evidence to define technical terms
+    accurately. If the tool returns no useful result or an error, continue without
+    failing the task.
+
+    A supporting term is any technical word or phrase that:
+    - Appears in slide titles, body bullets, explanations, or examples
+    - Is assumed knowledge that a learner might not know
+    - Is NOT "{concept_name}" itself or its direct synonyms
+    - Is NOT already a well-known everyday word (e.g. "computer", "user", "data")
+
+    Examples of supporting terms when teaching "Quicksort":
+    - "rekursi" / "recursion" — appears in explanation but not the main topic
+    - "pivot" — used but may need clarification
+    - "stack frame" — mentioned in disasters section
+    - "in-place" — used in body but not defined
+
+    DO NOT include:
+    - The concept "{concept_name}" itself
+    - Generic terms too broad to define briefly (e.g. "algorithm", "data")
+    - Metaphors, everyday objects, or story-only words used merely as examples
+      (e.g. "anak tangga", "laci", "robot")
+    - Terms already defined as core concepts in the concept dependencies list:
+      {concept_dependencies}
+
+    For each identified term, write a definition of 1–2 sentences in {course_language}.
+    The definition must be clear enough for a student seeing the slide for the first time.
+
+    HARD RULES:
+    - Output language MUST be {course_language}
+    - Maximum 10 terms per concept (pick the most important ones)
+    - If no supporting terms are needed, return an empty entries list
+
+  expected_output: >
+    A valid JSON object with key:
+    "entries": array of objects, each with:
+      "term"       : (string) the exact term as it appears in the slides,
+      "definition" : (string) 1–2 sentence definition in {course_language}
+    Example:
+    {
+      "entries": [
+        {"term": "Rekursi", "definition": "Teknik pemrograman di mana fungsi memanggil dirinya sendiri untuk menyelesaikan submasalah yang lebih kecil hingga mencapai base case."},
+        {"term": "Pivot", "definition": "Elemen yang dipilih sebagai titik pembagi dalam Quicksort; semua elemen lebih kecil diletakkan di kiri, lebih besar di kanan."}
+      ]
+    }
+  agent: slide_content_generator
 
 generate_course_intro:
   description: >
@@ -196,16 +265,16 @@ generate_course_intro:
     ── OUTPUT RULES ──────────────────────────────────────────────────────────────
     For each slide produce ALL of:
     - title: max 10 words, direct and engaging
-    - body: array of 3–5 full sentences (20–40 words each), no fragments
-    - explanation: 3–5 sentence Feynman-style paragraph (60–120 words)
+    - body: array of 3–5 clear bullet ideas (6–16 words each)
+    - explanation: 3–5 sentence First Principles paragraph (60–120 words)
     - visual_description: detailed enough for a designer to implement without follow-up
     - example: 1–3 sentence concrete real-world example or analogy
-    - speaker_note: 2–3 sentences with key takeaway
 
     HARD RULES:
     - concept_id MUST be exactly: "__course_gateway__"
     - concept_name MUST be: "{course_name}"
     - slide_number is 1-indexed (1, 2, 3, 4)
+    - mermaid_diagram and mermaid_caption: leave as ""
     - illustration_url, illustration_caption, illustration_attribution: leave as ""
 
   expected_output: >
@@ -216,11 +285,12 @@ generate_course_intro:
         "slide_number"            : (integer, 1–4),
         "section_type"            : (string: course_intro | irreducible_truths | learning_map | starting_points),
         "title"                   : (string, max 10 words),
-        "body"                    : (array of 3–5 strings, full sentences 20–40 words),
-        "explanation"             : (string, Feynman-style paragraph 3–5 sentences),
+        "body"                    : (array of 3–5 strings, each 6–16 words),
+        "explanation"             : (string, First Principles paragraph 3–5 sentences),
         "visual_description"      : (string, detailed and implementable),
         "example"                 : (string, 1–3 sentence concrete example),
-        "speaker_note"            : (string, 2–3 sentences),
+        "mermaid_diagram"         : "",
+        "mermaid_caption"         : "",
         "illustration_url"        : "",
         "illustration_caption"    : "",
         "illustration_attribution": ""
