@@ -70,3 +70,16 @@ class VerifiedConceptTree(BaseModel):
     added_concepts: list[str] = Field(default_factory=list)
     removed_concepts: list[str] = Field(default_factory=list)
     integrity_score: float
+
+
+# ─── Glossary models (used by SlideContentCrew + Flow) ───────────────────────────
+
+class GlossaryEntry(BaseModel):
+    """A supporting term found in slide content but not a core concept."""
+    term: str
+    definition: str  # 1–2 kalimat singkat, bahasa sama dengan slide
+
+
+class CourseGlossary(BaseModel):
+    """Merged glossary from all slide decks in a course."""
+    entries: list[GlossaryEntry] = Field(default_factory=list)

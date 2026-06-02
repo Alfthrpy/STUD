@@ -16,8 +16,9 @@ dependencies = [
 ]
 
 [project.scripts]
-kickoff = "stud_flow.main:kickoff"
-plot    = "stud_flow.main:plot"
+kickoff       = "stud_flow.main:kickoff"
+resume-slides = "stud_flow.main:resume_slides"
+plot          = "stud_flow.main:plot"
 
 [build-system]
 requires = ["hatchling"]

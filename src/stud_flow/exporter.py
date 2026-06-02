@@ -74,6 +74,59 @@ def _linkify_slides(slide_decks: list[dict], all_concepts: list[dict]) -> list[d
     return decks
 
 
+def _glossarify_text(text: str, glossary_entries: list[dict]) -> str:
+    """Wrap glossary terms in a <span> with data-def tooltip.
+
+    Runs after linkify, so we skip anything already inside an HTML tag
+    by only matching terms in plain-text regions (no '<' before next '>').
+    """
+    # Sort longest first so multi-word terms match before their substrings
+    sorted_entries = sorted(glossary_entries, key=lambda e: len(e["term"]), reverse=True)
+    for entry in sorted_entries:
+        term = entry["term"]
+        definition = entry["definition"].replace('"', "&quot;")
+        # Only match the term when NOT inside an HTML tag
+        # Negative lookbehind: not preceded by '<' with no '>' in between
+        pattern = re.compile(
+            r'(?<![<\w])\b(' + re.escape(term) + r')\b(?![^<]*>)',
+            re.IGNORECASE,
+        )
+        replacement = f'<span class="glossary-term" data-def="{definition}">\\1</span>'
+        text = pattern.sub(replacement, text)
+    return text
+
+
+def _glossarify_slides(
+    slide_decks: list[dict],
+    glossary_entries: list[dict],
+    gateway_deck: dict | None = None,
+) -> tuple[list[dict], dict | None]:
+    """Walk all slide text fields and wrap glossary terms with hover-tooltip spans.
+
+    Returns the updated (slide_decks, gateway_deck) tuple.
+    Runs after _linkify_slides so concept links are already in place.
+    """
+    if not glossary_entries:
+        return slide_decks, gateway_deck
+
+    import copy
+    _FIELDS = ("title", "speaker_note", "explanation", "example")
+
+    def _process_deck(deck: dict) -> dict:
+        deck = copy.deepcopy(deck)
+        for slide in deck.get("slides", []):
+            for field in _FIELDS:
+                slide[field] = _glossarify_text(slide.get(field, ""), glossary_entries)
+            slide["body"] = [
+                _glossarify_text(b, glossary_entries) for b in slide.get("body", [])
+            ]
+        return deck
+
+    updated_decks = [_process_deck(d) for d in slide_decks]
+    updated_gateway = _process_deck(gateway_deck) if gateway_deck else None
+    return updated_decks, updated_gateway
+
+
 # ── HTML template ─────────────────────────────────────────────────────────────
 
 def _build_html(course_name: str, data_json: str, visjs_src: str) -> str:
@@ -99,9 +152,17 @@ def generate_viewer(result_json_path: str, output_html_path: str) -> None:
         data = json.load(f)
 
     all_concepts = data["concept_tree"]["verified_concept_tree"]
+    glossary_entries = data.get("glossary", {}).get("entries", [])
 
-    # Linkify all text fields in slides (including explanation + example)
+    # Step 1: linkify concept name mentions in slide text
     data["slide_decks"] = _linkify_slides(data["slide_decks"], all_concepts)
+
+    # Step 2: wrap glossary terms with hover tooltip spans
+    data["slide_decks"], data["gateway_deck"] = _glossarify_slides(
+        data["slide_decks"],
+        glossary_entries,
+        gateway_deck=data.get("gateway_deck"),
+    )
 
     visjs_src = _fetch_visjs()
 
@@ -115,6 +176,8 @@ def generate_viewer(result_json_path: str, output_html_path: str) -> None:
         f.write(html)
 
     print(f"  [OK] Viewer generated -> {output_html_path}")
+    if glossary_entries:
+        print(f"  [OK] Glossary: {len(glossary_entries)} terms annotated in slides")
 
 
 # ── CLI entry point ───────────────────────────────────────────────────────────

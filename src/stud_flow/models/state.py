@@ -5,7 +5,7 @@ from typing import Optional
 
 from pydantic import BaseModel, Field
 
-from stud_flow.models.decomposition_models import VerifiedConceptTree
+from stud_flow.models.decomposition_models import VerifiedConceptTree, GlossaryEntry, CourseGlossary
 from stud_flow.models.slide_models import PedagogyAuditResult, SlideDeck
 
 
@@ -36,3 +36,7 @@ class StudFlowState(BaseModel):
     # ── Accumulated results ───────────────────────────────────────────────────
     gateway_deck: Optional[SlideDeck] = None
     slide_decks: list[SlideDeck] = Field(default_factory=list)
+
+    # ── Glossary accumulation (populated per-concept in Phase 2) ──────────────
+    pending_glossary_entries: list[GlossaryEntry] = Field(default_factory=list)
+    glossary: Optional[CourseGlossary] = None  # final merged, set in save_output

@@ -9,6 +9,8 @@ from stud_flow.models.decomposition_models import (
     ValidatedConceptGraph,
     CorrectionEntry,
     VerifiedConceptTree,
+    GlossaryEntry,
+    CourseGlossary,
 )
 from stud_flow.models.slide_models import (
     SlideSection,
@@ -24,6 +26,7 @@ __all__ = [
     "Assumption", "AssumptionAnalysis", "AtomicConcept", "ConceptList",
     "SplitLogEntry", "ValidatedConcept", "ValidatedConceptGraph",
     "CorrectionEntry", "VerifiedConceptTree",
+    "GlossaryEntry", "CourseGlossary",
     "SlideSection", "SlideOutline", "ComplianceScores", "PedagogyAuditResult",
     "SlideItem", "SlideDeck",
     "StudFlowState",

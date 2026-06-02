@@ -40,6 +40,7 @@ OUTPUT
 
 import json
 import os
+from pathlib import Path
 from typing import Optional
 
 from crewai.flow import Flow, listen, start
@@ -48,12 +49,31 @@ from stud_flow.crews.decomposition_crew.decomposition_crew import DecompositionC
 from stud_flow.crews.slide_content_crew.slide_content_crew import CourseIntroCrew, SlideContentCrew
 from stud_flow.crews.slide_framing_crew.slide_framing_crew import SlideFramingCrew
 from stud_flow.exporter import generate_viewer
-from stud_flow.models.decomposition_models import ValidatedConcept
+from stud_flow.models.decomposition_models import (
+    CourseGlossary,
+    GlossaryEntry,
+    ValidatedConcept,
+    VerifiedConceptTree,
+)
 from stud_flow.models.slide_models import PedagogyAuditResult, SlideDeck
 from stud_flow.models.state import StudFlowState
 
 # ── Tunable constants 
 MAX_FRAMING_RETRIES: int = int(os.environ.get("MAX_FRAMING_RETRIES", "3"))
+DECOMPOSITION_OUTPUT_PATH = Path("output/decomposition/04_verified_tree.json")
+
+
+def _merge_glossary(entries: list[GlossaryEntry]) -> CourseGlossary:
+    """
+    Deduplicate glossary entries collected across all concepts.
+    First occurrence of a term (case-insensitive) wins.
+    """
+    seen: dict[str, GlossaryEntry] = {}
+    for entry in entries:
+        key = entry.term.lower().strip()
+        if key and key not in seen:
+            seen[key] = entry
+    return CourseGlossary(entries=list(seen.values()))
 
 
 class StudFlow(Flow[StudFlowState]):
@@ -75,6 +95,19 @@ class StudFlow(Flow[StudFlowState]):
         print(f"\n{'='*60}")
         print(f"  PHASE 1 — Decomposing: {self.state.course_name!r}")
         print(f"{'='*60}")
+
+        if os.environ.get("SKIP_DECOMPOSE", "").strip().lower() in {"1", "true", "yes"}:
+            path = Path(os.environ.get("DECOMPOSITION_OUTPUT_PATH", str(DECOMPOSITION_OUTPUT_PATH)))
+            self.state.verified_concept_tree = self._load_verified_concept_tree(path)
+
+            concepts = self.state.verified_concept_tree.verified_concept_tree
+            core_count = sum(1 for c in concepts if c.is_core)
+            print(
+                f"\n↪ Skipping DecompositionCrew — loaded {path} | "
+                f"{len(concepts)} concepts ({core_count} core) | "
+                f"integrity: {self.state.verified_concept_tree.integrity_score:.2f}"
+            )
+            return
 
         os.environ["IR_CREW_NAME"] = "DecompositionCrew"
         os.environ["IR_TASK_NAME"] = "verify_content_accuracy"
@@ -177,10 +210,13 @@ class StudFlow(Flow[StudFlowState]):
 
     @listen(process_all_concepts)
     def save_output(self) -> None:
-        """Persist the full result (concept tree + all slide decks) to JSON."""
+        """Merge glossary then persist the full result to JSON."""
         os.makedirs("output", exist_ok=True)
         slug = self.state.course_name.replace(" ", "_").lower()
         output_path = f"output/{slug}_result.json"
+
+        # Merge + dedup all per-concept glossary entries collected during Phase 2
+        self.state.glossary = _merge_glossary(self.state.pending_glossary_entries)
 
         payload = {
             "course_name":        self.state.course_name,
@@ -189,6 +225,7 @@ class StudFlow(Flow[StudFlowState]):
             "concept_tree":       self.state.verified_concept_tree.model_dump(),
             "gateway_deck":       self.state.gateway_deck.model_dump() if self.state.gateway_deck else None,
             "slide_decks":        [deck.model_dump() for deck in self.state.slide_decks],
+            "glossary":           self.state.glossary.model_dump(),
         }
 
         with open(output_path, "w", encoding="utf-8") as f:
@@ -201,10 +238,11 @@ class StudFlow(Flow[StudFlowState]):
         print(f"\n{'='*60}")
         print(f"  OUTPUT SAVED → {output_path}")
         print(f"  VIEWER      → {viewer_path}")
-        print(f"  Concepts : {len(self.state.verified_concept_tree.verified_concept_tree)}")
+        print(f"  Concepts    : {len(self.state.verified_concept_tree.verified_concept_tree)}")
         print(f"  Slide decks : {len(self.state.slide_decks)}")
         total_slides = sum(d.total_slides for d in self.state.slide_decks)
-        print(f"  Total slides : {total_slides}")
+        print(f"  Total slides: {total_slides}")
+        print(f"  Glossary    : {len(self.state.glossary.entries)} terms")
         print(f"{'='*60}\n")
 
     # ── Private helpers ────────────────────────────────────────────────────────
@@ -222,6 +260,20 @@ class StudFlow(Flow[StudFlowState]):
             if any(m in desc_lower for m in _id_markers)
             else "English"
         )
+
+    @staticmethod
+    def _load_verified_concept_tree(path: Path) -> VerifiedConceptTree:
+        """Load a previously generated decomposition result for resume runs."""
+        if not path.exists():
+            raise FileNotFoundError(
+                f"Cannot skip decomposition because {path} does not exist. "
+                "Run the full kickoff once or set DECOMPOSITION_OUTPUT_PATH."
+            )
+
+        with path.open("r", encoding="utf-8") as f:
+            payload = json.load(f)
+
+        return VerifiedConceptTree.model_validate(payload)
 
     def _frame_and_audit(
         self,
@@ -288,31 +340,49 @@ class StudFlow(Flow[StudFlowState]):
         """
         Run SlideContentCrew for one concept using the approved outline.
 
-        Passes the full approved outline (from PedagogyAuditResult.slide_outline)
-        as a serialized JSON string so the content generator can follow the
-        structure precisely.
+        SlideContentCrew now runs two tasks sequentially:
+          Task 1 (generate_slide_content)   → SlideDeck
+          Task 2 (extract_concept_glossary) → CourseGlossary
+
+        result.pydantic = CourseGlossary (final task output)
+        result.tasks_output[0].pydantic = SlideDeck (task 1 output)
+
+        Glossary entries are accumulated into self.state.pending_glossary_entries
+        and merged at save_output time.
         """
-        print(f"  📝 {label} Generating slide content…")
+        print(f"  \U0001f4dd {label} Generating slide content\u2026")
 
         os.environ["IR_CREW_NAME"] = "SlideContentCrew"
         os.environ["IR_TASK_NAME"] = "generate_slide_content"
         result = SlideContentCrew().crew().kickoff(inputs={
-            "course_name":     self.state.course_name,
-            "course_language": self._course_language,
-            "concept_name": concept.name,
-            "concept_id": concept.id,
-            "concept_description": concept.description,
-            "concept_core_truth": concept.core_truth,
-            "concept_why": concept.why,
+            "course_name":          self.state.course_name,
+            "course_language":      self._course_language,
+            "concept_name":         concept.name,
+            "concept_id":           concept.id,
+            "concept_description":  concept.description,
+            "concept_core_truth":   concept.core_truth,
+            "concept_why":          concept.why,
             "concept_opportunities": concept.opportunities,
-            "concept_disasters": concept.disasters,
+            "concept_disasters":    concept.disasters,
             "concept_dependencies": json.dumps(concept.depends_on),
             "approved_outline_json": audit.slide_outline.model_dump_json(indent=2),
         })
         os.environ.pop("IR_CREW_NAME", None)
         os.environ.pop("IR_TASK_NAME", None)
 
-        return result.pydantic
+        # ── Parse Task 1 output: SlideDeck ───────────────────────────────────────
+        deck: SlideDeck = result.tasks_output[0].pydantic
+
+        # ── Parse Task 2 output: CourseGlossary (result.pydantic = final task) ─
+        concept_glossary: CourseGlossary | None = result.pydantic
+        if concept_glossary and concept_glossary.entries:
+            self.state.pending_glossary_entries.extend(concept_glossary.entries)
+            print(
+                f"  \U0001f4da {label} Glossary: +{len(concept_glossary.entries)} terms "
+                f"(total: {len(self.state.pending_glossary_entries)})"
+            )
+
+        return deck
 
 
 # ── Entry points
@@ -328,6 +398,12 @@ def kickoff() -> None:
             "dan pengurutan beserta analisis kompleksitasnya."
         ),
     })
+
+
+def resume_slides() -> None:
+    """Resume after decomposition using output/decomposition/04_verified_tree.json."""
+    os.environ["SKIP_DECOMPOSE"] = "1"
+    kickoff()
 
 
 def plot() -> None:
