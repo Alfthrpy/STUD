@@ -1,3 +1,33 @@
+retrieve_concept_evidence:
+  description: >
+    Retrieve concise textbook/reference grounding for the concept "{concept_name}"
+    before structured slide generation begins.
+
+    Call the `search_textbook_reference_ir` tool at least once using a specific
+    query that combines:
+    - the concept name: "{concept_name}"
+    - the course context: "{course_name}"
+    - the core truth: {concept_core_truth}
+
+    Use the retrieved evidence to summarize:
+    1. the most accurate definition or framing for the concept
+    2. one useful example or application context
+    3. one common failure mode, misconception, or edge case
+    4. any supporting terms worth defining later
+
+    If the tool returns no useful result or an error, do not fail. Return a short
+    fallback note based on the concept data and approved outline so downstream
+    structured-output tasks can continue safely.
+
+  expected_output: >
+    A concise markdown note in {course_language} with sections:
+    - Definition grounding
+    - Example grounding
+    - Failure/misconception grounding
+    - Candidate glossary terms
+    Keep it under 250 words. This is evidence context only, not final slide JSON.
+  agent: slide_content_generator
+
 generate_slide_content:
   description: >
     Generate complete, rich slide content for the concept "{concept_name}" using the
@@ -24,15 +54,12 @@ generate_slide_content:
     ── APPROVED STRUCTURAL OUTLINE ───────────────────────────────────────────────
     {approved_outline_json}
 
-    ── TEXTBOOK GROUNDING (MANDATORY) ───────────────────────────────────────────
-    Before writing the final slide JSON, call the `search_textbook_reference_ir`
-    tool at least once for "{concept_name}" to ground definitions, examples, and
-    failure modes in reference material.
-
-    Use a specific query that combines the concept name, the course context, and
-    the core truth. Use the retrieved evidence to improve factual accuracy, but do
-    not quote long passages. If the tool returns no useful result or an error,
-    continue using the concept data and approved outline; do not fail the task.
+    ── TEXTBOOK GROUNDING CONTEXT ───────────────────────────────────────────────
+    You have retrieval notes from the previous task in your context. Use them to
+    improve definitions, examples, and failure modes, but do not quote long
+    passages and do not call `search_textbook_reference_ir` from this structured
+    JSON task. If the retrieval notes are empty or weak, continue using the
+    concept data and approved outline.
 
     ── INSTRUCTIONS ──────────────────────────────────────────────────────────────
     For each section in the outline, generate exactly the number of slides
@@ -169,11 +196,10 @@ extract_concept_glossary:
     identify every technical supporting term that appears in the slide content
     but is NOT the main concept being taught.
 
-    Before finalizing the glossary definitions, call the `search_textbook_reference_ir`
-    tool at least once using a query that combines "{concept_name}" with the most
-    important candidate terms. Use the retrieved evidence to define technical terms
-    accurately. If the tool returns no useful result or an error, continue without
-    failing the task.
+    Use the retrieval notes from the previous context to define technical terms
+    accurately. Do not call `search_textbook_reference_ir` from this structured
+    JSON task. If the retrieval notes are empty or weak, continue using the slide
+    deck content and concept data.
 
     A supporting term is any technical word or phrase that:
     - Appears in slide titles, body bullets, explanations, or examples

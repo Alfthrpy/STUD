@@ -23,7 +23,8 @@ Three crews, two phases:
 
     2b. SlideContentCrew (full content generation)
         Agents : slide_content_generator
-        Tasks  : generate_slide_content
+        Tasks  : retrieve_concept_evidence → generate_slide_content
+                 → extract_concept_glossary
         Output : SlideDeck  (appended to global state)
 
 GLOBAL STATE
@@ -340,12 +341,13 @@ class StudFlow(Flow[StudFlowState]):
         """
         Run SlideContentCrew for one concept using the approved outline.
 
-        SlideContentCrew now runs two tasks sequentially:
-          Task 1 (generate_slide_content)   → SlideDeck
-          Task 2 (extract_concept_glossary) → CourseGlossary
+        SlideContentCrew now runs three tasks sequentially:
+          Task 1 (retrieve_concept_evidence) → markdown retrieval notes
+          Task 2 (generate_slide_content)    → SlideDeck
+          Task 3 (extract_concept_glossary)  → CourseGlossary
 
         result.pydantic = CourseGlossary (final task output)
-        result.tasks_output[0].pydantic = SlideDeck (task 1 output)
+        One task output in result.tasks_output contains the SlideDeck.
 
         Glossary entries are accumulated into self.state.pending_glossary_entries
         and merged at save_output time.
@@ -370,11 +372,22 @@ class StudFlow(Flow[StudFlowState]):
         os.environ.pop("IR_CREW_NAME", None)
         os.environ.pop("IR_TASK_NAME", None)
 
-        # ── Parse Task 1 output: SlideDeck ───────────────────────────────────────
-        deck: SlideDeck = result.tasks_output[0].pydantic
+        # ── Parse structured task outputs by type, not task index. ──────────────
+        deck: SlideDeck | None = None
+        for task_output in result.tasks_output:
+            if isinstance(task_output.pydantic, SlideDeck):
+                deck = task_output.pydantic
+                break
 
-        # ── Parse Task 2 output: CourseGlossary (result.pydantic = final task) ─
-        concept_glossary: CourseGlossary | None = result.pydantic
+        if deck is None:
+            raise RuntimeError("SlideContentCrew did not return a SlideDeck task output.")
+
+        # ── Parse final output: CourseGlossary. ─────────────────────────────────
+        concept_glossary = (
+            result.pydantic
+            if isinstance(result.pydantic, CourseGlossary)
+            else None
+        )
         if concept_glossary and concept_glossary.entries:
             self.state.pending_glossary_entries.extend(concept_glossary.entries)
             print(
