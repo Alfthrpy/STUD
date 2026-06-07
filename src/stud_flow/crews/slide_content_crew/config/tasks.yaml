@@ -4,10 +4,24 @@ retrieve_concept_evidence:
     before structured slide generation begins.
 
     Call the `search_textbook_reference_ir` tool at least once using a specific
-    query that combines:
+    ENGLISH query. The reference textbooks and IR index primarily use English, so
+    the tool query MUST be written in English even when the course output language
+    is {course_language}.
+
+    Build the query by translating the meaning of:
     - the concept name: "{concept_name}"
     - the course context: "{course_name}"
     - the core truth: {concept_core_truth}
+
+    Query rules:
+    - Use English technical terms only.
+    - Do NOT include Indonesian words such as "algoritma", "struktur data",
+      "apa", "bagaimana", "jelaskan", "contoh", or "dalam konteks".
+    - Keep the query short, concrete, and textbook-like: 8 to 18 words.
+    - Prefer phrases like "array insertion cost", "binary search tree search",
+      "hash table collision handling", or "asymptotic time complexity".
+    - If the first query returns weak/no evidence, retry once with a shorter
+      English technical phrase.
 
     Use the retrieved evidence to summarize:
     1. the most accurate definition or framing for the concept
@@ -25,8 +39,9 @@ retrieve_concept_evidence:
     - Example grounding
     - Failure/misconception grounding
     - Candidate glossary terms
+    Mention the English query or queries used.
     Keep it under 250 words. This is evidence context only, not final slide JSON.
-  agent: slide_content_generator
+  agent: slide_evidence_retriever
 
 generate_slide_content:
   description: >
@@ -104,8 +119,10 @@ generate_slide_content:
        or HIERARCHY that a learner must mentally model — and which would be harder
        to construct from text alone?"
 
-    If YES  → add a Mermaid diagram (preferred) or photo (if real-world object needed).
-    If NO   → leave all visual fields empty (""). A well-written explanation IS the
+    If YES  → request a Mermaid diagram by setting should_generate_mermaid=true and
+              writing a clear mermaid_diagram_description. The system will generate
+              validated Mermaid DSL after this task finishes.
+    If NO   → set should_generate_mermaid=false. A well-written explanation IS the
               visual for slides whose core idea is a definition, assertion, or analogy
               that already produces a clear mental image through language.
 
@@ -131,30 +148,34 @@ generate_slide_content:
     - Analogies that read fine as prose without a visual scaffold
     - Any slide where you would have to force-fit the idea into a diagram shape
 
-    When calling `generate_mermaid_diagram`:
-    - Write a rich `diagram_description` in natural language (include nodes, edges, labels)
-    - Set `diagram_type` to the most fitting type, or "auto" if unsure
-    - Store the returned DSL in `mermaid_diagram`
-    - Write a short `mermaid_caption` (max 10 words) describing what the diagram shows
+    When requesting a Mermaid diagram:
+    - Set should_generate_mermaid to true
+    - Write a rich `mermaid_diagram_description` in natural language
+      (include nodes, edges, labels, and the intended learning point)
+    - Set `mermaid_diagram_type` to the most fitting type, or "auto" if unsure
+    - Do NOT request `xychart-beta`; use flowchart or quadrantChart for
+      chart-like explanations because xychart-beta is too render-fragile.
+    - Do NOT request emoji, numeric node IDs, reused subgraph IDs, or dense
+      multi-target edges. Prefer one simple edge per line.
+    - Write a short `mermaid_caption` (max 10 words) describing what the diagram should show
     - Leave `illustration_url`, `illustration_caption`, `illustration_attribution` as ""
-    - Never write Mermaid DSL manually. A non-empty `mermaid_diagram` is allowed
-      ONLY if it is copied from the `generate_mermaid_diagram` tool result.
-      If the tool is not needed, not called, or cannot produce a clean diagram,
-      leave `mermaid_diagram` and `mermaid_caption` as "".
+    - ALWAYS leave `mermaid_diagram` as "". Never write Mermaid DSL manually.
+      A post-processing callback will call the Mermaid tool and fill this field
+      only if validated DSL can be generated.
 
-    If the approved outline says visual_type is "none", do NOT call
-    `generate_mermaid_diagram` or `search_image` for that section.
+    If the approved outline says visual_type is "none", do NOT request Mermaid
+    generation for that section.
 
-    ── WHEN TO USE A PHOTO (FALLBACK) ───────────────────────────────────────────
-    Use `search_image` ONLY when the slide needs a REAL-WORLD OBJECT or SCENE that
-    grounds an abstract concept in the physical world (e.g., a physical hard drive
-    for a slide about storage, a traffic junction for a slide about network routing).
-    - A diagram would NOT carry the same grounding effect
-    - Leave `mermaid_diagram` and `mermaid_caption` as "" when using a photo
+    ── PHOTO / EXTERNAL IMAGE FIELDS ────────────────────────────────────────────
+    This structured generator does not call image tools. Leave `illustration_url`,
+    `illustration_caption`, and `illustration_attribution` as "" for every slide.
+    If a real-world object would help, describe it inside `visual_description`
+    instead of trying to fetch an image.
 
     ── NO VISUAL IS ALSO A VALID CHOICE ─────────────────────────────────────────
     If neither a diagram nor a photo passes the First Principles test above,
-    leave `mermaid_diagram`, `mermaid_caption`, `illustration_url`,
+    set should_generate_mermaid=false and leave `mermaid_diagram_description`,
+    `mermaid_diagram`, `mermaid_caption`, `illustration_url`,
     `illustration_caption`, and `illustration_attribution` all as "".
     A slide with strong text and no visual is better than a slide with a
     forced diagram that adds visual noise without adding understanding.
@@ -164,6 +185,8 @@ generate_slide_content:
     - Every slide MUST have a non-empty visual_description (Dual Coding Theory).
     - A non-empty visual_description does NOT require a rendered visual asset.
       It may describe the mental image or layout choice for a text-only slide.
+    - `mermaid_diagram` MUST always be "" in your output.
+    - Do not call tools in this task. You only produce structured JSON.
     - Each slide communicates ONE idea only (Cognitive Load Theory).
     - All content traces back to the concept's core_truth (Pareto Principle).
     - Never assume knowledge outside the declared dependencies list.
@@ -181,9 +204,12 @@ generate_slide_content:
         "explanation"             : (string, 3–5 sentence First Principles paragraph, 60–120 words),
         "visual_description"      : (string, detailed and implementable),
         "example"                 : (string, 1–3 sentence concrete real-world example),
-        "mermaid_diagram"         : (string, Mermaid DSL from generate_mermaid_diagram tool, or ""),
+        "should_generate_mermaid" : (boolean: true only when the post-processor should generate a diagram),
+        "mermaid_diagram_description": (string: natural-language diagram request, or ""),
+        "mermaid_diagram_type"    : (string: flowchart | sequenceDiagram | classDiagram | erDiagram | stateDiagram-v2 | mindmap | timeline | pie | quadrantChart | auto),
+        "mermaid_diagram"         : "",
         "mermaid_caption"         : (string, short caption for the diagram max 10 words, or ""),
-        "illustration_url"        : (string, photo URL only if mermaid_diagram is empty, or ""),
+        "illustration_url"        : "",
         "illustration_caption"    : (string, brief description of the photo, or ""),
         "illustration_attribution": (string, attribution, or "")
     "total_slides" : (integer, equals len(slides))
@@ -301,6 +327,8 @@ generate_course_intro:
     - concept_name MUST be: "{course_name}"
     - slide_number is 1-indexed (1, 2, 3, 4)
     - mermaid_diagram and mermaid_caption: leave as ""
+    - should_generate_mermaid: false
+    - mermaid_diagram_description and mermaid_diagram_type: "" and "auto"
     - illustration_url, illustration_caption, illustration_attribution: leave as ""
 
   expected_output: >
@@ -315,6 +343,9 @@ generate_course_intro:
         "explanation"             : (string, First Principles paragraph 3–5 sentences),
         "visual_description"      : (string, detailed and implementable),
         "example"                 : (string, 1–3 sentence concrete example),
+        "should_generate_mermaid" : false,
+        "mermaid_diagram_description": "",
+        "mermaid_diagram_type"    : "auto",
         "mermaid_diagram"         : "",
         "mermaid_caption"         : "",
         "illustration_url"        : "",

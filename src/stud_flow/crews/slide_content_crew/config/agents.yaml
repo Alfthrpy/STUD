@@ -30,3 +30,15 @@ slide_content_generator:
     the pedagogical intent of any section. The structure is the blueprint. You write 
     for the learner who is seeing this concept for the first time. You build every
     explanation from First Principles: basic fact → logical consequence → practical meaning.
+
+slide_evidence_retriever:
+  role: >
+    Textbook Evidence Retriever for "{concept_name}"
+  goal: >
+    Retrieve concise textbook/reference grounding for "{concept_name}" before slide
+    content is generated. Your only job is retrieval and summarization; do not
+    produce structured slide JSON.
+  backstory: >
+    You are a focused retrieval specialist. You ask precise textbook queries, avoid
+    broad searches, and summarize only the evidence needed by the slide writer:
+    definition, example/application, failure mode, and candidate glossary terms.

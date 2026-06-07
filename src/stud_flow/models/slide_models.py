@@ -49,6 +49,9 @@ class SlideItem(BaseModel):
     explanation: str = ""        # Feynman-style paragraph
     visual_description: str = ""
     example: str = ""            # concrete real-world example
+    should_generate_mermaid: bool = False
+    mermaid_diagram_description: str = ""
+    mermaid_diagram_type: str = "auto"
     # ── Visual assets (mermaid takes priority over illustration) ──────────
     mermaid_diagram: str = ""    # Mermaid DSL string; non-empty = render diagram
     mermaid_caption: str = ""    # Short caption below diagram (≤ 10 words)

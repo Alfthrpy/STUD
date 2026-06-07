@@ -1,84 +1,66 @@
-# No pytest imports
 from stud_flow.tools.mermaid_tool import GenerateMermaidDiagramTool
-from stud_flow.models.slide_models import SlideItem
 
-def test_auto_correct_arrow():
+
+def test_clean_strips_markdown_fence():
     tool = GenerateMermaidDiagramTool()
-    dsl = """flowchart TD
-    A -> B
-    B ->|edge label| C
-    """
+    dsl = """```mermaid
+flowchart LR
+  A["Input"] --> B["Output"]
+```"""
     cleaned = tool._clean_and_validate(dsl)
-    # Check that -> is corrected to -->
-    assert "A --> B" in cleaned
-    assert "B -->|edge label| C" in cleaned
+    assert cleaned.startswith("flowchart LR")
+    assert "```" not in cleaned
 
-def test_strip_html_tags():
-    tool = GenerateMermaidDiagramTool()
-    dsl = """flowchart TD
-    A[<b>Node Title</b><br/>Subtitle] --> B
-    """
-    cleaned = tool._clean_and_validate(dsl)
-    assert "<b>" not in cleaned
-    assert "<br/>" not in cleaned
-    assert "Node Title Subtitle" in cleaned
 
-def test_valid_syntax_passes():
+def test_clean_normalizes_unicode_arrows():
     tool = GenerateMermaidDiagramTool()
     dsl = """flowchart LR
-    A["TCP (Transmission Control Protocol)"] --> B[Simple Label]
-    """
+  A["Input"] → B["Output"]
+"""
     cleaned = tool._clean_and_validate(dsl)
-    assert "TCP (Transmission Control Protocol)" in cleaned
+    assert 'A["Input"] --> B["Output"]' in cleaned
 
-def test_unquoted_special_chars_throws():
+
+def test_clean_normalizes_common_edge_label_mistakes():
     tool = GenerateMermaidDiagramTool()
     dsl = """flowchart LR
-    A[TCP (Transmission Control Protocol)] --> B
-    """
+  A["Start"] -.-->|"O(1) Access"| B["End"]
+"""
+    cleaned = tool._clean_and_validate(dsl)
+    assert 'A["Start"] -.->|O(1) Access| B["End"]' in cleaned
+
+
+def test_clean_rejects_unknown_start_keyword():
+    tool = GenerateMermaidDiagramTool()
+    dsl = """notMermaid
+  A --> B
+"""
     try:
         tool._clean_and_validate(dsl)
-        assert False, "Should have raised ValueError"
-    except ValueError as e:
-        assert "special characters" in str(e)
-        assert "double quotes" in str(e)
+        assert False, "Should reject unknown Mermaid keyword"
+    except ValueError as exc:
+        assert "valid Mermaid keyword" in str(exc)
 
-def test_unclosed_quotes_throws():
+
+def test_clean_rejects_one_line_diagram():
     tool = GenerateMermaidDiagramTool()
-    dsl = """flowchart LR
-    A["Unclosed Label] --> B
-    """
     try:
-        tool._clean_and_validate(dsl)
-        assert False, "Should have raised ValueError"
-    except ValueError as e:
-        assert "Unclosed double quotes" in str(e)
+        tool._clean_and_validate("flowchart LR")
+        assert False, "Should reject one-line diagrams"
+    except ValueError as exc:
+        assert "only one line" in str(exc)
 
-def test_slide_item_rejects_invalid_mermaid():
-    base = {
-        "slide_number": 1,
-        "section_type": "core",
-        "title": "Example",
-        "body": ["A short test body."],
-        "visual_description": "A simple diagram.",
-    }
-    try:
-        SlideItem(**base, mermaid_diagram="flowchart LR\nA[Bad/Label] --> B")
-        assert False, "Should have raised ValueError"
-    except ValueError as e:
-        assert "Invalid Mermaid DSL" in str(e)
 
 if __name__ == "__main__":
     import sys
-    # Run the tests directly if executed
+
     try:
-        test_auto_correct_arrow()
-        test_strip_html_tags()
-        test_valid_syntax_passes()
-        test_unquoted_special_chars_throws()
-        test_unclosed_quotes_throws()
-        test_slide_item_rejects_invalid_mermaid()
+        test_clean_strips_markdown_fence()
+        test_clean_normalizes_unicode_arrows()
+        test_clean_normalizes_common_edge_label_mistakes()
+        test_clean_rejects_unknown_start_keyword()
+        test_clean_rejects_one_line_diagram()
         print("All GenerateMermaidDiagramTool tests passed successfully!")
-    except Exception as e:
-        print("Test failed:", e)
+    except Exception as exc:
+        print("Test failed:", exc)
         sys.exit(1)

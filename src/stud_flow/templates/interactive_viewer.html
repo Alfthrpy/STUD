@@ -773,8 +773,8 @@
       min-height: 0;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      align-items: stretch;
+      justify-content: stretch;
       background: rgba(11, 15, 25, 0.45);
       border: 1px dashed rgba(129, 140, 248, 0.25);
       border-radius: var(--radius);
@@ -783,12 +783,67 @@
       transition: background 0.3s;
     }
 
-    .slide-mermaid-wrap svg {
-      max-width: 100%;
-      max-height: 100%;
-      height: auto;
+    .mermaid-panzoom-toolbar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      color: var(--dim);
+      font-size: clamp(0.5rem, 0.7vw, 0.64rem);
+      user-select: none;
+    }
+
+    .mermaid-reset-btn {
+      border: 1px solid rgba(129, 140, 248, 0.26);
+      background: rgba(129, 140, 248, 0.08);
+      color: #c7d2fe;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font: inherit;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+
+    .mermaid-reset-btn:hover {
+      background: rgba(129, 140, 248, 0.18);
+      border-color: rgba(129, 140, 248, 0.5);
+      color: #fff;
+    }
+
+    .mermaid-viewport {
       flex: 1;
+      position: relative;
+      width: 100%;
       min-height: 0;
+      overflow: hidden;
+      border-radius: calc(var(--radius) - 4px);
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .mermaid-viewport.is-dragging {
+      cursor: grabbing;
+    }
+
+    .mermaid-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: 0 0;
+    }
+
+    .mermaid-stage svg {
+      max-width: 96%;
+      max-height: 96%;
+      width: auto;
+      height: auto;
+      flex: 0 0 auto;
+      user-select: none;
+      pointer-events: none;
     }
 
     .slide-mermaid-wrap .mermaid-pending {
@@ -1452,6 +1507,98 @@
       // Async mermaid render checks this to avoid writing to a stale slide.
       let presRenderVersion = 0;
 
+      function initMermaidPanZoom(root) {
+        const viewport = root.querySelector('.mermaid-viewport');
+        const stage = root.querySelector('.mermaid-stage');
+        const resetBtn = root.querySelector('.mermaid-reset-btn');
+        if (!viewport || !stage) return;
+
+        const state = {
+          x: 0,
+          y: 0,
+          scale: 1,
+          dragging: false,
+          startX: 0,
+          startY: 0,
+          originX: 0,
+          originY: 0,
+        };
+
+        const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+        const apply = () => {
+          const x = Math.round(state.x);
+          const y = Math.round(state.y);
+          const scale = Math.round(state.scale * 1000) / 1000;
+          const isIdentity = x === 0 && y === 0 && scale === 1;
+          stage.style.transform = isIdentity ? 'none' : `translate(${x}px, ${y}px) scale(${scale})`;
+        };
+        const reset = () => {
+          state.x = 0;
+          state.y = 0;
+          state.scale = 1;
+          apply();
+        };
+
+        viewport.addEventListener('wheel', e => {
+          e.preventDefault();
+          e.stopPropagation();
+          const rect = viewport.getBoundingClientRect();
+          const pointerX = e.clientX - rect.left;
+          const pointerY = e.clientY - rect.top;
+          const nextScale = clamp(state.scale * (e.deltaY < 0 ? 1.12 : 0.88), 0.35, 4);
+          const ratio = nextScale / state.scale;
+
+          state.x = pointerX - (pointerX - state.x) * ratio;
+          state.y = pointerY - (pointerY - state.y) * ratio;
+          state.scale = nextScale;
+          apply();
+        }, { passive: false });
+
+        viewport.addEventListener('pointerdown', e => {
+          e.preventDefault();
+          e.stopPropagation();
+          state.dragging = true;
+          state.startX = e.clientX;
+          state.startY = e.clientY;
+          state.originX = state.x;
+          state.originY = state.y;
+          viewport.classList.add('is-dragging');
+          viewport.setPointerCapture(e.pointerId);
+        });
+
+        viewport.addEventListener('pointermove', e => {
+          if (!state.dragging) return;
+          e.preventDefault();
+          e.stopPropagation();
+          state.x = state.originX + (e.clientX - state.startX);
+          state.y = state.originY + (e.clientY - state.startY);
+          apply();
+        });
+
+        const stopDrag = e => {
+          if (!state.dragging) return;
+          state.dragging = false;
+          viewport.classList.remove('is-dragging');
+          if (e && viewport.hasPointerCapture(e.pointerId)) {
+            viewport.releasePointerCapture(e.pointerId);
+          }
+        };
+
+        viewport.addEventListener('pointerup', stopDrag);
+        viewport.addEventListener('pointercancel', stopDrag);
+        viewport.addEventListener('mouseleave', stopDrag);
+
+        if (resetBtn) {
+          resetBtn.addEventListener('click', e => {
+            e.preventDefault();
+            e.stopPropagation();
+            reset();
+          });
+        }
+
+        apply();
+      }
+
       // Returns { html: string, hasMermaid: bool, mermaidId: string|null }
       function buildDeckSlideHtml(s) {
         const hasMermaid = !!(s.mermaid_diagram && s.mermaid_diagram.trim());
@@ -1681,6 +1828,11 @@
           canvas.style.transition = 'opacity 0.22s ease, transform 0.22s ease';
           canvas.style.opacity = '1';
           canvas.style.transform = 'translateY(0)';
+          setTimeout(() => {
+            if (renderVersion === presRenderVersion) {
+              canvas.style.transform = 'none';
+            }
+          }, 260);
 
           // ── Render Mermaid diagram if present on this slide ──
           if (window.__mermaid && s.hasMermaid && s.mermaidId) {
@@ -1694,14 +1846,23 @@
                 const { svg } = await window.__mermaid.render(renderId, dsl);
                 // Guard: slide may have changed during async render
                 if (renderVersion !== presRenderVersion) return;
-                el.innerHTML = svg;
-                const svgEl = el.querySelector('svg');
+                el.innerHTML =
+                  '<div class="mermaid-panzoom-toolbar">' +
+                  '<span>Drag to pan &bull; scroll to zoom</span>' +
+                  '<button type="button" class="mermaid-reset-btn">Reset</button>' +
+                  '</div>' +
+                  '<div class="mermaid-viewport" title="Drag to pan, scroll to zoom">' +
+                  '<div class="mermaid-stage">' + svg + '</div>' +
+                  '</div>';
+                const svgEl = el.querySelector('.mermaid-stage svg');
                 if (svgEl) {
                   svgEl.removeAttribute('height');
-                  svgEl.style.maxWidth = '100%';
-                  svgEl.style.maxHeight = '100%';
-                  svgEl.style.width = '100%';
+                  svgEl.removeAttribute('width');
+                  svgEl.style.maxWidth = '96%';
+                  svgEl.style.maxHeight = '96%';
+                  svgEl.style.width = 'auto';
                   svgEl.style.height = 'auto';
+                  initMermaidPanZoom(el);
                 }
               } catch (err) {
                 console.warn('[Mermaid] render error:', err);
