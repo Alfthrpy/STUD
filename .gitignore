@@ -14,3 +14,6 @@ lib/
 # Buku referensi PDF (hak cipta, jangan di-commit)
 /references/*.pdf
 /references/*.epub
+
+# Draft/context skripsi lokal
+/context/bab1.md
