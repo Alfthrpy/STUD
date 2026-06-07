@@ -1,6 +1,6 @@
 [project]
 name = "stud_flow"
-version = "0.1.0"
+version = "1.0.0"
 description = "STUD — Learning Media Generation Pipeline using CrewAI Flow"
 authors = [{ name = "Your Name", email = "you@example.com" }]
 requires-python = ">=3.10,<3.14"
@@ -12,13 +12,17 @@ dependencies = [
     "openai>=2.31.0",
     "peft>=0.19.1",
     "pymupdf>=1.26.7",
+    "rouge-score>=0.1.2",
     "sentence-transformers>=5.4.1",
+    "textstat>=0.7.13",
 ]
 
 [project.scripts]
 kickoff       = "stud_flow.main:kickoff"
 resume-slides = "stud_flow.main:resume_slides"
 plot          = "stud_flow.main:plot"
+evaluate-output = "stud_flow.evaluation_metrics:main"
+evaluate-mermaid = "stud_flow.mermaid_evaluation:main"
 
 [build-system]
 requires = ["hatchling"]
