@@ -15,6 +15,7 @@ Variabel lingkungan:
 """
 
 import os
+import threading
 from pathlib import Path
 
 import chromadb
@@ -32,6 +33,9 @@ OPENROUTER_KEY  = os.environ.get("OPENROUTER_API_KEY", "")
 
 # ─── Singleton state ──────────────────────────────────────────────────────────
 _collection = None
+_collection_lock = threading.Lock()
+_warmup_done = False
+_warmup_lock = threading.Lock()
 
 
 def get_collection():
@@ -47,26 +51,57 @@ def get_collection():
     if _collection is not None:
         return _collection
 
-    if not STORE_PATH.exists():
-        raise RuntimeError(
-            f"knowledge_store/ tidak ditemukan di {STORE_PATH}.\n"
-            "Jalankan 'uv run scripts/embed.py --pdf references/<buku>.pdf' terlebih dahulu."
+    # Multiple CrewAI tool calls can arrive together. Only one call may initialize
+    # ChromaDB and load the embedding model; the others wait and reuse the singleton.
+    with _collection_lock:
+        if _collection is not None:
+            return _collection
+
+        if not STORE_PATH.exists():
+            raise RuntimeError(
+                f"knowledge_store/ tidak ditemukan di {STORE_PATH}.\n"
+                "Jalankan 'uv run scripts/embed.py --pdf references/<buku>.pdf' terlebih dahulu."
+            )
+
+        if IR_EMBEDDER == "openrouter" and not OPENROUTER_KEY:
+            raise RuntimeError(
+                "IR_EMBEDDER=openrouter tapi OPENROUTER_API_KEY tidak ditemukan di .env"
+            )
+
+        ef     = get_embedding_function(IR_EMBEDDER, api_key=OPENROUTER_KEY)
+        client = chromadb.PersistentClient(path=str(STORE_PATH))
+
+        available = [c.name for c in client.list_collections()]
+        if COLLECTION_NAME not in available:
+            raise RuntimeError(
+                f"Collection '{COLLECTION_NAME}' tidak ditemukan di knowledge_store.\n"
+                "Jalankan scripts/embed.py terlebih dahulu."
+            )
+
+        _collection = client.get_collection(name=COLLECTION_NAME, embedding_function=ef)
+        return _collection
+
+
+def warm_up_ir(query: str = "data structures algorithms", n_results: int = 1) -> None:
+    """
+    Force-load the IR collection and embedding model before agent tool calls begin.
+
+    This prevents the first evidence task from paying the model-loading cost while
+    the agent is already trying to issue tool calls. Safe to call multiple times;
+    only the first call in a process performs the warm-up query.
+    """
+    global _warmup_done
+    if _warmup_done:
+        return
+
+    with _warmup_lock:
+        if _warmup_done:
+            return
+
+        collection = get_collection()
+        collection.query(
+            query_texts=[query],
+            n_results=max(1, n_results),
+            include=["documents", "metadatas", "distances"],
         )
-
-    if IR_EMBEDDER == "openrouter" and not OPENROUTER_KEY:
-        raise RuntimeError(
-            "IR_EMBEDDER=openrouter tapi OPENROUTER_API_KEY tidak ditemukan di .env"
-        )
-
-    ef     = get_embedding_function(IR_EMBEDDER, api_key=OPENROUTER_KEY)
-    client = chromadb.PersistentClient(path=str(STORE_PATH))
-
-    available = [c.name for c in client.list_collections()]
-    if COLLECTION_NAME not in available:
-        raise RuntimeError(
-            f"Collection '{COLLECTION_NAME}' tidak ditemukan di knowledge_store.\n"
-            "Jalankan scripts/embed.py terlebih dahulu."
-        )
-
-    _collection = client.get_collection(name=COLLECTION_NAME, embedding_function=ef)
-    return _collection
+        _warmup_done = True

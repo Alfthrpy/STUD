@@ -8,8 +8,10 @@ Three crews, two phases:
 
   PHASE 1 ── DecompositionCrew (First Principles Thinking)
     Agents : decomposition_concept_agent · contextual_routing_agent · verification_content_agent
+    Input  : deterministic full reference TOC from references/*.pdf
     Tasks  : analyze_course_assumptions → extract_atomic_concepts
-             → validate_concept_graph → verify_content_accuracy
+             → validate_concept_graph → retrieve_decomposition_evidence
+             → verify_content_accuracy
     Output : VerifiedConceptTree  (saved to global state)
 
   PHASE 2 ── Per-concept loop (sequential)
@@ -22,7 +24,7 @@ Three crews, two phases:
         Retry  : up to MAX_FRAMING_RETRIES times if .passed == False
 
     2b. SlideContentCrew (full content generation)
-        Agents : slide_content_generator
+        Agents : slide_evidence_retriever · slide_content_generator
         Tasks  : retrieve_concept_evidence → generate_slide_content
                  → extract_concept_glossary
         Output : SlideDeck  (appended to global state)
@@ -58,10 +60,20 @@ from stud_flow.models.decomposition_models import (
 )
 from stud_flow.models.slide_models import PedagogyAuditResult, SlideDeck
 from stud_flow.models.state import StudFlowState
+from stud_flow.ir.store import warm_up_ir
+from stud_flow.tools.toc_tool import write_reference_toc
 
 # ── Tunable constants 
 MAX_FRAMING_RETRIES: int = int(os.environ.get("MAX_FRAMING_RETRIES", "3"))
+TOC_MAX_DEPTH: int = int(os.environ.get("TOC_MAX_DEPTH", "3"))
+TOC_MAX_ENTRIES_PER_PDF: int = int(os.environ.get("TOC_MAX_ENTRIES_PER_PDF", "150"))
+IR_PREWARM_ENABLED: bool = os.environ.get("IR_PREWARM_ENABLED", "1").strip().lower() not in {
+    "0",
+    "false",
+    "no",
+}
 DECOMPOSITION_OUTPUT_PATH = Path("output/decomposition/04_verified_tree.json")
+TOC_OUTPUT_PATH = Path("output/decomposition/00_toc.md")
 
 
 def _merge_glossary(entries: list[GlossaryEntry]) -> CourseGlossary:
@@ -75,6 +87,18 @@ def _merge_glossary(entries: list[GlossaryEntry]) -> CourseGlossary:
         if key and key not in seen:
             seen[key] = entry
     return CourseGlossary(entries=list(seen.values()))
+
+
+def _prepare_ir_once(label: str) -> None:
+    """Load the IR collection/embedder before agents start evidence tool calls."""
+    if not IR_PREWARM_ENABLED:
+        return
+    print(f"  Preparing IR index before {label}...")
+    try:
+        warm_up_ir()
+        print("  IR index ready")
+    except Exception as exc:
+        print(f"  IR prewarm skipped: {exc}")
 
 
 class StudFlow(Flow[StudFlowState]):
@@ -105,17 +129,29 @@ class StudFlow(Flow[StudFlowState]):
             core_count = sum(1 for c in concepts if c.is_core)
             print(
                 f"\n↪ Skipping DecompositionCrew — loaded {path} | "
-                f"{len(concepts)} concepts ({core_count} core) | "
-                f"integrity: {self.state.verified_concept_tree.integrity_score:.2f}"
+                f"{len(concepts)} concepts ({core_count} core)"
             )
             return
 
+        _prepare_ir_once("decomposition evidence retrieval")
+
+        reference_toc = write_reference_toc(
+            TOC_OUTPUT_PATH,
+            max_depth=TOC_MAX_DEPTH,
+            max_entries_per_pdf=TOC_MAX_ENTRIES_PER_PDF,
+        )
+        print(
+            f"  TOC context ready — depth={TOC_MAX_DEPTH}, "
+            f"max_entries_per_pdf={TOC_MAX_ENTRIES_PER_PDF}, path={TOC_OUTPUT_PATH}"
+        )
+
         os.environ["IR_CREW_NAME"] = "DecompositionCrew"
-        os.environ["IR_TASK_NAME"] = "verify_content_accuracy"
+        os.environ["IR_TASK_NAME"] = "retrieve_decomposition_evidence"
         result = DecompositionCrew().crew().kickoff(inputs={
             "course_name": self.state.course_name,
             "course_description": self.state.course_description,
             "course_language": self._course_language,
+            "reference_toc": reference_toc,
         })
         os.environ.pop("IR_CREW_NAME", None)
         os.environ.pop("IR_TASK_NAME", None)
@@ -126,8 +162,7 @@ class StudFlow(Flow[StudFlowState]):
         core_count = sum(1 for c in concepts if c.is_core)
         print(
             f"\n✅ Concept tree ready — "
-            f"{len(concepts)} concepts ({core_count} core) | "
-            f"integrity: {self.state.verified_concept_tree.integrity_score:.2f}"
+            f"{len(concepts)} concepts ({core_count} core)"
         )
 
     # ── Phase 1.5
@@ -187,6 +222,8 @@ class StudFlow(Flow[StudFlowState]):
         concepts = self.state.verified_concept_tree.verified_concept_tree
         total = len(concepts)
 
+        _prepare_ir_once("slide content evidence retrieval")
+
         print(f"\n{'='*60}")
         print(f"  PHASE 2 — Framing & generating slides ({total} concepts)")
         print(f"{'='*60}")
@@ -222,7 +259,6 @@ class StudFlow(Flow[StudFlowState]):
         payload = {
             "course_name":        self.state.course_name,
             "course_description": self.state.course_description,
-            "integrity_score":    self.state.verified_concept_tree.integrity_score,
             "concept_tree":       self.state.verified_concept_tree.model_dump(),
             "gateway_deck":       self.state.gateway_deck.model_dump() if self.state.gateway_deck else None,
             "slide_decks":        [deck.model_dump() for deck in self.state.slide_decks],
@@ -355,7 +391,7 @@ class StudFlow(Flow[StudFlowState]):
         print(f"  \U0001f4dd {label} Generating slide content\u2026")
 
         os.environ["IR_CREW_NAME"] = "SlideContentCrew"
-        os.environ["IR_TASK_NAME"] = "generate_slide_content"
+        os.environ["IR_TASK_NAME"] = "retrieve_concept_evidence"
         result = SlideContentCrew().crew().kickoff(inputs={
             "course_name":          self.state.course_name,
             "course_language":      self._course_language,
@@ -381,6 +417,14 @@ class StudFlow(Flow[StudFlowState]):
 
         if deck is None:
             raise RuntimeError("SlideContentCrew did not return a SlideDeck task output.")
+
+        # CrewAI 1.12.2 writes task output_file from the pre-callback local
+        # pydantic value, so persist the post-callback SlideDeck explicitly.
+        slides_dir = Path("output/slides")
+        slides_dir.mkdir(parents=True, exist_ok=True)
+        slide_path = slides_dir / f"{concept.id}_slides.json"
+        with slide_path.open("w", encoding="utf-8") as f:
+            json.dump(deck.model_dump(), f, indent=2, ensure_ascii=False)
 
         # ── Parse final output: CourseGlossary. ─────────────────────────────────
         concept_glossary = (

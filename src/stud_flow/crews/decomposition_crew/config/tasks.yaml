@@ -1,35 +1,3 @@
-fetch_toc:
-  description: >
-    Your job is to retrieve the relevant Table of Contents structure from the reference
-    textbook for the course "{course_name}".
-
-    Step 1 — Identify 3 to 5 core topic keywords that cover the major areas of
-    "{course_name}". Think about the main sub-disciplines, not broad synonyms.
-    For "Algoritma dan Struktur Data", good keywords are: "sorting", "tree", "graph",
-    "linked list", "searching" — NOT "algorithms" (too broad, likely in every title).
-
-    Step 2 — Call the "Search Textbook Table of Contents" tool once for each keyword
-    with max_depth=2. Do NOT call it with a single broad keyword.
-
-    Step 3 — Combine the results. Remove any duplicate entries (same chapter title
-    and page number). Preserve the original formatting (indentation, page numbers).
-    Do NOT interpret, analyze, or rephrase anything. Your job is structured retrieval,
-    not analysis.
-  expected_output: >
-    A clean, deduplicated list of TOC entries from the reference textbook, grouped by
-    keyword search. Format:
-
-    [Keyword: sorting]
-    ▶ Chapter Title (page N)
-      ◦ Sub-chapter (page N)
-
-    [Keyword: tree]
-    ...
-
-    No analysis, no commentary. Only the raw TOC structure from the tool calls.
-  agent: toc_scout_agent
-  output_file: output/decomposition/00_toc.md
-
 analyze_course_assumptions:
   description: >
     Perform a complete First Principles Assumption Autopsy on the course "{course_name}".
@@ -37,14 +5,17 @@ analyze_course_assumptions:
     Context about this course:
     {course_description}
 
-    The textbook Table of Contents has been pre-fetched for you by the previous agent
-    and is available in your context. Use it as your primary evidence for identifying
-    conventional structural assumptions embedded in how this course is typically taught.
+    Reference textbook Table of Contents:
+    {reference_toc}
+
+    The TOC above was generated deterministically from the reference PDFs before
+    this crew started. Use it as a broad coverage map of conventional textbook
+    structure, not as a final concept list and not as absolute truth.
 
     Execute Phase 1 — Assumption Autopsy:
-    Using the TOC structure from the context and the course description above, identify
-    every assumption embedded in how "{course_name}" is conventionally taught and
-    structured. List each assumption explicitly. For each assumption, classify its source:
+    Using the TOC structure and the course description above, identify every
+    assumption embedded in how "{course_name}" is conventionally taught and structured.
+    List each assumption explicitly. For each assumption, classify its source:
       - "convention": adopted because "this is how it has always been taught"
       - "tradition": inherited from a specific textbook or academic tradition
       - "industry_norm": reflects how practitioners do it, not how learners grasp it
@@ -74,8 +45,6 @@ analyze_course_assumptions:
     about this field — foundational facts that cannot be deduced from anything
     else and would remain true regardless of how the course is structured.
   agent: decomposition_concept_agent
-  context:
-    - fetch_toc
   output_file: output/decomposition/01_assumptions.json
 
 extract_atomic_concepts:
@@ -138,6 +107,15 @@ validate_concept_graph:
     informational, not prescriptive. Format: concept B "enriches" concept A means
     knowing B makes A easier to grasp, but A can still be understood without B.
 
+    ANTI-CYCLE RULE:
+    The dependency graph MUST be acyclic. Never create mutual dependencies such as
+    A depends_on B and B depends_on A. If two concepts are strongly related, choose
+    only one direction based on conceptual generality:
+      - More foundational/general concepts should NOT depend on more specific concepts.
+      - More specific/applied concepts may depend on more foundational concepts.
+    If a cycle appears, remove the weakest or least pedagogically necessary edge.
+    The final depends_on graph must be a Directed Acyclic Graph (DAG).
+
     OPERATION 3 — Contextual Dimensions:
     For each concept, articulate:
       WHY: what is the learner's motivation to study this? What problem does it solve?
@@ -158,7 +136,7 @@ validate_concept_graph:
       "opportunities" (string: real-world applications, be specific),
       "disasters" (string: what goes wrong when misunderstood),
       "depends_on" (array of concept IDs: concepts whose knowledge enriches this one,
-        may be empty if genuinely standalone)
+        may be empty if genuinely standalone; must not create circular dependencies)
     "split_log": array of objects documenting any concepts that were split:
       "original_id" (string), "original_name" (string),
       "split_into" (array of new concept IDs)
@@ -168,16 +146,143 @@ validate_concept_graph:
     - extract_atomic_concepts
   output_file: output/decomposition/03_graph.json
 
+retrieve_decomposition_evidence:
+  description: >
+    Retrieve textbook/reference evidence for the validated concept graph of
+    "{course_name}" before the final structured verification task runs.
+
+    You are NOT producing the final verified concept tree. Your only job is to
+    call the "Search Textbook Reference (IR)" tool and summarize useful evidence
+    that the next task can use safely as context.
+
+    ── IR QUALITY AWARENESS ────────────────────────────────────────────────────
+    Before querying, internalize these IR system characteristics:
+
+    - The IR system performs CHUNK-LEVEL retrieval from textbook passages.
+      Each chunk is a short excerpt (~2–5 sentences). Do NOT expect one chunk
+      to answer a multi-part question.
+    - Scores above 70% = strong evidence. 55–70% = moderate, usable with caution.
+      Below 55% = weak; treat as background signal only, not direct support.
+    - Multi-faceted queries (e.g., "X, Y, and risks of Z") produce diluted
+      matches. Split compound questions into focused atomic queries.
+    - Abstract or process-level claims ("risks of poor design") retrieve poorly.
+      Anchor queries to concrete mechanisms or textbook terminology instead.
+    - If a query returns chunks with scores < 55% or all chunks are off-topic,
+      classify it as LOW QUALITY and rephrase once using a narrower,
+      more concrete angle before giving up.
+
+    ── QUERY CONSTRUCTION RULES ────────────────────────────────────────────────
+    Write queries that are:
+    - Focused: one concept or one specific claim per query
+    - Concrete: use technical terms from the concept's description or core_truth
+    - Textbook-anchored: phrase as "how does [mechanism] work" or
+      "what is the role of [term] in [context]", not open-ended essays
+    - Short: 10–20 words max per query
+
+    BAD  → "How does choosing data structures involve access patterns,
+             memory, speed, and risks of poor design?"
+    GOOD → "how does data structure selection depend on expected access patterns"
+    GOOD → "what are memory trade-offs when using sentinel nodes in linked lists"
+    GOOD → "consequences of mismatched algorithm complexity for large inputs"
+
+    ── TOOL USAGE — MANDATORY ──────────────────────────────────────────────────
+    Use an adaptive retrieval strategy based on concept importance:
+
+    1. CORE CONCEPTS:
+       Call the tool once per concept where is_core is true.
+       Each query targets ONE specific claim from that concept's description
+       or core_truth. If the concept has a high-risk WHY, OPPORTUNITIES, or
+       DISASTERS field, issue a second focused query for that claim only
+       (do not bundle it into the first query).
+
+    2. EXTENDED CONCEPTS:
+       Group semantically related extended concepts (3–5 per group) by shared
+       mechanism or dependency chain. Issue one focused query per group
+       targeting their most concrete shared claim. Max 4 group calls.
+       Prioritize groups with specific technical claims or failure scenarios.
+
+    3. RETRY LOGIC:
+       If a query returns LOW QUALITY results (score < 55% or off-topic chunks):
+       - Identify which part of the original query caused dilution
+       - Rephrase using a narrower technical term or split into two queries
+       - Retry once only. If still low quality, mark as "no useful evidence"
+         and do not search further for that concept.
+
+    Use top_k=3 and min_score=0.35 as defaults. Lower min_score to 0.25 only
+    on a retry for core concepts with no initial result.
+
+    Execute tool calls sequentially. Wait until the current IR tool call returns
+    before issuing the next query. Never dispatch multiple IR calls in parallel.
+
+    Query in English. Summarize evidence in {course_language}.
+    Keep direct quotations under 20 words. If the IR index is unavailable,
+    return a clear limitation note and do not fail.
+
+    ── OUTPUT DISCIPLINE ───────────────────────────────────────────────────────
+    For each tool call, log: query text, target concept ID(s), score range of
+    returned chunks, quality classification (HIGH/MODERATE/LOW), and whether
+    a retry was triggered. This log is mandatory for the next task to assess
+    evidence reliability.
+
+  expected_output: >
+    A concise markdown evidence report in {course_language} with sections:
+
+    ## 1. Retrieval Coverage
+    - Total core concepts, individually queried core concepts
+    - Extended concept groups formed, total extended concepts covered
+    - Concepts with no useful evidence (with reason: low score / off-topic / IR unavailable)
+
+    ## 2. Tool Call Log
+    For each call:
+    - Query text
+    - Target concept ID(s)
+    - Retrieval strategy: individual_core | individual_core_risk | grouped_extended
+    - Score range (e.g., 61–65%)
+    - Quality: HIGH (≥70%) | MODERATE (55–69%) | LOW (<55%)
+    - Retry triggered: yes/no — if yes, rephrase rationale and outcome
+
+    ## 3. Supported Claims
+    List concept IDs and specific fields (description, core_truth, WHY, etc.)
+    supported by evidence. Distinguish:
+    - Direct support (individual core query, HIGH or MODERATE)
+    - Grouped support (extended group query, MODERATE)
+    - Weak signal only (LOW quality, not used as support)
+
+    ## 4. Corrections to Consider
+    Fields that appear inaccurate, overstated, or contradicted by evidence.
+    Include the source chunk location (page/section if available).
+
+    ## 5. Missing Concepts to Consider
+    Textbook concepts retrieved incidentally that are absent from the graph
+    but seem important for "{course_name}".
+
+    ## 6. Evidence Limitations
+    IR quality issues observed across this retrieval session (e.g., "3 of 5
+    core concept queries returned LOW quality — consider manual review").
+    Leave empty if no limitations.
+
+    Keep the full report under 1200 words. This is retrieval context only,
+    not final JSON.
+
+  agent: ir_verification_agent
+  context:
+    - validate_concept_graph
+  output_file: output/decomposition/03b_ir_evidence.md
+
 verify_content_accuracy:
   description: >
     Review the validated concept graph for academic accuracy and scientific integrity.
+
+    The previous task has retrieved textbook/reference evidence using the IR tool.
+    Use that evidence as your primary grounding source. Do not call tools in this
+    task. Your job here is to produce the final structured JSON only.
 
     Apply four verification passes:
 
     PASS 1 — Factual Accuracy:
     Is every concept description and core_truth factually correct for "{course_name}"?
     Are there any statements that would be contested by domain experts?
-    Use tool SearchTextbookReference to verify the facts.
+    Use the retrieved evidence report from the previous task to verify the facts.
 
     PASS 2 — Contextual Integrity:
     Is every WHY, OPPORTUNITIES, and DISASTERS segment factually accurate?
@@ -194,6 +299,12 @@ verify_content_accuracy:
     world, would the field of "{course_name}" function differently? If not, demote
     it to "is_core: false".
 
+    PASS 5 — Graph Acyclicity:
+    Check that the final depends_on graph contains no circular dependencies. If a
+    cycle exists, remove the weakest edge based on conceptual generality and
+    pedagogical necessity. Document this in corrections_log. More general concepts
+    must not depend on narrower applied concepts.
+
     Correct inaccuracies directly. Document every correction in the corrections_log.
 
     CRITICAL LANGUAGE INSTRUCTION:
@@ -209,9 +320,8 @@ verify_content_accuracy:
       "corrected" (string), "reason" (string)
     "added_concepts": array of concept IDs that were added during verification
     "removed_concepts": array of concept IDs that were removed during verification
-    "integrity_score": float between 0.0 and 1.0 representing overall confidence
-      in the accuracy of the verified concept tree
   agent: verification_content_agent
   context:
     - validate_concept_graph
+    - retrieve_decomposition_evidence
   output_file: output/decomposition/04_verified_tree.json

@@ -82,7 +82,7 @@ class LocalJinaEmbeddingFunction(EmbeddingFunction):
             device=self.device,
             model_kwargs={"torch_dtype": torch.float16},
         )
-        print(f"  📦 Embedder: {model_name} | device: {self.device.upper()}")
+        print(f"  Embedder: {model_name} | device: {self.device.upper()}")
 
     def __call__(self, input: Documents) -> Embeddings:
         embeddings = self.model.encode(

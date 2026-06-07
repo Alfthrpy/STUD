@@ -12,6 +12,7 @@ Cara Kerja:
 Konfigurasi (via .env):
   IR_EMBEDDER=local        → Jina lokal (default, pakai GPU jika tersedia)
   IR_EMBEDDER=openrouter   → Nemotron via OpenRouter API
+  IR_TOOL_COOLDOWN_SECONDS → Jeda antar tool call dalam detik (default: 2.0)
 
 Logging:
   Setiap pemanggilan tool di-log ke output/ir_search_log.jsonl (1 JSON per baris).
@@ -20,6 +21,8 @@ Logging:
 
 import json
 import os
+import threading
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Type
@@ -31,7 +34,25 @@ from stud_flow.ir.store import get_collection
 
 
 # ─── Logging ──────────────────────────────────────────────────────────────────
-_LOG_PATH = Path("output") / "ir_search_log.jsonl"
+_LOG_PATH = Path("output/log") / "ir_search_log.jsonl"
+_IR_CALL_LOCK = threading.Lock()
+_last_ir_call_finished = 0.0
+
+
+def _cooldown_seconds() -> float:
+    """Return the configured delay between completed IR calls."""
+    try:
+        return max(0.0, float(os.environ.get("IR_TOOL_COOLDOWN_SECONDS", "2.0")))
+    except ValueError:
+        return 2.0
+
+
+def _wait_for_ir_cooldown() -> None:
+    """Wait until the process-wide IR tool cooldown has elapsed."""
+    remaining = _cooldown_seconds() - (time.monotonic() - _last_ir_call_finished)
+    if remaining > 0:
+        print(f"  IR tool cooldown: waiting {remaining:.1f}s before next query...")
+        time.sleep(remaining)
 
 def _log_ir_call(
     query: str,
@@ -61,15 +82,15 @@ def _log_ir_call(
 
 # ─── Input Schema ─────────────────────────────────────────────────────────────
 class IRSearchInput(BaseModel):
-    """Input schema untuk IRSearchTool."""
+    """Input schema for IRSearchTool."""
 
     query: str = Field(
         ...,
         description=(
-            "Pertanyaan atau konsep yang ingin dicari di buku referensi. "
-            "Semakin spesifik dan berbentuk kalimat lengkap, semakin akurat hasilnya. "
-            "Contoh BAGUS: 'How does quicksort partition an array around a pivot element?' "
-            "Contoh KURANG BAGUS: 'quicksort'"
+            "English textbook query to search in the reference index. "
+            "Use English technical terms even when the final course output is not English. "
+            "Good: 'How does quicksort partition an array around a pivot element?' "
+            "Bad: 'Bagaimana cara kerja quicksort?' or 'quicksort'"
         ),
     )
     top_k: int = Field(
@@ -111,6 +132,7 @@ class IRSearchTool(BaseTool):
     name: str = "Search Textbook Reference (IR)"
     description: str = (
         "Find specific material explanations from reference books using Information Retrieval.\n"
+        "Calls are queued automatically; wait for each result before making another call.\n"
         "\n"
         "Use this tool to:\n"
         "- Obtain detailed explanations of algorithms/concepts from textbooks\n"
@@ -135,6 +157,24 @@ class IRSearchTool(BaseTool):
         top_k: int = 4,
         min_score: float = 0.35,
         content_type: str | None = None,
+    ) -> str:
+        global _last_ir_call_finished
+
+        # Queue concurrent calls so the local embedding model is never loaded or
+        # queried by multiple agent tool calls at the same time.
+        with _IR_CALL_LOCK:
+            _wait_for_ir_cooldown()
+            try:
+                return self._run_serialized(query, top_k, min_score, content_type)
+            finally:
+                _last_ir_call_finished = time.monotonic()
+
+    def _run_serialized(
+        self,
+        query: str,
+        top_k: int,
+        min_score: float,
+        content_type: str | None,
     ) -> str:
         top_k = min(max(1, top_k), 8)  # Clamp 1–8
 
@@ -192,11 +232,11 @@ class IRSearchTool(BaseTool):
 
             location = f"📄 {Path(source).stem} — Hal. {page}"
             if chapter:
-                location += f" | 📖 {chapter}"
+                location += f" | {chapter}"
             if section:
-                location += f" › {section}"
+                location += f" | {section}"
             if ctype:
-                location += f" | 🏷 {ctype}"
+                location += f" | {ctype}"
 
             lines += [
                 f"[{i}] Skor: {score:.1%} | {location}",
@@ -207,7 +247,7 @@ class IRSearchTool(BaseTool):
 
         last_meta = filtered[-1][1]
         lines.append(
-            f"📎 Format sitasi: ({Path(last_meta.get('source','?')).stem}, "
+            f"Format sitasi: ({Path(last_meta.get('source','?')).stem}, "
             f"hal. {last_meta.get('page','?')})"
         )
 

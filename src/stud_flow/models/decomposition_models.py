@@ -69,7 +69,6 @@ class VerifiedConceptTree(BaseModel):
     corrections_log: list[CorrectionEntry] = Field(default_factory=list)
     added_concepts: list[str] = Field(default_factory=list)
     removed_concepts: list[str] = Field(default_factory=list)
-    integrity_score: float
 
 
 # ─── Glossary models (used by SlideContentCrew + Flow) ───────────────────────────
