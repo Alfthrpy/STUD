@@ -16,4 +16,7 @@ lib/
 /references/*.epub
 
 # Draft/context skripsi lokal
-/context/bab1.md
+context
+node_modules
+
+docs

@@ -66,7 +66,7 @@ from stud_flow.tools.toc_tool import write_reference_toc
 # ── Tunable constants 
 MAX_FRAMING_RETRIES: int = int(os.environ.get("MAX_FRAMING_RETRIES", "3"))
 TOC_MAX_DEPTH: int = int(os.environ.get("TOC_MAX_DEPTH", "3"))
-TOC_MAX_ENTRIES_PER_PDF: int = int(os.environ.get("TOC_MAX_ENTRIES_PER_PDF", "150"))
+TOC_MAX_ENTRIES_PER_PDF: int = int(os.environ.get("TOC_MAX_ENTRIES_PER_PDF", "204"))
 IR_PREWARM_ENABLED: bool = os.environ.get("IR_PREWARM_ENABLED", "1").strip().lower() not in {
     "0",
     "false",
