@@ -24,6 +24,7 @@ plot          = "stud_flow.main:plot"
 evaluate-output = "stud_flow.evaluation_metrics:main"
 evaluate-mermaid = "stud_flow.mermaid_evaluation:main"
 evaluate-singlepass = "stud_flow.singlepass_evaluation:main"
+ablation-run    = "stud_flow.ablation_runner:main"
 
 [build-system]
 requires = ["hatchling"]

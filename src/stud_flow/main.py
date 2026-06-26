@@ -7,7 +7,8 @@ ARCHITECTURE
 Three crews, two phases:
 
   PHASE 1 ── DecompositionCrew (First Principles Thinking)
-    Agents : decomposition_concept_agent · contextual_routing_agent · verification_content_agent
+    Agents : decomposition_concept_agent · contextual_routing_agent
+             · ir_verification_agent · verification_content_agent
     Input  : deterministic full reference TOC from references/*.pdf
     Tasks  : analyze_course_assumptions → extract_atomic_concepts
              → validate_concept_graph → retrieve_decomposition_evidence
@@ -43,6 +44,7 @@ OUTPUT
 
 import json
 import os
+import time
 from pathlib import Path
 from typing import Optional
 
@@ -107,7 +109,38 @@ class StudFlow(Flow[StudFlowState]):
 
     State fields are automatically populated from kickoff(inputs={...}) when
     the key matches a StudFlowState field name (e.g. course_name, course_description).
+
+    Subclasses can override the _make_*_crew() factory methods to swap in
+    alternative architectures (Omnibus / Tripartite) without changing the flow logic.
     """
+
+    # ── Architecture metadata (overridden by subclasses for ablation study) ──
+
+    @property
+    def architecture_name(self) -> str:
+        return "extreme_left"
+
+    @property
+    def architecture_agent_count(self) -> int:
+        return 8
+
+    @property
+    def architecture_task_count(self) -> int:
+        return 11
+
+    # ── Crew factories (override in subclasses to swap architectures) ─────────
+
+    def _make_decomposition_crew(self) -> DecompositionCrew:
+        return DecompositionCrew()
+
+    def _make_slide_framing_crew(self) -> SlideFramingCrew:
+        return SlideFramingCrew()
+
+    def _make_slide_content_crew(self) -> SlideContentCrew:
+        return SlideContentCrew()
+
+    def _make_course_intro_crew(self) -> CourseIntroCrew:
+        return CourseIntroCrew()
 
     # ── Phase 1
 
@@ -119,11 +152,15 @@ class StudFlow(Flow[StudFlowState]):
         """
         print(f"\n{'='*60}")
         print(f"  PHASE 1 — Decomposing: {self.state.course_name!r}")
+        print(f"  Architecture : {self.architecture_name} "
+              f"({self.architecture_agent_count} agents, {self.architecture_task_count} tasks)")
         print(f"{'='*60}")
+        _t0 = time.perf_counter()
 
         if os.environ.get("SKIP_DECOMPOSE", "").strip().lower() in {"1", "true", "yes"}:
             path = Path(os.environ.get("DECOMPOSITION_OUTPUT_PATH", str(DECOMPOSITION_OUTPUT_PATH)))
             self.state.verified_concept_tree = self._load_verified_concept_tree(path)
+            self.state.latency_phase1_seconds = time.perf_counter() - _t0
 
             concepts = self.state.verified_concept_tree.verified_concept_tree
             core_count = sum(1 for c in concepts if c.is_core)
@@ -147,7 +184,7 @@ class StudFlow(Flow[StudFlowState]):
 
         os.environ["IR_CREW_NAME"] = "DecompositionCrew"
         os.environ["IR_TASK_NAME"] = "retrieve_decomposition_evidence"
-        result = DecompositionCrew().crew().kickoff(inputs={
+        result = self._make_decomposition_crew().crew().kickoff(inputs={
             "course_name": self.state.course_name,
             "course_description": self.state.course_description,
             "course_language": self._course_language,
@@ -157,12 +194,14 @@ class StudFlow(Flow[StudFlowState]):
         os.environ.pop("IR_TASK_NAME", None)
 
         self.state.verified_concept_tree = result.pydantic
+        self.state.latency_phase1_seconds = time.perf_counter() - _t0
 
         concepts = self.state.verified_concept_tree.verified_concept_tree
         core_count = sum(1 for c in concepts if c.is_core)
         print(
             f"\n✅ Concept tree ready — "
-            f"{len(concepts)} concepts ({core_count} core)"
+            f"{len(concepts)} concepts ({core_count} core) "
+            f"| phase1 {self.state.latency_phase1_seconds:.1f}s"
         )
 
     # ── Phase 1.5
@@ -177,6 +216,7 @@ class StudFlow(Flow[StudFlowState]):
         print(f"\n{'='*60}")
         print(f"  PHASE 1.5 — Generating gateway intro deck")
         print(f"{'='*60}")
+        _t0 = time.perf_counter()
 
         concepts  = self.state.verified_concept_tree.verified_concept_tree
         core_concepts  = [c for c in concepts if c.is_core]
@@ -193,7 +233,7 @@ class StudFlow(Flow[StudFlowState]):
             ensure_ascii=False,
         )
 
-        result = CourseIntroCrew().crew().kickoff(inputs={
+        result = self._make_course_intro_crew().crew().kickoff(inputs={
             "course_name":          self.state.course_name,
             "course_language":      self._course_language,
             "course_description":   self.state.course_description,
@@ -205,7 +245,9 @@ class StudFlow(Flow[StudFlowState]):
         })
 
         self.state.gateway_deck = result.pydantic
-        print(f"  ✅ Gateway deck ready — {self.state.gateway_deck.total_slides} slides")
+        self.state.latency_gateway_seconds = time.perf_counter() - _t0
+        print(f"  ✅ Gateway deck ready — {self.state.gateway_deck.total_slides} slides "
+              f"| gateway {self.state.latency_gateway_seconds:.1f}s")
 
     # ── Phase 2
 
@@ -227,6 +269,7 @@ class StudFlow(Flow[StudFlowState]):
         print(f"\n{'='*60}")
         print(f"  PHASE 2 — Framing & generating slides ({total} concepts)")
         print(f"{'='*60}")
+        _t0 = time.perf_counter()
 
         for i, concept in enumerate(concepts):
             self.state.current_concept_index = i
@@ -242,7 +285,14 @@ class StudFlow(Flow[StudFlowState]):
 
             print(f"  ✔ {label} Done — {deck.total_slides} slides generated")
 
-        print(f"\n✅ Phase 2 complete — {len(self.state.slide_decks)} slide decks ready")
+        self.state.latency_phase2_seconds = time.perf_counter() - _t0
+        self.state.latency_total_seconds = (
+            self.state.latency_phase1_seconds
+            + self.state.latency_gateway_seconds
+            + self.state.latency_phase2_seconds
+        )
+        print(f"\n✅ Phase 2 complete — {len(self.state.slide_decks)} slide decks ready "
+              f"| phase2 {self.state.latency_phase2_seconds:.1f}s")
 
     # ── Phase 3: Save 
 
@@ -256,6 +306,28 @@ class StudFlow(Flow[StudFlowState]):
         # Merge + dedup all per-concept glossary entries collected during Phase 2
         self.state.glossary = _merge_glossary(self.state.pending_glossary_entries)
 
+        concepts_count = len(self.state.verified_concept_tree.verified_concept_tree)
+        total_slides = sum(d.total_slides for d in self.state.slide_decks)
+        glossary_count = len(self.state.glossary.entries)
+
+        ablation_metadata = {
+            "architecture_name": self.architecture_name,
+            "agent_count": self.architecture_agent_count,
+            "task_count": self.architecture_task_count,
+            "latency_phase1_seconds": round(self.state.latency_phase1_seconds, 2),
+            "latency_gateway_seconds": round(self.state.latency_gateway_seconds, 2),
+            "latency_phase2_seconds": round(self.state.latency_phase2_seconds, 2),
+            "latency_total_seconds": round(self.state.latency_total_seconds, 2),
+            "framing_retries_total": self.state.framing_retries_total,
+            "framing_retry_rate": (
+                round(self.state.framing_retries_total / concepts_count, 3)
+                if concepts_count else 0.0
+            ),
+            "concepts_processed": concepts_count,
+            "slides_generated": total_slides,
+            "glossary_terms": glossary_count,
+        }
+
         payload = {
             "course_name":        self.state.course_name,
             "course_description": self.state.course_description,
@@ -263,10 +335,19 @@ class StudFlow(Flow[StudFlowState]):
             "gateway_deck":       self.state.gateway_deck.model_dump() if self.state.gateway_deck else None,
             "slide_decks":        [deck.model_dump() for deck in self.state.slide_decks],
             "glossary":           self.state.glossary.model_dump(),
+            "ablation_metadata":  ablation_metadata,
         }
 
         with open(output_path, "w", encoding="utf-8") as f:
             json.dump(payload, f, indent=2, ensure_ascii=False)
+
+        # Save ablation metadata as a standalone JSON for easy comparison
+        ablation_path = f"output/ablation/{slug}_{self.architecture_name}_ablation.json"
+        os.makedirs("output/ablation", exist_ok=True)
+        ablation_record = {**ablation_metadata, "course_name": self.state.course_name,
+                           "result_json_path": output_path}
+        with open(ablation_path, "w", encoding="utf-8") as f:
+            json.dump(ablation_record, f, indent=2, ensure_ascii=False)
 
         # Generate the self-contained interactive HTML viewer
         viewer_path = f"output/{slug}_interactive.html"
@@ -274,12 +355,15 @@ class StudFlow(Flow[StudFlowState]):
 
         print(f"\n{'='*60}")
         print(f"  OUTPUT SAVED → {output_path}")
+        print(f"  ABLATION     → {ablation_path}")
         print(f"  VIEWER      → {viewer_path}")
-        print(f"  Concepts    : {len(self.state.verified_concept_tree.verified_concept_tree)}")
+        print(f"  Architecture : {self.architecture_name} "
+              f"({self.architecture_agent_count} agents)")
+        print(f"  Concepts    : {concepts_count}")
         print(f"  Slide decks : {len(self.state.slide_decks)}")
-        total_slides = sum(d.total_slides for d in self.state.slide_decks)
         print(f"  Total slides: {total_slides}")
-        print(f"  Glossary    : {len(self.state.glossary.entries)} terms")
+        print(f"  Glossary    : {glossary_count} terms")
+        print(f"  Total time  : {self.state.latency_total_seconds:.1f}s")
         print(f"{'='*60}\n")
 
     # ── Private helpers ────────────────────────────────────────────────────────
@@ -347,13 +431,14 @@ class StudFlow(Flow[StudFlowState]):
                 notes = " | ".join(audit.revision_notes) if audit else "—"
                 print(f"  🔁 {label} Framing retry {attempt}/{MAX_FRAMING_RETRIES}: {notes}")
 
-            result = SlideFramingCrew().crew().kickoff(inputs=inputs)
+            result = self._make_slide_framing_crew().crew().kickoff(inputs=inputs)
             audit = result.pydantic
 
             self.state.current_audit = audit
             self.state.framing_retry_count = attempt
 
             if audit.passed:
+                self.state.framing_retries_total += attempt
                 print(
                     f"  ✅ {label} Outline approved "
                     f"(score: {audit.overall_score:.2f} | attempt {attempt + 1})"
@@ -361,6 +446,7 @@ class StudFlow(Flow[StudFlowState]):
                 break
 
             if attempt == MAX_FRAMING_RETRIES:
+                self.state.framing_retries_total += attempt
                 print(
                     f"  ⚠ {label} Max retries reached — "
                     f"proceeding with best-effort outline (score: {audit.overall_score:.2f})"
@@ -392,7 +478,7 @@ class StudFlow(Flow[StudFlowState]):
 
         os.environ["IR_CREW_NAME"] = "SlideContentCrew"
         os.environ["IR_TASK_NAME"] = "retrieve_concept_evidence"
-        result = SlideContentCrew().crew().kickoff(inputs={
+        result = self._make_slide_content_crew().crew().kickoff(inputs={
             "course_name":          self.state.course_name,
             "course_language":      self._course_language,
             "concept_name":         concept.name,

@@ -40,3 +40,12 @@ class StudFlowState(BaseModel):
     # ── Glossary accumulation (populated per-concept in Phase 2) ──────────────
     pending_glossary_entries: list[GlossaryEntry] = Field(default_factory=list)
     glossary: Optional[CourseGlossary] = None  # final merged, set in save_output
+
+    # ── Operational timing (seconds, populated by the flow during each phase) ──
+    latency_phase1_seconds: float = 0.0
+    latency_gateway_seconds: float = 0.0
+    latency_phase2_seconds: float = 0.0
+    latency_total_seconds: float = 0.0
+
+    # ── Framing retry accumulator (total retries across all concepts) ─────────
+    framing_retries_total: int = 0
