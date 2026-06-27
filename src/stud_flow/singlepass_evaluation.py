@@ -353,6 +353,16 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--use-npx", action="store_true", help="Use npx to run @mermaid-js/mermaid-cli.")
     parser.add_argument("--timeout", type=int, default=45, help="Render timeout per diagram in seconds.")
     parser.add_argument("--keep-artifacts", action="store_true", help="Keep intermediate .mmd files.")
+    parser.add_argument(
+        "--toc",
+        default="output/decomposition/00_toc.md",
+        help="Path to TOC markdown for grounding score computation.",
+    )
+    parser.add_argument(
+        "--skip-grounding",
+        action="store_true",
+        help="Skip grounding score computation (heavy: loads sentence-transformers model).",
+    )
     return parser.parse_args()
 
 
@@ -406,6 +416,23 @@ def main() -> int:
     print(f"- Clean text: {clean_text_path}")
     print(f"- Mermaid JSON: {out_dir / 'singlepass_mermaid_render_summary.json'}")
     print(f"- Mermaid CSV: {out_dir / 'singlepass_mermaid_render_per_slide.csv'}")
+
+    toc_path = Path(args.toc)
+    if not args.skip_grounding and toc_path.exists():
+        from stud_flow.grounding_metrics import compute_grounding, extract_concepts_from_md
+        print()
+        concepts = extract_concepts_from_md(markdown_path)
+        grounding = compute_grounding(
+            concepts=concepts,
+            toc_path=toc_path,
+            out_path=out_dir / "singlepass_grounding_score.json",
+            result_source=str(markdown_path),
+        )
+        gs = grounding["summary"]
+        print(f"- Grounding Score: {gs['grounding_score']}  (ratio: {gs['groundedness_ratio']})")
+    elif not args.skip_grounding:
+        print(f"[ground] Skipped — TOC not found at {toc_path}")
+
     return 0
 
 

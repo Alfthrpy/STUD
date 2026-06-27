@@ -1,4 +1,11 @@
-"""Evaluate generated learning media with FKGL and ROUGE."""
+"""Evaluate generated learning media with FKGL, ROUGE, and MTLD.
+
+Metrics:
+  - FKGL (Flesch-Kincaid Grade Level): textstat
+  - ROUGE-1/2 (internal vs concept metadata; external vs reference text): rouge-score
+  - MTLD (Measure of Textual Lexical Diversity): in-house implementation
+    per McCarthy & Jarvis (2010), bidirectional, threshold 0.72.
+"""
 
 from __future__ import annotations
 
@@ -6,6 +13,7 @@ import argparse
 import csv
 import json
 import math
+import re
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Iterable
@@ -114,6 +122,57 @@ def extract_decks(data: dict[str, Any]) -> list[dict[str, Any]]:
     return decks
 
 
+# ── MTLD (Measure of Textual Lexical Diversity) ─────────────────────────
+# McCarthy & Jarvis (2010), Behavior Research Methods 42(2): 381–392.
+# Higher = more lexically diverse. Academic prose typically 60–100.
+
+_MTLD_WORD_RE = re.compile(
+    r"[A-Za-zÀ-ÿĀ-ſƀ-ɏ]+(?:'[A-Za-z]+)?",
+    re.UNICODE,
+)
+
+
+def _tokenize_for_mtld(text: str) -> list[str]:
+    return [w.lower() for w in _MTLD_WORD_RE.findall(text or "")]
+
+
+def _mtld_one_direction(tokens: list[str], threshold: float = 0.72) -> float:
+    """Walk tokens left to right; when type-token ratio falls to threshold,
+    increment factor count and reset. Returns tokens / factor_count, with
+    a fractional partial-factor for any trailing window."""
+    if not tokens:
+        return 0.0
+
+    factors = 0.0
+    types: set[str] = set()
+    token_count = 0
+    for token in tokens:
+        token_count += 1
+        types.add(token)
+        ttr = len(types) / token_count
+        if ttr <= threshold:
+            factors += 1
+            types.clear()
+            token_count = 0
+
+    if token_count > 0:
+        final_ttr = len(types) / token_count
+        if final_ttr < 1.0:
+            factors += (1.0 - final_ttr) / (1.0 - threshold)
+
+    return len(tokens) / factors if factors > 0 else float(len(tokens))
+
+
+def mtld(text: str, threshold: float = 0.72) -> float:
+    """Bidirectional MTLD (mean of forward and reverse passes)."""
+    tokens = _tokenize_for_mtld(text)
+    if not tokens:
+        return 0.0
+    forward = _mtld_one_direction(tokens, threshold)
+    reverse = _mtld_one_direction(list(reversed(tokens)), threshold)
+    return round((forward + reverse) / 2.0, 3)
+
+
 def fkgl(text: str) -> ReadabilityStats:
     words = max(1, int(textstat.lexicon_count(text, removepunct=True)))
     sentences = max(1, int(textstat.sentence_count(text)))
@@ -176,12 +235,14 @@ def evaluate(
 
         readability = fkgl(generated)
         scores = rouge(generated, internal_reference) if internal_reference else None
+        diversity = mtld(generated)
 
         row: dict[str, Any] = {
             "concept_id": concept_id,
             "concept_name": deck.get("concept_name") or concept.get("name") or "",
             "slide_count": len(deck.get("slides", []) or []),
             **asdict(readability),
+            "mtld": diversity,
         }
         if scores:
             row.update(asdict(scores))
@@ -193,28 +254,34 @@ def evaluate(
     internal_reference_all = _join_nonempty(all_internal_reference_parts)
     global_readability = fkgl(generated_all)
     global_internal_rouge = rouge(generated_all, internal_reference_all)
+    global_mtld = mtld(generated_all)
 
     result: dict[str, Any] = {
         "metadata": {
             "course_name": data.get("course_name", ""),
             "deck_count": len(decks),
             "note": (
-                "ROUGE internal compares generated "
-                "slides against concept-tree reference text. Use --reference for an "
-                "external gold/reference text comparison. visual_description is excluded "
-                "by default because it is generation metadata, not learner-facing slide text."
+                "ROUGE internal compares generated slides against concept-tree "
+                "reference text. Use --reference for an external gold/reference "
+                "text comparison. MTLD measures lexical diversity of the generated "
+                "slides themselves (no reference needed). visual_description is "
+                "excluded by default because it is generation metadata, not "
+                "learner-facing slide text."
             ),
             "include_visual_description": include_visual_description,
             "metric_libraries": {
                 "fkgl": "textstat",
                 "rouge": "rouge-score",
+                "mtld": "in-house (McCarthy & Jarvis 2010)",
             },
         },
         "summary": {
             "fkgl": asdict(global_readability),
+            "mtld": global_mtld,
             "internal_rouge": asdict(global_internal_rouge),
             "mean_per_concept": {
                 "fkgl": mean(row["fkgl"] for row in rows),
+                "mtld": mean(row["mtld"] for row in rows),
                 "rouge1_f1": mean(row["rouge1_f1"] for row in rows),
                 "rouge2_f1": mean(row["rouge2_f1"] for row in rows)
             },
@@ -239,7 +306,7 @@ def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Evaluate STUD output using FKGL and ROUGE.")
+    parser = argparse.ArgumentParser(description="Evaluate STUD output using FKGL, ROUGE, and Grounding Score.")
     parser.add_argument(
         "result_json",
         nargs="?",
@@ -260,6 +327,21 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Include visual_description metadata in FKGL/ROUGE text extraction.",
     )
+    parser.add_argument(
+        "--toc",
+        default="output/decomposition/00_toc.md",
+        help="Path to TOC markdown for grounding score computation.",
+    )
+    parser.add_argument(
+        "--skip-grounding",
+        action="store_true",
+        help="Skip grounding score computation (heavy: loads sentence-transformers model).",
+    )
+    parser.add_argument("--mmdc-command", help='Custom Mermaid CLI command.')
+    parser.add_argument("--use-npx", action="store_true", help="Use npx to run @mermaid-js/mermaid-cli.")
+    parser.add_argument("--timeout", type=int, default=45, help="Render timeout per diagram in seconds.")
+    parser.add_argument("--keep-artifacts", action="store_true", help="Keep intermediate .mmd files.")
+    parser.add_argument("--skip-mermaid-render", action="store_true", help="Skip Mermaid CLI render evaluation.")
     return parser.parse_args()
 
 
@@ -284,8 +366,9 @@ def main() -> int:
     write_csv(csv_path, result["per_concept"])
 
     summary = result["summary"]
-    print("FKGL and ROUGE evaluation complete")
+    print("FKGL, ROUGE, and MTLD evaluation complete")
     print(f"- FKGL: {summary['fkgl']['fkgl']}")
+    print(f"- MTLD: {summary['mtld']}")
     print(f"- Internal ROUGE-1 F1: {summary['internal_rouge']['rouge1_f1']}")
     print(f"- Internal ROUGE-2 F1: {summary['internal_rouge']['rouge2_f1']}")
     if "external_rouge" in summary:
@@ -293,6 +376,40 @@ def main() -> int:
         print(f"- External ROUGE-2 F1: {summary['external_rouge']['rouge2_f1']}")
     print(f"- JSON: {json_path}")
     print(f"- CSV: {csv_path}")
+
+    if not args.skip_mermaid_render:
+        from stud_flow.mermaid_evaluation import evaluate_mermaid, resolve_mmdc_command
+        print()
+        try:
+            mmdc_command = resolve_mmdc_command(args.mmdc_command, args.use_npx)
+            mermaid_summary = evaluate_mermaid(
+                result_json=result_path,
+                out_dir=out_dir,
+                mmdc_command=mmdc_command,
+                timeout=args.timeout,
+                keep_artifacts=args.keep_artifacts,
+            )
+            print(f"- Mermaid diagrams: {mermaid_summary['total_diagrams']}")
+            print(f"- Mermaid success rate: {mermaid_summary['success_rate']}")
+        except RuntimeError as e:
+            print(f"[mermaid] Skipped — {e}")
+
+    toc_path = Path(args.toc)
+    if not args.skip_grounding and toc_path.exists():
+        from stud_flow.grounding_metrics import compute_grounding, load_concepts_from_json
+        print()
+        concepts = load_concepts_from_json(result_path)
+        grounding = compute_grounding(
+            concepts=concepts,
+            toc_path=toc_path,
+            out_path=out_dir / "grounding_score.json",
+            result_source=str(result_path),
+        )
+        gs = grounding["summary"]
+        print(f"- Grounding Score: {gs['grounding_score']}  (ratio: {gs['groundedness_ratio']})")
+    elif not args.skip_grounding:
+        print(f"[ground] Skipped — TOC not found at {toc_path}")
+
     return 0
 
 
