@@ -1,7 +1,7 @@
 """Pydantic output models for DecompositionCrew tasks."""
 from __future__ import annotations
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 class Assumption(BaseModel):
@@ -61,6 +61,13 @@ class CorrectionEntry(BaseModel):
     original: str
     corrected: str
     reason: str
+
+    @field_validator("original", "corrected", mode="before")
+    @classmethod
+    def coerce_list_to_str(cls, v: object) -> str:
+        if isinstance(v, list):
+            return ", ".join(str(x) for x in v)
+        return v
 
 
 class VerifiedConceptTree(BaseModel):

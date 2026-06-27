@@ -49,3 +49,8 @@ class StudFlowState(BaseModel):
 
     # ── Framing retry accumulator (total retries across all concepts) ─────────
     framing_retries_total: int = 0
+
+    # ── Token consumption (accumulated across all crew kickoffs) ──────────────
+    total_tokens: int = 0
+    prompt_tokens: int = 0
+    completion_tokens: int = 0

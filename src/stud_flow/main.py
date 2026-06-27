@@ -110,25 +110,18 @@ class StudFlow(Flow[StudFlowState]):
     State fields are automatically populated from kickoff(inputs={...}) when
     the key matches a StudFlowState field name (e.g. course_name, course_description).
 
-    Subclasses can override the _make_*_crew() factory methods to swap in
-    alternative architectures (Omnibus / Tripartite) without changing the flow logic.
+    Architecture metadata and crew factories can be overridden on an instance
+    after construction to swap in alternative configurations for ablation study.
     """
 
-    # ── Architecture metadata (overridden by subclasses for ablation study) ──
+    def __init__(self) -> None:
+        super().__init__()
+        # Architecture metadata — set on instance for ablation study overrides
+        self.architecture_name: str = "extreme_left"
+        self.architecture_agent_count: int = 8
+        self.architecture_task_count: int = 11
 
-    @property
-    def architecture_name(self) -> str:
-        return "extreme_left"
-
-    @property
-    def architecture_agent_count(self) -> int:
-        return 8
-
-    @property
-    def architecture_task_count(self) -> int:
-        return 11
-
-    # ── Crew factories (override in subclasses to swap architectures) ─────────
+    # ── Crew factories ────────────────────────────────────────────────────────
 
     def _make_decomposition_crew(self) -> DecompositionCrew:
         return DecompositionCrew()
@@ -184,12 +177,14 @@ class StudFlow(Flow[StudFlowState]):
 
         os.environ["IR_CREW_NAME"] = "DecompositionCrew"
         os.environ["IR_TASK_NAME"] = "retrieve_decomposition_evidence"
-        result = self._make_decomposition_crew().crew().kickoff(inputs={
+        _crew = self._make_decomposition_crew().crew()
+        result = _crew.kickoff(inputs={
             "course_name": self.state.course_name,
             "course_description": self.state.course_description,
             "course_language": self._course_language,
             "reference_toc": reference_toc,
         })
+        self._accumulate_usage(_crew)
         os.environ.pop("IR_CREW_NAME", None)
         os.environ.pop("IR_TASK_NAME", None)
 
@@ -233,7 +228,8 @@ class StudFlow(Flow[StudFlowState]):
             ensure_ascii=False,
         )
 
-        result = self._make_course_intro_crew().crew().kickoff(inputs={
+        _crew = self._make_course_intro_crew().crew()
+        result = _crew.kickoff(inputs={
             "course_name":          self.state.course_name,
             "course_language":      self._course_language,
             "course_description":   self.state.course_description,
@@ -244,6 +240,7 @@ class StudFlow(Flow[StudFlowState]):
             "concept_tree_summary": concept_tree_summary,
         })
 
+        self._accumulate_usage(_crew)
         self.state.gateway_deck = result.pydantic
         self.state.latency_gateway_seconds = time.perf_counter() - _t0
         print(f"  ✅ Gateway deck ready — {self.state.gateway_deck.total_slides} slides "
@@ -262,6 +259,9 @@ class StudFlow(Flow[StudFlowState]):
           - Append resulting SlideDeck to self.state.slide_decks
         """
         concepts = self.state.verified_concept_tree.verified_concept_tree
+        max_concepts = int(os.environ.get("MAX_CONCEPTS", "0"))
+        if max_concepts > 0:
+            concepts = concepts[:max_concepts]
         total = len(concepts)
 
         _prepare_ir_once("slide content evidence retrieval")
@@ -301,7 +301,8 @@ class StudFlow(Flow[StudFlowState]):
         """Merge glossary then persist the full result to JSON."""
         os.makedirs("output", exist_ok=True)
         slug = self.state.course_name.replace(" ", "_").lower()
-        output_path = f"output/{slug}_result.json"
+        arch = self.architecture_name
+        output_path = f"output/{slug}_{arch}_result.json"
 
         # Merge + dedup all per-concept glossary entries collected during Phase 2
         self.state.glossary = _merge_glossary(self.state.pending_glossary_entries)
@@ -326,6 +327,9 @@ class StudFlow(Flow[StudFlowState]):
             "concepts_processed": concepts_count,
             "slides_generated": total_slides,
             "glossary_terms": glossary_count,
+            "total_tokens": self.state.total_tokens,
+            "prompt_tokens": self.state.prompt_tokens,
+            "completion_tokens": self.state.completion_tokens,
         }
 
         payload = {
@@ -350,7 +354,7 @@ class StudFlow(Flow[StudFlowState]):
             json.dump(ablation_record, f, indent=2, ensure_ascii=False)
 
         # Generate the self-contained interactive HTML viewer
-        viewer_path = f"output/{slug}_interactive.html"
+        viewer_path = f"output/{slug}_{arch}_interactive.html"
         generate_viewer(output_path, viewer_path)
 
         print(f"\n{'='*60}")
@@ -367,6 +371,14 @@ class StudFlow(Flow[StudFlowState]):
         print(f"{'='*60}\n")
 
     # ── Private helpers ────────────────────────────────────────────────────────
+
+    def _accumulate_usage(self, crew) -> None:
+        m = getattr(crew, "usage_metrics", None)
+        if m is None:
+            return
+        self.state.total_tokens      += getattr(m, "total_tokens",      0)
+        self.state.prompt_tokens     += getattr(m, "prompt_tokens",     0)
+        self.state.completion_tokens += getattr(m, "completion_tokens", 0)
 
     @property
     def _course_language(self) -> str:
@@ -431,7 +443,9 @@ class StudFlow(Flow[StudFlowState]):
                 notes = " | ".join(audit.revision_notes) if audit else "—"
                 print(f"  🔁 {label} Framing retry {attempt}/{MAX_FRAMING_RETRIES}: {notes}")
 
-            result = self._make_slide_framing_crew().crew().kickoff(inputs=inputs)
+            _crew = self._make_slide_framing_crew().crew()
+            result = _crew.kickoff(inputs=inputs)
+            self._accumulate_usage(_crew)
             audit = result.pydantic
 
             self.state.current_audit = audit
@@ -478,7 +492,8 @@ class StudFlow(Flow[StudFlowState]):
 
         os.environ["IR_CREW_NAME"] = "SlideContentCrew"
         os.environ["IR_TASK_NAME"] = "retrieve_concept_evidence"
-        result = self._make_slide_content_crew().crew().kickoff(inputs={
+        _crew = self._make_slide_content_crew().crew()
+        result = _crew.kickoff(inputs={
             "course_name":          self.state.course_name,
             "course_language":      self._course_language,
             "concept_name":         concept.name,
@@ -491,6 +506,7 @@ class StudFlow(Flow[StudFlowState]):
             "concept_dependencies": json.dumps(concept.depends_on),
             "approved_outline_json": audit.slide_outline.model_dump_json(indent=2),
         })
+        self._accumulate_usage(_crew)
         os.environ.pop("IR_CREW_NAME", None)
         os.environ.pop("IR_TASK_NAME", None)
 
@@ -506,7 +522,7 @@ class StudFlow(Flow[StudFlowState]):
 
         # CrewAI 1.12.2 writes task output_file from the pre-callback local
         # pydantic value, so persist the post-callback SlideDeck explicitly.
-        slides_dir = Path("output/slides")
+        slides_dir = Path(f"output/slides/{self.architecture_name}")
         slides_dir.mkdir(parents=True, exist_ok=True)
         slide_path = slides_dir / f"{concept.id}_slides.json"
         with slide_path.open("w", encoding="utf-8") as f:

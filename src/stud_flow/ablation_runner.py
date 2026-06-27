@@ -51,16 +51,39 @@ _ARCHITECTURE_CHOICES = ["extreme_left", "middle", "extreme_right"]
 
 
 def _make_flow(architecture: str):
-    """Return the Flow instance for the given architecture."""
-    if architecture == "extreme_right":
-        from stud_flow.ablation_flow import OmnibusFlow
-        return OmnibusFlow()
-    if architecture == "middle":
-        from stud_flow.ablation_flow import TripartiteFlow
-        return TripartiteFlow()
-    # default: extreme_left = original StudFlow
+    """Return a StudFlow instance configured for the given architecture."""
     from stud_flow.main import StudFlow
-    return StudFlow()
+    flow = StudFlow()
+
+    if architecture == "extreme_right":
+        from stud_flow.crews.omnibus_crew.omnibus_crew import (
+            AGENT_COUNT, TASK_COUNT,
+            OmnibusDecompositionCrew, OmnibusSlideFramingCrew,
+            OmnibusSlideContentCrew, OmnibusCourseIntroCrew,
+        )
+        flow.architecture_name = "extreme_right"
+        flow.architecture_agent_count = AGENT_COUNT
+        flow.architecture_task_count = TASK_COUNT
+        flow._make_decomposition_crew = lambda: OmnibusDecompositionCrew()
+        flow._make_slide_framing_crew = lambda: OmnibusSlideFramingCrew()
+        flow._make_slide_content_crew = lambda: OmnibusSlideContentCrew()
+        flow._make_course_intro_crew = lambda: OmnibusCourseIntroCrew()
+
+    elif architecture == "middle":
+        from stud_flow.crews.tripartite_crew.tripartite_crew import (
+            AGENT_COUNT, TASK_COUNT,
+            TripartiteDecompositionCrew, TripartiteSlideFramingCrew,
+            TripartiteSlideContentCrew, TripartiteCourseIntroCrew,
+        )
+        flow.architecture_name = "middle"
+        flow.architecture_agent_count = AGENT_COUNT
+        flow.architecture_task_count = TASK_COUNT
+        flow._make_decomposition_crew = lambda: TripartiteDecompositionCrew()
+        flow._make_slide_framing_crew = lambda: TripartiteSlideFramingCrew()
+        flow._make_slide_content_crew = lambda: TripartiteSlideContentCrew()
+        flow._make_course_intro_crew = lambda: TripartiteCourseIntroCrew()
+
+    return flow
 
 
 def run(architecture: str, course_name: str, course_description: str,
@@ -118,16 +141,6 @@ def parse_args() -> argparse.Namespace:
         help="Architecture variant to run (default: extreme_left).",
     )
     run_parser.add_argument(
-        "--course-name",
-        default=_COURSE_NAME,
-        help="Course name (default: Algoritma dan Struktur Data).",
-    )
-    run_parser.add_argument(
-        "--course-description",
-        default=_COURSE_DESCRIPTION,
-        help="Course description (default: built-in Indonesian ADS description).",
-    )
-    run_parser.add_argument(
         "--skip-decompose",
         action="store_true",
         help="Reuse existing decomposition output (SKIP_DECOMPOSE=1).",
@@ -154,8 +167,8 @@ def main() -> int:
     if args.command == "run":
         run(
             architecture=args.architecture,
-            course_name=args.course_name,
-            course_description=args.course_description,
+            course_name=_COURSE_NAME,
+            course_description=_COURSE_DESCRIPTION,
             skip_decompose=args.skip_decompose,
         )
         return 0
