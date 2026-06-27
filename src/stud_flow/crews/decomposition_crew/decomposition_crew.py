@@ -45,8 +45,8 @@ class DecompositionCrew:
         return Agent(
             config=self.agents_config["decomposition_concept_agent"],  # type: ignore[index]
             llm=LLM(
-                model=os.environ.get("DECOMPOSITION_AGENT_MODEL", "openrouter/deepseek/deepseek-v3.2"),
-                max_tokens=8192
+                model=os.environ.get("DECOMPOSITION_AGENT_MODEL", "openrouter/google/gemini-2.5-flash"),
+                max_tokens=int(os.environ.get("AGENT_MAX_TOKENS", "16384"))
             ),
             verbose=True,
         )
@@ -56,8 +56,8 @@ class DecompositionCrew:
         return Agent(
             config=self.agents_config["contextual_routing_agent"],  # type: ignore[index]
             llm=LLM(
-                model=os.environ.get("ROUTING_AGENT_MODEL", "openrouter/google/gemma-3-27b-it"),
-                max_tokens=8192
+                model=os.environ.get("ROUTING_AGENT_MODEL", "openrouter/google/gemini-2.5-flash"),
+                max_tokens=int(os.environ.get("AGENT_MAX_TOKENS", "16384"))
             ),
             verbose=True,
         )
@@ -67,8 +67,8 @@ class DecompositionCrew:
         return Agent(
             config=self.agents_config["verification_content_agent"],  # type: ignore[index]
             llm=LLM(
-                model=os.environ.get("VERIFICATION_CONTENT_MODEL", "openrouter/google/gemma-3-27b-it"),
-                max_tokens=8192
+                model=os.environ.get("VERIFICATION_CONTENT_MODEL", "openrouter/google/gemini-2.5-flash"),
+                max_tokens=int(os.environ.get("AGENT_MAX_TOKENS", "16384"))
             ),
             verbose=True,
         )
@@ -81,7 +81,7 @@ class DecompositionCrew:
             tools=[IRSearchTool()],
             llm=LLM(
                 model=os.environ.get("IR_VERIFICATION_MODEL", "openrouter/google/gemini-2.5-flash"),
-                max_tokens=8192
+                max_tokens=int(os.environ.get("AGENT_MAX_TOKENS", "16384"))
             ),
             verbose=True,
         )

@@ -82,8 +82,8 @@ class SlideContentCrew:
             config=self.agents_config["slide_content_generator"],  # type: ignore[index]
             tools=[],
             llm=LLM(
-                model=os.environ.get("GENERATOR_AGENT_MODEL", "openrouter/google/gemma-3-27b-it"),
-                max_tokens=8192
+                model=os.environ.get("GENERATOR_AGENT_MODEL", "openrouter/google/gemini-2.5-flash"),
+                max_tokens=int(os.environ.get("AGENT_MAX_TOKENS", "16384"))
             ),
             verbose=True,
         )
@@ -153,8 +153,8 @@ class CourseIntroCrew:
             config=self.agents_config["slide_content_generator"],  # type: ignore[index]
             tools=[],
             llm=LLM(
-                model=os.environ.get("GENERATOR_AGENT_MODEL", "openrouter/google/gemma-3-27b-it"),
-                max_tokens=8192
+                model=os.environ.get("GENERATOR_AGENT_MODEL", "openrouter/google/gemini-2.5-flash"),
+                max_tokens=int(os.environ.get("AGENT_MAX_TOKENS", "16384"))
             ),
             verbose=True,
         )

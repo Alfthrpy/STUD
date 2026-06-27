@@ -36,8 +36,8 @@ class SlideFramingCrew:
         return Agent(
             config=self.agents_config["generator_agent"],  # type: ignore[index]
             llm=LLM(
-                model=os.environ.get("GENERATOR_AGENT_MODEL", "openrouter/google/gemma-3-27b-it"),
-                max_tokens=8192
+                model=os.environ.get("GENERATOR_AGENT_MODEL", "openrouter/google/gemini-2.5-flash"),
+                max_tokens=int(os.environ.get("AGENT_MAX_TOKENS", "16384"))
             ),
             verbose=True,
         )
@@ -47,8 +47,8 @@ class SlideFramingCrew:
         return Agent(
             config=self.agents_config["verification_pedagogy_agent"],  # type: ignore[index]
             llm=LLM(
-                model=os.environ.get("VERIFICATION_PEDAGOGY_MODEL", "openrouter/google/gemma-3-27b-it"),
-                max_tokens=8192
+                model=os.environ.get("VERIFICATION_PEDAGOGY_MODEL", "openrouter/google/gemini-2.5-flash"),
+                max_tokens=int(os.environ.get("AGENT_MAX_TOKENS", "16384"))
             ),
             verbose=True,
         )

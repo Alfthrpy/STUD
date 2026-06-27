@@ -45,10 +45,10 @@ _CONTENT_TASKS = yaml.safe_load(
 )
 
 # ── Model resolution ─────────────────────────────────────────────────────────
-_BASE_MODEL = os.environ.get("TRIPARTITE_MODEL", "openrouter/google/gemma-3-27b-it")
-_DECOMP_MODEL = os.environ.get("TRIPARTITE_DECOMP_MODEL", _BASE_MODEL)
-_FRAMING_MODEL = os.environ.get("TRIPARTITE_FRAMING_MODEL", _BASE_MODEL)
-_GENERATOR_MODEL = os.environ.get("TRIPARTITE_GENERATOR_MODEL", _BASE_MODEL)
+_BASE_MODEL = os.environ.get("TRIPARTITE_MODEL", "openrouter/google/gemini-2.5-flash")
+_DECOMP_MODEL     = os.environ.get("TRIPARTITE_DECOMP_MODEL",     _BASE_MODEL)
+_FRAMING_MODEL    = os.environ.get("TRIPARTITE_FRAMING_MODEL",    _BASE_MODEL)
+_GENERATOR_MODEL  = os.environ.get("TRIPARTITE_GENERATOR_MODEL",  _BASE_MODEL)
 _MAX_TOKENS = int(os.environ.get("TRIPARTITE_MAX_TOKENS", "8192"))
 
 ARCHITECTURE_NAME = "middle"

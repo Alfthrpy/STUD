@@ -145,96 +145,104 @@ Gambar 2.3 Contoh Arsitektur Distributed
 
 ### Teknik Evaluasi Sistem Generasi Media Edukatif Berbasis AI
 
-Kinerja agen otonom berbasis Large Language Model (LLM) dalam menghasilkan materi pembelajaran memerlukan pendekatan evaluasi komprehensif yang melampaui metrik generatif standar. Mengingat peran agen dalam memecah instruksi silabus, menyesuaikan tingkat kesulitan kognitif, mengintegrasikan visual, dan memastikan kelengkapan konsep, evaluasi harus dipilah menjadi beberapa dimensi spesifik. Secara umum, pengujian agen AI dalam lanskap pendidikan modern dapat ditinjau melalui tiga poros utama, efisiensi eksekusi alur kerja teknis (performa workflow), kemampuan adaptasi pedagogis (pedagogical adaptability), dan tingkat kesesuaian representasi konteks (contextual alignment). Untuk memenuhi tuntutan evaluasi dari ketiga poros tersebut, berbagai literatur telah merumuskan pendekatan kuantitatif yang mengukur akurasi proses dari hulu hingga hilir. Berikut adalah rincian metrik yang menjadi landasan teoritis dalam mengukur kinerja sistem agen pada penelitian ini.
+Kinerja sistem generasi media edukatif berbasis agen tidak cukup dievaluasi hanya dari kualitas teks akhir atau keberhasilan teknis pipeline. Sistem yang dikembangkan dalam penelitian ini memiliki dua keluaran utama, yaitu graph dekomposisi konsep dan representasi visual berbasis diagram. Oleh karena itu, evaluasi diarahkan pada dua lapisan utama: validasi ahli terhadap kualitas dekomposisi dan visualisasi, serta metrik otomatis pendukung untuk menilai keterbacaan dan kesesuaian konten teks. Pemisahan ini penting karena tidak semua aspek pedagogis dapat direduksi menjadi skor otomatis; ketepatan konsep, keterurutan prasyarat, dan kejelasan visual tetap membutuhkan penilaian berbasis keahlian.
 
-- - - 1. Efektivitas Dekomposisi Tugas
+#### Prinsip Evaluasi Pembelajaran
 
-Kemampuan fundamental dari sebuah agen otonom adalah kemahirannya dalam melakukan perencanaan langkah demi langkah (step-by-step planning) untuk mendekomposisi tujuan yang kompleks menjadi sub-tujuan (subgoals) yang dapat dikelola. Dalam skenario pembuatan modul pembelajaran, sebuah topik besar kurikulum perlu dikomposisi menjadi urutan sub-bab atau silabus berjenjang. Untuk mengevaluasi capaian dari perencanaan iteratif ini, Hasil dekomposisi serta keberhasilan eksekusi dekomposisi itu akan di evaluasi dengan menggunakan matrik khusus.
+Perancangan evaluasi sebuah sistem berbasis agen tidak cukup hanya menentukan metrik dan instrumen. Agar hasil evaluasi dapat dipertanggungjawabkan secara akademis, perancangan tersebut perlu didasarkan pada prinsip-prinsip evaluasi pembelajaran yang berlaku. Menurut teori evaluasi pendidikan, terdapat tiga prinsip yang menjadi tolok ukur validitas sebuah rancangan evaluasi, yaitu objektivitas, konsistensi, dan praktisabilitas \[XX\].
 
-- Kualitas Dekomposisi
+Objektivitas mengharuskan hasil penilaian tidak dipengaruhi oleh faktor di luar objek yang dinilai. Dalam rancangan evaluasi penelitian ini, objektivitas pada jalur metrik otomatis dijaga melalui penggunaan formula komputasi yang deterministik dan tidak bergantung pada interpretasi manusia — setiap skor dihitung dengan prosedur yang identik pada seluruh output run. Pada jalur validasi ahli, objektivitas dicapai dengan menyusun rubrik yang operasional; setiap aspek dilengkapi deskripsi fokus penilaian yang konkret sehingga mengurangi ruang interpretasi yang dapat menyimpang secara subjektif.
 
-Dalam mengukur tingkat ketepatan sebuah agen cerdas otonom dalam melakukan dekomposisi tugas, hasil rancangan dekomposisi tersebut dapat direpresentasikan ke dalam bentuk Directed Acyclic Graph (DAG) \[34\]. Dalam pemodelan ini, setiap pecahan tugas atau sub-bab direpresentasikan sebagai simpul (Node), sementara hubungan ketergantungan atau urutan prasyarat antar sub-tugas direpresentasikan sebagai sisi (Edge). Evaluasi dekomposisi dilakukan secara struktural dan semantik dengan membandingkan graf tugas yang dihasilkan oleh agen (actual task graph) terhadap graf tugas standar yang divalidasi oleh pakar (expected task graph). Untuk melakukan penilaian ini secara komprehensif, Garrett et al dalam \[34\]mengusulkan penggunaan tiga metrik evaluasi utama, yaitu Node Label Similarity, Edge F1 Score, dan Structural Similarity Index (SSI)
+Konsistensi — dalam literatur evaluasi Indonesia sering disebut dengan istilah _ajeg_ — mensyaratkan bahwa evaluasi menghasilkan kesimpulan yang stabil pada kondisi yang setara. Metrik otomatis dalam penelitian ini dijalankan menggunakan pipeline yang seragam pada semua run sehingga perbandingan antar run dapat dilakukan secara adil. Pada instrumen validasi ahli, konsistensi dijaga melalui penggunaan form terstruktur dengan skala dan kriteria yang sama untuk setiap validator.
 
-Kesamaan Label Simpul (Node Label Similarity) mengevaluasi seberapa mirip topik atau sub-tugas yang diidentifikasi oleh agen dengan referensi pakar secara semantik. Untuk mengatasi penggunaan diksi yang mungkin berbeda namun bermakna sama, metrik ini menggunakan perhitungan Cosine Similarity antara representasi vektor teks (label) pada graf agen dan graf pakar. Skor kesamaan untuk keseluruhan graf dirumuskan dengan persamaan berikut
+Praktisabilitas menekankan bahwa instrumen evaluasi harus dapat diterapkan secara nyata tanpa beban teknis yang berlebihan. Pertimbangan ini mendasari pemilihan metrik otomatis yang ringan secara komputasi dan pembatasan instrumen validasi ahli pada aspek-aspek yang dapat dinilai berdasarkan sampel output sistem tanpa memerlukan eksekusi pipeline secara penuh. Dengan menjadikan ketiga prinsip ini sebagai kerangka acuan, kombinasi antara metrik otomatis dan validasi ahli dalam penelitian ini tidak hanya memenuhi kebutuhan teknis, tetapi juga dapat dipertanggungjawabkan secara metodologis.
 
-|     | (2.1) |
-| --- | ----- |
+#### Validasi Dekomposisi Konsep
 
-Dimana N<sub>expexted</sub> adalah total jumlah sub-tugas dari kunci jawaban pakar, L<sub>i</sub> adalah label sub-tugas dari pakar dan L<sub>j</sub> adalah label sub-tugas yang dihasilkan oleh agen yang memiliki kemiripan tertinggi terhadap L<sub>i</sub>.
+Dekomposisi konsep merupakan proses memecah materi kompleks menjadi sekumpulan konsep yang lebih sederhana, terstruktur, dan dapat dijadikan dasar penyusunan media pembelajaran. Dalam penelitian ini, hasil dekomposisi direpresentasikan sebagai graph konsep, di mana setiap node merepresentasikan subkonsep dan setiap edge merepresentasikan hubungan konseptual seperti prasyarat, bagian-dari, atau keterkaitan pembelajaran. Karena bentuk keluarannya menyerupai peta konsep, evaluasi dekomposisi mengacu pada pendekatan _concept map assessment_ yang menilai kualitas konsep, proposisi/relasi, hierarki, dan keterhubungan antar konsep \[34\].
 
-Edge F1 Score mengevaluasi validitas urutan dan hubungan hierarkis antar sub-tugas tersebut. Edge F1 Score mengukur akurasi dari susunan ketergantungan yang dibentuk agen dengan menghitung rata-rata harmonik antara Precision (seberapa banyak urutan buatan agen yang relevan) dan Recall (seberapa banyak urutan dari referensi yang berhasil dibentuk oleh agen). Perhitungannya dirumuskan sebagai berikut
+Berbeda dari pendekatan evaluasi otomatis penuh seperti _Node Label Similarity_ atau _Edge F1 Score_, penelitian ini menggunakan validasi ahli berbasis rubrik. Pendekatan ini dipilih karena graph hasil sistem tidak selalu memiliki label yang identik dengan referensi, tetapi tetap dapat benar secara semantik. Selain itu, dekomposisi pada konteks pembelajaran tidak hanya menuntut kesamaan struktur, tetapi juga kesesuaian pedagogis, granularitas konsep, dan keterurutan dari konsep dasar menuju konsep yang lebih kompleks. Dengan demikian, validator membandingkan graph hasil sistem terhadap materi acuan atau _golden source_, kemudian memberi skor dan catatan perbaikan berdasarkan indikator yang telah ditentukan.
 
-|     | (2.2) |
-| --- | ----- |
-|     | (2.3) |
-|     | (2.4) |
+Aspek yang dinilai dalam validasi dekomposisi konsep meliputi:
 
-Dimana TP<sub>edge</sub> adalah urutan yang benar (True Positive), FP<sub>edge</sub> adalah urutan yang salah (False Positive), dan FN<sub>edge</sub> adalah urutan prasyarat yang gagal di deteksi oleh agen (False Negative).
+| Aspek | Fokus Penilaian |
+| --- | --- |
+| Ketepatan konsep | Menilai apakah node/subkonsep yang dihasilkan sesuai dengan materi acuan dan tidak mengandung kesalahan konsep. |
+| Kelengkapan konsep inti | Menilai apakah konsep penting dari materi acuan sudah tercakup secara memadai. |
+| Granularitas / First Principles | Menilai apakah konsep kompleks berhasil dipecah menjadi konsep yang lebih sederhana dan fundamental sesuai prinsip _First Principles Thinking_ \[13\]. |
+| Keterurutan dan hierarki pedagogis | Menilai apakah urutan konsep bergerak dari dasar ke kompleks serta mendukung pembelajaran bertahap. |
+| Ketepatan relasi antar konsep | Menilai apakah edge/relasi antar node benar, jelas, dan membantu memahami hubungan antar konsep. |
 
-Structural Similarity Index (SSI) mengevaluasi indikator holistik yang menilai kesetiaan struktur rancangan dekomposisi agen secara keseluruhan terhadap standar pakar. Metrik ini menggabungkan penilaian kesamaan sub-tugas (Node) dan kesamaan urutan (Edge) menjadi satu skor tunggal. Pada tugas yang bersifat sekuensial dan berurutan secara ketat (seperti pembuatan silabus berjenjang), SSI terbukti secara empiris sebagai metrik prediktor yang paling signifikan terhadap performa dan keberhasilan agen. Skor SSI dikalkulasikan menggunakan persamaan berikut :
+Skor diberikan menggunakan skala Likert 1 sampai 5, di mana 1 menunjukkan sangat tidak sesuai dan 5 menunjukkan sangat sesuai. Selain skor numerik, validator juga memberikan catatan kualitatif berupa konsep yang perlu ditambah, konsep yang perlu dihapus atau digabung, serta relasi yang perlu diperbaiki. Dengan demikian, evaluasi dekomposisi tidak hanya menghasilkan angka, tetapi juga umpan balik yang dapat digunakan untuk menilai kekuatan dan kelemahan struktur konsep yang dibangun sistem.
 
-|     | (2.5) |
-| --- | ----- |
+#### Validasi Visualisasi Diagram
 
-- Keberhasilan eksekusi tugas yang telah di dekomposisi
+Visualisasi dalam penelitian ini tidak dievaluasi sebagai gambar dekoratif, melainkan sebagai diagram edukatif yang merepresentasikan struktur atau alur konsep. Oleh karena itu, evaluasi visual tidak menggunakan metrik keselarasan gambar-teks global sebagai indikator utama, karena kualitas diagram lebih ditentukan oleh ketepatan node, arah panah, relasi, dan keterbacaan struktur. Sebagai gantinya, penelitian ini mengadaptasi prinsip DiagramEval, yaitu pendekatan evaluasi diagram yang memandang diagram sebagai graph visual dan menilai kesesuaian elemen melalui _node alignment_ dan _path alignment_ \[38\].
 
-Dalam mengukur kemampuan agen mengeksekusi tugas yang telah di dekomposisi, dalam penelitian ini akan menggunakan metrik Tingkat Kemajuan berbasis Subgoal (Subgoal-based Progress Rate) digunakan untuk melacak penyelesaian tugas secara bertahap \[35\]. Penggunaan metrik Progress Rate dianggap lebih informatif dan representatif dibandingkan metrik Tingkat Keberhasilan (Success Rate) akhir. Hal ini karena Success Rate sering kali gagal menangkap nuansa penyelesaian tugas secara parsial dan menyamakan tugas yang hampir selesai dengan kegagalan total, sedangkan Progress Rate mampu mengidentifikasi capaian agen secara spesifik pada alur interaksi yang bersifat jamak (multi-turn) \[35\].
+Dalam konteks penelitian ini, DiagramEval tidak diterapkan sebagai perhitungan otomatis penuh, melainkan dijadikan dasar penyusunan rubrik validasi ahli. Hal ini disebabkan diagram yang dihasilkan sistem merupakan visualisasi pembelajaran berbasis Mermaid, sehingga penilaian tidak hanya mencakup struktur graph, tetapi juga nilai pedagogis visual. Dengan menggabungkan prinsip DiagramEval, Dual Coding Theory \[12\], dan Cognitive Load Theory \[14\], validasi visualisasi diarahkan untuk menilai apakah diagram benar secara konsep, mudah dibaca, dan membantu pembelajar memahami materi.
 
-|     | (2.6) |
-| --- | ----- |
+Aspek yang dinilai dalam validasi visualisasi diagram meliputi:
 
-Keterangan :
+| Aspek | Fokus Penilaian |
+| --- | --- |
+| Kesesuaian node visual | Menilai apakah label dan komponen utama diagram sesuai dengan konsep yang sedang dijelaskan. |
+| Ketepatan relasi / alur | Menilai apakah arah panah, hubungan, atau path diagram merepresentasikan konsep secara tepat. |
+| Kesesuaian tipe diagram | Menilai apakah jenis diagram yang dipilih sesuai dengan karakter materi, misalnya flowchart untuk proses atau graph untuk relasi konsep. |
+| Kejelasan dan keterbacaan | Menilai apakah label, warna, kontras, dan tata letak diagram mudah dibaca serta tidak membebani pemahaman. |
+| Nilai pedagogis visual | Menilai apakah diagram membantu pemahaman konsep lebih baik dibanding penyajian teks saja. |
 
-\= Skor Progress Rate (Tingkat Kemajuan)
+Penilaian dilakukan dengan skala Likert 1 sampai 5 dan dilengkapi komentar kualitatif. Pada aspek teknis, keberhasilan render Mermaid juga dapat dicatat sebagai indikator pendukung untuk memastikan diagram yang dihasilkan dapat divisualisasikan secara aktual. Namun, keberhasilan render tidak otomatis menunjukkan kualitas pedagogis; diagram yang berhasil dirender tetap perlu divalidasi dari sisi ketepatan node, relasi, dan keterbacaan.
 
-K = Total Sub Tujuan
+#### Beban Kognitif dan Keterbacaan Teks
 
-\= Fungsi pengecekan berbasis teks atau Regular Expression
+Penyesuaian tingkat kesulitan bahasa menjadi salah satu pilar penting agar materi yang disajikan selaras dengan kemampuan kognitif peserta didik target. Salah satu metrik yang dapat digunakan untuk menilai keterbacaan teks adalah Flesch-Kincaid Grade Level (FKGL). Metrik ini awalnya dikembangkan oleh Kincaid dkk. \[36\] untuk mengklasifikasikan bahan bacaan berdasarkan kesetaraan tingkat kelas. Dalam konteks materi pembelajaran yang dihasilkan oleh LLM, FKGL digunakan sebagai indikator pendukung untuk melihat apakah teks yang dihasilkan terlalu kompleks atau terlalu sederhana terhadap target pembaca \[37\].
 
-Secara matematis, metrik ini dihitung dengan membandingkan jumlah sub-tugas yang valid dengan total tahapan dekomposisi yang direncanakan. Untuk mengatasi fluktuasi kinerja agen, kalkulasi ini dirumuskan dengan mengambil nilai rata-rata maksimum (maximum matching score) dari penyelesaian sub-tujuan yang pernah dicapai agen sejak langkah pertama hingga langkah saat itu \[35\].
+FKGL bekerja secara statistik leksikal dengan memperhitungkan panjang kalimat dan jumlah suku kata. Secara umum, rumus FKGL adalah sebagai berikut:
 
-- - - 1. Beban Kognitif dan Adaptabilitas Teks
+| FKGL = 0,39 \\left(\\frac{jumlah\\ kata}{jumlah\\ kalimat}\\right) + 11,8 \\left(\\frac{jumlah\\ suku\\ kata}{jumlah\\ kata}\\right) - 15,59 | (2.1) |
+| --- | --- |
 
-Penyesuaian tingkat kesulitan bahasa menjadi salah satu pilar krusial agar materi yang disajikan (baik berupa penjelasan teori maupun teks naratif) selaras dengan taraf perkembangan kognitif peserta didik target. Tolak ukur yang paling terstandardisasi untuk menilai hal ini adalah formula Flesch-Kincaid Grade Level (FKGL). Metrik ini awalnya dikembangkan oleh Kincaid dkk. \[36\] guna mengklasifikasikan bahan bacaan teknis militer ke dalam struktur kesetaraan tingkatan kelas sekolah (grade level) di Amerika Serikat. Saat ini, dalam paradigma teks hasil kecerdasan buatan, FKGL masih banyak diadopsi untuk memastikan bahwa abstraksi yang digenerasi oleh LLM tidak melampaui atau justru mereduksi batas parameter pedagogis yang ideal \[37\]. FKGL bekerja secara statistik leksikal dengan menghitung kompleksitas sintaksis berbasis pada rerata panjang kalimat dan rerata jumlah suku kata pembentuk intonasi. Formula komputasional FKGL diformulasikan sebagai berikut:
+Nilai FKGL yang lebih rendah menunjukkan teks yang cenderung lebih mudah dibaca. Namun, dalam penelitian ini FKGL tidak diposisikan sebagai satu-satunya indikator kualitas, karena teks yang terlalu sederhana juga dapat kehilangan kedalaman konsep. Oleh karena itu, hasil FKGL dibaca bersama hasil validasi ahli dan metrik kesesuaian konten.
 
-|     | (2.6) |
-| --- | ----- |
+#### Kesesuaian Konten terhadap Referensi
 
-- - - 1. Kesesuaian lintas-modalitas Teks dan Visual
+Untuk menilai sejauh mana konten yang dihasilkan tetap selaras dengan materi acuan, penelitian ini menggunakan ROUGE (_Recall-Oriented Understudy for Gisting Evaluation_) sebagai metrik otomatis pendukung \[40\]. ROUGE membandingkan teks hasil sistem dengan teks referensi melalui tumpang tindih unit teks, seperti unigram pada ROUGE-1 dan bigram pada ROUGE-2. Dalam penelitian ini, ROUGE digunakan bukan untuk menuntut agar seluruh isi buku muncul di slide, melainkan untuk memeriksa apakah konten yang muncul pada output sistem memiliki dukungan leksikal terhadap referensi.
 
-Materi edukasi interaktif seringkali memanfaatkan perpaduan teks dan elemen visual (seperti diagram atau ilustrasi) untuk mempertajam pemahaman dan menghindari kesalahan representasi materi. Oleh karena kebergantungan pada rujukan manusia (human reference) menjadi tidak efisien di lingkungan generator otonom, metode CLIPScore diusulkan sebagai standar evaluasi otomatis tanpa hambatan preskriptif \[38\]. Metrik evaluasi berbasis image-text alignment ini menggunakan struktur arsitektur Contrastive Language-Image Pre-training (CLIP) dari \[39\] untuk memetakan proksi kedekatan fitur linguistik dan fitur semantik gambar yang berada di dalam ruang berdimensi vektor yang sama. Perhitungan CLIPScore didasarkan pada prinsip similaritas kosinus (cosine similarity), di mana skor yang ebih tinggi mengindikasikan tingkat keselarasan makna yang lebih kuat dan akurat antara keterangan narasi dengan elemen grafis yang menyertainya. Rumus dasar nilai korelasi ini dihitung secara empiris sebagai:
+Interpretasi ROUGE dalam konteks penelitian ini perlu dibedakan antara _precision_ dan _recall_. ROUGE precision menunjukkan seberapa besar konten output yang selaras dengan referensi, sedangkan ROUGE recall menunjukkan seberapa besar isi referensi yang tercakup dalam output. Karena media yang dihasilkan berupa slide ringkas, recall yang rendah masih dapat dianggap wajar, selama precision cukup tinggi dan validator menilai bahwa konsep inti telah tercakup. Dengan demikian, ROUGE dipakai sebagai indikator kesesuaian konten, bukan sebagai ukuran tunggal kelengkapan materi.
 
-|     | (2.7) |
-| --- | ----- |
+Formulasi umum ROUGE-N dapat dituliskan sebagai berikut:
 
-Ket :
+| ROUGE-N = \\frac{\\sum Count_{match}(gram_n)}{\\sum Count(gram_n)} | (2.2) |
+| --- | --- |
 
-I (Image) : Gambar yang akan di evaluasi
+Keterangan:
 
-C (Caption) : Prompt atau deskripsi gambar
+ROUGE-N = nilai ROUGE pada n-gram ke-N.
 
-E<sub>I</sub> : Embedding dari Gambar
+gram<sub>n</sub> = rangkaian N kata berturut-turut dalam suatu teks.
 
-E<sub>C</sub> : Embedding dari Prompt
+Count<sub>match</sub>(gram<sub>n</sub>) = jumlah kemunculan n-gram yang sama antara teks referensi dan teks hasil generasi.
 
-- - - 1. Presisi pelingkupan konsep kurikulum
+Count(gram<sub>n</sub>) = jumlah keseluruhan n-gram yang terdapat dalam teks referensi.
 
-Integritas materi ajar berbantuan Large Language Model (LLM) sangat bergantung pada seberapa presisi agen memasukkan entitas utama (seperti istilah sains, nama tokoh, atau kaidah teknis) sesuai dengan tuntutan silabus. Dalam ranah Natural Language Processing (NLP), derajat komprehensif dan inklusivitas konsep dari teks buatan mesin ini dapat diukur menggunakan metrik evaluasi otomatis yang berorientasi pada Recall (Sensitivitas), salah satunya adalah ROUGE (Recall-Oriented Understudy for Gisting Evaluation) \[40\]. Metrik ini dirancang untuk menentukan kualitas teks kandidat (draf buatan mesin) dengan membandingkannya terhadap teks referensi ideal (dalam hal ini, silabus atau daftar konsep pokok) melalui penghitungan unit teks yang tumpang tindih, seperti unigram (satu kata) atau bigram (dua kata). Pendekatan ROUGE-N secara esensial berfungsi untuk memverifikasi "cakupan konten" (content coverage) secara kuantitatif guna menghindari penyusutan muatan kurikulum (knowledge omission). ROUGE-N diformulasikan secara spesifik sebagai metrik yang mengukur recall murni, di mana probabilitas kelengkapan informasi dihitung dengan membagi jumlah maksimum n-gram yang berhasil cocok di kedua teks, dengan total keseluruhan n-gram yang terdapat pada teks referensi (silabus). Formulasi matematis dasar untuk evaluasi jangkauan pengujian konsep ini didefinisikan sebagai berikut :
+Selain ROUGE, penelitian ini mengukur kesesuaian semantik antara konsep yang dihasilkan agen dengan buku referensi melalui dua metrik grounding. Kedua metrik ini digunakan karena ROUGE hanya menangkap tumpang tindih leksikal terhadap silabus, sementara konsep yang dihasilkan agen bersumber dari buku referensi berbahasa Inggris (CLRS). Untuk menjembatani perbedaan bahasa ini, setiap konsep berbahasa Indonesia dan setiap entri Table of Contents (TOC) buku referensi diubah menjadi vektor representasi semantik menggunakan model multilingual BGE M3-Embedding (Chen et al., 2024) \[XX\]. Kemiripan antara konsep dengan entri TOC terdekatnya dihitung menggunakan kemiripan kosinus antar vektor yang telah ternormalisasi:
 
-|     | (2.8) |
-| --- | ----- |
+| $\text{sim}(c, r) = \dfrac{\mathbf{e}_c \cdot \mathbf{e}_r}{\|\mathbf{e}_c\| \cdot \|\mathbf{e}_r\|}$ | (2.X) |
+| --- | --- |
 
-Keterangan
+Grounding Score didefinisikan sebagai rata-rata nilai kemiripan tertinggi (top-1) dari seluruh konsep terhadap TOC referensi, mencerminkan seberapa dekat konsep-konsep hasil sistem secara agregat dengan cakupan isi buku:
 
-ROUGE-N = Nilai ROUGE Evaluation pada n-gram ke-N
+| $\text{Grounding Score} = \dfrac{1}{\|C\|} \displaystyle\sum_{c \,\in\, C} \max_{r \,\in\, R}\,\text{sim}(c, r)$ | (2.Y) |
+| --- | --- |
 
-gram<sub>n</sub> \= Rangkaian N kata berturut-turut dalam suatu teks.
+Groundedness Ratio mengukur proporsi konsep yang memiliki nilai kemiripan top-1 di atas ambang batas $\tau$, mencerminkan fraksi konsep yang dapat dikaitkan secara bermakna dengan entri referensi:
 
-Referensi = Ground truth yang digunakan sebagai standar pembanding
+| $\text{Groundedness Ratio} = \dfrac{\left\|\left\{c \in C \;\middle|\; \max_{r \,\in\, R}\,\text{sim}(c, r) \geq \tau\right\}\right\|}{\|C\|}$ | (2.Z) |
+| --- | --- |
 
-Count<sub>match</sub>(gram<sub>n</sub>) = Jumlah kemunculan n-gram yang sama antara teks referensi dan teks hasil generasi
+di mana $C$ adalah himpunan konsep hasil sistem, $R$ adalah himpunan entri TOC referensi, $\mathbf{e}_c$ dan $\mathbf{e}_r$ adalah vektor embedding konsep dan referensi, serta $\tau$ adalah ambang batas grounding yang ditentukan secara empiris.
 
-Count(gram<sub>n</sub>) = Jumlah keseluruhan n-gram yang terdapat dalam teks referensi.
+Dengan kombinasi validasi ahli, FKGL, ROUGE, serta Grounding Score dan Groundedness Ratio, evaluasi dalam penelitian ini dirancang tetap sederhana namun mencakup keluaran utama sistem secara menyeluruh: kualitas dekomposisi konsep, kualitas visualisasi diagram, keterbacaan teks, serta kesesuaian konten terhadap referensi secara leksikal dan semantik.
 
 ### Agent Oriented Software Engineering
 

@@ -233,6 +233,74 @@
       color: #fff;
     }
 
+    /* ── Focus panel: header bar with collapse toggle ── */
+    .focus-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .focus-panel-label {
+      color: var(--accent2);
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .focus-panel-toggle {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid rgba(129, 140, 248, 0.22);
+      background: rgba(129, 140, 248, 0.06);
+      color: #c7d2fe;
+      font-size: 0.85rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.16s;
+      flex-shrink: 0;
+    }
+
+    .focus-panel-toggle:hover,
+    .focus-panel-toggle:active {
+      background: rgba(129, 140, 248, 0.22);
+      border-color: rgba(129, 140, 248, 0.55);
+      color: #fff;
+    }
+
+    .focus-panel-content {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      min-height: 0;
+      /* Reserve enough room for sticky touch scrolling on mobile */
+      max-height: 100%;
+    }
+
+    #focus-panel[data-collapsed="true"] {
+      padding: 8px 10px;
+      width: auto;
+      max-width: 200px;
+      gap: 0;
+    }
+
+    #focus-panel[data-collapsed="true"] .focus-panel-content {
+      display: none;
+    }
+
     @media (max-width: 760px) {
       #focus-panel {
         top: auto;
@@ -240,12 +308,48 @@
         right: 10px;
         bottom: 10px;
         width: auto;
-        max-height: 38%;
-        padding: 12px;
+        max-height: 32vh;
+        padding: 8px 10px;
+        gap: 6px;
+      }
+
+      .focus-panel-content {
+        gap: 7px;
+      }
+
+      .focus-kicker {
+        font-size: 0.55rem;
+      }
+
+      .focus-title {
+        font-size: 0.86rem;
       }
 
       .focus-copy {
-        -webkit-line-clamp: 3;
+        -webkit-line-clamp: 2;
+        font-size: 0.7rem;
+        line-height: 1.45;
+      }
+
+      .focus-section h3 {
+        font-size: 0.55rem;
+      }
+
+      .focus-chip {
+        font-size: 0.62rem;
+        padding: 4px 8px;
+      }
+
+      .focus-btn {
+        padding: 6px 10px;
+        font-size: 0.68rem;
+      }
+
+      #focus-panel[data-collapsed="true"] {
+        left: auto;
+        right: 10px;
+        max-width: 160px;
+        padding: 6px 8px;
       }
     }
 
@@ -796,12 +900,13 @@
     }
 
     .mermaid-reset-btn {
-      border: 1px solid rgba(129, 140, 248, 0.26);
-      background: rgba(129, 140, 248, 0.08);
+      border: 1px solid rgba(129, 140, 248, 0.22);
+      background: rgba(129, 140, 248, 0.06);
       color: #c7d2fe;
       border-radius: 999px;
-      padding: 3px 8px;
+      padding: 2px 7px;
       font: inherit;
+      font-size: 0.6rem;
       cursor: pointer;
       transition: all 0.16s;
     }
@@ -910,6 +1015,226 @@
       letter-spacing: 0.08em;
       margin-bottom: 4px;
     }
+
+    /* ════════════════════════════════════════════
+       MERMAID ZOOM BUTTONS
+    ════════════════════════════════════════════ */
+    .mermaid-btn-group {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .mermaid-zoom-btn {
+      border: 1px solid rgba(129, 140, 248, 0.22);
+      background: rgba(129, 140, 248, 0.06);
+      color: #c7d2fe;
+      border-radius: 999px;
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      font: inherit;
+      font-size: 0.75rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.16s;
+    }
+
+    .mermaid-zoom-btn:hover,
+    .mermaid-zoom-btn:active {
+      background: rgba(129, 140, 248, 0.22);
+      border-color: rgba(129, 140, 248, 0.55);
+      color: #fff;
+    }
+
+    .mermaid-hint-mobile {
+      display: none;
+    }
+
+    /* ════════════════════════════════════════════
+       GRAPH ZOOM CONTROL (floating)
+    ════════════════════════════════════════════ */
+    #graph-zoom-ctrl {
+      position: absolute;
+      right: clamp(10px, 2vw, 18px);
+      bottom: clamp(12px, 2vw, 22px);
+      z-index: 130;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: rgba(17, 24, 39, 0.7);
+      border: 1px solid rgba(129, 140, 248, 0.16);
+      border-radius: 9px;
+      padding: 3px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    .graph-zoom-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid rgba(129, 140, 248, 0.2);
+      background: rgba(129, 140, 248, 0.05);
+      color: #c7d2fe;
+      font-size: 0.85rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.16s;
+      padding: 0;
+    }
+
+    .graph-zoom-btn:hover,
+    .graph-zoom-btn:active {
+      background: rgba(129, 140, 248, 0.22);
+      border-color: rgba(129, 140, 248, 0.55);
+      color: #fff;
+    }
+
+    /* ════════════════════════════════════════════
+       MOBILE-FRIENDLY OVERRIDES (final pass)
+       Keep desktop behaviour intact; loosen the
+       "no-scroll, clamp-everything" rule on phones.
+    ════════════════════════════════════════════ */
+    @media (max-width: 720px) {
+      /* Allow vertical scroll inside slides on mobile so content never gets cut */
+      .slide-canvas {
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 24px;
+      }
+
+      /* Relax line clamps so text is fully readable when scrolling */
+      .focus-copy,
+      .article-para,
+      .article-bullets li,
+      .article-bullets--img li,
+      .context-card p,
+      .example-card p,
+      .core-truth,
+      .slide-title {
+        -webkit-line-clamp: unset;
+        display: block;
+        overflow: visible;
+      }
+
+      /* Sections no longer need to flex-fight for vertical space on mobile */
+      .slide-content,
+      .slide-col,
+      .intro-cards,
+      .article-bullets {
+        flex: 0 0 auto;
+        min-height: 0;
+        overflow: visible;
+      }
+
+      /* Diagram needs guaranteed height when stacked under text */
+      .slide-mermaid-wrap {
+        flex: 0 0 auto;
+        min-height: clamp(260px, 48vh, 360px);
+      }
+
+      .mermaid-viewport {
+        min-height: 220px;
+      }
+
+      .mermaid-hint-desktop {
+        display: none;
+      }
+
+      .mermaid-hint-mobile {
+        display: inline;
+      }
+
+      .mermaid-panzoom-toolbar {
+        font-size: 0.6rem;
+        gap: 6px;
+      }
+
+      .mermaid-zoom-btn {
+        width: 24px;
+        height: 24px;
+        font-size: 0.85rem;
+      }
+
+      .mermaid-reset-btn {
+        padding: 3px 8px;
+        font-size: 0.62rem;
+      }
+
+      /* Slide images shouldn't force a fixed huge height on mobile */
+      .slide-illustration--panel {
+        min-height: 200px;
+      }
+
+      /* Larger, easier-to-tap nav buttons */
+      .nav-btn {
+        padding: 11px 18px;
+        font-size: 0.92rem;
+        min-width: 92px;
+      }
+
+      #pres-footer {
+        height: auto;
+        padding: 10px 12px;
+        gap: 10px;
+      }
+
+      #slide-dots {
+        max-width: 50vw;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+      }
+
+      /* Network zoom buttons: still tappable but visually smaller */
+      .graph-zoom-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 0.95rem;
+      }
+
+      /* Move zoom controls to TOP-RIGHT on mobile so they don't sit on top
+         of the bottom-anchored focus-panel and block taps on chips. */
+      #graph-zoom-ctrl {
+        top: 56px;
+        bottom: auto;
+        right: 10px;
+        flex-direction: row;
+        gap: 3px;
+        padding: 3px;
+      }
+
+      /* Focus panel: cap height tighter on small phones */
+      #focus-panel {
+        max-height: 42vh;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-btn {
+        padding: 10px 14px;
+        font-size: 0.86rem;
+        min-width: 78px;
+      }
+
+      .slide-canvas {
+        padding: 14px 12px 22px;
+      }
+
+      .slide-mermaid-wrap {
+        min-height: clamp(220px, 44vh, 320px);
+      }
+    }
   </style>
 </head>
 
@@ -927,7 +1252,21 @@
   <!-- ── Fullscreen graph ── -->
   <div id="graph-wrap">
     <div id="network-container"></div>
-    <aside id="focus-panel"></aside>
+    <aside id="focus-panel">
+      <div class="focus-panel-header">
+        <span class="focus-panel-label" id="focus-panel-label">Info</span>
+        <button type="button" class="focus-panel-toggle" id="focus-panel-toggle"
+          onclick="toggleFocusPanel()"
+          aria-label="Tutup atau buka panel info"
+          title="Tutup / buka panel">&minus;</button>
+      </div>
+      <div class="focus-panel-content"></div>
+    </aside>
+    <div id="graph-zoom-ctrl" role="group" aria-label="Graph zoom controls">
+      <button type="button" class="graph-zoom-btn" id="graph-zoom-in" aria-label="Zoom in">+</button>
+      <button type="button" class="graph-zoom-btn" id="graph-zoom-out" aria-label="Zoom out">&minus;</button>
+      <button type="button" class="graph-zoom-btn" id="graph-zoom-fit" aria-label="Fit to screen" title="Fit">&#x2922;</button>
+    </div>
   </div>
 
   <!-- ── Presentation Overlay ── -->
@@ -1224,9 +1563,74 @@
         if (pinUpdates.length) visNodes.update(pinUpdates);
       });
 
+      // ── Center the initial view on the gateway node, once, so the
+      //    user never lands on an empty-looking canvas on mobile where
+      //    viewport sizing settles late. After the user touches the graph
+      //    we NEVER auto-recenter — that was causing every drag to be
+      //    instantly undone by mobile address-bar resize spam.
+      let _userTouchedGraph = false;
+      function markGraphInteracted() { _userTouchedGraph = true; }
+
+      function centerOnGateway() {
+        try {
+          network.fit({ nodes: [GW_ID], animation: false });
+          // Cap zoom-in: vis.js may zoom too close when only the gateway exists.
+          const cur = network.getScale();
+          if (cur > 1.2) {
+            const pos = network.getViewPosition();
+            network.moveTo({ position: pos, scale: 1.0, animation: false });
+          }
+        } catch (e) { /* ignore */ }
+      }
+
+      // Single deferred fit after first draw, then leave the user alone.
       network.once('afterDrawing', () => {
-        setTimeout(() => network.fit({ animation: { duration: 800, easingFunction: 'easeInOutQuad' } }), 300);
+        setTimeout(() => {
+          if (!_userTouchedGraph) centerOnGateway();
+        }, 250);
       });
+
+      // Treat any of these vis-network events as "user touched the graph".
+      network.on('dragStart', markGraphInteracted);
+      network.on('zoom', markGraphInteracted);
+      network.on('click', markGraphInteracted);
+
+      // Only react to orientation change, and only if the user has not yet
+      // interacted. We deliberately do NOT listen for 'resize' because mobile
+      // browsers fire it constantly as the address bar shows/hides, which
+      // would tear the view away from the user mid-drag.
+      window.addEventListener('orientationchange', () => {
+        if (_userTouchedGraph) return;
+        setTimeout(centerOnGateway, 300);
+      });
+
+      // ── Graph zoom controls (floating buttons) ────────────────────────────
+      (function initGraphZoomCtrl() {
+        const inBtn = document.getElementById('graph-zoom-in');
+        const outBtn = document.getElementById('graph-zoom-out');
+        const fitBtn = document.getElementById('graph-zoom-fit');
+        if (!inBtn || !outBtn || !fitBtn) return;
+
+        const MIN = 0.1;
+        const MAX = 3;
+        const stepZoom = factor => {
+          const cur = network.getScale();
+          const next = Math.min(MAX, Math.max(MIN, cur * factor));
+          const pos = network.getViewPosition();
+          network.moveTo({
+            position: pos,
+            scale: next,
+            animation: { duration: 200, easingFunction: 'easeOutQuad' },
+          });
+        };
+
+        inBtn.addEventListener('click', e => { e.preventDefault(); stepZoom(1.25); });
+        outBtn.addEventListener('click', e => { e.preventDefault(); stepZoom(0.8); });
+        fitBtn.addEventListener('click', e => {
+          e.preventDefault();
+          network.fit({ animation: { duration: 500, easingFunction: 'easeInOutQuad' } });
+        });
+      })();
 
       function pinCurrentNodePositions() {
         const positions = network.getPositions();
@@ -1373,26 +1777,37 @@
         }).join('');
       }
 
+      function _setFocusPanelBody(labelText, innerHtml) {
+        const labelEl = document.getElementById('focus-panel-label');
+        if (labelEl) labelEl.textContent = labelText;
+        const contentEl = document.querySelector('#focus-panel .focus-panel-content');
+        if (contentEl) contentEl.innerHTML = innerHtml;
+      }
+
       function renderCourseFocusPanel() {
         const coreIds = concepts.filter(c => c.is_core).map(c => c.id);
-        document.getElementById('focus-panel').innerHTML =
+        _setFocusPanelBody(
+          'Learning Path',
           '<div class="focus-kicker">Learning Path</div>' +
           '<div class="focus-title">' + escHtml(DATA.course_name) + '</div>' +
           '<div class="focus-copy">' + escHtml(DATA.course_description || '') + '</div>' +
           '<div class="focus-section"><h3>Konsep Inti</h3><div class="focus-chips">' + chipsFor(coreIds) + '</div></div>' +
-          (gatewayDeck ? '<div class="focus-actions"><button class="focus-btn" onclick="openGatewayDeck()">Buka Pengantar</button></div>' : '');
+          (gatewayDeck ? '<div class="focus-actions"><button class="focus-btn" onclick="openGatewayDeck()">Buka Pengantar</button></div>' : '')
+        );
       }
 
       function renderConceptFocusPanel(concept) {
         const prereqIds = (concept.depends_on || []).filter(id => conceptById[id]);
         const nextIds = concepts.filter(c => (c.depends_on || []).includes(concept.id)).map(c => c.id);
-        document.getElementById('focus-panel').innerHTML =
+        _setFocusPanelBody(
+          concept.is_core ? 'Konsep Inti' : 'Konsep Pendukung',
           '<div class="focus-kicker">' + (concept.is_core ? 'Konsep Inti' : 'Konsep Pendukung') + '</div>' +
           '<div class="focus-title">' + escHtml(concept.name) + '</div>' +
           '<div class="focus-copy">' + escHtml(concept.core_truth || concept.description || '') + '</div>' +
           '<div class="focus-section"><h3>Prasyarat</h3><div class="focus-chips">' + chipsFor(prereqIds) + '</div></div>' +
           '<div class="focus-section"><h3>Lanjutan</h3><div class="focus-chips">' + chipsFor(nextIds) + '</div></div>' +
-          '<div class="focus-actions"><button class="focus-btn" onclick="openConcept(\'' + concept.id + '\')">Buka Materi</button></div>';
+          '<div class="focus-actions"><button class="focus-btn" onclick="openConcept(\'' + concept.id + '\')">Buka Materi</button></div>'
+        );
       }
 
       function restoreLearningPath() {
@@ -1498,10 +1913,41 @@
       });
 
       window.focusConceptFromPanel = activateFocus;
+
+      // ── Focus-panel collapse/expand ────────────────────────────────────────
+      const FOCUS_PANEL_KEY = 'studflow.focusPanelCollapsed';
+      function applyFocusPanelState() {
+        const panel = document.getElementById('focus-panel');
+        const btn = document.getElementById('focus-panel-toggle');
+        if (!panel || !btn) return;
+        const collapsed = panel.getAttribute('data-collapsed') === 'true';
+        btn.innerHTML = collapsed ? '+' : '&minus;';
+        btn.title = collapsed ? 'Buka panel info' : 'Tutup panel info';
+      }
+      window.toggleFocusPanel = function () {
+        const panel = document.getElementById('focus-panel');
+        if (!panel) return;
+        const next = panel.getAttribute('data-collapsed') === 'true' ? 'false' : 'true';
+        panel.setAttribute('data-collapsed', next);
+        applyFocusPanelState();
+        try { localStorage.setItem(FOCUS_PANEL_KEY, next); } catch (e) { /* ignore */ }
+      };
+      // Restore previous state (default: expanded)
+      try {
+        const saved = localStorage.getItem(FOCUS_PANEL_KEY);
+        if (saved === 'true') {
+          document.getElementById('focus-panel').setAttribute('data-collapsed', 'true');
+        }
+      } catch (e) { /* ignore */ }
+      applyFocusPanelState();
+
       renderCourseFocusPanel();
 
       // ── Presentation engine ──────────────────────────────────────────────────
+      // Inline onclick handlers in focus-panel buttons reference these as globals.
       window.loadConcept = openConcept;
+      window.openConcept = openConcept;
+      window.openGatewayDeck = openGatewayDeck;
       let presSlides = [], presIndex = 0;
       // presRenderVersion: incremented on every renderSlide() call.
       // Async mermaid render checks this to avoid writing to a stale slide.
@@ -1511,8 +1957,12 @@
         const viewport = root.querySelector('.mermaid-viewport');
         const stage = root.querySelector('.mermaid-stage');
         const resetBtn = root.querySelector('.mermaid-reset-btn');
+        const zoomInBtn = root.querySelector('.mermaid-zoom-btn[data-action="in"]');
+        const zoomOutBtn = root.querySelector('.mermaid-zoom-btn[data-action="out"]');
         if (!viewport || !stage) return;
 
+        const MIN_SCALE = 0.35;
+        const MAX_SCALE = 4;
         const state = {
           x: 0,
           y: 0,
@@ -1523,6 +1973,12 @@
           originX: 0,
           originY: 0,
         };
+
+        // Multi-pointer tracking for pinch-zoom on touch devices.
+        const pointers = new Map();
+        let pinchStartDist = 0;
+        let pinchStartScale = 1;
+        let pinchCenter = { x: 0, y: 0 };
 
         const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
         const apply = () => {
@@ -1539,60 +1995,131 @@
           apply();
         };
 
+        // Zoom anchored at a viewport-local point (px, py).
+        function zoomAt(nextScale, px, py) {
+          nextScale = clamp(nextScale, MIN_SCALE, MAX_SCALE);
+          const ratio = nextScale / state.scale;
+          state.x = px - (px - state.x) * ratio;
+          state.y = py - (py - state.y) * ratio;
+          state.scale = nextScale;
+          apply();
+        }
+
+        // Zoom anchored at viewport center (used by +/− buttons).
+        function zoomByFactor(factor) {
+          const rect = viewport.getBoundingClientRect();
+          zoomAt(state.scale * factor, rect.width / 2, rect.height / 2);
+        }
+
+        // ── Wheel (desktop) ─────────────────────────────────────────────
         viewport.addEventListener('wheel', e => {
           e.preventDefault();
           e.stopPropagation();
           const rect = viewport.getBoundingClientRect();
-          const pointerX = e.clientX - rect.left;
-          const pointerY = e.clientY - rect.top;
-          const nextScale = clamp(state.scale * (e.deltaY < 0 ? 1.12 : 0.88), 0.35, 4);
-          const ratio = nextScale / state.scale;
-
-          state.x = pointerX - (pointerX - state.x) * ratio;
-          state.y = pointerY - (pointerY - state.y) * ratio;
-          state.scale = nextScale;
-          apply();
+          zoomAt(
+            state.scale * (e.deltaY < 0 ? 1.12 : 0.88),
+            e.clientX - rect.left,
+            e.clientY - rect.top
+          );
         }, { passive: false });
 
+        // ── Pointer events (handles mouse + 1-finger touch drag, and
+        //     2-finger pinch on touch devices via Map tracking) ────────
         viewport.addEventListener('pointerdown', e => {
           e.preventDefault();
           e.stopPropagation();
-          state.dragging = true;
-          state.startX = e.clientX;
-          state.startY = e.clientY;
-          state.originX = state.x;
-          state.originY = state.y;
-          viewport.classList.add('is-dragging');
           viewport.setPointerCapture(e.pointerId);
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+          if (pointers.size === 1) {
+            // Single-pointer: start drag.
+            state.dragging = true;
+            state.startX = e.clientX;
+            state.startY = e.clientY;
+            state.originX = state.x;
+            state.originY = state.y;
+            viewport.classList.add('is-dragging');
+          } else if (pointers.size === 2) {
+            // Second pointer: start pinch, cancel drag.
+            state.dragging = false;
+            viewport.classList.remove('is-dragging');
+            const pts = Array.from(pointers.values());
+            const dx = pts[0].x - pts[1].x;
+            const dy = pts[0].y - pts[1].y;
+            pinchStartDist = Math.hypot(dx, dy) || 1;
+            pinchStartScale = state.scale;
+            const rect = viewport.getBoundingClientRect();
+            pinchCenter = {
+              x: (pts[0].x + pts[1].x) / 2 - rect.left,
+              y: (pts[0].y + pts[1].y) / 2 - rect.top,
+            };
+          }
         });
 
         viewport.addEventListener('pointermove', e => {
-          if (!state.dragging) return;
+          if (!pointers.has(e.pointerId)) return;
           e.preventDefault();
           e.stopPropagation();
-          state.x = state.originX + (e.clientX - state.startX);
-          state.y = state.originY + (e.clientY - state.startY);
-          apply();
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+          if (pointers.size === 2) {
+            // Pinch-zoom: scale around the midpoint between the two pointers.
+            const pts = Array.from(pointers.values());
+            const dx = pts[0].x - pts[1].x;
+            const dy = pts[0].y - pts[1].y;
+            const dist = Math.hypot(dx, dy) || 1;
+            const nextScale = clamp(
+              pinchStartScale * (dist / pinchStartDist),
+              MIN_SCALE,
+              MAX_SCALE
+            );
+            zoomAt(nextScale, pinchCenter.x, pinchCenter.y);
+          } else if (state.dragging && pointers.size === 1) {
+            state.x = state.originX + (e.clientX - state.startX);
+            state.y = state.originY + (e.clientY - state.startY);
+            apply();
+          }
         });
 
-        const stopDrag = e => {
-          if (!state.dragging) return;
-          state.dragging = false;
-          viewport.classList.remove('is-dragging');
-          if (e && viewport.hasPointerCapture(e.pointerId)) {
-            viewport.releasePointerCapture(e.pointerId);
+        const releasePointer = e => {
+          if (!pointers.has(e.pointerId)) return;
+          pointers.delete(e.pointerId);
+          if (viewport.hasPointerCapture(e.pointerId)) {
+            try { viewport.releasePointerCapture(e.pointerId); } catch (_) { /* ignore */ }
+          }
+          if (pointers.size < 2) {
+            pinchStartDist = 0;
+          }
+          if (pointers.size === 0) {
+            state.dragging = false;
+            viewport.classList.remove('is-dragging');
           }
         };
 
-        viewport.addEventListener('pointerup', stopDrag);
-        viewport.addEventListener('pointercancel', stopDrag);
-        viewport.addEventListener('mouseleave', stopDrag);
+        viewport.addEventListener('pointerup', releasePointer);
+        viewport.addEventListener('pointercancel', releasePointer);
+        viewport.addEventListener('pointerleave', releasePointer);
 
+        // ── Zoom buttons ────────────────────────────────────────────────
         if (resetBtn) {
           resetBtn.addEventListener('click', e => {
             e.preventDefault();
             e.stopPropagation();
             reset();
+          });
+        }
+        if (zoomInBtn) {
+          zoomInBtn.addEventListener('click', e => {
+            e.preventDefault();
+            e.stopPropagation();
+            zoomByFactor(1.25);
+          });
+        }
+        if (zoomOutBtn) {
+          zoomOutBtn.addEventListener('click', e => {
+            e.preventDefault();
+            e.stopPropagation();
+            zoomByFactor(0.8);
           });
         }
 
@@ -1848,10 +2375,15 @@
                 if (renderVersion !== presRenderVersion) return;
                 el.innerHTML =
                   '<div class="mermaid-panzoom-toolbar">' +
-                  '<span>Drag to pan &bull; scroll to zoom</span>' +
-                  '<button type="button" class="mermaid-reset-btn">Reset</button>' +
+                  '<span class="mermaid-hint-desktop">Drag to pan &bull; scroll to zoom</span>' +
+                  '<span class="mermaid-hint-mobile">Pinch to zoom &bull; drag to pan</span>' +
+                  '<div class="mermaid-btn-group">' +
+                  '<button type="button" class="mermaid-zoom-btn" data-action="out" aria-label="Zoom out">&minus;</button>' +
+                  '<button type="button" class="mermaid-zoom-btn" data-action="in" aria-label="Zoom in">+</button>' +
+                  '<button type="button" class="mermaid-reset-btn" data-action="reset">Reset</button>' +
                   '</div>' +
-                  '<div class="mermaid-viewport" title="Drag to pan, scroll to zoom">' +
+                  '</div>' +
+                  '<div class="mermaid-viewport" title="Pinch or scroll to zoom, drag to pan">' +
                   '<div class="mermaid-stage">' + svg + '</div>' +
                   '</div>';
                 const svgEl = el.querySelector('.mermaid-stage svg');
