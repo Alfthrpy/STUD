@@ -105,8 +105,8 @@ class IRSearchInput(BaseModel):
         default=None,
         description=(
             "Filter opsional berdasarkan tipe konten chunk. "
-            "Pilihan: 'definition', 'theorem', 'algorithm', 'example', 'proof', 'exercise', 'exposition'. "
-            "Kosongkan untuk tidak memfilter."
+            "Pilihan yang tersedia: 'algorithm', 'exercise', 'exposition'. "
+            "Kosongkan untuk tidak memfilter (direkomendasikan untuk sebagian besar query)."
         ),
     )
 
@@ -125,7 +125,8 @@ class IRSearchTool(BaseTool):
     - Use complete question sentences, not single words
     - Include context: "In the context of sorting algorithms, what is..."
     - For pseudocode: "Show the pseudocode or steps of [algorithm name]"
-    - Use content_type="definition" if a formal definition is needed
+    - Use content_type="algorithm" for pseudocode/steps; "exposition" for explanations
+    - Omit content_type for most queries (available types: algorithm, exercise, exposition)
     - Use content_type="algorithm" if pseudocode/steps are required
     """
 
@@ -143,8 +144,9 @@ class IRSearchTool(BaseTool):
         "- Use complete question sentences, not single words\n"
         "- Include context: 'In the context of sorting algorithms, what is...'\n"
         "- For pseudocode: 'Show the pseudocode or steps of [algorithm name]'\n"
-        "- Use content_type='definition' for formal definitions\n"
         "- Use content_type='algorithm' for pseudocode/steps\n"
+        "- Use content_type='exposition' for explanatory passages\n"
+        "- Omit content_type for most queries — available: algorithm, exercise, exposition\n"
         "\n"
         "Input: specific question query + optional content_type filter.\n"
         "Output: relevant text quotations with page, chapter, section, and content type."
