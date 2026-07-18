@@ -63,7 +63,7 @@ contextual_routing_agent:
     with full context on why it matters, where it applies, and what goes wrong
     without it.
 
-ir_verification_agent:
+concept_evidence_retriever:
   role: >
     Textbook Evidence Retriever for {course_name}
   goal: >

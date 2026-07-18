@@ -264,7 +264,7 @@ retrieve_decomposition_evidence:
     Keep the full report under 1200 words. This is retrieval context only,
     not final JSON.
 
-  agent: ir_verification_agent
+  agent: concept_evidence_retriever
   context:
     - validate_concept_graph
   output_file: output/decomposition/03b_ir_evidence.md

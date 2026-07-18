@@ -74,13 +74,13 @@ class DecompositionCrew:
         )
 
     @agent
-    def ir_verification_agent(self) -> Agent:
-        """Tool-only verifier — retrieves IR evidence without structured output."""
+    def concept_evidence_retriever(self) -> Agent:
+        """Tool-only retriever — retrieves IR evidence without structured output."""
         return Agent(
-            config=self.agents_config["ir_verification_agent"],  # type: ignore[index]
+            config=self.agents_config["concept_evidence_retriever"],  # type: ignore[index]
             tools=[IRSearchTool()],
             llm=LLM(
-                model=os.environ.get("IR_VERIFICATION_MODEL", "openrouter/google/gemini-2.5-flash"),
+                model=os.environ.get("CONCEPT_EVIDENCE_MODEL", "openrouter/google/gemini-2.5-flash"),
                 max_tokens=int(os.environ.get("AGENT_MAX_TOKENS", "16384"))
             ),
             verbose=True,
