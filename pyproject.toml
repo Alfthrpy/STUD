@@ -17,6 +17,12 @@ dependencies = [
     "textstat>=0.7.13",
 ]
 
+[project.optional-dependencies]
+# Demo wrapper for thesis-defense presentation (Streamlit UI over the pipeline).
+demo = ["streamlit>=1.40"]
+# Test tooling.
+dev = ["pytest>=8.0"]
+
 [project.scripts]
 kickoff       = "stud_flow.main:kickoff"
 resume-slides = "stud_flow.main:resume_slides"

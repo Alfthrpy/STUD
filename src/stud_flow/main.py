@@ -8,7 +8,7 @@ Three crews, two phases:
 
   PHASE 1 ── DecompositionCrew (First Principles Thinking)
     Agents : decomposition_concept_agent · contextual_routing_agent
-             · ir_verification_agent · verification_content_agent
+             · concept_evidence_retriever · verification_content_agent
     Input  : deterministic full reference TOC from references/*.pdf
     Tasks  : analyze_course_assumptions → extract_atomic_concepts
              → validate_concept_graph → retrieve_decomposition_evidence
@@ -77,6 +77,8 @@ IR_PREWARM_ENABLED: bool = os.environ.get("IR_PREWARM_ENABLED", "1").strip().low
 DECOMPOSITION_OUTPUT_PATH = Path("output/decomposition/04_verified_tree.json")
 TOC_OUTPUT_PATH = Path("output/decomposition/00_toc.md")
 
+OUTPUT_ROOT = Path(os.environ.get("RUN_OUTPUT_DIR") or "output")
+
 
 def _merge_glossary(entries: list[GlossaryEntry]) -> CourseGlossary:
     """
@@ -120,8 +122,6 @@ class StudFlow(Flow[StudFlowState]):
         self.architecture_name: str = "extreme_left"
         self.architecture_agent_count: int = 8
         self.architecture_task_count: int = 11
-
-    # ── Crew factories ────────────────────────────────────────────────────────
 
     def _make_decomposition_crew(self) -> DecompositionCrew:
         return DecompositionCrew()
@@ -276,10 +276,8 @@ class StudFlow(Flow[StudFlowState]):
             label = f"[{i + 1}/{total}]"
             print(f"\n  ── {label} {concept.name} {'─' * (40 - len(concept.name))}")
 
-            # Step 2a: Frame outline + audit (with retry loop)
             audit = self._frame_and_audit(concept, label)
 
-            # Step 2b: Generate full slide content
             deck = self._generate_content(concept, audit, label)
             self.state.slide_decks.append(deck)
 
@@ -299,12 +297,11 @@ class StudFlow(Flow[StudFlowState]):
     @listen(process_all_concepts)
     def save_output(self) -> None:
         """Merge glossary then persist the full result to JSON."""
-        os.makedirs("output", exist_ok=True)
+        OUTPUT_ROOT.mkdir(parents=True, exist_ok=True)
         slug = self.state.course_name.replace(" ", "_").lower()
         arch = self.architecture_name
-        output_path = f"output/{slug}_{arch}_result.json"
+        output_path = str(OUTPUT_ROOT / f"{slug}_{arch}_result.json")
 
-        # Merge + dedup all per-concept glossary entries collected during Phase 2
         self.state.glossary = _merge_glossary(self.state.pending_glossary_entries)
 
         concepts_count = len(self.state.verified_concept_tree.verified_concept_tree)
@@ -345,16 +342,15 @@ class StudFlow(Flow[StudFlowState]):
         with open(output_path, "w", encoding="utf-8") as f:
             json.dump(payload, f, indent=2, ensure_ascii=False)
 
-        # Save ablation metadata as a standalone JSON for easy comparison
-        ablation_path = f"output/ablation/{slug}_{self.architecture_name}_ablation.json"
-        os.makedirs("output/ablation", exist_ok=True)
+        ablation_dir = OUTPUT_ROOT / "ablation"
+        ablation_dir.mkdir(parents=True, exist_ok=True)
+        ablation_path = str(ablation_dir / f"{slug}_{self.architecture_name}_ablation.json")
         ablation_record = {**ablation_metadata, "course_name": self.state.course_name,
                            "result_json_path": output_path}
         with open(ablation_path, "w", encoding="utf-8") as f:
             json.dump(ablation_record, f, indent=2, ensure_ascii=False)
 
-        # Generate the self-contained interactive HTML viewer
-        viewer_path = f"output/{slug}_{arch}_interactive.html"
+        viewer_path = str(OUTPUT_ROOT / f"{slug}_{arch}_interactive.html")
         generate_viewer(output_path, viewer_path)
 
         print(f"\n{'='*60}")
@@ -369,8 +365,6 @@ class StudFlow(Flow[StudFlowState]):
         print(f"  Glossary    : {glossary_count} terms")
         print(f"  Total time  : {self.state.latency_total_seconds:.1f}s")
         print(f"{'='*60}\n")
-
-    # ── Private helpers ────────────────────────────────────────────────────────
 
     def _accumulate_usage(self, crew) -> None:
         m = getattr(crew, "usage_metrics", None)
@@ -454,7 +448,7 @@ class StudFlow(Flow[StudFlowState]):
             if audit.passed:
                 self.state.framing_retries_total += attempt
                 print(
-                    f"  ✅ {label} Outline approved "
+                    f"{label} Outline approved "
                     f"(score: {audit.overall_score:.2f} | attempt {attempt + 1})"
                 )
                 break
@@ -462,7 +456,7 @@ class StudFlow(Flow[StudFlowState]):
             if attempt == MAX_FRAMING_RETRIES:
                 self.state.framing_retries_total += attempt
                 print(
-                    f"  ⚠ {label} Max retries reached — "
+                    f"{label} Max retries reached — "
                     f"proceeding with best-effort outline (score: {audit.overall_score:.2f})"
                 )
 
@@ -510,7 +504,6 @@ class StudFlow(Flow[StudFlowState]):
         os.environ.pop("IR_CREW_NAME", None)
         os.environ.pop("IR_TASK_NAME", None)
 
-        # ── Parse structured task outputs by type, not task index. ──────────────
         deck: SlideDeck | None = None
         for task_output in result.tasks_output:
             if isinstance(task_output.pydantic, SlideDeck):
@@ -520,15 +513,13 @@ class StudFlow(Flow[StudFlowState]):
         if deck is None:
             raise RuntimeError("SlideContentCrew did not return a SlideDeck task output.")
 
-        # CrewAI 1.12.2 writes task output_file from the pre-callback local
-        # pydantic value, so persist the post-callback SlideDeck explicitly.
-        slides_dir = Path(f"output/slides/{self.architecture_name}")
+
+        slides_dir = OUTPUT_ROOT / "slides" / self.architecture_name
         slides_dir.mkdir(parents=True, exist_ok=True)
         slide_path = slides_dir / f"{concept.id}_slides.json"
         with slide_path.open("w", encoding="utf-8") as f:
             json.dump(deck.model_dump(), f, indent=2, ensure_ascii=False)
 
-        # ── Parse final output: CourseGlossary. ─────────────────────────────────
         concept_glossary = (
             result.pydantic
             if isinstance(result.pydantic, CourseGlossary)
@@ -547,15 +538,18 @@ class StudFlow(Flow[StudFlowState]):
 # ── Entry points
 
 def kickoff() -> None:
-    """Default entry point — runs the flow with a sample course."""
+    """Default entry point — runs the flow with a sample course.
+
+    Course inputs can be overridden via the COURSE_NAME / COURSE_DESCRIPTION
+    environment variables (used by the Streamlit demo wrapper); otherwise the
+    built-in sample course is used.
+    """
+    from stud_flow.demo_support import resolve_course_inputs
+
+    course_name, course_description = resolve_course_inputs(os.environ)
     StudFlow().kickoff(inputs={
-        "course_name": "Algoritma dan Struktur Data",
-        "course_description": (
-            "Mata kuliah fondasi ilmu komputer yang membahas bagaimana data disimpan, "
-            "diorganisir, dan diproses secara efisien. Mencakup struktur data seperti "
-            "array, linked list, stack, queue, tree, graph, serta algoritma pencarian "
-            "dan pengurutan beserta analisis kompleksitasnya."
-        ),
+        "course_name": course_name,
+        "course_description": course_description,
     })
 
 

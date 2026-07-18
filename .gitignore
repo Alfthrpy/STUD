@@ -4,6 +4,7 @@ lib/
 .DS_Store
 
 /output
+/runs
 *.zip
 
 /src/cache
@@ -14,6 +15,9 @@ lib/
 # Buku referensi PDF (hak cipta, jangan di-commit)
 /references/*.pdf
 /references/*.epub
+# Teks/markdown hasil ekstraksi textbook (besar, hak cipta) — jangan di-commit
+/references/*.txt
+/references/clrs.md
 
 # Draft/context skripsi lokal
 context
@@ -21,3 +25,4 @@ node_modules
 
 docs
 /models
+/scripts/mermaid_renders
