@@ -2,8 +2,8 @@
 stud_flow.ir.embedders — Embedding Functions untuk Information Retrieval
 =========================================================================
 Menyediakan embedding function yang dipakai di seluruh pipeline IR:
-  - embed.py (indexing)
-  - query.py (retrieval testing)
+  - scripts/ir/embed.py (indexing)
+  - scripts/ir/query.py (retrieval testing)
   - ir_search_tool.py (agent tool)
 
 Pilihan embedder:
@@ -20,14 +20,12 @@ from typing import Literal
 import requests
 from chromadb import EmbeddingFunction, Documents, Embeddings
 
-# ─── Konstanta model ──────────────────────────────────────────────────────────
 OPENROUTER_EMBED_MODEL = "nvidia/llama-nemotron-embed-vl-1b-v2:free"
 LOCAL_JINA_MODEL       = "jinaai/jina-embeddings-v5-text-nano"
 
 EmbedderType = Literal["openrouter", "local"]
 
 
-# ─── OpenRouter Nemotron (cloud) ──────────────────────────────────────────────
 class NemotronEmbeddingFunction(EmbeddingFunction):
     """
     Embed via OpenRouter API menggunakan model Nemotron.
@@ -63,7 +61,6 @@ class NemotronEmbeddingFunction(EmbeddingFunction):
         raise RuntimeError("Gagal embed setelah 3 kali retry.")
 
 
-# ─── Local Jina (SentenceTransformer, CUDA/CPU) ───────────────────────────────
 class LocalJinaEmbeddingFunction(EmbeddingFunction):
     """
     Embed lokal via SentenceTransformer (jinaai/jina-embeddings-v5-text-nano).
@@ -95,7 +92,6 @@ class LocalJinaEmbeddingFunction(EmbeddingFunction):
         return embeddings.tolist()
 
 
-# ─── Factory ──────────────────────────────────────────────────────────────────
 def get_embedding_function(
     embedder_type: EmbedderType,
     api_key: str | None = None,

@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field, field_validator
 
 class Assumption(BaseModel):
     assumption: str
-    source: str  # convention | tradition | industry_norm | fear
+    source: str
     is_necessary: bool
     explanation: str
 
@@ -78,12 +78,10 @@ class VerifiedConceptTree(BaseModel):
     removed_concepts: list[str] = Field(default_factory=list)
 
 
-# ─── Glossary models (used by SlideContentCrew + Flow) ───────────────────────────
-
 class GlossaryEntry(BaseModel):
     """A supporting term found in slide content but not a core concept."""
     term: str
-    definition: str  # 1–2 kalimat singkat, bahasa sama dengan slide
+    definition: str  
 
 
 class CourseGlossary(BaseModel):

@@ -52,7 +52,6 @@ class SlideItem(BaseModel):
     should_generate_mermaid: bool = False
     mermaid_diagram_description: str = ""
     mermaid_diagram_type: str = "auto"
-    # ── Visual assets (mermaid takes priority over illustration) ──────────
     mermaid_diagram: str = ""    # Mermaid DSL string; non-empty = render diagram
     mermaid_caption: str = ""    # Short caption below diagram (≤ 10 words)
     illustration_url: str = ""   # Fallback photo URL (only used if mermaid_diagram is empty)

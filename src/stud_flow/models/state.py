@@ -21,36 +21,28 @@ class StudFlowState(BaseModel):
     are updated per-iteration and can be used for observability or resume logic.
     """
 
-    # ── Input ─────────────────────────────────────────────────────────────────
     course_name: str = ""
     course_description: str = ""
 
-    # ── Phase 1 output ────────────────────────────────────────────────────────
     verified_concept_tree: Optional[VerifiedConceptTree] = None
 
-    # ── Phase 2 loop control ──────────────────────────────────────────────────
     current_concept_index: int = 0
     framing_retry_count: int = 0
     current_audit: Optional[PedagogyAuditResult] = None
 
-    # ── Accumulated results ───────────────────────────────────────────────────
     gateway_deck: Optional[SlideDeck] = None
     slide_decks: list[SlideDeck] = Field(default_factory=list)
 
-    # ── Glossary accumulation (populated per-concept in Phase 2) ──────────────
     pending_glossary_entries: list[GlossaryEntry] = Field(default_factory=list)
     glossary: Optional[CourseGlossary] = None  # final merged, set in save_output
 
-    # ── Operational timing (seconds, populated by the flow during each phase) ──
     latency_phase1_seconds: float = 0.0
     latency_gateway_seconds: float = 0.0
     latency_phase2_seconds: float = 0.0
     latency_total_seconds: float = 0.0
 
-    # ── Framing retry accumulator (total retries across all concepts) ─────────
     framing_retries_total: int = 0
 
-    # ── Token consumption (accumulated across all crew kickoffs) ──────────────
     total_tokens: int = 0
     prompt_tokens: int = 0
     completion_tokens: int = 0

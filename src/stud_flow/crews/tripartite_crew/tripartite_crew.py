@@ -32,7 +32,6 @@ from stud_flow.models.decomposition_models import (
 from stud_flow.models.slide_models import PedagogyAuditResult, SlideDeck, SlideOutline
 from stud_flow.tools.ir_search_tool import IRSearchTool
 
-# ── Config paths ─────────────────────────────────────────────────────────────
 _CREWS_DIR = Path(__file__).parent.parent
 _DECOMP_TASKS = yaml.safe_load(
     (_CREWS_DIR / "decomposition_crew" / "config" / "tasks.yaml").read_text(encoding="utf-8")
@@ -44,7 +43,6 @@ _CONTENT_TASKS = yaml.safe_load(
     (_CREWS_DIR / "slide_content_crew" / "config" / "tasks.yaml").read_text(encoding="utf-8")
 )
 
-# ── Model resolution ─────────────────────────────────────────────────────────
 _BASE_MODEL = os.environ.get("TRIPARTITE_MODEL", "openrouter/google/gemini-2.5-flash")
 _DECOMP_MODEL     = os.environ.get("TRIPARTITE_DECOMP_MODEL",     _BASE_MODEL)
 _FRAMING_MODEL    = os.environ.get("TRIPARTITE_FRAMING_MODEL",    _BASE_MODEL)

@@ -32,7 +32,6 @@ from stud_flow.models.decomposition_models import (
 from stud_flow.models.slide_models import PedagogyAuditResult, SlideDeck, SlideOutline
 from stud_flow.tools.ir_search_tool import IRSearchTool
 
-# ── Config paths (loaded once at import, relative to this file's location) ──
 _CREWS_DIR = Path(__file__).parent.parent
 _DECOMP_TASKS = yaml.safe_load(
     (_CREWS_DIR / "decomposition_crew" / "config" / "tasks.yaml").read_text(encoding="utf-8")

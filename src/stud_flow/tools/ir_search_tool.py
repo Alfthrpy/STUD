@@ -33,7 +33,6 @@ from pydantic import BaseModel, Field
 from stud_flow.ir.store import get_collection
 
 
-# ─── Logging ──────────────────────────────────────────────────────────────────
 _LOG_PATH = Path("output/log") / "ir_search_log.jsonl"
 _IR_CALL_LOCK = threading.Lock()
 _last_ir_call_finished = 0.0
@@ -80,7 +79,6 @@ def _log_ir_call(
         pass  # Logging failure should never crash the pipeline
 
 
-# ─── Input Schema ─────────────────────────────────────────────────────────────
 class IRSearchInput(BaseModel):
     """Input schema for IRSearchTool."""
 
@@ -111,7 +109,6 @@ class IRSearchInput(BaseModel):
     )
 
 
-# ─── Tool Class ───────────────────────────────────────────────────────────────
 class IRSearchTool(BaseTool):
     """
     Find specific material explanations from reference books using Information Retrieval.
@@ -162,8 +159,7 @@ class IRSearchTool(BaseTool):
     ) -> str:
         global _last_ir_call_finished
 
-        # Queue concurrent calls so the local embedding model is never loaded or
-        # queried by multiple agent tool calls at the same time.
+
         with _IR_CALL_LOCK:
             _wait_for_ir_cooldown()
             try:
@@ -203,7 +199,7 @@ class IRSearchTool(BaseTool):
         metas     = results["metadatas"][0]
         distances = results["distances"][0]
 
-        # ChromaDB cosine: distance = 1 - similarity
+
         filtered = [
             (doc, meta, 1 - dist)
             for doc, meta, dist in zip(docs, metas, distances)
@@ -232,7 +228,7 @@ class IRSearchTool(BaseTool):
             section = meta.get("section", "")
             ctype   = meta.get("content_type", "")
 
-            location = f"📄 {Path(source).stem} — Hal. {page}"
+            location = f"{Path(source).stem} - Hal. {page}"
             if chapter:
                 location += f" | {chapter}"
             if section:

@@ -1,26 +1,5 @@
 """
-exporter.py — Interactive HTML Viewer Generator
-================================================
-Converts the pipeline's result JSON into a single, self-contained HTML file.
 
-Fixes v2:
-  - ID mismatch: deck lookup now falls back to slugify(concept.name) so every
-    concept finds its slide deck even when concept.id ≠ deck.concept_id.
-  - Slides are now true no-scroll slides: slide-canvas is position:absolute,
-    flex-column, overflow:hidden; content is clamped to fit.
-  - Speaker note lives in normal document flow (flex-shrink:0 at bottom),
-    not position:absolute (which caused content overlap).
-  - Fixed closePanel → closePres in canvas click handler.
-  - Added linkify for 'explanation' and 'example' fields.
-  - Full responsive design: clamp() throughout, mobile media queries,
-    dep chips hidden on narrow screens, columns stack on mobile.
-
-Usage (standalone):
-    python -m stud_flow.exporter output/course_result.json
-
-Usage (from main.py):
-    from stud_flow.exporter import generate_viewer
-    generate_viewer(result_json_path, output_html_path)
 """
 
 import json
@@ -46,8 +25,6 @@ def _fetch_visjs() -> str:
         print("  Cached to", _VIS_CACHE)
     return content.replace("</script>", "<\\/script>")
 
-
-# ── Text helpers ──────────────────────────────────────────────────────────────
 
 def linkify_text(text: str, all_concepts: list[dict]) -> str:
     sorted_concepts = sorted(all_concepts, key=lambda c: len(c["name"]), reverse=True)
@@ -127,8 +104,6 @@ def _glossarify_slides(
     return updated_decks, updated_gateway
 
 
-# ── HTML template ─────────────────────────────────────────────────────────────
-
 def _build_html(course_name: str, data_json: str, visjs_src: str) -> str:
     import os
     template_path = os.path.join(os.path.dirname(__file__), "templates", "interactive_viewer.html")
@@ -141,8 +116,6 @@ def _build_html(course_name: str, data_json: str, visjs_src: str) -> str:
     html = re.sub(r'\{\s*visjs_src\s*\}', lambda _: visjs_src, html)
     return html
 
-
-# ── Main generator function ───────────────────────────────────────────────────
 
 def generate_viewer(result_json_path: str, output_html_path: str) -> None:
     result_json_path = Path(result_json_path)
@@ -179,8 +152,6 @@ def generate_viewer(result_json_path: str, output_html_path: str) -> None:
     if glossary_entries:
         print(f"  [OK] Glossary: {len(glossary_entries)} terms annotated in slides")
 
-
-# ── CLI entry point ───────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:

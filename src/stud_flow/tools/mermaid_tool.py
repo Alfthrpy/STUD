@@ -17,7 +17,6 @@ from crewai import LLM
 from crewai.tools import BaseTool
 from pydantic import BaseModel, Field
 
-# ── Constants ──────────────────────────────────────────────────────────────────
 
 MAX_RETRIES: int = 3
 logger = logging.getLogger(__name__)
@@ -121,7 +120,6 @@ Do NOT use these diagram types in this project version:
   xychart-beta, timeline, block-beta, packet-beta, sankey-beta, gitGraph,
   gantt, requirementDiagram, C4Context, erDiagram, journey.
 """
-
 
 
 class MermaidInput(BaseModel):
