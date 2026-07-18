@@ -4,7 +4,7 @@ Gunakan script ini untuk mencari tahu kenapa suatu halaman gagal diekstrak
 atau dibuang oleh filter di embed.py.
 
 Cara Penggunaan:
-  uv run python tests/rag/debug_pdf.py --pdf references/IntroductiontoAlgorithms.pdf --page 170
+  uv run python scripts/ir/debug_pdf.py --pdf references/IntroductiontoAlgorithms.pdf --page 170
 """
 
 import argparse

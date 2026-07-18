@@ -7,7 +7,7 @@ Captures operational metrics for each architecture variant:
   - Output volume: concepts processed, slides generated
 
 These metrics complement the existing content quality metrics
-(FKGL, ROUGE, MTLD) in evaluation_metrics.py.
+(FKGL, ROUGE) in evaluation_metrics.py.
 """
 
 from __future__ import annotations

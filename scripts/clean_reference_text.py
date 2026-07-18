@@ -32,8 +32,6 @@ import re
 from pathlib import Path
 
 
-# ── Cleanup primitives ─────────────────────────────────────────────────
-
 _HYPHEN_BREAK_RE = re.compile(r"-\n(?=[a-zàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźńç])")
 _MULTI_BLANK_RE = re.compile(r"\n{3,}")
 _INLINE_PAGE_REF_RE = re.compile(
@@ -65,8 +63,6 @@ def rejoin_softwrap_paragraphs(text: str) -> list[str]:
     return out
 
 
-# ── Paragraph filters ──────────────────────────────────────────────────
-
 _PAGE_NUM_RE = re.compile(r"^\d{1,4}$")
 _CHAPTER_HEADER_RE = re.compile(
     r"^(?:Bab|Bagian|Chapter|Part|Lampiran)\s+[IVXLCDM\d]+(?:\s|$)",
@@ -81,9 +77,7 @@ _FIGURE_CAPTION_RE = re.compile(
     r"^(?:Gambar|Tabel|Figure|Table)\s+\d+\.\d+\b",
     re.IGNORECASE,
 )
-# Pseudocode-looking: line starts with a digit (line number) followed by
-# whitespace, then heavy ASCII tokens that contain uppercase identifiers,
-# brackets, equals etc. Also fully-uppercase Pascal-style identifier line.
+
 _PSEUDOCODE_START_RE = re.compile(
     r"^\d{1,3}\s+(?=.*(?:[A-Z]{3,}-?[A-Z]+|[A-Z]+\([A-Za-z0-9, ]+\)|\[[A-Za-z0-9]+\]))"
 )
@@ -128,8 +122,6 @@ def is_short_fragment(p: str) -> bool:
     return len(p.split()) < 3
 
 
-# ── Cutoff (drop appendix / bibliography / index tail) ─────────────────
-
 _APPENDIX_MARKER_RE = re.compile(
     r"^(?:Lampiran\s+[A-Z]\b|Daftar\s+Pustaka|Bibliografi|Indeks)",
     re.IGNORECASE,
@@ -147,8 +139,6 @@ def find_cutoff_index(paragraphs: list[str]) -> int | None:
             return i
     return None
 
-
-# ── Pipeline ───────────────────────────────────────────────────────────
 
 def clean(text: str) -> tuple[str, dict[str, int]]:
     stats: dict[str, int] = {

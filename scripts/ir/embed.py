@@ -1,16 +1,15 @@
 """
 embed.py — Information Retrieval (IR) Indexing Pipeline
-========================================================
 Membangun IR index dari buku referensi PDF ke ChromaDB.
 Stack: PyMuPDF (parse) → Chonkie SemanticChunker (chunk) → Embedder (index) → ChromaDB (store)
 
-Improvements v3:
-  1. Cross-page chunking  — chunk per dokumen penuh, bukan per halaman
-  2. Contextual headers   — prepend chapter/section sebelum embed (vektor lebih akurat)
-  3. Rich metadata        — chapter/section dari TOC + content_type via regex
+Chunking dilakukan lintas halaman (bukan per halaman) supaya konsep yang span
+2 halaman tidak terpotong paksa, dan tiap chunk diberi header chapter/section
+dari TOC sebelum di-embed supaya vektornya tidak ambigu (mis. "queue" di BFS
+vs "queue" di OS).
 
 Jalankan SATU KALI per buku referensi:
-    uv run tests/ir/embed.py --pdf references/IntroductiontoAlgorithms.pdf
+    uv run scripts/ir/embed.py --pdf references/IntroductiontoAlgorithms.pdf
 
 Setelah selesai, IR index tersimpan permanen di ./knowledge_store/
 """
@@ -32,26 +31,21 @@ from dotenv import load_dotenv
 
 from stud_flow.ir.embedders import get_embedding_function, OPENROUTER_EMBED_MODEL, LOCAL_JINA_MODEL
 
-# ─── Load environment ──────────────────────────────────────────────────────────
 load_dotenv()
 OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
 if not OPENROUTER_API_KEY:
     print("ERROR: OPENROUTER_API_KEY tidak ditemukan di .env")
     sys.exit(1)
 
-# ─── Konfigurasi ──────────────────────────────────────────────────────────────
-STORE_PATH      = Path(__file__).parents[2] / "knowledge_store"
+STORE_PATH      = Path(__file__).parents[2] / "knowledge_store/testing"
 COLLECTION_NAME = "stud_references"
 BATCH_SIZE      = 16
 
-# ─── SemanticChunker config ──────────────────────────────────────────────────
 SEMANTIC_EMBEDDING_MODEL = "minishlab/potion-base-8M"
 SEMANTIC_CHUNK_SIZE      = 512
 SEMANTIC_THRESHOLD       = 0.5
 OVERLAP_CONTEXT_SIZE     = 64
 
-# ─── Content-type patterns (regex, tanpa LLM) ────────────────────────────────
-# Urutan penting: lebih spesifik dulu
 CONTENT_TYPE_PATTERNS = [
     ("exercise",   r"^(Exercise|Problem|Latihan|Soal|Practice)\s*[\d\.\-]*\s*[:\.]?"),
     ("example",    r"^(Example|Contoh|Ilustrasi|Figure|Gambar)\s*[\d\.\-]*\s*[:\.]?"),
@@ -64,8 +58,6 @@ CONTENT_TYPE_PATTERNS = [
 def detect_content_type(text: str) -> str:
     """
     Deteksi tipe konten chunk via regex.
-    Tidak butuh LLM call — instant, zero cost.
-    Fallback ke 'exposition' (teks penjelasan umum).
     """
     first_line = text.strip().split("\n")[0]
     for ctype, pattern in CONTENT_TYPE_PATTERNS:
@@ -74,26 +66,19 @@ def detect_content_type(text: str) -> str:
     return "exposition"
 
 
-
-# ─── [IMPROVEMENT 3] TOC → page-to-section map ───────────────────────────────
 def build_page_section_map(doc: fitz.Document) -> dict:
     """
     Ekstrak Table of Contents dari PDF dan buat mapping:
         page_number → {"chapter": str, "section": str}
 
-    Menggunakan fitz.get_toc() yang sudah ada di PyMuPDF — zero dependency baru.
-    Kalau PDF tidak punya TOC (misal scan), semua halaman dapat string kosong.
     """
-    toc = doc.get_toc()  # [[level, title, page_1indexed], ...]
+    toc = doc.get_toc()  
     if not toc:
         return {}
 
-    # Sort by page untuk jaga urutan (beberapa PDF TOC-nya tidak terurut)
-    toc_sorted = sorted(toc, key=lambda x: x[2])
 
-    # Pass pertama: tentukan chapter/section di setiap entry TOC
-    # Level 1 = chapter, level 2 = section, level 3+ = subsection (diabaikan)
-    anchors = []  # (page, chapter, section)
+    toc_sorted = sorted(toc, key=lambda x: x[2])
+    anchors = []  
     current_chapter = ""
     current_section = ""
 
@@ -103,13 +88,11 @@ def build_page_section_map(doc: fitz.Document) -> dict:
             current_section = ""
         elif level == 2:
             current_section = title
-        # level 3+ diabaikan — tidak perlu terlalu granular
         anchors.append((page, current_chapter, current_section))
 
     if not anchors:
         return {}
 
-    # Pass kedua: isi semua halaman antar entry (carry-forward)
     page_map = {}
     for i, (page, chapter, section) in enumerate(anchors):
         next_page = anchors[i + 1][0] if i + 1 < len(anchors) else len(doc) + 1
@@ -119,7 +102,6 @@ def build_page_section_map(doc: fitz.Document) -> dict:
     return page_map
 
 
-# ─── Step 1: PDF → Teks per Halaman (PyMuPDF) ────────────────────────────────
 def extract_text_with_pymupdf(
     pdf_path: Path,
     start_page: int = 1,
@@ -135,7 +117,6 @@ def extract_text_with_pymupdf(
     print(f"Parsing PDF: {pdf_path.name} (Halaman {start_page} s.d {end_page or 'Akhir'}) ...")
     doc = fitz.open(str(pdf_path))
 
-    # [IMPROVEMENT 3] Ambil TOC sekali di awal
     page_map = build_page_section_map(doc)
     if page_map:
         print(f"  TOC ditemukan: {len(set(v['chapter'] for v in page_map.values() if v['chapter']))} chapter(s)")
@@ -158,22 +139,17 @@ def extract_text_with_pymupdf(
     return pages, page_map
 
 
-# ─── [IMPROVEMENT 1] Cross-page chunking ─────────────────────────────────────
 def chunk_with_semantic(pages: list[dict], page_map: dict) -> list[dict]:
     """
-    [v2 vs v3]
-    v2: looping chunk PER HALAMAN → konsep yang span 2 halaman terpotong paksa
-    v3: gabung semua teks DULU → baru chunk sekali → SemanticChunker bisa lihat
-        batas semantik sesungguhnya, bukan batas halaman fisik
-
-    Setelah chunking, cari kembali nomor halaman tiap chunk via bisect
+    Gabung semua halaman jadi satu teks dulu, baru chunk sekali, supaya
+    SemanticChunker melihat batas semantik sesungguhnya alih-alih batas
+    halaman fisik. Setelah chunking, cari kembali nomor halaman tiap chunk via bisect
     pada page_boundaries yang sudah di-track saat membangun full_text.
     """
     print(f"\nMembangun full document untuk cross-page chunking...")
 
-    # Gabung semua halaman, sisipkan separator, track posisi awal tiap halaman
     full_text        = ""
-    page_boundaries  = []  # list of (start_char_pos, page_num)
+    page_boundaries  = [] 
 
     for page_data in pages:
         page_boundaries.append((len(full_text), page_data["page"]))
@@ -196,27 +172,23 @@ def chunk_with_semantic(pages: list[dict], page_map: dict) -> list[dict]:
     refined_chunks = refinery.refine(raw_chunks)
 
     all_chunks  = []
-    search_from = 0  # cursor untuk cari posisi chunk di full_text (hindari O(n²))
+    search_from = 0  
 
     for ch in refined_chunks:
         text = ch.text.strip()
         if len(text) < 80:
             continue
 
-        # Cari posisi chunk di full_text menggunakan 40 karakter pertama sebagai anchor
         anchor   = text[:40].replace("\n", " ")
         char_pos = full_text.find(text[:40], search_from)
         if char_pos == -1:
-            # Fallback: cari tanpa batasan cursor
             char_pos = full_text.find(text[:40])
         if char_pos != -1:
             search_from = char_pos + 1
 
-        # Bisect untuk tentukan nomor halaman berdasarkan posisi karakter
         idx      = bisect.bisect_right(boundary_starts, char_pos) - 1
         page_num = boundary_pages[max(0, idx)]
 
-        # Ambil info chapter/section dari page_map
         section_info = page_map.get(page_num, {"chapter": "", "section": ""})
 
         all_chunks.append({
@@ -231,16 +203,10 @@ def chunk_with_semantic(pages: list[dict], page_map: dict) -> list[dict]:
     return all_chunks
 
 
-# ─── [IMPROVEMENT 2] Contextual header untuk embedding ───────────────────────
 def build_embed_text(chunk: dict, source_name: str) -> str:
     """
     Prepend konteks chapter/section ke teks chunk SEBELUM di-embed.
 
-    Kenapa ini penting:
-        Tanpa konteks, "queue" dari chapter BFS dan "queue" dari chapter OS
-        menghasilkan vektor yang sangat mirip padahal maknanya beda.
-        Dengan header, model tahu chunk ini tentang "Graph Algorithms > BFS"
-        sehingga vektor merefleksikan konteks yang lebih kaya.
 
     Teks yang DI-EMBED  : header + chunk (konteks penuh)
     Teks yang DI-SIMPAN : chunk saja (untuk ditampilkan ke agent)
@@ -254,12 +220,8 @@ def build_embed_text(chunk: dict, source_name: str) -> str:
     return f"{header}\n\n{chunk['text']}"
 
 
-# ─── Step 3: Embed & Upsert ke ChromaDB ──────────────────────────────────────
 def embed_and_store(chunks: list[dict], source_name: str, collection, ef, embedder_type: str):
     """
-    Embed Setiap Chunk,
-    lalu simpan ke ChromaDB dengan metadata lengkap.
-
     Yang di-EMBED  : build_embed_text(chunk) → teks dengan contextual header
     Yang di-SIMPAN : chunk["text"] → teks asli tanpa header
     """
@@ -268,8 +230,6 @@ def embed_and_store(chunks: list[dict], source_name: str, collection, ef, embedd
 
     total_batches = (len(chunks) + BATCH_SIZE - 1) // BATCH_SIZE
     embedded      = 0
-
-    # Hitung distribusi content_type untuk info
     type_counts: dict[str, int] = {}
 
     for b_idx in range(0, len(chunks), BATCH_SIZE):
@@ -281,13 +241,10 @@ def embed_and_store(chunks: list[dict], source_name: str, collection, ef, embedd
             for i in range(len(batch))
         ]
 
-        # [IMPROVEMENT 2] Teks untuk embed pakai contextual header
         texts_to_embed = [build_embed_text(c, source_name) for c in batch]
 
-        # Teks yang disimpan tetap teks asli (tanpa header)
         texts_to_store = [c["text"] for c in batch]
 
-        # [IMPROVEMENT 3] Metadata diperkaya dengan chapter, section, content_type
         metadatas = []
         for i, c in enumerate(batch):
             ctype = detect_content_type(c["text"])
@@ -314,18 +271,16 @@ def embed_and_store(chunks: list[dict], source_name: str, collection, ef, embedd
         embedded += len(batch)
         print(f"  Batch {batch_num}/{total_batches} — {embedded}/{len(chunks)} chunks disimpan")
 
-        # Jeda antar batch untuk hindari rate limit jika pakai API OpenRouter
+
         if embedder_type == "openrouter" and b_idx + BATCH_SIZE < len(chunks):
             time.sleep(1.5)
 
-    # Ringkasan distribusi content_type
     print(f"\n  Distribusi content_type:")
     for ctype, count in sorted(type_counts.items(), key=lambda x: -x[1]):
         bar = "█" * (count * 20 // len(chunks))
         print(f"    {ctype:<12} {count:>4}  {bar}")
 
 
-# ─── Main Pipeline ────────────────────────────────────────────────────────────
 def embed_pdf(pdf_path: Path, force: bool = False, start_page: int = 1, end_page: int = None, embedder_type: str = "local"):
     embed_name = LOCAL_JINA_MODEL if embedder_type == "local" else OPENROUTER_EMBED_MODEL
     
@@ -362,13 +317,11 @@ def embed_pdf(pdf_path: Path, force: bool = False, start_page: int = 1, end_page
         except Exception:
             pass
 
-    # Step 1: Parse PDF + TOC
     pages, page_map = extract_text_with_pymupdf(pdf_path, start_page, end_page)
     if not pages:
         print("Tidak ada konten yang bisa diekstrak.")
         return
 
-    # Step 2: Cross-page semantic chunking
     chunks = chunk_with_semantic(pages, page_map)
     if not chunks:
         print("Tidak ada chunk yang dihasilkan.")
@@ -392,7 +345,6 @@ def embed_pdf(pdf_path: Path, force: bool = False, start_page: int = 1, end_page
 
     input("Press Enter to continue...")
 
-    # Step 3: Embed dengan contextual header + simpan dengan metadata kaya
     embed_and_store(chunks, pdf_path.name, collection, ef, embedder_type)
 
     print(f"\n{'='*60}")
@@ -403,7 +355,6 @@ def embed_pdf(pdf_path: Path, force: bool = False, start_page: int = 1, end_page
     print(f"{'='*60}\n")
 
 
-# ─── Entry Point ──────────────────────────────────────────────────────────────
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
         description="Embed PDF buku referensi ke ChromaDB menggunakan Nemotron"
