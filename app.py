@@ -27,6 +27,8 @@ import streamlit.components.v1 as components
 from stud_flow.demo_support import (
     DEFAULT_COURSE_DESCRIPTION,
     DEFAULT_COURSE_NAME,
+    PDF_SUFFIX,
+    RESULT_SUFFIX,
     build_run_env,
     clean_log_lines,
     current_activity,
@@ -35,6 +37,7 @@ from stud_flow.demo_support import (
     interactive_html_for,
     load_run_metrics,
     next_run_dir,
+    pdf_export_for,
 )
 
 PROJECT_ROOT = Path(__file__).parent
@@ -419,6 +422,49 @@ def results_panel() -> None:
         components.html(html, height=820, scrolling=True)
     else:
         st.warning("Viewer interaktif (`*_interactive.html`) tidak ditemukan untuk hasil ini.")
+
+    st.write("")
+    _pdf_export_control(chosen.result_path)
+
+
+def _generate_and_offer_pdf(result_path: Path, pdf_path: Path, key_suffix: str) -> None:
+    with st.spinner("Membuat PDF…"):
+        try:
+            from stud_flow.pdf_exporter import generate_pdf
+            generate_pdf(str(result_path), str(pdf_path))
+        except RuntimeError as exc:
+            st.error(str(exc))
+            return
+    st.success("PDF berhasil dibuat.")
+    st.download_button(
+        "Unduh PDF",
+        data=pdf_path.read_bytes(),
+        file_name=pdf_path.name,
+        mime="application/pdf",
+        key=f"pdf-dl-{pdf_path.name}-{key_suffix}",
+    )
+
+
+def _pdf_export_control(result_path: Path) -> None:
+    pdf_path = result_path.with_name(result_path.name[: -len(RESULT_SUFFIX)] + PDF_SUFFIX)
+    existing_pdf = pdf_export_for(result_path)
+    is_stale = bool(existing_pdf) and existing_pdf.stat().st_mtime < result_path.stat().st_mtime
+
+    if existing_pdf and not is_stale:
+        st.download_button(
+            "Unduh PDF",
+            data=existing_pdf.read_bytes(),
+            file_name=existing_pdf.name,
+            mime="application/pdf",
+            key=f"pdf-dl-{existing_pdf.name}-cached",
+        )
+        if st.button("Buat ulang PDF", key=f"pdf-regen-{pdf_path.name}"):
+            _generate_and_offer_pdf(result_path, pdf_path, key_suffix="regen")
+    else:
+        if is_stale:
+            st.caption("PDF tersimpan sudah usang (hasil diperbarui) — buat ulang untuk memuat perubahan terbaru.")
+        if st.button("Ekspor PDF", key=f"pdf-export-{pdf_path.name}"):
+            _generate_and_offer_pdf(result_path, pdf_path, key_suffix="fresh")
 
 
 # ── Entry ──────────────────────────────────────────────────────────────

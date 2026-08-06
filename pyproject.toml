@@ -11,6 +11,7 @@ dependencies = [
     "docling>=2.91.0",
     "openai>=2.31.0",
     "peft>=0.19.1",
+    "playwright>=1.45",
     "pymupdf>=1.26.7",
     "rouge-score>=0.1.2",
     "sentence-transformers>=5.4.1",
@@ -29,6 +30,7 @@ resume-slides = "stud_flow.main:resume_slides"
 plot          = "stud_flow.main:plot"
 evaluate-output = "stud_flow.evaluation_metrics:main"
 evaluate-mermaid = "stud_flow.mermaid_evaluation:main"
+export-pdf      = "stud_flow.pdf_exporter:main"
 evaluate-singlepass = "stud_flow.singlepass_evaluation:main"
 ablation-run    = "stud_flow.ablation_runner:main"
 

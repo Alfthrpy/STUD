@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>{course_name}</title>
+<style>
+  :root {
+    --accent: #4f46e5;
+    --accent2: #d97706;
+    --text: #14181f;
+    --muted: #5b6472;
+    --line: #dfe3ea;
+    --card-bg: #f8fafc;
+  }
+  /* Page size/margin are set by Playwright's page.pdf() call (format="A4",
+     margin=...), not here, to avoid the two conflicting/doubling up. */
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    background: #fff;
+    margin: 0;
+    line-height: 1.55;
+    font-size: 11.5pt;
+  }
+  h1, h2, h3 { line-height: 1.25; margin: 0 0 10px; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(79,70,229,0.35); }
+  a:hover { border-bottom-color: var(--accent); }
+
+  /* ── Cover ── */
+  .cover {
+    page-break-after: always;
+    min-height: 160mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 24px 8px;
+  }
+  .cover .kicker {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 14px;
+  }
+  .cover h1 {
+    font-size: 2.1rem; font-weight: 800; letter-spacing: -0.01em;
+    padding: 20px 22px; border-radius: 20px;
+    background: linear-gradient(135deg, rgba(79,70,229,0.08), rgba(217,119,6,0.06));
+    box-shadow: 0 1px 3px rgba(20,24,31,0.08);
+  }
+  .cover p { color: var(--muted); font-size: 1rem; margin-top: 16px; max-width: 520px; }
+
+  /* ── TOC ── */
+  #toc { page-break-after: always; padding-top: 4px; }
+  #toc h2 { font-size: 1.3rem; }
+  #toc ol { list-style: none; margin: 14px 0 0; padding: 0; counter-reset: toc; }
+  #toc li {
+    counter-increment: toc;
+    padding: 9px 0; border-bottom: 1px solid var(--line);
+    font-size: 0.98rem;
+  }
+  #toc li::before {
+    content: counter(toc, decimal-leading-zero); color: var(--muted);
+    font-variant-numeric: tabular-nums; margin-right: 10px; font-size: 0.85em;
+  }
+  #toc a { color: var(--text); border-bottom: none; }
+  #toc a:hover { color: var(--accent); }
+  #toc .toc-glossary { margin-top: 14px; font-weight: 600; }
+
+  /* ── Graph ── */
+  #graph { page-break-after: always; }
+  #graph h2 { font-size: 1.3rem; }
+  #network-container {
+    width: 100%; height: 600px; margin-top: 10px; position: relative;
+    border: 1px solid var(--line); border-radius: 16px; padding: 8px;
+  }
+  #network-container a.graph-node-link {
+    position: absolute; display: block; background: transparent; border: none;
+  }
+
+  /* ── Gateway / concept sections ── */
+  section.gateway, section.concept { page-break-before: always; padding-top: 4px; }
+  section.concept .badge {
+    display: inline-block; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 3px 11px; border-radius: 20px; margin-bottom: 8px;
+  }
+  section.concept .badge.core { color: var(--accent); background: rgba(79,70,229,0.10); border: 1px solid rgba(79,70,229,0.28); }
+  section.concept .badge.ext { color: var(--muted); background: rgba(100,116,139,0.10); border: 1px solid rgba(100,116,139,0.22); }
+  section.concept h2, section.gateway h2 { font-size: 1.5rem; }
+  .core-truth {
+    font-size: 1.05rem; font-weight: 600; padding: 14px 18px; margin: 10px 0 16px;
+    border-radius: 16px; background: var(--card-bg); border: 1px solid var(--line);
+  }
+  .context-list { margin: 0 0 18px; border-top: 1px solid var(--line); }
+  .context-row {
+    display: grid; grid-template-columns: 150px 1fr; gap: 18px;
+    padding: 12px 0; border-bottom: 1px solid var(--line);
+  }
+  .context-row dt {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent); margin: 2px 0 0;
+  }
+  .context-row dd { margin: 0; font-size: 0.95rem; color: var(--text); }
+
+  /* ── Slide blocks (stacked, not carousel) ── */
+  /* One slide/section per printed page: forced break before each block, but
+     the dynamic mermaid-diagram sizing (fitMermaidDiagrams below) still
+     scales the diagram to whatever room is left within that one page. */
+  .slide-block {
+    page-break-before: always;
+    page-break-inside: avoid;
+    margin: 0 0 22px; padding: 4px 0 4px 16px;
+    border-left: 3px solid var(--accent);
+  }
+  .slide-block .slide-title { font-size: 1.12rem; font-weight: 700; margin-bottom: 8px; }
+  .slide-block .article-para { margin: 0 0 10px; }
+  .slide-block .article-bullets { margin: 0 0 10px; padding-left: 20px; }
+  .slide-block .article-bullets li { margin-bottom: 4px; }
+  .slide-block .example-card {
+    background: var(--card-bg); border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px 14px; margin: 8px 0; font-size: 0.95rem;
+  }
+  .slide-block pre.mermaid {
+    background: #fff; border: 1px solid var(--line); border-radius: 16px;
+    padding: 12px; margin: 10px 0; text-align: center; overflow: hidden;
+  }
+  .slide-block pre.mermaid svg { display: block; margin: 0 auto; }
+  .slide-block .mermaid-caption { color: var(--muted); font-size: 0.82rem; text-align: center; margin-top: 4px; }
+  .slide-block img.slide-img {
+    max-width: 100%; max-height: 380px; object-fit: contain;
+    border-radius: 14px; display: block; margin: 8px 0 4px;
+    outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px;
+  }
+  .slide-img-caption { color: var(--muted); font-size: 0.82rem; }
+
+  /* ── Glossary ── */
+  #glossary { page-break-before: always; }
+  #glossary h2 { font-size: 1.3rem; }
+  #glossary dl { margin-top: 14px; }
+  #glossary dt {
+    font-weight: 700; font-size: 1rem; margin-top: 14px;
+    padding-bottom: 4px; border-bottom: 1px solid var(--line);
+  }
+  #glossary dd { margin: 6px 0 0; color: var(--text); }
+
+  a.concept-link { font-weight: 600; }
+  a.glossary-ref { border-bottom-style: dotted; }
+</style>
+</head>
+<body>
+
+  <div class="cover">
+    <div class="kicker">Laporan Kursus</div>
+    <h1>{course_name}</h1>
+    <p>{course_description}</p>
+  </div>
+
+  {toc_html}
+
+  <section id="graph">
+    <h2>Peta Konsep</h2>
+    <div id="network-container"></div>
+  </section>
+
+  {gateway_html}
+
+  {concept_sections_html}
+
+  {glossary_html}
+
+  <script>{visjs_src}</script>
+  <script>{mermaidjs_src}</script>
+  <script>
+    window.__GRAPH_DATA__ = {graph_data_json};
+  </script>
+  <script>
+    (function () {
+      let graphReady = false;
+      let mermaidReady = false;
+      function checkReady() {
+        if (graphReady && mermaidReady) window.__pdfReady = true;
+      }
+
+      // ── Static concept graph (no interaction needed for print) ──
+      try {
+        const gd = window.__GRAPH_DATA__ || { nodes: [], edges: [] };
+        const gl = gd.layout || {};
+        const nodeSpacing = gl.nodeSpacing || 170;
+        const levelSeparation = gl.levelSeparation || 260;
+        const network = new vis.Network(
+          document.getElementById('network-container'),
+          { nodes: new vis.DataSet(gd.nodes), edges: new vis.DataSet(gd.edges) },
+          {
+            layout: {
+              hierarchical: {
+                enabled: true, direction: 'LR', sortMethod: 'directed',
+                levelSeparation: levelSeparation, nodeSpacing: nodeSpacing, treeSpacing: levelSeparation,
+                parentCentralization: true, edgeMinimization: true, blockShifting: true,
+              },
+            },
+            physics: {
+              enabled: true,
+              hierarchicalRepulsion: { nodeDistance: nodeSpacing, centralGravity: 0.0, springLength: 140, springConstant: 0.01, damping: 0.12, avoidOverlap: 0.6 },
+              solver: 'hierarchicalRepulsion',
+              stabilization: { enabled: true, iterations: 200, fit: true },
+            },
+            interaction: { zoomView: false, dragView: false, dragNodes: false, hover: false },
+            nodes: { shapeProperties: { borderRadius: 8 } },
+            edges: { smooth: { type: 'cubicBezier', forceDirection: 'horizontal', roundness: 0.35 } },
+          }
+        );
+        // The graph is a <canvas>, not real DOM nodes, so clicking it can't
+        // normally jump anywhere. Overlay one transparent <a href="#concept-…">
+        // per node, positioned over its rendered box — Chromium's print-to-PDF
+        // keeps these as real clickable link regions in the exported PDF,
+        // the same mechanism that makes the in-text concept/glossary links work.
+        function addGraphNodeLinks() {
+          var wrap = document.getElementById('network-container');
+          var canvas = wrap.querySelector('canvas');
+          if (!canvas) return;
+          var canvasRect = canvas.getBoundingClientRect();
+          var wrapRect = wrap.getBoundingClientRect();
+          var offsetX = canvasRect.left - wrapRect.left;
+          var offsetY = canvasRect.top - wrapRect.top;
+          gd.nodes.forEach(function (n) {
+            try {
+              var anchorId = n.id === '__course_gateway__' ? 'concept-gateway' : ('concept-' + n.id);
+              if (!document.getElementById(anchorId)) return;
+              var box = network.getBoundingBox(n.id);
+              var topLeft = network.canvasToDOM({ x: box.left, y: box.top });
+              var bottomRight = network.canvasToDOM({ x: box.right, y: box.bottom });
+              var a = document.createElement('a');
+              a.className = 'graph-node-link';
+              a.href = '#' + anchorId;
+              a.style.left = (offsetX + topLeft.x) + 'px';
+              a.style.top = (offsetY + topLeft.y) + 'px';
+              a.style.width = (bottomRight.x - topLeft.x) + 'px';
+              a.style.height = (bottomRight.y - topLeft.y) + 'px';
+              wrap.appendChild(a);
+            } catch (e) { /* skip this node, don't abort the rest */ }
+          });
+        }
+
+        var graphFinished = false;
+        function finishGraph() {
+          if (graphFinished) return;
+          graphFinished = true;
+          network.setOptions({ physics: false });
+          network.fit({ animation: false });
+          addGraphNodeLinks();
+          graphReady = true;
+          checkReady();
+        }
+        network.once('stabilizationIterationsDone', finishGraph);
+        // Fallback also calls finishGraph (not just the readiness flag) so a
+        // slow/never-firing stabilization event still leaves the network
+        // properly zoomed/fit to its container instead of stuck at its tiny
+        // pre-stabilization default scale.
+        setTimeout(finishGraph, 6000);
+      } catch (e) {
+        graphReady = true; checkReady();
+      }
+
+      // ── Mermaid diagrams (all rendered up front, document is fully static) ──
+      // Each diagram is scaled to whatever room is actually LEFT in its
+      // slide-block's page budget after the title/text/bullets above it —
+      // not a fixed height — so a slide with a lot of text still ends up
+      // with a smaller (but present) diagram on the same page, instead of
+      // the diagram spilling onto the next page.
+      var PAGE_CONTENT_HEIGHT_PX = 640; // A4 landscape minus print margins, with a safety margin
+      var MIN_DIAGRAM_HEIGHT_PX = 140;
+      var MAX_DIAGRAM_HEIGHT_PX = 380;
+      function fitMermaidDiagrams() {
+        document.querySelectorAll('.slide-block').forEach(function (block) {
+          var container = block.querySelector('pre.mermaid');
+          var svg = container && container.querySelector('svg');
+          if (!svg) return;
+          try {
+            var otherHeight = block.scrollHeight - container.scrollHeight;
+            var budget = PAGE_CONTENT_HEIGHT_PX - otherHeight;
+            budget = Math.max(MIN_DIAGRAM_HEIGHT_PX, Math.min(MAX_DIAGRAM_HEIGHT_PX, budget));
+
+            var vb = svg.viewBox && svg.viewBox.baseVal;
+            var iw = (vb && vb.width) || (svg.width && svg.width.baseVal && svg.width.baseVal.value) || svg.clientWidth;
+            var ih = (vb && vb.height) || (svg.height && svg.height.baseVal && svg.height.baseVal.value) || svg.clientHeight;
+            if (!iw || !ih) return;
+            var maxW = container.clientWidth - 24;
+            var scale = Math.min(maxW / iw, budget / ih, 1);
+            svg.style.width = (iw * scale) + 'px';
+            svg.style.height = (ih * scale) + 'px';
+            svg.style.maxWidth = '100%';
+          } catch (e) { /* leave this one at its natural size */ }
+        });
+      }
+      try {
+        mermaid.initialize({ startOnLoad: false, theme: 'default', securityLevel: 'loose' });
+        mermaid.run({ querySelector: '.mermaid' }).catch(function () {}).finally(function () {
+          fitMermaidDiagrams();
+          mermaidReady = true; checkReady();
+        });
+      } catch (e) {
+        mermaidReady = true; checkReady();
+      }
+      setTimeout(function () { if (!mermaidReady) { mermaidReady = true; checkReady(); } }, 6000);
+    })();
+  </script>
+</body>
+</html>

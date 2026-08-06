@@ -8,6 +8,7 @@ from stud_flow.demo_support import (
     current_activity,
     discover_results,
     interactive_html_for,
+    pdf_export_for,
     FeedRow,
     LogEvent,
     feed_sections,
@@ -115,6 +116,23 @@ def test_interactive_html_for_maps_and_requires_existence(tmp_path):
 
 def test_interactive_html_for_rejects_non_result_path(tmp_path):
     assert interactive_html_for(tmp_path / "something.txt") is None
+
+
+# ── pdf_export_for ───────────────────────────────────────────────────
+
+def test_pdf_export_for_maps_and_requires_existence(tmp_path):
+    result = tmp_path / "algoritma_mercury_result.json"
+    result.write_text("{}", encoding="utf-8")
+    # PDF not present yet → None
+    assert pdf_export_for(result) is None
+    # Create the sibling PDF → returned
+    pdf = tmp_path / "algoritma_mercury_report.pdf"
+    pdf.write_bytes(b"%PDF-1.4")
+    assert pdf_export_for(result) == pdf
+
+
+def test_pdf_export_for_rejects_non_result_path(tmp_path):
+    assert pdf_export_for(tmp_path / "something.txt") is None
 
 
 # ── discover_results ───────────────────────────────────────────────────
@@ -371,6 +389,19 @@ def test_parse_events_drops_prompt_and_bookkeeping_boxes():
         "┌──── 📋 Task Completion ────┐",
         "│  Name: analyze                │",
         "└───────────────────────────────┘",
+    ]
+    assert parse_events(raw) == []
+
+
+def test_parse_events_drops_garbled_bookkeeping_line():
+    # Reproduces a real race between CrewAI's Rich console (event-bus box titles
+    # like "Flow Method Running") and this app's own print() calls landing on
+    # the same stdout line. The merged text no longer exactly equals a
+    # _LINE_DROP phrase, so it must still be dropped via startswith, not leak
+    # through as a bogus "info" event (see runs/run-9/pipeline.log:25).
+    raw = [
+        " \U0001f504 Flow Method Running   Preparing IR index before decomposition "
+        "evidence retrieval...",
     ]
     assert parse_events(raw) == []
 

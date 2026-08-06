@@ -105,16 +105,8 @@ PIE
   Slice syntax:
     "Label" : 40
 
-QUADRANT
-  Header:
-    quadrantChart
-  Syntax:
-    title Short Title
-    x-axis Low --> High
-    y-axis Low --> High
-    quadrant-1 High / High
-    Item A: [0.7, 0.8]
-  Each plotted item must contain EXACTLY two numeric coordinates.
+
+
 
 Do NOT use these diagram types in this project version:
   xychart-beta, timeline, block-beta, packet-beta, sankey-beta, gitGraph,

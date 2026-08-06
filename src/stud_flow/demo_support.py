@@ -26,6 +26,8 @@ DEFAULT_COURSE_DESCRIPTION = (
 # Suffix conventions produced by main.save_output() / exporter.generate_viewer().
 RESULT_SUFFIX = "_result.json"
 HTML_SUFFIX = "_interactive.html"
+# Produced on-demand by pdf_exporter.generate_pdf() (not automatically at pipeline end).
+PDF_SUFFIX = "_report.pdf"
 
 
 def resolve_course_inputs(env: Mapping[str, str]) -> tuple[str, str]:
@@ -93,6 +95,20 @@ def interactive_html_for(result_json_path: Path | str) -> Optional[Path]:
         return None
     html_path = result_path.with_name(name[: -len(RESULT_SUFFIX)] + HTML_SUFFIX)
     return html_path if html_path.exists() else None
+
+
+def pdf_export_for(result_json_path: Path | str) -> Optional[Path]:
+    """Map a `*_result.json` path to its sibling `*_report.pdf`, if it exists.
+
+    Unlike the HTML viewer, the PDF is generated on demand (via pdf_exporter.generate_pdf),
+    not automatically at pipeline end — this is a lookup for an already-cached export.
+    """
+    result_path = Path(result_json_path)
+    name = result_path.name
+    if not name.endswith(RESULT_SUFFIX):
+        return None
+    pdf_path = result_path.with_name(name[: -len(RESULT_SUFFIX)] + PDF_SUFFIX)
+    return pdf_path if pdf_path.exists() else None
 
 
 _RUN_NAME_RE = re.compile(r"run-\d+")
@@ -507,7 +523,8 @@ def parse_events(raw_lines: list[str]) -> list[LogEvent]:
             continue
         # _strip_box handles a concept separator that reaches this path.
         text = _strip_emoji(_strip_box(line)).strip()
-        if not text or text.lower() in _LINE_DROP or text.startswith(_EVENT_FIELD_PREFIXES):
+        low_text = text.lower()
+        if not text or any(low_text.startswith(p) for p in _LINE_DROP) or text.startswith(_EVENT_FIELD_PREFIXES):
             continue
         events.append(LogEvent(_event_kind(text), text))
     return events

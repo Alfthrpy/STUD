@@ -7,6 +7,7 @@ import re
 import sys
 import urllib.request
 from pathlib import Path
+from typing import Callable, Optional
 
 _VIS_CDN_URL = "https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"
 _VIS_CACHE   = Path("output/_visjs_cache.js")
@@ -26,37 +27,69 @@ def _fetch_visjs() -> str:
     return content.replace("</script>", "<\\/script>")
 
 
-def linkify_text(text: str, all_concepts: list[dict]) -> str:
+def _default_concept_link(cid: str, name: str) -> str:
+    return f'<a class="concept-link" onclick="loadConcept(\'{cid}\')">{name}</a>'
+
+
+def _default_glossary_link(term: str, definition: str) -> str:
+    return f'<span class="glossary-term" data-def="{definition}">\\1</span>'
+
+
+def _slugify(s: str) -> str:
+    """Lowercase, non-alnum runs -> '-', strip leading/trailing '-'.
+
+    Mirrors the JS slug logic in templates/interactive_viewer.html (used to key
+    slide decks by concept name when a deck's concept_id doesn't match).
+    """
+    slug = re.sub(r"[^a-z0-9]+", "-", s.strip().lower())
+    return slug.strip("-")
+
+
+def linkify_text(
+    text: str,
+    all_concepts: list[dict],
+    link_builder: Optional[Callable[[str, str], str]] = None,
+) -> str:
+    builder = link_builder or _default_concept_link
     sorted_concepts = sorted(all_concepts, key=lambda c: len(c["name"]), reverse=True)
     for concept in sorted_concepts:
         name = concept["name"]
         cid  = concept["id"]
         pattern = re.compile(r'\b(' + re.escape(name) + r')\b', re.IGNORECASE)
-        replacement = f'<a class="concept-link" onclick="loadConcept(\'{cid}\')">{name}</a>'
+        replacement = builder(cid, name)
         text = pattern.sub(replacement, text)
     return text
 
 
-def _linkify_slides(slide_decks: list[dict], all_concepts: list[dict]) -> list[dict]:
+def _linkify_slides(
+    slide_decks: list[dict],
+    all_concepts: list[dict],
+    link_builder: Optional[Callable[[str, str], str]] = None,
+) -> list[dict]:
     """Walk all slide text fields and linkify concept name mentions."""
     import copy
     decks = copy.deepcopy(slide_decks)
     for deck in decks:
         for slide in deck.get("slides", []):
-            slide["title"]        = linkify_text(slide.get("title", ""),        all_concepts)
-            slide["speaker_note"] = linkify_text(slide.get("speaker_note", ""), all_concepts)
-            slide["explanation"]  = linkify_text(slide.get("explanation", ""),  all_concepts)
-            slide["example"]      = linkify_text(slide.get("example", ""),      all_concepts)
-            slide["body"] = [linkify_text(b, all_concepts) for b in slide.get("body", [])]
+            slide["title"]        = linkify_text(slide.get("title", ""),        all_concepts, link_builder)
+            slide["speaker_note"] = linkify_text(slide.get("speaker_note", ""), all_concepts, link_builder)
+            slide["explanation"]  = linkify_text(slide.get("explanation", ""),  all_concepts, link_builder)
+            slide["example"]      = linkify_text(slide.get("example", ""),      all_concepts, link_builder)
+            slide["body"] = [linkify_text(b, all_concepts, link_builder) for b in slide.get("body", [])]
     return decks
 
 
-def _glossarify_text(text: str, glossary_entries: list[dict]) -> str:
-    """Wrap glossary terms in a <span> with data-def tooltip.
+def _glossarify_text(
+    text: str,
+    glossary_entries: list[dict],
+    link_builder: Optional[Callable[[str, str], str]] = None,
+) -> str:
+    """Wrap glossary terms in a <span> with data-def tooltip (default builder).
 
     Runs after linkify, so we skip anything already inside an HTML tag
     by only matching terms in plain-text regions (no '<' before next '>').
     """
+    builder = link_builder or _default_glossary_link
     # Sort longest first so multi-word terms match before their substrings
     sorted_entries = sorted(glossary_entries, key=lambda e: len(e["term"]), reverse=True)
     for entry in sorted_entries:
@@ -68,7 +101,7 @@ def _glossarify_text(text: str, glossary_entries: list[dict]) -> str:
             r'(?<![<\w])\b(' + re.escape(term) + r')\b(?![^<]*>)',
             re.IGNORECASE,
         )
-        replacement = f'<span class="glossary-term" data-def="{definition}">\\1</span>'
+        replacement = builder(term, definition)
         text = pattern.sub(replacement, text)
     return text
 
@@ -77,6 +110,7 @@ def _glossarify_slides(
     slide_decks: list[dict],
     glossary_entries: list[dict],
     gateway_deck: dict | None = None,
+    link_builder: Optional[Callable[[str, str], str]] = None,
 ) -> tuple[list[dict], dict | None]:
     """Walk all slide text fields and wrap glossary terms with hover-tooltip spans.
 
@@ -93,9 +127,9 @@ def _glossarify_slides(
         deck = copy.deepcopy(deck)
         for slide in deck.get("slides", []):
             for field in _FIELDS:
-                slide[field] = _glossarify_text(slide.get(field, ""), glossary_entries)
+                slide[field] = _glossarify_text(slide.get(field, ""), glossary_entries, link_builder)
             slide["body"] = [
-                _glossarify_text(b, glossary_entries) for b in slide.get("body", [])
+                _glossarify_text(b, glossary_entries, link_builder) for b in slide.get("body", [])
             ]
         return deck
 
