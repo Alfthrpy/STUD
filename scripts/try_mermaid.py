@@ -1,9 +1,6 @@
-import sys
-import os
+"""Coba tool Mermaid dengan LLM sungguhan: uv run scripts/try_mermaid.py"""
 from dotenv import load_dotenv
 
-# Setup path agar bisa import dari folder src
-sys.path.insert(0, os.path.abspath('src'))
 load_dotenv() # Load .env file untuk API keys
 
 from stud_flow.tools.mermaid_tool import GenerateMermaidDiagramTool

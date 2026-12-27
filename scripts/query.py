@@ -5,17 +5,17 @@ Gunakan setelah embed.py berhasil membangun IR index.
 Menguji akurasi retrieval dari ChromaDB tanpa menjalankan agent.
 
 Mode interaktif:
-    uv run tests/ir/query.py
+    uv run --extra vector scripts/query.py
 
 Mode single query:
-    uv run tests/ir/query.py --q "jelaskan konsep inheritance dalam OOP"
+    uv run --extra vector scripts/query.py --q "jelaskan konsep inheritance dalam OOP"
 
 Mode verbose (tampilkan full teks chunk):
-    uv run tests/ir/query.py --verbose
+    uv run --extra vector scripts/query.py --verbose
 
 Pilih embedder (harus sama dengan yang dipakai saat embed!):
-    uv run tests/ir/query.py --q "..." --embedder local
-    uv run tests/ir/query.py --q "..." --embedder openrouter
+    uv run --extra vector scripts/query.py --q "..." --embedder local
+    uv run --extra vector scripts/query.py --q "..." --embedder openrouter
 """
 
 import argparse
@@ -34,7 +34,7 @@ load_dotenv()
 OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
 
 # ─── Konfigurasi ──────────────────────────────────────────────────────────────
-STORE_PATH      = Path(__file__).parents[2] / "knowledge_store"
+STORE_PATH      = Path(__file__).parents[1] / "knowledge_store"
 COLLECTION_NAME = "stud_references"
 TOP_K           = 5      # Ambil 5 chunk paling relevan
 SCORE_THRESHOLD = 0.25   # Buang hasil dengan similarity < 25%

@@ -23,6 +23,8 @@ class AtomicConcept(BaseModel):
     description: str
     core_truth: str
     is_core: bool
+    # Istilah Inggris/Indonesia untuk mencari di sumber (buku sering berbahasa Inggris)
+    search_terms: list[str] = Field(default_factory=list)
 
 
 class ConceptList(BaseModel):
@@ -46,6 +48,8 @@ class ValidatedConcept(BaseModel):
     opportunities: str
     disasters: str
     depends_on: list[str] = Field(default_factory=list)
+    # Istilah Inggris/Indonesia untuk mencari di sumber (buku sering berbahasa Inggris)
+    search_terms: list[str] = Field(default_factory=list)
 
 
 class ValidatedConceptGraph(BaseModel):

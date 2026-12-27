@@ -11,11 +11,14 @@ from stud_flow.models.decomposition_models import (
     VerifiedConceptTree,
 )
 from stud_flow.models.slide_models import (
+    Comparison,
+    QuizItem,
     SlideSection,
     SlideOutline,
     ComplianceScores,
     PedagogyAuditResult,
     SlideItem,
+    SourceRef,
     SlideDeck,
 )
 from stud_flow.models.state import StudFlowState
@@ -25,6 +28,6 @@ __all__ = [
     "SplitLogEntry", "ValidatedConcept", "ValidatedConceptGraph",
     "CorrectionEntry", "VerifiedConceptTree",
     "SlideSection", "SlideOutline", "ComplianceScores", "PedagogyAuditResult",
-    "SlideItem", "SlideDeck",
+    "Comparison", "QuizItem", "SlideItem", "SourceRef", "SlideDeck",
     "StudFlowState",
 ]

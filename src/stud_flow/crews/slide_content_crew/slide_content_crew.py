@@ -1,13 +1,12 @@
-import os
 from typing import List
 
-from crewai import Agent, Crew, LLM, Process, Task
+from crewai import Agent, Crew, Process, Task
 from crewai.agents.agent_builder.base_agent import BaseAgent
 from crewai.project import CrewBase, agent, crew, task
 
+from stud_flow.llm import get_llm
 from stud_flow.models.slide_models import SlideDeck
 from stud_flow.tools.image_search_tool import ImageSearchTool
-from stud_flow.tools.ir_search_tool import IRSearchTool
 from stud_flow.tools.mermaid_tool import GenerateMermaidDiagramTool
 
 
@@ -37,12 +36,9 @@ class SlideContentCrew:
             config=self.agents_config["slide_content_generator"],  # type: ignore[index]
             tools=[
                 GenerateMermaidDiagramTool(),
-                IRSearchTool(),
+                ImageSearchTool(),
             ],
-            llm=LLM(
-                model=os.environ.get("GENERATOR_AGENT_MODEL", "openrouter/google/gemma-3-27b-it"),
-                max_tokens=8192
-            ),
+            llm=get_llm("GENERATOR_AGENT_MODEL"),
             verbose=True,
         )
 
@@ -83,10 +79,7 @@ class CourseIntroCrew:
             tools=[
                 GenerateMermaidDiagramTool(),
             ],
-            llm=LLM(
-                model=os.environ.get("GENERATOR_AGENT_MODEL", "openrouter/google/gemma-3-27b-it"),
-                max_tokens=8192
-            ),
+            llm=get_llm("GENERATOR_AGENT_MODEL"),
             verbose=True,
         )
 

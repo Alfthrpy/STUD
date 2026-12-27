@@ -1,56 +1,72 @@
-# {{crew_name}} Crew
+# STUD
 
-Welcome to the {{crew_name}} Crew project, powered by [crewAI](https://crewai.com). This template is designed to help you set up a multi-agent AI system with ease, leveraging the powerful and flexible framework provided by crewAI. Our goal is to enable your agents to collaborate effectively on complex tasks, maximizing their collective intelligence and capabilities.
+STUD memecah satu mata kuliah menjadi pohon konsep, lalu menulis materi untuk tiap konsep: penjelasan, diagram, contoh, sumber, dan kuis. Hasilnya dibaca lewat web, dan tiap mata kuliah serta tiap konsep punya alamat sendiri.
 
-## Installation
+## Mulai
 
-Ensure you have Python >=3.10 <3.14 installed on your system. This project uses [UV](https://docs.astral.sh/uv/) for dependency management and package handling, offering a seamless setup and execution experience.
-
-First, if you haven't already, install uv:
+Butuh Python 3.10–3.13, [uv](https://docs.astral.sh/uv/), dan API key [OpenRouter](https://openrouter.ai/keys).
 
 ```bash
-pip install uv
+uv sync
+cp .env.example .env      # isi OPENROUTER_API_KEY
+uv run stud-web           # http://localhost:8000
 ```
 
-Next, navigate to your project directory and install the dependencies:
+Isi topik di halaman utama. Pohonnya muncul lebih dulu, lalu materi menyusul satu per satu dan sudah bisa dibaca sambil sisanya ditulis.
 
-(Optional) Lock the dependencies and install them by using the CLI command:
-```bash
-crewai install
-```
-
-### Customizing
-
-**Add your `OPENAI_API_KEY` into the `.env` file**
-
-- Modify `src/stud_flow/config/agents.yaml` to define your agents
-- Modify `src/stud_flow/config/tasks.yaml` to define your tasks
-- Modify `src/stud_flow/crew.py` to add your own logic, tools and specific args
-- Modify `src/stud_flow/main.py` to add custom inputs for your agents and tasks
-
-## Running the Project
-
-To kickstart your flow and begin execution, run this from the root folder of your project:
+Lewat terminal:
 
 ```bash
-crewai run
+uv run kickoff                      # contoh: Algoritma dan Struktur Data
+uv run kickoff mata_kuliah.json     # course_name, course_description, course_language, max_concepts
+uv run kickoff --slug <slug>        # lanjutkan run yang terputus
 ```
 
-This command initializes the stud_flow Flow as defined in your configuration.
+## Alamat
 
-This example, unmodified, will run the create a `report.md` file with the output of a research on LLMs in the root folder.
+| Alamat | Isi |
+|---|---|
+| `/` | Semua pohon dan formulir pembuatan |
+| `/c/{slug}` | Pohon konsep satu mata kuliah |
+| `/c/{slug}/{konsep}` | Materi satu konsep |
+| `/c/{slug}/pengantar` | Pengantar mata kuliah |
+| `/api/courses`, `/api/courses/{slug}` | Data JSON |
+| `/api/courses/{slug}/export` | Unduh sebagai satu berkas HTML |
+| `/api/docs` | Dokumentasi API |
 
-## Understanding Your Crew
+Hasil disimpan di `output/courses/<slug>.json`. Hasil versi lama bisa dimasukkan dengan `uv run stud-import output/<nama>_result.json`.
 
-The stud_flow Crew is composed of multiple AI agents, each with unique roles, goals, and tools. These agents collaborate on a series of tasks, defined in `config/tasks.yaml`, leveraging their collective skills to achieve complex objectives. The `config/agents.yaml` file outlines the capabilities and configurations of each agent in your crew.
+### Kalau servernya publik
 
-## Support
+Membuat materi memakai saldo OpenRouter pemilik server. Karena itu:
 
-For support, questions, or feedback regarding the {{crew_name}} Crew or crewAI.
+- `stud-web` hanya mendengarkan di `127.0.0.1` kecuali `STUD_WEB_HOST` diubah.
+- Di alamat selain lokal, pembuatan materi mati sampai `STUD_ADMIN_TOKEN` diatur. Membaca tetap terbuka untuk semua orang.
+- Untuk hosting: `uvicorn --factory stud_flow.web:app --host 0.0.0.0`. Pakai **satu** proses worker dan disk yang tidak hilang saat restart untuk folder `output/`.
 
-- Visit our [documentation](https://docs.crewai.com)
-- Reach out to us through our [GitHub repository](https://github.com/joaomdmoura/crewai)
-- [Join our Discord](https://discord.com/invite/X4JWnZnxPb)
-- [Chat with our docs](https://chatg.pt/DWjSBZn)
+## Cara kerja
 
-Let's create wonders together with the power and simplicity of crewAI.
+```
+mata kuliah ─► DecompositionCrew ─► pohon konsep ─► CourseIntroCrew ─► pengantar
+                                         │
+                                         └─► tiap konsep (3 sekaligus):
+                                             sumber ─► SlideFramingCrew ⟲ audit ─► SlideContentCrew
+```
+
+Kode, bukan LLM, yang menangani hal-hal yang bisa dihitung (`checks.py`): graf bebas siklus, skor aturan audit yang bisa dihitung, dan sitasi, gambar, atau kuis yang tidak sah dibuang.
+
+**Sumber (hybrid, tanpa embedding).** Untuk tiap konsep dicari kutipan dari PDF di `references/` (BM25, per halaman), lalu Wikipedia dan OpenAlex. Buku tidak wajib. Lihat [references/README.md](references/README.md).
+
+**Tata letak.** LLM mengisi data terstruktur (langkah, tabel perbandingan, kode, diagram), bukan HTML. Viewer memilih susunan halaman dari isi yang tersedia dan lebar layar. Pohon digambar dari graf prasyarat: bercabang ke samping di layar lebar, menjadi daftar bercabang di layar sempit.
+
+## Pengaturan
+
+Semua lewat `.env`; daftar lengkap di `.env.example`. Yang paling sering dipakai: `STUD_MODEL`, `STUD_WORKERS`, `MAX_FRAMING_RETRIES`, `STUD_ADMIN_TOKEN`.
+
+## Pengembangan
+
+```bash
+uv run pytest             # tanpa jaringan dan tanpa LLM
+```
+
+Retrieval vektor versi skripsi (ChromaDB) masih ada: `uv sync --extra vector`, lalu `STUD_RETRIEVER=vector`.

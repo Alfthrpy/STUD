@@ -17,13 +17,14 @@ Design decisions:
 
 from __future__ import annotations
 
-import os
 import re
 from typing import ClassVar
 
 from crewai import LLM
 from crewai.tools import BaseTool
 from pydantic import BaseModel, Field
+
+from stud_flow.llm import get_llm
 
 # ── Constants ──────────────────────────────────────────────────────────────────
 
@@ -140,8 +141,7 @@ class GenerateMermaidDiagramTool(BaseTool):
 
     # Class-level constants (not instance fields — avoids Pydantic field issues)
     _model_env_key: ClassVar[str] = "DIAGRAM_AGENT_MODEL"
-    _default_model: ClassVar[str] = "gemini/gemini-2.0-flash"
-    _max_tokens: ClassVar[int] = 1024
+    _max_tokens: ClassVar[int] = 4000
 
     # ── Public entry point ─────────────────────────────────────────────────
 
@@ -155,10 +155,7 @@ class GenerateMermaidDiagramTool(BaseTool):
         Raises:
             RuntimeError: If all retries are exhausted without valid output.
         """
-        llm = LLM(
-            model=os.environ.get(self._model_env_key, self._default_model),
-            max_tokens=self._max_tokens,
-        )
+        llm = get_llm(self._model_env_key, max_tokens=self._max_tokens)
 
         last_error: str | None = None
         for attempt in range(1, MAX_RETRIES + 1):
@@ -295,7 +292,8 @@ Output now:"""
                 
             # 1. Strip raw HTML tags (e.g. <br>, <b>, <i>, <span>...)
             line_clean = re.sub(r"<br\s*/?>", " ", line, flags=re.IGNORECASE)
-            line_clean = re.sub(r"<[^>]+>", "", line_clean)
+            # Only real tags: "a < b" and class arrows such as "<|--" must survive
+            line_clean = re.sub(r"</?(?:b|i|u|em|strong|span|div|p|code|sub|sup|small|font)\b[^>]*>", "", line_clean, flags=re.IGNORECASE)
             
             # 2. Flowchart-specific corrections
             if is_flowchart:

@@ -20,6 +20,10 @@ logger = logging.getLogger(__name__)
 WIKIMEDIA_API = "https://commons.wikimedia.org/w/api.php"
 SERPER_API = "https://google.serper.dev/images"
 
+# URL -> atribusi untuk setiap gambar yang benar-benar dikembalikan ke agent.
+# Flow memakainya untuk membuang URL karangan.
+ISSUED_IMAGES: dict[str, str] = {}
+
 # Rate limiter (shared state)
 _last_request_time = 0.0
 
@@ -250,6 +254,7 @@ class ImageSearchTool(BaseTool):
         lines.append("")
 
         for i, img in enumerate(images, 1):
+            ISSUED_IMAGES[img["thumb_url"]] = img["attribution"]
             lines.append(f"[{i}] **{img['title']}**")
             lines.append(f"    Image URL: {img['thumb_url']}")
             lines.append(f"    Attribution: {img['attribution']}")

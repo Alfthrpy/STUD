@@ -1,4 +1,3 @@
-# No pytest imports
 from stud_flow.tools.mermaid_tool import GenerateMermaidDiagramTool
 
 def test_auto_correct_arrow():
@@ -53,16 +52,8 @@ def test_unclosed_quotes_throws():
     except ValueError as e:
         assert "Unclosed double quotes" in str(e)
 
-if __name__ == "__main__":
-    import sys
-    # Run the tests directly if executed
-    try:
-        test_auto_correct_arrow()
-        test_strip_html_tags()
-        test_valid_syntax_passes()
-        test_unquoted_special_chars_throws()
-        test_unclosed_quotes_throws()
-        print("All GenerateMermaidDiagramTool tests passed successfully!")
-    except Exception as e:
-        print("Test failed:", e)
-        sys.exit(1)
+def test_comparisons_and_class_arrows_survive():
+    tool = GenerateMermaidDiagramTool()
+    dsl = 'flowchart LR\n    A["i < n"] --> B["i > 0"]'
+    assert tool._clean_and_validate(dsl) == dsl
+    assert "Animal <|--|> Dog" in tool._clean_and_validate("classDiagram\n    Animal <|--|> Dog")

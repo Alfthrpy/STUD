@@ -1,10 +1,10 @@
-import os
 from typing import List
 
-from crewai import Agent, Crew, LLM, Process, Task
+from crewai import Agent, Crew, Process, Task
 from crewai.agents.agent_builder.base_agent import BaseAgent
 from crewai.project import CrewBase, agent, crew, task
 
+from stud_flow.llm import get_llm
 from stud_flow.models.slide_models import PedagogyAuditResult, SlideOutline
 
 
@@ -35,10 +35,7 @@ class SlideFramingCrew:
     def generator_agent(self) -> Agent:
         return Agent(
             config=self.agents_config["generator_agent"],  # type: ignore[index]
-            llm=LLM(
-                model=os.environ.get("GENERATOR_AGENT_MODEL", "openrouter/google/gemma-3-27b-it"),
-                max_tokens=8192
-            ),
+            llm=get_llm("GENERATOR_AGENT_MODEL"),
             verbose=True,
         )
 
@@ -46,10 +43,7 @@ class SlideFramingCrew:
     def verification_pedagogy_agent(self) -> Agent:
         return Agent(
             config=self.agents_config["verification_pedagogy_agent"],  # type: ignore[index]
-            llm=LLM(
-                model=os.environ.get("VERIFICATION_PEDAGOGY_MODEL", "openrouter/google/gemma-3-27b-it"),
-                max_tokens=8192
-            ),
+            llm=get_llm("VERIFICATION_PEDAGOGY_MODEL"),
             verbose=True,
         )
 

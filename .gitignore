@@ -14,3 +14,9 @@ lib/
 # Buku referensi PDF (hak cipta, jangan di-commit)
 /references/*.pdf
 /references/*.epub
+
+# Cache sumber (berisi teks buku, jangan di-commit)
+/.cache
+chunk_debug*
+.venv/
+.pytest_cache/

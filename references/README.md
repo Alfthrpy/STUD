@@ -1,21 +1,21 @@
-# Folder Referensi Buku
+# Buku referensi
 
-Taruh PDF buku referensi di sini sebelum menjalankan `embed.py`.
+Taruh PDF di folder ini. Buku dibaca otomatis saat materi dibuat, tanpa langkah embedding, dan indeksnya disimpan di `.cache/`. Tanpa buku pun STUD tetap jalan dengan Wikipedia dan OpenAlex.
 
-- File `.pdf` dan `.epub` dikecualikan dari Git (lihat `.gitignore`)
-- Folder ini sendiri tetap di-track agar strukturnya terjaga
-
-## Cara Pakai
+- PDF dan EPUB **tidak** di-commit (hak cipta). EPUB belum dibaca.
+- PDF harus punya teks; hasil scan perlu di-OCR dulu.
+- Buku berlisensi terbuka didaftarkan di `open_books.json` dan diunduh dengan:
 
 ```bash
-# 1. Taruh PDF di folder ini, misal: references/my_book.pdf
+uv run fetch-books
+```
 
-# 2. Jalankan embedding (satu kali per buku)
-uv run python tests/rag/embed.py --pdf references/my_book.pdf
+Cara ini juga yang dipakai saat coding di cloud, karena PDF di laptop tidak ikut ter-clone.
 
-# 3. Uji akurasi RAG secara interaktif
-uv run python tests/rag/query.py
+## Retrieval vektor (opsional, versi skripsi)
 
-# 4. Re-embed jika konten buku diupdate
-uv run python tests/rag/embed.py --pdf references/my_book.pdf --force
+```bash
+uv sync --extra vector
+uv run python scripts/embed.py --pdf references/buku.pdf
+uv run python scripts/query.py
 ```

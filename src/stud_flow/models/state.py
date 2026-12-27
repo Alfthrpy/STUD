@@ -6,7 +6,7 @@ from typing import Optional
 from pydantic import BaseModel, Field
 
 from stud_flow.models.decomposition_models import VerifiedConceptTree
-from stud_flow.models.slide_models import PedagogyAuditResult, SlideDeck
+from stud_flow.models.slide_models import SlideDeck
 
 
 class StudFlowState(BaseModel):
@@ -17,21 +17,18 @@ class StudFlowState(BaseModel):
       Phase 1 → verified_concept_tree
       Phase 2 → slide_decks (one entry per concept)
 
-    Control fields (current_concept_index, framing_retry_count, current_audit)
-    are updated per-iteration and can be used for observability or resume logic.
+    Phases whose output is already present are skipped, which is how a run resumes.
     """
 
     # ── Input ─────────────────────────────────────────────────────────────────
+    slug: str = ""             # berkas hasil: output/courses/<slug>.json
     course_name: str = ""
     course_description: str = ""
+    course_language: str = ""  # kosong = deteksi otomatis
+    max_concepts: int = 0      # 0 = semua; >0 untuk uji cepat
 
     # ── Phase 1 output ────────────────────────────────────────────────────────
     verified_concept_tree: Optional[VerifiedConceptTree] = None
-
-    # ── Phase 2 loop control ──────────────────────────────────────────────────
-    current_concept_index: int = 0
-    framing_retry_count: int = 0
-    current_audit: Optional[PedagogyAuditResult] = None
 
     # ── Accumulated results ───────────────────────────────────────────────────
     gateway_deck: Optional[SlideDeck] = None

@@ -5,8 +5,8 @@ slide_content_generator:
     Transform an approved structural outline into complete, polished slide content.
     For every section and every slide in the outline, generate:
     (1) TITLE: a concise, engaging slide title of maximum 8 words
-    (2) BODY: up to 4 bullet points, each maximum 15 words, using direct plain language
-        with no filler — if a word does not add meaning, it does not exist
+    (2) BODY: 3 to 4 bullet points, each one full sentence of 12 to 22 words, in direct plain
+        language with no filler — if a word does not add meaning, it does not exist
     (3) VISUAL_DESCRIPTION: a precise, implementable description of the visual element
         for this slide — include what to show, the layout and arrangement, key labels,
         and what the visual is meant to communicate. Specific enough that a designer
@@ -15,7 +15,7 @@ slide_content_generator:
         what should the learner understand after seeing it?
 
     Apply these principles on every slide without exception:
-    - DUAL CODING: every slide has both text AND a visual description (no text-only slides)
+    - DUAL CODING: every slide has text AND a visual description; a rendered visual only when it helps
     - COGNITIVE LOAD: each slide communicates exactly one idea (no slide tries to do two things)
     - PARETO: content is the vital core — no peripheral information, no padding
     - SELF-CONTAINED: a learner can understand this slide deck with no external resource,

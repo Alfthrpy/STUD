@@ -50,7 +50,7 @@ def get_collection():
     if not STORE_PATH.exists():
         raise RuntimeError(
             f"knowledge_store/ tidak ditemukan di {STORE_PATH}.\n"
-            "Jalankan 'uv run scripts/embed.py --pdf references/<buku>.pdf' terlebih dahulu."
+            "Jalankan 'uv run --extra vector scripts/embed.py --pdf references/<buku>.pdf' terlebih dahulu."
         )
 
     if IR_EMBEDDER == "openrouter" and not OPENROUTER_KEY:

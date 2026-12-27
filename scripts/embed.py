@@ -10,7 +10,7 @@ Improvements v3:
   3. Rich metadata        — chapter/section dari TOC + content_type via regex
 
 Jalankan SATU KALI per buku referensi:
-    uv run tests/ir/embed.py --pdf references/IntroductiontoAlgorithms.pdf
+    uv run --extra vector scripts/embed.py --pdf references/IntroductiontoAlgorithms.pdf
 
 Setelah selesai, IR index tersimpan permanen di ./knowledge_store/
 """
@@ -35,12 +35,9 @@ from stud_flow.ir.embedders import get_embedding_function, OPENROUTER_EMBED_MODE
 # ─── Load environment ──────────────────────────────────────────────────────────
 load_dotenv()
 OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
-if not OPENROUTER_API_KEY:
-    print("ERROR: OPENROUTER_API_KEY tidak ditemukan di .env")
-    sys.exit(1)
 
 # ─── Konfigurasi ──────────────────────────────────────────────────────────────
-STORE_PATH      = Path(__file__).parents[2] / "knowledge_store"
+STORE_PATH      = Path(__file__).parents[1] / "knowledge_store"
 COLLECTION_NAME = "stud_references"
 BATCH_SIZE      = 16
 
@@ -381,17 +378,6 @@ def embed_pdf(pdf_path: Path, force: bool = False, start_page: int = 1, end_page
     print(f"  - Min tokens    : {min(c['tokens'] for c in chunks)}")
     print(f"  - Max tokens    : {max(c['tokens'] for c in chunks)}")
 
-    with open("chunk_debug.txt", "a", encoding="utf-8") as f:
-        for i, chunk in enumerate(chunks):
-            f.write(f"=== CHUNK {i} ===\n")
-            f.write(f"Tokens : {chunk['tokens']}\n")
-            f.write(f"page   : {chunk['page']}\n")
-            f.write(f"Chapter: {chunk.get('chapter', '-')}\n")
-            f.write(f"Section: {chunk.get('section', '-')}\n")
-            f.write(f"\n{chunk['text']}\n\n")
-
-    input("Press Enter to continue...")
-
     # Step 3: Embed dengan contextual header + simpan dengan metadata kaya
     embed_and_store(chunks, pdf_path.name, collection, ef, embedder_type)
 
@@ -414,6 +400,9 @@ if __name__ == "__main__":
     parser.add_argument("--end-page",   type=int, default=None,   help="Halaman akhir")
     parser.add_argument("--embedder",   type=str, choices=["local", "openrouter"], default="local", help="Pilih embedder (local/openrouter)")
     args = parser.parse_args()
+
+    if args.embedder == "openrouter" and not OPENROUTER_API_KEY:
+        sys.exit("ERROR: --embedder openrouter butuh OPENROUTER_API_KEY di .env")
 
     pdf_path = Path(args.pdf)
     if not pdf_path.exists():
