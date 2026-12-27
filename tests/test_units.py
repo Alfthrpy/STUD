@@ -446,3 +446,13 @@ def test_resume_only_writes_missing_concepts(tmp_path, monkeypatch):
     assert written == ["b", "c"] and course["status"] == "done"
     assert [d["concept_id"] for d in course["lessons"]] == ["a", "b", "c"]
     assert (tmp_path / f"{slug}.html").exists()
+
+
+def test_log_tail_hides_keys(tmp_path, monkeypatch):
+    from stud_flow.web import log_tail
+
+    monkeypatch.setenv("OPENROUTER_API_KEY", "rahasia-pendek")
+    log = tmp_path / "a.log"
+    log.write_text("lama\n" * 20 + "\nError 401 rahasia-pendek sk-or-v1-abcdef123456 hf_abcdef123456\n", encoding="utf-8")
+    tail = log_tail(log)
+    assert "Error 401" in tail and "rahasia" not in tail and "abcdef" not in tail

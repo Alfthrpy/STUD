@@ -19,6 +19,7 @@ import html
 import json
 import os
 import queue
+import re
 import secrets
 import subprocess
 import sys
@@ -46,6 +47,8 @@ CSP = (
     "font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; form-action 'self'; "
     "base-uri 'none'; frame-ancestors 'self' https://huggingface.co"
 )
+
+SECRETS = ("OPENROUTER_API_KEY", "HF_TOKEN", "STUD_ADMIN_TOKEN", "STUD_SECRET")
 
 
 class CourseRequest(BaseModel):
@@ -98,8 +101,18 @@ class Worker:
                     return
         course.update(status="failed", message=course.get("message") or f"Proses berhenti (kode {code}).")
         store.save(course)
+        print(f"worker: {slug} gagal ({code})\n{log_tail(log)}", file=sys.stderr, flush=True)
         if course.get("owner"):
             self.guard.refund(course["owner"])
+
+
+def log_tail(log: Path, lines: int = 12) -> str:
+    """Akhir log run untuk pemilik server, kunci API disamarkan."""
+    text = "\n".join([x for x in log.read_text(encoding="utf-8", errors="replace").splitlines() if x.strip()][-lines:])
+    for name in SECRETS:
+        if value := os.environ.get(name, "").strip():
+            text = text.replace(value, "***")
+    return re.sub(r"(sk-|hf_)[\w-]{6,}", r"\1***", text)[-3000:]
 
 
 def render_page(title: str, embedded: dict | None = None) -> str:
@@ -283,6 +296,9 @@ def main() -> None:
     from dotenv import load_dotenv
 
     load_dotenv()
+    for name in SECRETS:  # spasi atau baris baru yang ikut tertempel membuat kunci ditolak
+        if name in os.environ:
+            os.environ[name] = os.environ[name].strip()
     host = os.environ.get("STUD_WEB_HOST", "127.0.0.1")
     port = int(os.environ.get("STUD_WEB_PORT", "8000"))
     missing = [k for k, needed in (("OPENROUTER_API_KEY", True), ("HF_TOKEN", bool(os.environ.get("STUD_BACKUP_DATASET"))))
