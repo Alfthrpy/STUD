@@ -49,7 +49,7 @@ write_lesson:
     - order  : items (3 to 6 short steps, listed in the CORRECT order), why. Only when exactly one
                order is right.
     - match  : pairs (3 to 5, each with left and right of 1 to 5 words, all different, and each left
-               fits only one right).
+               fits only one right; no two rights are equal).
     - cells  : a row of boxes that changes step by step: array, stack, queue, memory, timeline,
                tape, sentence, sequence. frames (2 to 6), each with values (1 to 10 short strings,
                the row at that moment), active (0-based indexes to light up, as strings) and note
@@ -64,7 +64,8 @@ write_lesson:
                numbers computed from a formula or taken from a source. For a simplified trend
                without such numbers set unit to "" , use values 0 to 10 and say in text that it is
                a rough picture, not a measurement.
-    - compare: columns (2 to 4, the first names the aspect), rows (2 to 5) of short cells.
+    - compare: columns (2 to 4, the first names the aspect), rows (2 to 5) of short cells; every row has exactly as
+               many cells as there are columns, the aspect name included.
     - image  : image_url exactly as returned by the image search tool. Only when the subject is a
                real object that must be seen. Most lessons need none.
     - say    : only title and text.

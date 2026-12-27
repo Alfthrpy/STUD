@@ -167,8 +167,11 @@ code { font: .92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; bac
 #new .main input { font-size: 20px; } #new .main .btn { min-width: 150px; min-height: 58px; }
 #new details { margin-top: 16px; } #new summary { cursor: pointer; color: var(--soft); width: fit-content; min-height: 32px; } #new .more { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 14px; margin-top: 10px; } #new label span { display: block; font-size: 15px; margin-bottom: 6px; color: var(--soft); } #new .token { display: block; margin-top: 14px; max-width: 340px; }
 .err { margin-top: 14px; color: #ff9b8e; }
-.trees { margin-top: clamp(44px, 8vw, 84px); display: grid; } .trees a { display: grid; grid-template-columns: 1fr minmax(0, 340px); gap: 12px 36px; align-items: center; padding: 24px 0; border-top: 2px solid #33353d; } .trees a:hover h2 { color: var(--go); }
-.trees h2 { font-size: clamp(21px, 3vw, 28px); font-weight: 700; line-height: 1.15; letter-spacing: -.015em; } .trees p { color: var(--soft); margin-top: 5px; } .trees svg { height: auto; max-height: 120px; justify-self: end; }
+.shelf { margin-top: clamp(52px, 9vw, 96px); } .admin { margin-top: 60px; } .admin > summary { cursor: pointer; color: var(--soft); min-height: 44px; } .find { display: flex; align-items: center; justify-content: space-between; gap: 14px 30px; flex-wrap: wrap; } .find h2 { font-size: clamp(26px, 4vw, 36px); font-weight: 800; letter-spacing: -.025em; }
+#find { flex: 0 1 340px; min-height: 48px; border-radius: 14px; border: 2.5px solid #4a4d58; background: var(--up); padding: 8px 16px; } #find::placeholder { color: #a3a6b2; }
+.group { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 0 36px; margin-top: 30px; border-top: 2px solid #33353d; } .group h3 { font-size: 17px; font-weight: 600; color: var(--soft); padding-top: 26px; } .none { margin-top: 30px; color: var(--soft); }
+.trees a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 260px); gap: 12px 30px; align-items: center; padding: 22px 0; } .trees a + a { border-top: 2px solid #282a31; } .trees a:hover h4 { color: var(--go); }
+.trees h4 { margin: 0; font-size: clamp(21px, 2.6vw, 26px); font-weight: 700; line-height: 1.15; letter-spacing: -.015em; } .trees p { color: var(--soft); margin-top: 5px; } .trees svg { height: auto; max-height: 104px; justify-self: end; }
 
 @media (max-width: 899px) {
   .course, .course.open { grid-template-columns: minmax(0, 1fr); }
@@ -177,6 +180,6 @@ code { font: .92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; bac
   .node .face { top: -27px; }
   .sheet { width: 100%; } .top { padding: 10px 18px 4px; } .stage { padding: 14px 20px 22px; } .foot { padding: 14px 20px max(20px, env(safe-area-inset-bottom)); }
   .world h1 { font-size: 30px; } .float.br [data-z]:not([data-z="0"]) { display: none; }
-  #new .main { flex-direction: column; } #new .more { grid-template-columns: 1fr; } .trees a { grid-template-columns: 1fr; } .trees svg { justify-self: start; }
+  #new .main { flex-direction: column; } #new .more { grid-template-columns: 1fr; } .group { grid-template-columns: 1fr; } .group h3 { padding-top: 18px; } #find { flex: 1 1 100%; } .trees a { grid-template-columns: minmax(0, 1fr) 32%; gap: 18px; padding: 16px 0; } .trees svg { max-height: 70px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: .01s !important; transition-delay: 0s !important; } }

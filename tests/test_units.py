@@ -10,7 +10,7 @@ from stud_flow import checks, exporter, sources, store, view, web
 from stud_flow.language import detect_language
 from stud_flow.llm import missing_models
 from stud_flow.models import (
-    Card, ComplianceScores, Lesson, PedagogyAuditResult, SlideOutline, SlideSection, ValidatedConcept, VerifiedConceptTree,
+    Card, ComplianceScores, Lesson, LessonReview, PedagogyAuditResult, SlideOutline, SlideSection, ValidatedConcept, VerifiedConceptTree,
 )
 from stud_flow.runner import parse_json_as, run_crew
 
@@ -147,11 +147,22 @@ def test_good_lesson_has_no_notes():
     assert checks.finalize_lesson(Lesson(cards=cards), "x", "X", set(), {}) == []
 
 
+def test_checker_answers_blind_and_code_compares():
+    cards = [Card(**c) for c in (CHOICE, CHOICE, CHOICE, CELLS)]
+    assert "answer" not in checks.card_without_answer(cards[0]) and "why" not in checks.card_without_answer(cards[0])
+    review = LessonReview(checks=[
+        {"card": 1, "correct_options": ["B"], "mistake": "gaya"}, {"card": 2, "correct_options": ["a"]},
+        {"card": 3, "correct_options": ["A", "B"]}, {"card": 4, "mistake": ""}, {"card": 9, "mistake": "x"}])
+    assert list(checks.wrong_cards(cards, review)) == [2, 3]
+
+
 def test_lesson_is_rewritten_with_notes(monkeypatch):
     import stud_flow.main as m
     seen = []
 
     def fake(make, inputs, model):
+        if model is LessonReview:
+            return LessonReview(checks=[{"card": 2, "mistake": "kotaknya keliru"}] if len(seen) == 1 else [])
         seen.append(inputs["revision_context"])
         return Lesson(cards=[Card(**c) for c in ((CHOICE, CELLS, SAY, CHOICE) if len(seen) == 1 else
                                                 (CHOICE, CELLS, SAY, CHOICE, FLOW, CHOICE))])
@@ -159,7 +170,7 @@ def test_lesson_is_rewritten_with_notes(monkeypatch):
     monkeypatch.setattr(m, "run_crew", fake)
     monkeypatch.setattr(m.sources, "gather", lambda terms: [])
     lesson = m.StudFlow()._generate_content(concept("x"), audit(outline()), "")
-    assert len(lesson.cards) == 6 and len(seen) == 2 and "usable cards" in seen[1]
+    assert len(lesson.cards) == 6 and len(seen) == 2 and "usable cards" in seen[1] and "kotaknya keliru" in seen[1]
 
 
 # ── runner & llm ──────────────────────────────────────────────────────────────
@@ -187,11 +198,11 @@ def test_missing_models():
 
 def test_crews_build():
     from stud_flow.crews.decomposition_crew.decomposition_crew import DecompositionCrew
-    from stud_flow.crews.slide_content_crew.slide_content_crew import SlideContentCrew
+    from stud_flow.crews.slide_content_crew.slide_content_crew import LessonCheckCrew, SlideContentCrew
     from stud_flow.crews.slide_framing_crew.slide_framing_crew import SlideFramingCrew
 
-    sizes = [len(c().crew().tasks) for c in (DecompositionCrew, SlideFramingCrew, SlideContentCrew)]
-    assert sizes == [4, 2, 1]
+    sizes = [len(c().crew().tasks) for c in (DecompositionCrew, SlideFramingCrew, SlideContentCrew, LessonCheckCrew)]
+    assert sizes == [4, 2, 1, 1]
 
 
 # ── viewer ────────────────────────────────────────────────────────────────────
@@ -231,6 +242,7 @@ def client(tmp_path, monkeypatch):
     monkeypatch.setenv("STUD_OUTPUT_DIR", str(tmp_path))
     monkeypatch.setenv("STUD_ADMIN_TOKEN", "rahasia")
     monkeypatch.setattr(web.Worker, "submit", lambda self, slug: None)
+    monkeypatch.setattr(store, "CATALOG", tmp_path / "katalog")
     return TestClient(web.create_app())
 
 
@@ -244,6 +256,27 @@ def test_every_result_has_its_own_endpoints(client):
     assert {c["slug"] for c in client.get("/api/courses").json()} == {"a-b", "a-b-2"}
     for missing in ("/c/x", "/c/a-b/x", "/api/courses/x", "/api/courses/..%2F..%2Fpyproject"):
         assert client.get(missing).status_code == 404
+
+
+def test_catalog_is_served_read_only_and_keeps_its_slug(client):
+    slug = store.create(make_course(), status="done")["slug"]
+    store.add_to_catalog(slug)
+    (store.courses_dir() / f"{slug}.json").unlink()
+    assert client.get("/c/a-b/tree").status_code == 200
+    assert [(c["slug"], c["subject"], c["names"][0]) for c in client.get("/api/courses").json()] == [("a-b", "Lainnya", "Tree")]
+    assert store.create(make_course())["slug"] == "a-b-2"
+    with pytest.raises(ValueError):
+        store.add_to_catalog("a-b-2")
+
+
+def test_shipped_catalog_is_complete():
+    for path in store.CATALOG.glob("*.json"):
+        course = json.loads(path.read_text(encoding="utf-8"))
+        shown = view.build_view(course)["concepts"]
+        assert course["slug"] == path.stem and course["status"] == "done" and all(c["ready"] for c in shown), path.name
+        assert course["concept_tree"]["subject"] in checks.SUBJECTS
+        for lesson in course["lessons"]:
+            assert not [p for c in lesson["cards"] if (p := checks.card_problem(Card(**c)))], path.name
 
 
 def test_create_needs_token_and_respects_queue(client):

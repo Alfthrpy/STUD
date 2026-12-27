@@ -2,6 +2,9 @@
 
 Berkas ditulis bertahap selama pipeline jalan, jadi web bisa menampilkan pohon lebih dulu dan
 run yang terputus bisa dilanjutkan dari konsep terakhir.
+
+`catalog/` di dalam paket berisi materi yang ikut dibagikan bersama kode dan hanya dibaca. Berkas
+dengan slug yang sama di output/ didahulukan.
 """
 from __future__ import annotations
 
@@ -14,6 +17,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ACTIVE = ("queued", "running")
+CATALOG = Path(__file__).parent / "catalog"
 _SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 
@@ -32,10 +36,12 @@ def _path(slug: str) -> Path:
 
 
 def load(slug: str) -> dict | None:
-    try:
-        return json.loads(_path(slug).read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return None
+    for folder in (courses_dir(), CATALOG):
+        try:
+            return json.loads((folder / _path(slug).name).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+    return None
 
 
 def save(course: dict) -> None:
@@ -56,7 +62,7 @@ def create(inputs: dict, status: str = "queued") -> dict:
     """Daftarkan mata kuliah baru dengan slug unik."""
     base = slugify(inputs["course_name"]) or "materi"
     slug, n = base, 2
-    while _path(slug).exists():
+    while _path(slug).exists() or (CATALOG / f"{slug}.json").exists():
         slug, n = f"{base}-{n}", n + 1
     course = {"slug": slug, "status": status, "message": "", **inputs}
     save(course)
@@ -65,7 +71,8 @@ def create(inputs: dict, status: str = "queued") -> dict:
 
 def all_courses() -> list[dict]:
     """Terbaru dulu."""
-    found = [c for p in courses_dir().glob("*.json") if (c := load(p.stem))]
+    slugs = {p.stem for folder in (CATALOG, courses_dir()) for p in folder.glob("*.json")}
+    found = [c for slug in slugs if (c := load(slug))]
     return sorted(found, key=lambda c: c.get("created_at", ""), reverse=True)
 
 
@@ -74,6 +81,24 @@ def import_result(path: str) -> str:
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     data.pop("slug", None)
     return create(data, status="done")["slug"]
+
+
+def add_to_catalog(slug: str) -> Path:
+    """Salin materi yang sudah selesai ke katalog bawaan, supaya ikut ter-commit dan ter-deploy."""
+    course = load(slug)
+    if not course or course.get("status") != "done":
+        raise ValueError(f"{slug!r} belum selesai atau tidak ada")
+    CATALOG.mkdir(exist_ok=True)
+    dest = CATALOG / f"{slug}.json"
+    dest.write_text(json.dumps(course, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return dest
+
+
+def catalog_main() -> None:
+    if len(sys.argv) < 2:
+        sys.exit("Penggunaan: stud-catalog <slug> ...")
+    for slug in sys.argv[1:]:
+        print(f"  {slug} -> {add_to_catalog(slug)}")
 
 
 def main() -> None:

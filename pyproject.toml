@@ -30,6 +30,7 @@ kickoff = "stud_flow.main:kickoff"
 plot    = "stud_flow.main:plot"
 stud-web = "stud_flow.web:main"
 stud-import = "stud_flow.store:main"
+stud-catalog = "stud_flow.store:catalog_main"
 fetch-books = "stud_flow.sources:fetch_open_books"
 
 [build-system]

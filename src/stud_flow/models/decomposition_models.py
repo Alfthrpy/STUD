@@ -74,3 +74,4 @@ class VerifiedConceptTree(BaseModel):
     added_concepts: list[str] = Field(default_factory=list)
     removed_concepts: list[str] = Field(default_factory=list)
     integrity_score: float
+    subject: str = ""  # salah satu SUBJECTS; dirapikan oleh checks.sanitize_tree

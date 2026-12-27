@@ -523,7 +523,7 @@
     const t = buildTree(c.edges.map(([id, depends_on]) => ({ id, depends_on }))), done = doneSet(c.slug), ready = new Set(c.ready_ids);
     t.order.forEach(n => (n.h = 12));
     const H = Math.max(12, layoutWide(t.roots, 4, 34, 26, 9)), W = Math.max(...t.order.map(n => n.x + 38));
-    return `<svg viewBox="0 0 ${W} ${H + 2}" style="width:min(100%,${W * 1.35}px)" aria-hidden="true">${t.order.flatMap(n => n.kids.map(k => `<path d="${curve(n.x + 34, n.y, k.x, k.y)}" fill="none" stroke="${done.has(n.id) ? n.ink : "#4a4d58"}" stroke-width="2.5"/>`)).join("")}${t.order.map(n => `<rect x="${n.x}" y="${n.y - 6}" width="34" height="12" rx="4.5" fill="${done.has(n.id) ? n.ink : "#292b32"}" stroke="${ready.has(n.id) ? n.ink : "#4a4d58"}" stroke-width="2"/>`).join("")}</svg>`;
+    return `<svg viewBox="0 -2 ${W} ${H + 4}" style="width:min(100%,${W * 1.35}px)" aria-hidden="true">${t.order.flatMap(n => n.kids.map(k => `<path d="${curve(n.x + 34, n.y, k.x, k.y)}" fill="none" stroke="${done.has(n.id) ? n.ink : "#4a4d58"}" stroke-width="2.5"/>`)).join("")}${t.order.map(n => `<rect x="${n.x}" y="${n.y - 6}" width="34" height="12" rx="4.5" fill="${done.has(n.id) ? n.ink : "#292b32"}" stroke="${ready.has(n.id) ? n.ink : "#4a4d58"}" stroke-width="2"/>`).join("")}</svg>`;
   }
   async function drawHome() {
     const [list, config] = await Promise.all([api("/api/courses"), api("/api/config")]);
@@ -534,14 +534,23 @@
       const d = c.ready_ids.filter(x => doneSet(c.slug).has(x)).length;
       return d ? `${d} dari ${c.total} konsep selesai` : `${c.total} konsep`;
     };
-    app.innerHTML = `<div class="home"><div class="hello">${face("think")}<h1>Mau belajar apa?</h1></div>
-      ${config.can_create ? `<form id="new"><div class="main"><input id="name" aria-label="Topik" required minlength="3" maxlength="120" autocomplete="off" placeholder="Misalnya: struktur data"><button class="btn">Buat peta</button></div>
+    const form = config.can_create ? `<form id="new"><div class="main"><input id="name" aria-label="Topik" required minlength="3" maxlength="120" autocomplete="off" placeholder="Misalnya: cara kerja jantung"><button class="btn">Buat peta</button></div>
         <details><summary>Atur lebih detail</summary><div class="more"><label><span>Yang perlu dibahas, dan untuk siapa</span><textarea id="desc" rows="1" maxlength="2000"></textarea></label>
         <label><span>Bahasa</span><select id="lang"><option>Bahasa Indonesia</option><option>English</option></select></label>
         <label><span>Jumlah konsep</span><select id="max"><option value="6">Paling banyak 6</option><option value="12">Paling banyak 12</option><option value="0">Sebanyak perlunya</option></select></label></div></details>
         ${config.needs_token ? '<label class="token"><span>Token admin</span><input id="token" type="password" autocomplete="current-password" required></label>' : ""}
-        <p class="err" id="err" role="alert" hidden></p></form>` : ""}
-      <nav class="trees" aria-label="Peta yang sudah ada">${list.map(c => `<a data-go href="/c/${esc(c.slug)}"><div><h2>${esc(c.name)}</h2><p>${state(c)}</p></div>${mini(c)}</a>`).join("")}</nav></div>`;
+        <p class="err" id="err" role="alert" hidden></p></form>` : "";
+    /* Di server publik katalog yang utama; membuat peta hanya untuk pemegang token */
+    app.innerHTML = `<div class="home"><div class="hello">${face("think")}<h1>Mau belajar apa?</h1></div>${config.needs_token ? "" : form}
+      <section class="shelf"><div class="find"><h2>Katalog</h2>${list.length > 5 ? '<input id="find" type="search" aria-label="Cari di katalog" placeholder="Cari topik atau konsep">' : ""}</div><div id="rows"></div></section>${config.needs_token ? `<details class="admin"><summary>Buat peta baru (khusus admin)</summary>${form}</details>` : ""}</div>`;
+    const shelf = q => {
+      const hit = list.filter(c => `${c.name} ${c.description} ${c.subject} ${c.names.join(" ")}`.toLowerCase().includes(q));
+      const groups = Map.groupBy ? Map.groupBy(hit, c => c.subject) : hit.reduce((m, c) => m.set(c.subject, [...(m.get(c.subject) || []), c]), new Map());
+      $("#rows").innerHTML = [...groups].sort(([a], [b]) => (a === "Lainnya") - (b === "Lainnya") || a.localeCompare(b)).map(([subject, all]) => `<section class="group"><h3>${esc(subject)}</h3><div class="trees">${all.map(c => `<a data-go href="/c/${esc(c.slug)}"><div><h4>${esc(c.name)}</h4><p>${state(c)}</p></div>${mini(c)}</a>`).join("")}</div></section>`).join("")
+        || `<p class="none">${q ? "Tidak ada yang cocok. Coba kata lain." : "Belum ada materi."}</p>`;
+    };
+    shelf("");
+    $("#find")?.addEventListener("input", e => shelf(e.target.value.trim().toLowerCase()));
     $("#new")?.addEventListener("submit", async e => {
       e.preventDefault();
       const v = id => document.getElementById(id)?.value.trim() || "", err = $("#err"), b = $(".btn", e.target);
@@ -552,7 +561,7 @@
       } catch (x) { err.textContent = x.message; err.hidden = false; b.disabled = false; }
     });
     if (list.some(c => ["queued", "running"].includes(c.status))) timer = setTimeout(() => {
-      if (!document.activeElement?.closest("#new") && !$("#name")?.value) draw();
+      if (!document.activeElement?.closest("#new") && !$("#name")?.value && !$("#find")?.value) draw();
     }, 8000);
   }
 

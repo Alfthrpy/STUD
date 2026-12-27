@@ -6,7 +6,7 @@ from crewai.agents.agent_builder.base_agent import BaseAgent
 from crewai.project import CrewBase, agent, crew, task
 
 from stud_flow.llm import get_llm
-from stud_flow.models.lesson_models import Lesson
+from stud_flow.models.lesson_models import Lesson, LessonReview
 from stud_flow.tools.image_search_tool import ImageSearchTool
 
 
@@ -46,6 +46,42 @@ class SlideContentCrew:
     @crew
     def crew(self) -> Crew:
         """Creates the Slide Content Crew (one lesson per concept)."""
+        return Crew(
+            agents=self.agents,
+            tasks=self.tasks,
+            process=Process.sequential,
+            verbose=True,
+        )
+
+
+@CrewBase
+class LessonCheckCrew:
+    """Solves every card again and reports the ones that teach something wrong."""
+
+    agents: List[BaseAgent]
+    tasks: List[Task]
+
+    agents_config = "config/check_agents.yaml"
+    tasks_config = "config/check_tasks.yaml"
+
+    @agent
+    def lesson_checker(self) -> Agent:
+        return Agent(
+            config=self.agents_config["lesson_checker"],  # type: ignore[index]
+            llm=get_llm("VERIFICATION_CONTENT_MODEL"),
+            verbose=True,
+        )
+
+    @task
+    def check_lesson(self) -> Task:
+        return Task(
+            config=self.tasks_config["check_lesson"],  # type: ignore[index]
+            output_pydantic=LessonReview,
+        )
+
+    @crew
+    def crew(self) -> Crew:
+        """Creates the Lesson Check Crew."""
         return Crew(
             agents=self.agents,
             tasks=self.tasks,

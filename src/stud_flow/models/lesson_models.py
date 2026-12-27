@@ -67,6 +67,18 @@ class Card(BaseModel):
     sources: list[str] = Field(default_factory=list)   # mis. ["S1"]
 
 
+class CardCheck(BaseModel):
+    card: int  # 1-based
+    working: str = ""  # ditulis sebelum putusan, supaya model menghitung dulu
+    correct_options: list[str] = Field(default_factory=list)  # choice: semua huruf yang bisa dibela sebagai jawaban
+    mistake: str = ""
+
+
+class LessonReview(BaseModel):
+    """Output of: check_lesson"""
+    checks: list[CardCheck] = Field(default_factory=list)
+
+
 class SourceRef(BaseModel):
     """Sumber nyata yang diberikan ke penulis (diisi kode, bukan LLM)."""
     id: str

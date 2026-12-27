@@ -43,6 +43,16 @@ Membuat materi memakai saldo OpenRouter pemilik server. Karena itu:
 - Di alamat selain lokal, pembuatan materi mati sampai `STUD_ADMIN_TOKEN` diatur. Membaca tetap terbuka untuk semua orang.
 - Untuk hosting: `uvicorn --factory stud_flow.web:app --host 0.0.0.0`. Pakai **satu** proses worker dan disk yang tidak hilang saat restart untuk folder `output/`.
 
+### Katalog
+
+Materi yang sudah selesai dan layak dibagikan disalin ke `src/stud_flow/catalog/`, lalu di-commit:
+
+```bash
+uv run stud-catalog <slug>
+```
+
+Isinya langsung tampil di halaman utama untuk semua orang, dikelompokkan per bidang ilmu, tanpa memakai saldo LLM. Baca dulu isinya sebelum dibagikan: pemeriksa otomatis menangkap banyak kesalahan, tapi tidak semuanya.
+
 ## Cara kerja
 
 ```
@@ -65,7 +75,7 @@ Kode, bukan LLM, yang menangani hal-hal yang bisa dihitung (`checks.py`): graf b
 | `chart` | batang yang bergerak saat digeser |
 | `compare`, `image`, `say` | tabel, foto, satu kalimat inti |
 
-Kartu yang datanya tidak lengkap dibuang, dan penulis diminta memperbaiki satu kali. Untuk jenis baru: tambah di `CardType`, `card_problem()`, prompt `slide_content_crew/config/tasks.yaml`, dan `DRAW` di `app.js`.
+Kartu yang datanya tidak lengkap dibuang. Agen pemeriksa lalu mengerjakan ulang tiap soal dan membuang kartu yang salah; penulis diminta memperbaiki satu kali. Untuk jenis baru: tambah di `CardType`, `card_problem()`, prompt `slide_content_crew/config/tasks.yaml`, dan `DRAW` di `app.js`.
 
 **Peta.** Digambar dari graf prasyarat: mendatar di layar lebar, bertingkat ke bawah di HP. Tidak ada konsep yang dikunci. Kemajuan disimpan di browser masing-masing.
 

@@ -10,7 +10,7 @@ from stud_flow.models.decomposition_models import (
     CorrectionEntry,
     VerifiedConceptTree,
 )
-from stud_flow.models.lesson_models import Card, Edge, Frame, Lesson, Node, Pair, SourceRef, Stop
+from stud_flow.models.lesson_models import Card, CardCheck, Edge, Frame, Lesson, LessonReview, Node, Pair, SourceRef, Stop
 from stud_flow.models.slide_models import (
     SlideSection,
     SlideOutline,
@@ -24,6 +24,6 @@ __all__ = [
     "SplitLogEntry", "ValidatedConcept", "ValidatedConceptGraph",
     "CorrectionEntry", "VerifiedConceptTree",
     "SlideSection", "SlideOutline", "ComplianceScores", "PedagogyAuditResult",
-    "Card", "Edge", "Frame", "Lesson", "Node", "Pair", "SourceRef", "Stop",
+    "Card", "CardCheck", "Edge", "Frame", "Lesson", "LessonReview", "Node", "Pair", "SourceRef", "Stop",
     "StudFlowState",
 ]

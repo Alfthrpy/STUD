@@ -190,6 +190,7 @@ verify_content_accuracy:
     "removed_concepts": array of concept IDs that were removed during verification
     "integrity_score": float between 0.0 and 1.0 representing overall confidence
       in the accuracy of the verified concept tree
+    "subject": the field "{course_name}" belongs to, exactly one of: {subjects}
   agent: verification_content_agent
   context:
     - validate_concept_graph

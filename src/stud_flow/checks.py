@@ -1,11 +1,12 @@
 """Pemeriksaan pasti (tanpa LLM): hal yang bisa dihitung tidak diserahkan ke penilaian model."""
 from __future__ import annotations
 
+import json
 import random
 import re
 
 from stud_flow.models.decomposition_models import VerifiedConceptTree
-from stud_flow.models.lesson_models import INTERACTIVE, SHOWING, Card, Lesson
+from stud_flow.models.lesson_models import INTERACTIVE, SHOWING, Card, Lesson, LessonReview
 from stud_flow.models.slide_models import PedagogyAuditResult, SlideOutline
 from stud_flow.store import slugify
 
@@ -13,6 +14,8 @@ PASS_THRESHOLD = 0.8
 MAX_KEY_POINTS = 4
 MAX_SLIDES = 10
 MAX_CARD_WORDS = 35
+SUBJECTS = ("Komputer", "Matematika", "Sains", "Kesehatan", "Ekonomi dan bisnis", "Sosial dan sejarah",
+            "Bahasa dan seni", "Lainnya")
 REQUIRED_SECTIONS = ("why", "core", "visual_hook", "disasters", "opportunities")
 _GENERIC_VISUALS = {"", "none", "null", "n/a", "-", "image", "picture", "gambar", "visual", "foto"}
 
@@ -24,6 +27,7 @@ def sanitize_tree(tree: VerifiedConceptTree) -> list[str]:
     Mengubah `tree` di tempat; mengembalikan daftar perbaikan untuk ditampilkan.
     """
     fixes: list[str] = []
+    tree.subject = next((s for s in SUBJECTS if s.lower() == tree.subject.strip().lower()), "Lainnya")
     unique = {}
     for i, c in enumerate(tree.verified_concept_tree):  # ID dipakai di nama file & HTML: harus aman
         c.id = slugify(c.id) or slugify(c.name) or f"konsep-{i + 1}"
@@ -206,3 +210,30 @@ def finalize_lesson(
     if kinds.count("say") > 1:
         notes.append("at most 1 say card")
     return notes
+
+
+def card_without_answer(c: Card) -> str:
+    """Kartu untuk pemeriksa; kunci dan penjelasan soal pilihan disembunyikan."""
+    data = c.model_dump(exclude_defaults=True, exclude={"sources", "answer_index", "why"} if c.type == "choice" else {"sources"})
+    if c.type == "choice":
+        data["options"] = {chr(65 + i): o for i, o in enumerate(c.options)}
+    return json.dumps(data, ensure_ascii=False)
+
+
+def wrong_cards(cards: list[Card], review: LessonReview) -> dict[int, str]:
+    """Nomor kartu -> alasan. Soal pilihan salah bila jawaban pemeriksa tidak persis sama dengan kuncinya."""
+    wrong: dict[int, str] = {}
+    for r in review.checks:
+        if not 1 <= r.card <= len(cards):
+            continue
+        c = cards[r.card - 1]
+        if c.type != "choice":
+            if r.mistake.strip():
+                wrong[r.card] = r.mistake.strip()
+            continue
+        found = {x.strip().upper()[:1] for x in r.correct_options if x.strip()}
+        if found != {chr(65 + c.answer_index)}:
+            picked = [c.options[ord(x) - 65] for x in sorted(found) if 0 <= ord(x) - 65 < len(c.options)]
+            wrong[r.card] = (f"marked answer is {c.options[c.answer_index]!r}, but an expert who solved it blind "
+                             f"found {picked or 'no correct option'}. {r.mistake or r.working}")
+    return wrong

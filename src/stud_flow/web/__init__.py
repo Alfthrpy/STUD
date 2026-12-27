@@ -134,9 +134,10 @@ def create_app(local: bool = False) -> FastAPI:
             tree = (c.get("concept_tree") or {}).get("verified_concept_tree", [])
             rows.append({
                 "slug": c["slug"], "name": c["course_name"], "description": c.get("course_description", ""),
+                "subject": (c.get("concept_tree") or {}).get("subject") or "Lainnya",
                 "status": c.get("status", "done"), "message": c.get("message", ""),
                 "total": len(tree), "ready": len(ready_ids(c)),
-                "ready_ids": ready_ids(c),
+                "ready_ids": ready_ids(c), "names": [x["name"] for x in tree],
                 "edges": [[x["id"], x.get("depends_on", [])] for x in tree],
             })
         return rows

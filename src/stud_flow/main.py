@@ -50,13 +50,13 @@ from crewai.flow import Flow, listen, start
 
 from stud_flow import checks, sources, store
 from stud_flow.crews.decomposition_crew.decomposition_crew import DecompositionCrew
-from stud_flow.crews.slide_content_crew.slide_content_crew import SlideContentCrew
+from stud_flow.crews.slide_content_crew.slide_content_crew import LessonCheckCrew, SlideContentCrew
 from stud_flow.crews.slide_framing_crew.slide_framing_crew import SlideFramingCrew
 from stud_flow.exporter import export_course
 from stud_flow.language import detect_language
 from stud_flow.llm import preflight
 from stud_flow.models.decomposition_models import ValidatedConcept, VerifiedConceptTree
-from stud_flow.models.lesson_models import Lesson, SourceRef
+from stud_flow.models.lesson_models import Lesson, LessonReview, SourceRef
 from stud_flow.models.slide_models import PedagogyAuditResult
 from stud_flow.models.state import StudFlowState
 from stud_flow.runner import run_crew
@@ -118,6 +118,7 @@ class StudFlow(Flow[StudFlowState]):
             "course_description": self.state.course_description,
             "course_language": self._course_language,
             "reference_outline": outline or "(no reference textbook available)",
+            "subjects": ", ".join(checks.SUBJECTS),
             "concept_budget": (
                 f"Return at most {self.state.max_concepts} concepts, the most fundamental ones."
                 if self.state.max_concepts else "Return as many concepts as the course needs, usually 10 to 20."
@@ -316,6 +317,7 @@ class StudFlow(Flow[StudFlowState]):
             lesson = run_crew(lambda: SlideContentCrew().crew(), inputs, Lesson)
             draft = lesson.model_dump_json(exclude_defaults=True)
             notes = checks.finalize_lesson(lesson, concept.id, concept.name, {r.id for r in refs}, ISSUED_IMAGES)
+            notes += self._drop_wrong_cards(lesson, concept)
             if best is None or len(notes) < fewest:
                 best, fewest = lesson, len(notes)
             if not notes:
@@ -330,6 +332,23 @@ class StudFlow(Flow[StudFlowState]):
         cited = {x for c in best.cards for x in c.sources}
         best.references = [r for r in refs if r.id in cited]
         return best
+
+
+    def _drop_wrong_cards(self, lesson: Lesson, concept: ValidatedConcept) -> list[str]:
+        """Have every card solved again; remove the wrong ones and return the reasons."""
+        if not lesson.cards:
+            return []
+        review = run_crew(lambda: LessonCheckCrew().crew(), {
+            "course_name": self.state.course_name,
+            "concept_name": concept.name,
+            "numbered_cards": "\n".join(
+                f"CARD {i}: {checks.card_without_answer(c)}" for i, c in enumerate(lesson.cards, 1)
+            ),
+        }, LessonReview)
+        wrong = checks.wrong_cards(lesson.cards, review)
+        notes = [f'card "{lesson.cards[i - 1].title}": {why}' for i, why in wrong.items()]
+        lesson.cards = [c for i, c in enumerate(lesson.cards, 1) if i not in wrong]
+        return notes
 
 
 # ── Entry points
