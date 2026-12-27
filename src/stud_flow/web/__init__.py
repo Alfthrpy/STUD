@@ -285,6 +285,11 @@ def main() -> None:
     load_dotenv()
     host = os.environ.get("STUD_WEB_HOST", "127.0.0.1")
     port = int(os.environ.get("STUD_WEB_PORT", "8000"))
+    missing = [k for k, needed in (("OPENROUTER_API_KEY", True), ("HF_TOKEN", bool(os.environ.get("STUD_BACKUP_DATASET"))))
+               if needed and not os.environ.get(k)]
+    if host not in ("127.0.0.1", "localhost", "::1") and missing:
+        print(f"Pembuatan peta untuk publik ditutup, belum diisi: {', '.join(missing)}")
+        os.environ["STUD_PUBLIC_QUOTA"] = "0"
     backup.start(store.courses_dir().parent)
     uvicorn.run(create_app(local=host in ("127.0.0.1", "localhost", "::1")), host=host, port=port, server_header=False)
 

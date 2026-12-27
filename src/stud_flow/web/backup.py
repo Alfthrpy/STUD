@@ -17,7 +17,7 @@ INTERVAL = 60
 def start(folder: Path) -> None:
     """Pulihkan lalu cadangkan tiap menit. Gagal memulihkan = server tidak jalan, supaya cadangan tidak tertimpa kosong."""
     repo = os.environ.get("STUD_BACKUP_DATASET", "")
-    if not repo:
+    if not repo or not os.environ.get("HF_TOKEN"):
         return
     from huggingface_hub import HfApi
 
