@@ -1,0 +1,2135 @@
+{
+ "slug": "menuju-proklamasi-1945",
+ "status": "done",
+ "message": "",
+ "course_name": "Menuju Proklamasi 1945",
+ "course_description": "Dari pendudukan Jepang, BPUPKI dan PPKI, peristiwa Rengasdengklok, sampai 17 Agustus 1945. Untuk siswa SMA.",
+ "course_language": "Bahasa Indonesia",
+ "max_concepts": 6,
+ "created_at": "2026-12-27T12:22:46+00:00",
+ "updated_at": "2026-12-27T12:36:55+00:00",
+ "concept_tree": {
+  "verified_concept_tree": [
+   {
+    "id": "pendudukan-jepang",
+    "name": "Pendudukan Jepang di Indonesia",
+    "description": "Masa ketika Indonesia berada di bawah kekuasaan militer Jepang dari tahun 1942 hingga 1945 yang membentuk konteks utama persiapan kemerdekaan.",
+    "core_truth": "Pendudukan Jepang menciptakan kondisi di mana struktur pemerintahan kolonial Belanda runtuh dan digantikan oleh administrasi Jepang yang kemudian memfasilitasi persiapan kemerdekaan Indonesia.",
+    "is_core": true,
+    "why": "Mempelajari pendudukan Jepang penting karena ini adalah periode yang secara fundamental mengubah peta kekuasaan di Indonesia, mengakhiri kolonialisme Belanda, dan membuka ruang bagi gerakan kemerdekaan untuk bergerak lebih leluasa.",
+    "opportunities": "Analisis sejarah tentang bagaimana suatu kekuatan asing dapat secara tidak sengaja menciptakan kondisi yang memungkinkan lahirnya negara baru; digunakan dalam studi perbandingan dekolonisasi di Asia.",
+    "disasters": "Menganggap pendudukan Jepang sebagai 'pembebas' semata tanpa melihat motif eksploitasi sumber daya dan kerja paksa (romusha) yang terjadi, sehingga mengaburkan penderitaan rakyat.",
+    "depends_on": [],
+    "search_terms": [
+     "Japanese occupation of Indonesia",
+     "Pendudukan Jepang di Indonesia",
+     "Masa pendudukan Jepang"
+    ]
+   },
+   {
+    "id": "kekosongan-kekuasaan",
+    "name": "Kekosongan Kekuasaan",
+    "description": "Situasi setelah Jepang menyerah kepada Sekutu pada Agustus 1945 yang menciptakan kekosongan pemerintahan, dimanfaatkan untuk memproklamasikan kemerdekaan.",
+    "core_truth": "Kekosongan kekuasaan adalah kondisi yang memungkinkan proklamasi terjadi tanpa campur tangan Jepang, tetapi juga menimbulkan ketidakpastian status kemerdekaan di mata internasional.",
+    "is_core": true,
+    "why": "Konsep ini menjelaskan momen kritis mengapa proklamasi bisa terjadi pada tanggal 17 Agustus 1945 tanpa izin Jepang, yang menjadi syarat utama agar kemerdekaan diakui sebagai tindakan bangsa sendiri.",
+    "opportunities": "Digunakan dalam analisis politik dan hukum internasional untuk memahami momen transisi kekuasaan; relevan untuk studi tentang revolusi dan peralihan rezim.",
+    "disasters": "Menyalahartikan bahwa kekosongan kekuasaan berarti tidak ada risiko, padahal justru menimbulkan ketidakpastian hukum; gagal melihat bahwa kekosongan ini juga membuka celah bagi konflik internal.",
+    "depends_on": [
+     "pendudukan-jepang"
+    ],
+    "search_terms": [
+     "Power vacuum in Indonesia 1945",
+     "Kekosongan kekuasaan",
+     "Vacuum of power"
+    ]
+   },
+   {
+    "id": "bpupki-dan-ppki",
+    "name": "BPUPKI dan PPKI",
+    "description": "Dua badan yang dibentuk oleh Jepang untuk menyelidiki dan mempersiapkan kemerdekaan Indonesia, yang menghasilkan dasar negara dan konstitusi.",
+    "core_truth": "BPUPKI dan PPKI adalah instrumen formal yang digunakan oleh Jepang untuk mengelola transisi kemerdekaan, namun juga dimanfaatkan oleh tokoh nasional untuk mempercepat proklamasi.",
+    "is_core": true,
+    "why": "Mempelajari BPUPKI dan PPKI penting karena di dalam kedua badan ini lahir Pancasila sebagai dasar negara dan UUD 1945, yang menjadi fondasi Indonesia hingga kini.",
+    "opportunities": "Studi tentang proses perumusan konstitusi dalam situasi penjajahan; digunakan dalam sejarah ketatanegaraan Indonesia sebagai contoh diplomasi antara tokoh nasional dan penguasa asing.",
+    "disasters": "Menganggap BPUPKI dan PPKI sebagai lembaga yang sepenuhnya independen tanpa menyadari bahwa Jepang masih memiliki kendali, sehingga melebih-lebihkan peran Jepang atau meremehkan peran tokoh nasional.",
+    "depends_on": [
+     "pendudukan-jepang"
+    ],
+    "search_terms": [
+     "BPUPKI",
+     "PPKI",
+     "Dokuritsu Junbi Cosakai",
+     "Panitia Persiapan Kemerdekaan Indonesia"
+    ]
+   },
+   {
+    "id": "rengasdengklok",
+    "name": "Peristiwa Rengasdengklok",
+    "description": "Peristiwa penculikan Soekarno dan Hatta oleh golongan muda pada 16 Agustus 1945 untuk mendesak segera diproklamasikannya kemerdekaan.",
+    "core_truth": "Peristiwa Rengasdengklok menunjukkan adanya ketegangan antara golongan muda dan tua mengenai waktu proklamasi, yang menjadi katalis bagi percepatan deklarasi kemerdekaan.",
+    "is_core": true,
+    "why": "Peristiwa ini menunjukkan bagaimana perbedaan strategi antara golongan muda dan tua justru memicu percepatan proklamasi, mengajarkan bahwa konflik internal bisa menjadi pendorong perubahan.",
+    "opportunities": "Digunakan dalam studi kepemimpinan dan pengambilan keputusan dalam situasi krisis; relevan untuk memahami dinamika antara aktivis dan pemimpin dalam gerakan kebangsaan.",
+    "disasters": "Menganggap Rengasdengklok sebagai aksi kudeta yang merusak persatuan, padahal justru menjadi titik temu antara dua golongan; gagal melihat bahwa penculikan adalah bentuk negosiasi, bukan pemberontakan.",
+    "depends_on": [
+     "kekosongan-kekuasaan",
+     "bpupki-dan-ppki"
+    ],
+    "search_terms": [
+     "Rengasdengklok incident",
+     "Peristiwa Rengasdengklok",
+     "Penculikan Soekarno-Hatta"
+    ]
+   },
+   {
+    "id": "naskah-proklamasi",
+    "name": "Naskah Proklamasi",
+    "description": "Rumusan teks proklamasi yang disusun pada malam 16-17 Agustus 1945 dan ditandatangani oleh Soekarno dan Hatta atas nama bangsa Indonesia.",
+    "core_truth": "Naskah proklamasi adalah dokumen sejarah yang dirumuskan secara singkat dan padat, mencerminkan kesepakatan politik antara golongan tua dan muda.",
+    "is_core": true,
+    "why": "Mempelajari naskah proklamasi penting karena teks ini bukan sekadar kata-kata, melainkan pernyataan hukum yang menjadi dasar legitimasi kemerdekaan Indonesia.",
+    "opportunities": "Digunakan dalam studi linguistik sejarah untuk menganalisis gaya bahasa dan makna tersirat; menjadi objek kajian filologi untuk memahami proses perubahan teks asli hingga versi resmi.",
+    "disasters": "Menganggap naskah proklamasi hanya sebagai simbol tanpa memahami isi pernyataan 'peralihan kekuasaan' yang memiliki implikasi hukum; salah membaca maksud kata 'wakil-wakil bangsa Indonesia'.",
+    "depends_on": [
+     "rengasdengklok"
+    ],
+    "search_terms": [
+     "Text of the Proclamation",
+     "Naskah Proklamasi",
+     "Teks proklamasi"
+    ]
+   },
+   {
+    "id": "proklamasi-kemerdekaan",
+    "name": "Proklamasi Kemerdekaan Indonesia",
+    "description": "Pembacaan teks proklamasi oleh Soekarno pada 17 Agustus 1945 di Jakarta yang menandai lahirnya negara Indonesia merdeka.",
+    "core_truth": "Proklamasi adalah pernyataan formal kedaulatan yang dilakukan pada saat kekosongan kekuasaan, dan menjadi dasar hukum bagi berdirinya negara Indonesia.",
+    "is_core": true,
+    "why": "Ini adalah puncak dari perjuangan kemerdekaan Indonesia; mempelajarinya berarti memahami momen lahirnya bangsa dan bagaimana sebuah deklarasi sederhana mengubah sejarah dunia.",
+    "opportunities": "Digunakan dalam studi hukum internasional sebagai contoh deklarasi kemerdekaan yang sukses; menjadi model bagi gerakan kemerdekaan di negara lain; bahan ajar kewarganegaraan dan sejarah nasional.",
+    "disasters": "Menganggap proklamasi sebagai akhir perjuangan, padahal justru awal dari perang mempertahankan kemerdekaan; mengabaikan fakta bahwa proklamasi belum otomatis diakui dunia; merayakan tanpa memahami konteks kekosongan kekuasaan.",
+    "depends_on": [
+     "naskah-proklamasi",
+     "kekosongan-kekuasaan"
+    ],
+    "search_terms": [
+     "Proclamation of Indonesian Independence",
+     "Proklamasi Kemerdekaan Indonesia",
+     "17 Agustus 1945"
+    ]
+   }
+  ],
+  "corrections_log": [
+   {
+    "concept_id": "kekosongan-kekuasaan",
+    "field_corrected": "is_core",
+    "original": "false",
+    "corrected": "true",
+    "reason": "Berdasarkan Trick Test (PASS 4): Jika konsep kekosongan kekuasaan tidak ada dalam sejarah, Proklamasi Kemerdekaan Indonesia tidak dapat terjadi pada 17 Agustus 1945. Ini adalah konsep fundamental yang membedakan kemerdekaan Indonesia dari sekedar pemberian Jepang. Tanpa kekosongan kekuasaan, proklamasi mungkin tidak berani dilakukan. Oleh karena itu, is_core harus 'true'."
+   },
+   {
+    "concept_id": "naskah-proklamasi",
+    "field_corrected": "is_core",
+    "original": "false",
+    "corrected": "true",
+    "reason": "Berdasarkan Trick Test (PASS 4): Jika naskah proklamasi tidak ada, maka tidak ada pernyataan hukum kemerdekaan yang legitimasinya diakui oleh bangsa Indonesia sendiri. Naskah proklamasi adalah dokumen inti yang menjadi landasan yuridis dan simbolis kemerdekaan. Oleh karena itu, is_core harus 'true'."
+   },
+   {
+    "concept_id": "naskah-proklamasi",
+    "field_corrected": "search_terms",
+    "original": "[\"Text of the Proclamation\",\"Naskah Proklamasi\",\"Teks proklamasi\"]",
+    "corrected": "[\"Text of the Proclamation\",\"Naskah Proklamasi\",\"Teks proklamasi\",\"Proclamation text Indonesia\"]",
+    "reason": "Penambahan istilah pencarian dalam bahasa Inggris untuk meningkatkan aksesibilitas penelusuran akademik."
+   }
+  ],
+  "added_concepts": [
+   "pergerakan-nasional"
+  ],
+  "removed_concepts": [],
+  "integrity_score": 0.95,
+  "subject": "Sosial dan sejarah"
+ },
+ "lessons": [
+  {
+   "concept_id": "pendudukan-jepang",
+   "concept_name": "Pendudukan Jepang di Indonesia",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Tebak: Apa yang terjadi saat kekuasaan berganti?",
+     "text": "Kelasmu punya kepala sekolah baru yang datang setelah kepala sekolah lama pergi. Menurutmu, apa yang paling mungkin berubah?",
+     "options": [
+      "Tidak ada yang berubah, semua tetap sama",
+      "Kepala sekolah baru bebaskan semua aturan",
+      "Kepala sekolah baru ganti struktur dan buat aturan sendiri",
+      "Semua guru dipecat dan sekolah ditutup"
+     ],
+     "answer_index": 2,
+     "why": "Kekuasaan baru selalu mengganti struktur lama, seperti Jepang menggantikan sistem kolonial Belanda.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "cells",
+     "title": "Kronologi Singkat Pendudukan Jepang",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Maret 1942: Jepang mendarat di Jawa",
+       "values": [
+        "Jepang masuk",
+        "Belanda menyerah",
+        "Pendudukan",
+        "Proklamasi"
+       ],
+       "active": [
+        "0"
+       ]
+      },
+      {
+       "note": "8 Maret 1942: Belanda menyerah di Kalijati",
+       "values": [
+        "Jepang masuk",
+        "Belanda menyerah",
+        "Pendudukan",
+        "Proklamasi"
+       ],
+       "active": [
+        "1"
+       ]
+      },
+      {
+       "note": "1942–1945: Jepang kuasai seluruh Indonesia",
+       "values": [
+        "Jepang masuk",
+        "Belanda menyerah",
+        "Pendudukan",
+        "Proklamasi"
+       ],
+       "active": [
+        "2"
+       ]
+      },
+      {
+       "note": "17 Agustus 1945: Indonesia proklamasikan kemerdekaan",
+       "values": [
+        "Jepang masuk",
+        "Belanda menyerah",
+        "Pendudukan",
+        "Proklamasi"
+       ],
+       "active": [
+        "3"
+       ]
+      }
+     ],
+     "numbered": true,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "compare",
+     "title": "Belanda vs Jepang: Dua Wajah Penjajah",
+     "text": "Apa yang berubah saat Jepang menggantikan Belanda?",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      "Aspek",
+      "Belanda",
+      "Jepang"
+     ],
+     "rows": [
+      [
+       "Pemerintahan",
+       "Sipil kolonial",
+       "Militer"
+      ],
+      [
+       "Bahasa di kantor",
+       "Belanda",
+       "Indonesia dan Jepang"
+      ],
+      [
+       "Tentara pribumi",
+       "KNIL",
+       "PETA dan Heiho"
+      ],
+      [
+       "Nasib Belanda",
+       "Penguasa",
+       "Banyak yang ditahan"
+      ]
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "flow",
+     "title": "Rantai Sebab Akibat: Dari Penjajahan ke Proklamasi",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Jepang menyerbu, Belanda menyerah pada Maret 1942",
+       "values": [],
+       "active": [
+        "A",
+        "B"
+       ]
+      },
+      {
+       "note": "Jepang kuasai Indonesia 1942–1945",
+       "values": [],
+       "active": [
+        "C"
+       ]
+      },
+      {
+       "note": "Jepang butuh dukungan → janji kemerdekaan",
+       "values": [],
+       "active": [
+        "D",
+        "E"
+       ]
+      },
+      {
+       "note": "Indonesia siapkan kemerdekaan lewat BPUPKI & PPKI",
+       "values": [],
+       "active": [
+        "F"
+       ]
+      },
+      {
+       "note": "Proklamasi 17 Agustus 1945",
+       "values": [],
+       "active": [
+        "G"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "A",
+       "label": "Jepang menyerbu"
+      },
+      {
+       "id": "B",
+       "label": "Belanda menyerah"
+      },
+      {
+       "id": "C",
+       "label": "Jepang kuasai Indonesia"
+      },
+      {
+       "id": "D",
+       "label": "Jepang butuh dukungan"
+      },
+      {
+       "id": "E",
+       "label": "Janji kemerdekaan"
+      },
+      {
+       "id": "F",
+       "label": "Persiapan kemerdekaan"
+      },
+      {
+       "id": "G",
+       "label": "Proklamasi 1945"
+      }
+     ],
+     "edges": [
+      {
+       "source": "A",
+       "target": "B",
+       "label": "Maret 1942"
+      },
+      {
+       "source": "B",
+       "target": "C",
+       "label": "pendudukan"
+      },
+      {
+       "source": "C",
+       "target": "D",
+       "label": "perang Asia"
+      },
+      {
+       "source": "D",
+       "target": "E",
+       "label": "iming-iming"
+      },
+      {
+       "source": "E",
+       "target": "F",
+       "label": "BPUPKI/PPKI"
+      },
+      {
+       "source": "F",
+       "target": "G",
+       "label": "proklamasi"
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "say",
+     "title": "Pendudukan Jepang: Panggung Sandiwara?",
+     "text": "Jepang sutradara, Indonesia aktor. Panggung: pemerintahan & militer. Naskah: janji kemerdekaan. Tapi Indonesia menulis akhir ceritanya sendiri.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S3"
+     ]
+    },
+    {
+     "type": "choice",
+     "title": "Apa kesalahan umum tentang pendudukan Jepang?",
+     "text": "",
+     "options": [
+      "Menyadari Jepang mengeksploitasi sumber daya",
+      "Menganggap Jepang sebagai pembebas yang tulus",
+      "Mempelajari pembentukan PETA",
+      "Mengetahui adanya romusha"
+     ],
+     "answer_index": 1,
+     "why": "Mitos 'pembebas' mengaburkan penderitaan romusha dan eksploitasi sumber daya oleh Jepang.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "order",
+     "title": "Urutkan peristiwa ini dari yang paling awal",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "Belanda menyerah (Maret 1942) → Jepang kuasai Indonesia → BPUPKI (awal 1945) → Jepang menyerah (Agustus 1945) → Proklamasi (17 Agustus 1945).",
+     "items": [
+      "Belanda menyerah di Kalijati",
+      "Jepang kuasai Indonesia",
+      "BPUPKI dibentuk",
+      "Jepang menyerah ke Sekutu",
+      "Proklamasi Kemerdekaan"
+     ],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "match",
+     "title": "Pasangkan istilah dengan artinya",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [
+      {
+       "left": "Pendudukan Jepang",
+       "right": "Masa 1942–1945 di bawah militer Jepang"
+      },
+      {
+       "left": "Romusha",
+       "right": "Kerja paksa rakyat Indonesia"
+      },
+      {
+       "left": "PETA",
+       "right": "Tentara sukarela bentukan Jepang"
+      },
+      {
+       "left": "BPUPKI",
+       "right": "Badan persiapan kemerdekaan"
+      },
+      {
+       "left": "Proklamasi",
+       "right": "Pernyataan merdeka 17 Agustus 1945"
+      }
+     ],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    }
+   ],
+   "summary": [
+    "Pendudukan Jepang 1942–1945 menggantikan kolonial Belanda dan membuka ruang gerak kemerdekaan.",
+    "Jepang mengeksploitasi sumber daya dan romusha, bukan membebaskan Indonesia.",
+    "Struktur dan janji Jepang justru dipakai Indonesia untuk memproklamasikan kemerdekaan."
+   ],
+   "references": [
+    {
+     "id": "S3",
+     "title": "The role of the 'Ulamā' during the Japanese occupation of Indonesia (1942-45)",
+     "locator": "Nourouzzaman. Shiddiqi, 1975",
+     "url": "https://doi.org/10.82308/25029"
+    }
+   ]
+  },
+  {
+   "concept_id": "kekosongan-kekuasaan",
+   "concept_name": "Kekosongan Kekuasaan",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Hening setelah bom: siapa yang memerintah?",
+     "text": "15 Agustus 1945, Jepang menyerah. Radio Jepang diam. Sekutu belum datang. Menurutmu, siapa yang memegang kendali?",
+     "options": [
+      "Jepang tetap berkuasa",
+      "Tidak ada, kekosongan",
+      "Sekutu sudah ambil alih"
+     ],
+     "answer_index": 1,
+     "why": "Jepang sudah menyerah dan hanya diminta menjaga keadaan, sementara Sekutu belum tiba. Inilah kekosongan kekuasaan.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "cells",
+     "title": "Garis waktu: dari Jepang ke Proklamasi",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Sebelum 15 Agustus: Jepang memerintah",
+       "values": [
+        "Jepang berkuasa",
+        "",
+        ""
+       ],
+       "active": [
+        "0"
+       ]
+      },
+      {
+       "note": "15/8: Jepang menyerah, Sekutu belum datang",
+       "values": [
+        "Jepang menyerah",
+        "Kekosongan",
+        ""
+       ],
+       "active": [
+        "0",
+        "1"
+       ]
+      },
+      {
+       "note": "17/8: Proklamasi memanfaatkan celah",
+       "values": [
+        "",
+        "Kekosongan",
+        "Proklamasi 17/8"
+       ],
+       "active": [
+        "1",
+        "2"
+       ]
+      },
+      {
+       "note": "September: Sekutu tiba, kekosongan berakhir",
+       "values": [
+        "",
+        "",
+        "Sekutu tiba Sept"
+       ],
+       "active": [
+        "2"
+       ]
+      }
+     ],
+     "numbered": true,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "flow",
+     "title": "Mengapa kekosongan jadi momen kritis",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Jepang menyerah tanpa syarat",
+       "values": [],
+       "active": [
+        "jepang"
+       ]
+      },
+      {
+       "note": "Tercipta kekosongan pemerintahan",
+       "values": [],
+       "active": [
+        "jepang",
+        "vakum"
+       ]
+      },
+      {
+       "note": "Proklamasi memanfaatkan celah ini",
+       "values": [],
+       "active": [
+        "vakum",
+        "prok"
+       ]
+      },
+      {
+       "note": "Tapi status hukum internasional abu-abu",
+       "values": [],
+       "active": [
+        "vakum",
+        "risiko"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "jepang",
+       "label": "Jepang menyerah"
+      },
+      {
+       "id": "vakum",
+       "label": "Kekosongan"
+      },
+      {
+       "id": "prok",
+       "label": "Proklamasi"
+      },
+      {
+       "id": "risiko",
+       "label": "Ketidakpastian"
+      }
+     ],
+     "edges": [
+      {
+       "source": "jepang",
+       "target": "vakum",
+       "label": "15 Agustus"
+      },
+      {
+       "source": "vakum",
+       "target": "prok",
+       "label": "peluang"
+      },
+      {
+       "source": "vakum",
+       "target": "risiko",
+       "label": "akibat"
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "say",
+     "title": "Nama konsepnya: Kekosongan Kekuasaan",
+     "text": "Tidak ada pemerintahan yang sah antara menyerahnya Jepang dan datangnya Sekutu. Celah inilah yang membuat proklamasi 17 Agustus 1945 bisa terjadi tanpa izin Jepang, syarat agar kemerdekaan diakui sebagai tindakan bangsa sendiri.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Mana yang merupakan kesalahpahaman?",
+     "text": "",
+     "options": [
+      "Kekosongan menimbulkan ketidakpastian",
+      "Kekosongan berarti aman tanpa risiko",
+      "Kekosongan memberi celah bagi proklamasi"
+     ],
+     "answer_index": 1,
+     "why": "Kekosongan penuh risiko: status hukum abu-abu, belum diakui dunia, celah konflik internal terbuka.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "compare",
+     "title": "Sisi terang dan gelap kekosongan",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      "Aspek",
+      "Peluang",
+      "Risiko"
+     ],
+     "rows": [
+      [
+       "Proklamasi",
+       "Tanpa campur Jepang",
+       "Belum diakui Sekutu"
+      ],
+      [
+       "Pemerintahan",
+       "Bisa dibentuk sendiri",
+       "Legitimasi belum jelas"
+      ],
+      [
+       "Konflik",
+       "Rakyat bersatu padu",
+       "Celah perpecahan terbuka"
+      ]
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "order",
+     "title": "Urutkan kejadian sebelum proklamasi",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "Kekosongan terjadi setelah Jepang menyerah dan sebelum Sekutu tiba, celah inilah yang dimanfaatkan untuk proklamasi.",
+     "items": [
+      "Jepang menyerah kepada Sekutu",
+      "Kekosongan kekuasaan terjadi",
+      "Soekarno-Hatta proklamasikan kemerdekaan",
+      "Sekutu tiba di Indonesia"
+     ],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    }
+   ],
+   "summary": [
+    "Kekosongan kekuasaan adalah celah antara runtuhnya Jepang dan datangnya Sekutu.",
+    "Celah ini dimanfaatkan untuk proklamasi tanpa izin Jepang pada 17 Agustus 1945.",
+    "Kekosongan memberi peluang tetapi juga risiko ketidakpastian hukum internasional."
+   ],
+   "references": []
+  },
+  {
+   "concept_id": "bpupki-dan-ppki",
+   "concept_name": "BPUPKI dan PPKI",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Apa alasan Jepang membentuk BPUPKI?",
+     "text": "Jepang membentuk badan 'penyelidikan'. Coba tebak alasan utama mereka.",
+     "options": [
+      "Permintaan Sekutu setelah kalah perang",
+      "Mengelola transisi agar tetap aman bagi Jepang",
+      "Membantu Indonesia sepenuhnya"
+     ],
+     "answer_index": 1,
+     "why": "Jepang sadar akan kalah perang dan ingin mengelola kemerdekaan Indonesia agar tetap menguntungkan mereka.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "flow",
+     "title": "Dua badan, satu tujuan: kemerdekaan",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Jepang membentuk BPUPKI untuk menyelidiki persiapan kemerdekaan.",
+       "values": [],
+       "active": [
+        "Jepang",
+        "BPUPKI"
+       ]
+      },
+      {
+       "note": "Sidang BPUPKI melahirkan Pancasila sebagai dasar negara.",
+       "values": [],
+       "active": [
+        "BPUPKI",
+        "Pancasila"
+       ]
+      },
+      {
+       "note": "Setelah BPUPKI, Jepang membentuk PPKI sebagai pengganti.",
+       "values": [],
+       "active": [
+        "Jepang",
+        "PPKI"
+       ]
+      },
+      {
+       "note": "PPKI meresmikan UUD 1945 sebagai konstitusi.",
+       "values": [],
+       "active": [
+        "PPKI",
+        "UUD 1945"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "Jepang",
+       "label": "Jepang"
+      },
+      {
+       "id": "BPUPKI",
+       "label": "BPUPKI"
+      },
+      {
+       "id": "Pancasila",
+       "label": "Pancasila"
+      },
+      {
+       "id": "PPKI",
+       "label": "PPKI"
+      },
+      {
+       "id": "UUD 1945",
+       "label": "UUD 1945"
+      }
+     ],
+     "edges": [
+      {
+       "source": "Jepang",
+       "target": "BPUPKI",
+       "label": "diumumkan 1 Mar 1945"
+      },
+      {
+       "source": "BPUPKI",
+       "target": "Pancasila",
+       "label": "sidang Mei–Juli 1945"
+      },
+      {
+       "source": "Jepang",
+       "target": "PPKI",
+       "label": "dibentuk 7 Agu 1945"
+      },
+      {
+       "source": "PPKI",
+       "target": "UUD 1945",
+       "label": "sidang 18 Agu 1945"
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1",
+      "S3"
+     ]
+    },
+    {
+     "type": "say",
+     "title": "Nama badan ini: BPUPKI dan PPKI",
+     "text": "BPUPKI dan PPKI adalah badan bentukan Jepang. Tapi para tokoh nasional memanfaatkannya untuk merumuskan dasar negara dan UUD 1945.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1",
+      "S2"
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Bandingkan: BPUPKI vs PPKI",
+     "text": "BPUPKI menyelidiki, PPKI mempersiapkan. Dua badan yang saling melengkapi.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      "Aspek",
+      "BPUPKI",
+      "PPKI"
+     ],
+     "rows": [
+      [
+       "Tugas",
+       "Menyelidiki persiapan",
+       "Mempersiapkan kemerdekaan"
+      ],
+      [
+       "Hasil",
+       "Pancasila, Piagam Jakarta",
+       "UUD 1945, presiden"
+      ],
+      [
+       "Waktu",
+       "Mar–Jul 1945",
+       "Agu 1945"
+      ]
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1",
+      "S2"
+     ]
+    },
+    {
+     "type": "choice",
+     "title": "Apa hasil paling penting dari BPUPKI?",
+     "text": "Sidang BPUPKI berlangsung alot antara kelompok nasionalis dan Islam.",
+     "options": [
+      "Proklamasi kemerdekaan 17 Agustus",
+      "Pancasila dan rancangan UUD",
+      "Pembentukan Tentara Nasional"
+     ],
+     "answer_index": 1,
+     "why": "BPUPKI merumuskan dasar negara dan rancangan UUD. PPKI mengesahkannya sebagai UUD 1945 pada 18 Agustus 1945.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S2",
+      "S3"
+     ]
+    },
+    {
+     "type": "choice",
+     "title": "Apakah BPUPKI badan yang bebas?",
+     "text": "Kesalahan umum: menganggap BPUPKI independen dari Jepang.",
+     "options": [
+      "Tidak, Jepang masih mengendalikan, tapi tokoh nasional memanfaatkannya",
+      "Ya, BPUPKI sepenuhnya independen seperti parlemen modern"
+     ],
+     "answer_index": 0,
+     "why": "Jepang yang membentuk dan mengawasi BPUPKI. Tapi tokoh nasional pintar memanfaatkannya untuk mempercepat kemerdekaan.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1",
+      "S3"
+     ]
+    },
+    {
+     "type": "match",
+     "title": "Siapa berperan apa?",
+     "text": "Pasangkan tokoh dengan perannya dalam BPUPKI dan PPKI.",
+     "options": [],
+     "answer_index": 0,
+     "why": "Radjiman memimpin BPUPKI, Soekarno memimpin PPKI dan merumuskan Pancasila.",
+     "items": [
+      "Ir. Soekarno",
+      "Drs. Mohammad Hatta",
+      "Mr. Mohammad Yamin",
+      "Dr. Radjiman Wedyodiningrat"
+     ],
+     "pairs": [
+      {
+       "left": "Ketua BPUPKI",
+       "right": "Dr. Radjiman"
+      },
+      {
+       "left": "Ketua PPKI",
+       "right": "Ir. Soekarno"
+      },
+      {
+       "left": "Perumus Pancasila",
+       "right": "Soekarno"
+      }
+     ],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S2"
+     ]
+    },
+    {
+     "type": "choice",
+     "title": "Terapkan: Strategi di zaman sekarang",
+     "text": "Di negara yang masih dijajah, apa strategi yang mirip dengan yang dilakukan tokoh kita di BPUPKI?",
+     "options": [
+      "Menolak semua usulan penguasa",
+      "Menunggu kemerdekaan diberikan tanpa bertindak",
+      "Memanfaatkan lembaga resmi untuk mencapai tujuan nasional",
+      "Membentuk lembaga tandingan secara rahasia"
+     ],
+     "answer_index": 2,
+     "why": "Seperti tokoh nasional di BPUPKI, strategi cerdas adalah memanfaatkan sistem yang ada untuk mencapai tujuan bersama.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    }
+   ],
+   "summary": [
+    "BPUPKI menyelidiki dan PPKI mempersiapkan kemerdekaan Indonesia.",
+    "Keduanya bentukan Jepang, tapi dimanfaatkan tokoh nasional.",
+    "Hasilnya: Pancasila sebagai dasar negara dan UUD 1945."
+   ],
+   "references": [
+    {
+     "id": "S1",
+     "title": "PERANAN BPUPKI DAN PPKI DALAM MEMPERSIAPKAN KEMERDEKAAN INDONESIA1",
+     "locator": "Heri Rohayuningsih, 2011",
+     "url": "https://openalex.org/W2133792440"
+    },
+    {
+     "id": "S2",
+     "title": "Islam dan Kebangsaan: Pergumulan dalam BPUPKI, PPKI, dan Piagam Jakarta",
+     "locator": "Ilyas Ilyas, 2020",
+     "url": "https://doi.org/10.15408/bat.v26i1.13921"
+    },
+    {
+     "id": "S3",
+     "title": "PERUMUSAN PANCASILA DALAM SIDANG BPUPKI",
+     "locator": "I Dewa Gede Sarjana, 2020",
+     "url": "https://doi.org/10.31228/osf.io/v2cj8"
+    }
+   ]
+  },
+  {
+   "concept_id": "rengasdengklok",
+   "concept_name": "Peristiwa Rengasdengklok",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Kesempatan besar, situasi genting. Apa tindakanmu?",
+     "text": "Jepang baru saja kalah. Indonesia kosong kekuasaan. Sebagian ingin proklamasi sekarang, sebagian takut risiko.",
+     "options": [
+      "Tunggu keputusan resmi dari Jepang",
+      "Proklamasikan sekarang juga",
+      "Amankan pemimpin, lalu desak segera proklamasi"
+     ],
+     "answer_index": 2,
+     "why": "Golongan muda memilih opsi ketiga: membawa Soekarno-Hatta ke Rengasdengklok pada 16 Agustus 1945.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "flow",
+     "title": "Dari kekosongan hingga proklamasi",
+     "text": "Geser untuk melihat rangkaian peristiwa.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "15 Agustus: Jepang menyerah, kekuasaan kosong",
+       "values": [],
+       "active": [
+        "kekosongan"
+       ]
+      },
+      {
+       "note": "Golongan muda ingin cepat, tua hati-hati",
+       "values": [],
+       "active": [
+        "kekosongan",
+        "perbedaan"
+       ]
+      },
+      {
+       "note": "16 Agustus: Soekarno-Hatta dibawa ke Rengasdengklok",
+       "values": [],
+       "active": [
+        "kekosongan",
+        "perbedaan",
+        "rengas"
+       ]
+      },
+      {
+       "note": "17 Agustus: Proklamasi kemerdekaan dikumandangkan",
+       "values": [],
+       "active": [
+        "kekosongan",
+        "perbedaan",
+        "rengas",
+        "proklamasi"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "kekosongan",
+       "label": "Kekosongan kekuasaan"
+      },
+      {
+       "id": "perbedaan",
+       "label": "Muda vs Tua"
+      },
+      {
+       "id": "rengas",
+       "label": "Rengasdengklok"
+      },
+      {
+       "id": "proklamasi",
+       "label": "Proklamasi 17 Agustus"
+      }
+     ],
+     "edges": [
+      {
+       "source": "kekosongan",
+       "target": "perbedaan",
+       "label": "memicu"
+      },
+      {
+       "source": "perbedaan",
+       "target": "rengas",
+       "label": "mendesak"
+      },
+      {
+       "source": "rengas",
+       "target": "proklamasi",
+       "label": "mempercepat"
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "compare",
+     "title": "Dua kubu, satu tujuan",
+     "text": "Perbedaan strategi antara golongan muda dan tua.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      "Aspek",
+      "Golongan Muda",
+      "Golongan Tua"
+     ],
+     "rows": [
+      [
+       "Sikap",
+       "Ingin segera proklamasi",
+       "Menunggu waktu tepat"
+      ],
+      [
+       "Alasan",
+       "Kekosongan kekuasaan",
+       "Hindari pertumpahan darah"
+      ],
+      [
+       "Tindakan",
+       "Bawa ke Rengasdengklok",
+       "Ingin lewat rapat PPKI"
+      ],
+      [
+       "Tokoh",
+       "Sukarni, Wikana",
+       "Soekarno, Hatta, Achmad Soebardjo"
+      ],
+      [
+       "Hasil",
+       "Proklamasi dipercepat",
+       "Kesepakatan tercapai"
+      ]
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "say",
+     "title": "Peristiwa Rengasdengklok",
+     "text": "Pada 16 Agustus 1945, golongan muda membawa Soekarno dan Hatta ke Rengasdengklok, Karawang, untuk mendesak proklamasi segera.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Apa yang sebenarnya terjadi di Rengasdengklok?",
+     "text": "",
+     "options": [
+      "Soekarno-Hatta menyusun teks proklamasi di Rengasdengklok",
+      "Soekarno-Hatta mengadakan rapat PPKI di sana",
+      "Soekarno-Hatta dibawa golongan muda untuk didesak segera proklamasi",
+      "Soekarno-Hatta ditawan oleh tentara Jepang"
+     ],
+     "answer_index": 2,
+     "why": "Golongan muda 'menculik' Soekarno-Hatta ke Rengasdengklok agar mereka mau memproklamasikan kemerdekaan tanpa menunggu lebih lama.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "order",
+     "title": "Urutkan kronologi peristiwa",
+     "text": "Dari yang pertama hingga terakhir.",
+     "options": [],
+     "answer_index": 0,
+     "why": "Urutan ini menunjukkan bagaimana ketegangan justru memicu percepatan: dari kekosongan kekuasaan hingga proklamasi.",
+     "items": [
+      "Jepang menyerah kepada Sekutu (15 Agustus 1945)",
+      "Golongan muda mendesak Soekarno segera proklamasi",
+      "Soekarno-Hatta dibawa ke Rengasdengklok (16 Agustus 1945)",
+      "Kesepakatan dicapai, kembali ke Jakarta",
+      "Proklamasi kemerdekaan dibacakan (17 Agustus 1945)"
+     ],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Kamu CEO startup. Tim teknik ingin rilis sekarang, tim legal ingin tunggu. Apa pelajaran dari Rengasdengklok?",
+     "text": "",
+     "options": [
+      "Pecat tim yang tidak setuju",
+      "Dengarkan keduanya, cari titik temu, lalu ambil keputusan tegas",
+      "Tunda semua sampai situasi ideal",
+      "Ikuti suara terbanyak"
+     ],
+     "answer_index": 1,
+     "why": "Rengasdengklok mengajarkan: perbedaan strategi justru memicu percepatan jika dikelola dengan dialog dan kompromi.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    }
+   ],
+   "summary": [
+    "Peristiwa Rengasdengklok adalah penculikan Soekarno-Hatta oleh golongan muda pada 16 Agustus 1945.",
+    "Ketegangan antara golongan muda dan tua justru mempercepat proklamasi kemerdekaan.",
+    "Konflik internal bisa menjadi katalis perubahan jika dikelola dengan dialog dan kompromi."
+   ],
+   "references": []
+  },
+  {
+   "concept_id": "naskah-proklamasi",
+   "concept_name": "Naskah Proklamasi",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Kamu pemimpin yang didesak massa.",
+     "text": "Kamu baru saja diculik dan dibujuk. Sekarang pukul 03.00, kamu harus menulis satu kalimat yang menyatakan kemerdekaan. Apa prioritas utamamu?",
+     "options": [
+      "Menulis dengan bahasa puitis yang membangkitkan semangat",
+      "Menulis sesingkat mungkin agar cepat diumumkan",
+      "Menulis dalam bahasa Belanda agar diakui internasional",
+      "Menulis sedetail mungkin agar tidak ada celah hukum"
+     ],
+     "answer_index": 1,
+     "why": "Waktu sempit dan situasi genting. Sukarno dan Hatta butuh teks singkat, padat, dan langsung bisa dibacakan.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "cells",
+     "title": "Dua kalimat yang mengubah sejarah.",
+     "text": "Isi teksnya hanya dua kalimat. Ejaannya disesuaikan ke ejaan sekarang.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Kalimat pertama: pernyataan kemerdekaan.",
+       "values": [
+        "Kami",
+        "bangsa",
+        "Indonesia",
+        "dengan",
+        "ini",
+        "menyatakan",
+        "kemerdekaan",
+        "Indonesia"
+       ],
+       "active": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+       ]
+      },
+      {
+       "note": "Kalimat kedua: peralihan kekuasaan.",
+       "values": [
+        "Hal-hal",
+        "yang mengenai",
+        "pemindahan kekuasaan",
+        "dan lain-lain",
+        "diselenggarakan",
+        "dengan cara saksama",
+        "dan dalam tempo",
+        "yang sesingkat-singkatnya"
+       ],
+       "active": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Apa maksud 'peralihan kekuasaan'?",
+     "text": "Naskah menyebut 'pemindahan kekuasaan'. Apa arti sebenarnya?",
+     "options": [
+      "Membangun pemerintahan baru dari nol",
+      "Mengambil alih kendali pemerintahan dari Jepang",
+      "Menyerahkan gedung dan senjata ke Indonesia"
+     ],
+     "answer_index": 1,
+     "why": "'Pemindahan kekuasaan' artinya mengambil alih kendali dari Jepang, bukan serah terima fisik atau mulai dari nol.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "flow",
+     "title": "Dari Rengasdengklok ke pembacaan.",
+     "text": "Peristiwa yang membentuk naskah proklamasi.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Golongan muda 'culik' Soekarno-Hatta.",
+       "values": [
+        "Rengasdengklok",
+        "Rumah Maeda",
+        "Perumusan teks",
+        "Pembacaan 17-08-45"
+       ],
+       "active": [
+        "0"
+       ]
+      },
+      {
+       "note": "Dibawa ke Jakarta, rumah Laksamana Maeda.",
+       "values": [
+        "Rengasdengklok",
+        "Rumah Maeda",
+        "Perumusan teks",
+        "Pembacaan 17-08-45"
+       ],
+       "active": [
+        "1"
+       ]
+      },
+      {
+       "note": "Soekarno, Hatta, Ahmad Soebardjo merumuskan.",
+       "values": [
+        "Rengasdengklok",
+        "Rumah Maeda",
+        "Perumusan teks",
+        "Pembacaan 17-08-45"
+       ],
+       "active": [
+        "2"
+       ]
+      },
+      {
+       "note": "Dibacakan di Jl. Pegangsaan Timur 56.",
+       "values": [
+        "Rengasdengklok",
+        "Rumah Maeda",
+        "Perumusan teks",
+        "Pembacaan 17-08-45"
+       ],
+       "active": [
+        "3"
+       ]
+      }
+     ],
+     "numbered": true,
+     "nodes": [
+      {
+       "id": "0",
+       "label": "Rengasdengklok"
+      },
+      {
+       "id": "1",
+       "label": "Rumah Maeda"
+      },
+      {
+       "id": "2",
+       "label": "Perumusan teks"
+      },
+      {
+       "id": "3",
+       "label": "Pembacaan 17-08-45"
+      }
+     ],
+     "edges": [
+      {
+       "source": "0",
+       "target": "1",
+       "label": "pukul 23.00"
+      },
+      {
+       "source": "1",
+       "target": "2",
+       "label": "02.00-04.00"
+      },
+      {
+       "source": "2",
+       "target": "3",
+       "label": "10.00 pagi"
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Kesalahan umum: naskah hanya simbol.",
+     "text": "Ada yang bilang: 'Proklamasi cuma seremoni, yang penting perangnya.' Kamu setuju?",
+     "options": [
+      "Tidak setuju, teks ini dasar hukum negara",
+      "Setuju, yang penting fisik merdeka"
+     ],
+     "answer_index": 0,
+     "why": "Naskah proklamasi adalah pernyataan kedaulatan yang sah. Dari sinilah negara Indonesia berdiri.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "compare",
+     "title": "Yang benar vs yang salah paham.",
+     "text": "Bandingkan pemahaman yang tepat dan yang keliru.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      "Aspek",
+      "Pemahaman benar",
+      "Kesalahan umum"
+     ],
+     "rows": [
+      [
+       "Apa itu naskah?",
+       "Dasar hukum kemerdekaan",
+       "Simbol seremonial"
+      ],
+      [
+       "'Pemindahan kekuasaan'?",
+       "Ambil alih dari Jepang",
+       "Serah terima fisik"
+      ],
+      [
+       "Proses penulisan?",
+       "Hasil perdebatan",
+       "Draf spontan"
+      ]
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Kamu wartawan 1945. Judul apa?",
+     "text": "Kamu harus menulis judul koran esok hari tentang naskah yang baru dibacakan. Mana yang paling tepat?",
+     "options": [
+      "Proklamasi: Jepang Serahkan Kekuasaan",
+      "Teks Dibacakan, Perang Masih Berlanjut",
+      "Dua Kalimat yang Membebaskan 70 Juta Jiwa"
+     ],
+     "answer_index": 2,
+     "why": "Naskah proklamasi memang hanya dua kalimat, tapi dampaknya membebaskan seluruh bangsa dari penjajahan.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    }
+   ],
+   "summary": [
+    "Naskah proklamasi hanya dua kalimat hasil kompromi golongan tua dan muda.",
+    "Bukan sekadar seremoni, melainkan pernyataan kedaulatan dan dasar hukum Indonesia.",
+    "'Pemindahan kekuasaan' artinya mengambil alih kendali dari Jepang."
+   ],
+   "references": []
+  },
+  {
+   "concept_id": "proklamasi-kemerdekaan",
+   "concept_name": "Proklamasi Kemerdekaan Indonesia",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Tahun berapa Indonesia resmi menyatakan merdeka?",
+     "text": "Coba tebak dulu tanpa lihat catatan.",
+     "options": [
+      "1945",
+      "1947",
+      "1946",
+      "1944"
+     ],
+     "answer_index": 0,
+     "why": "17 Agustus 1945 adalah hari proklamasi dibacakan, bukan tahun 1946 atau sesudahnya.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "say",
+     "title": "Proklamasi: Deklarasi Kedaulatan",
+     "text": "Ini pernyataan resmi: Indonesia merdeka. Dibacakan saat Jepang pergi dan Sekutu belum datang, kekosongan kekuasaan dimanfaatkan.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "compare",
+     "title": "Sebelum vs Sesudah Proklamasi",
+     "text": "Apa yang berubah dalam semalam?",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      "Aspek",
+      "Sebelum 17 Agustus",
+      "Setelah 17 Agustus"
+     ],
+     "rows": [
+      [
+       "Kekuasaan",
+       "Di tangan Jepang",
+       "Di tangan bangsa Indonesia"
+      ],
+      [
+       "Status",
+       "Jajahan",
+       "Negara berdaulat"
+      ],
+      [
+       "Dasar hukum",
+       "Tidak ada",
+       "Teks Proklamasi"
+      ],
+      [
+       "Pengakuan dunia",
+       "Nol",
+       "Mulai diperjuangkan"
+      ]
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "match",
+     "title": "Pasangkan Tokoh & Perannya",
+     "text": "Siapa melakukan apa saat proklamasi?",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [
+      {
+       "left": "Soekarno",
+       "right": "Membacakan teks"
+      },
+      {
+       "left": "Mohammad Hatta",
+       "right": "Mendampingi & menandatangani"
+      },
+      {
+       "left": "Ahmad Soebardjo",
+       "right": "Menengahi golongan muda-tua"
+      },
+      {
+       "left": "Sayuti Melik",
+       "right": "Mengetik naskah"
+      },
+      {
+       "left": "Sutan Sjahrir",
+       "right": "Menggerakkan golongan muda"
+      }
+     ],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Apakah setelah proklamasi Indonesia langsung aman?",
+     "text": "Ini kesalahan yang sering terjadi.",
+     "options": [
+      "Proklamasi dibatalkan besoknya",
+      "Tidak, tapi PBB langsung mengakui",
+      "Belum, justru awal perang 5 tahun",
+      "Ya, Belanda langsung mengakui"
+     ],
+     "answer_index": 2,
+     "why": "Proklamasi bukan akhir perjuangan. Belanda datang lagi; perang dan diplomasi berlangsung sampai 1949.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "order",
+     "title": "Urutkan Peristiwa Proklamasi",
+     "text": "Dari yang pertama sampai terakhir.",
+     "options": [],
+     "answer_index": 0,
+     "why": "Urutan yang benar: Jepang menyerah → penculikan Rengasdengklok → perumusan naskah → pembacaan proklamasi → pengesahan UUD.",
+     "items": [
+      "Jepang menyerah pada Sekutu",
+      "Penculikan ke Rengasdengklok",
+      "Perumusan naskah di rumah Maeda",
+      "Pembacaan proklamasi di Pegangsaan",
+      "Pengesahan UUD 1945 oleh PPKI"
+     ],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Apa isi kalimat pertama teks proklamasi?",
+     "text": "Ini inti deklarasi kemerdekaan.",
+     "options": [
+      "\"Kami bangsa Indonesia dengan ini menyatakan kemerdekaan Indonesia\"",
+      "\"Proklamasi\"",
+      "\"Atas nama bangsa Indonesia\"",
+      "\"Djakarta, 17-8-'45\""
+     ],
+     "answer_index": 0,
+     "why": "Kalimat itulah pernyataan kedaulatan resmi yang menjadi dasar hukum negara Indonesia.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1",
+      "S3"
+     ]
+    }
+   ],
+   "summary": [
+    "Proklamasi 17 Agustus 1945 adalah deklarasi kedaulatan Indonesia saat kekosongan kekuasaan.",
+    "Teks proklamasi menjadi dasar hukum berdirinya negara Indonesia.",
+    "Proklamasi bukan akhir perjuangan, melainkan awal perang mempertahankan kemerdekaan."
+   ],
+   "references": [
+    {
+     "id": "S1",
+     "title": "An Analysis of the Contents of Proclamation of Indonesian Independence in Semantic Role",
+     "locator": "Vandort Sitanggang dkk., 2019",
+     "url": "https://openalex.org/W2998818784"
+    },
+    {
+     "id": "S3",
+     "title": "Fungsi, Peran, dan Kategori Sintaksis Bahasa Indonesia dalam kalimat Berita dan Kalimat Seruan pada Naskah Pidato Bung Karno 17 Agustus 1945",
+     "locator": "Armita Enggarwati dkk., 2021",
+     "url": "https://doi.org/10.29240/estetik.v4i1.2209"
+    }
+   ]
+  }
+ ]
+}
