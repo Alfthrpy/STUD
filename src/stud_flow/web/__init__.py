@@ -28,7 +28,7 @@ from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from stud_flow import store
-from stud_flow.view import build_view, ready_ids
+from stud_flow.view import build_view, catalog_row
 
 STATIC = Path(__file__).parent / "static"
 MAX_QUEUE = 5
@@ -129,18 +129,7 @@ def create_app(local: bool = False) -> FastAPI:
 
     @app.get("/api/courses")
     def courses() -> list[dict]:
-        rows = []
-        for c in store.all_courses():
-            tree = (c.get("concept_tree") or {}).get("verified_concept_tree", [])
-            rows.append({
-                "slug": c["slug"], "name": c["course_name"], "description": c.get("course_description", ""),
-                "subject": (c.get("concept_tree") or {}).get("subject") or "Lainnya",
-                "status": c.get("status", "done"), "message": c.get("message", ""),
-                "total": len(tree), "ready": len(ready_ids(c)),
-                "ready_ids": ready_ids(c), "names": [x["name"] for x in tree],
-                "edges": [[x["id"], x.get("depends_on", [])] for x in tree],
-            })
-        return rows
+        return [catalog_row(c) for c in store.all_courses()]
 
     @app.get("/api/courses/{slug}")
     def course(slug: str) -> dict:

@@ -236,6 +236,14 @@ def test_export_is_one_file(tmp_path):
     assert "<" not in data and json.loads(data)["name"] == "A & B"
 
 
+def test_whole_catalog_is_one_file(client, tmp_path):
+    slug = store.create(make_course(), status="done")["slug"]
+    store.create(make_course())  # belum selesai: tidak ikut
+    page = exporter.write_catalog(tmp_path / "k.html").read_text()
+    data = json.loads(re.search(r"window\.STUD_DATA = (.*);</script>", page)[1])
+    assert [r["slug"] for r in data["rows"]] == [c["slug"] for c in data["courses"]] == [slug]
+
+
 # ── store & web ───────────────────────────────────────────────────────────────
 @pytest.fixture
 def client(tmp_path, monkeypatch):

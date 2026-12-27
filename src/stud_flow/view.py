@@ -65,3 +65,17 @@ def build_view(course: dict) -> dict:
         "updated_at": course.get("updated_at", ""),
         "concepts": concepts,
     }
+
+
+def catalog_row(course: dict) -> dict:
+    """Ringkasan satu mata kuliah untuk halaman utama."""
+    tree = course.get("concept_tree") or {}
+    concepts = tree.get("verified_concept_tree", [])
+    ready = ready_ids(course)
+    return {
+        "slug": course["slug"], "name": course["course_name"], "description": course.get("course_description", ""),
+        "subject": tree.get("subject") or "Lainnya",
+        "status": course.get("status", "done"), "message": course.get("message", ""),
+        "total": len(concepts), "ready": len(ready), "ready_ids": ready, "names": [c["name"] for c in concepts],
+        "edges": [[c["id"], c.get("depends_on", [])] for c in concepts],
+    }

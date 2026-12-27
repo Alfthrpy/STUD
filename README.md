@@ -51,6 +51,12 @@ Materi yang sudah selesai dan layak dibagikan disalin ke `src/stud_flow/catalog/
 uv run stud-catalog <slug>
 ```
 
+Kalau cuma ingin orang lain bisa membaca, tidak perlu server: satu berkas ini bisa ditaruh di GitHub Pages, Cloudflare Pages, atau hosting statis lain.
+
+```bash
+uv run python -m stud_flow.exporter --katalog situs/index.html
+```
+
 Isinya langsung tampil di halaman utama untuk semua orang, dikelompokkan per bidang ilmu, tanpa memakai saldo LLM. Baca dulu isinya sebelum dibagikan: pemeriksa otomatis menangkap banyak kesalahan, tapi tidak semuanya.
 
 ## Cara kerja

@@ -1,7 +1,8 @@
 "use strict";
 {
-  /* Dua mode: server (URL /c/slug/konsep, data dari API) dan berkas tunggal (window.STUD_DATA, URL #konsep). */
-  const FILE = window.STUD_DATA || null;
+  /* Tiga mode: server (URL /c/slug/konsep, data dari API), satu mata kuliah dalam satu berkas (URL #konsep),
+     dan seluruh katalog dalam satu berkas (URL #slug atau #slug--konsep). */
+  const FILE = window.STUD_DATA || null, SHELF = FILE?.courses ? FILE : null;
   const app = document.getElementById("app");
   const $ = (s, el = document) => el.querySelector(s);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -23,12 +24,15 @@
 
   /* ── Alamat ── */
   const place = () => {
+    if (SHELF) { const [slug, id] = decodeURIComponent(location.hash.slice(1)).split("--"); return { slug, id: id || "" }; }
     if (FILE) return { slug: FILE.slug, id: decodeURIComponent(location.hash.slice(1)) };
     const [, c, slug, id] = location.pathname.split("/");
     return c === "c" ? { slug, id: decodeURIComponent(id || "") } : {};
   };
-  const href = id => FILE ? "#" + encodeURIComponent(id || "") : `/c/${course.slug}${id ? "/" + encodeURIComponent(id) : ""}`;
-  const go = url => { history.pushState(null, "", url); return draw(); };
+  const home = SHELF ? "#" : "/", courseUrl = slug => SHELF ? "#" + slug : "/c/" + slug;
+  const href = id => SHELF ? `#${course.slug}${id ? "--" + id : ""}` : FILE ? "#" + encodeURIComponent(id || "") : `/c/${course.slug}${id ? "/" + encodeURIComponent(id) : ""}`;
+  /* Di berkas tunggal, perubahan hash sendiri yang memicu popstate */
+  const go = url => { if (FILE) return void (location.hash = url.slice(1)); history.pushState(null, "", url); return draw(); };
 
   /* ── Konsep yang sudah selesai (di browser ini saja) ── */
   const key = slug => "stud-read-" + slug;
@@ -187,7 +191,7 @@
   function drawCourse() {
     tree = buildTree(course.concepts);
     app.innerHTML = `<div class="course"><section class="canvas" aria-label="Peta konsep">
-      <div class="float tl">${FILE ? "" : '<a class="tool" href="/" data-go>STUD</a>'}</div>
+      <div class="float tl">${FILE && !SHELF ? "" : `<a class="tool" href="${home}" data-go>STUD</a>`}</div>
       <div class="float tr">${FILE || course.status !== "done" ? "" : `<a class="tool" href="/api/courses/${course.slug}/export">Unduh</a>`}</div>
       <div class="world"><svg class="edges"></svg><h1>${esc(course.name)}<small></small></h1>${tree.order.map(n => `<a class="node" data-go data-id="${esc(n.id)}" href="${esc(href(n.id))}" style="--c:${n.ink}"><b>${esc(n.name)}</b></a>`).join("")}</div>
       <div class="float br"><button class="tool" data-z="1.3" aria-label="Perbesar">${icon("plus")}</button><button class="tool" data-z=".77" aria-label="Perkecil">${icon("minus")}</button><button class="tool" data-z="0" aria-label="Lihat semua">${icon("fit")}</button></div>
@@ -526,7 +530,7 @@
     return `<svg viewBox="0 -2 ${W} ${H + 4}" style="width:min(100%,${W * 1.35}px)" aria-hidden="true">${t.order.flatMap(n => n.kids.map(k => `<path d="${curve(n.x + 34, n.y, k.x, k.y)}" fill="none" stroke="${done.has(n.id) ? n.ink : "#4a4d58"}" stroke-width="2.5"/>`)).join("")}${t.order.map(n => `<rect x="${n.x}" y="${n.y - 6}" width="34" height="12" rx="4.5" fill="${done.has(n.id) ? n.ink : "#292b32"}" stroke="${ready.has(n.id) ? n.ink : "#4a4d58"}" stroke-width="2"/>`).join("")}</svg>`;
   }
   async function drawHome() {
-    const [list, config] = await Promise.all([api("/api/courses"), api("/api/config")]);
+    const [list, config] = SHELF ? [SHELF.rows, {}] : await Promise.all([api("/api/courses"), api("/api/config")]);
     const state = c => {
       if (c.status === "failed") return "Terhenti, bisa dilanjutkan";
       if (c.status === "queued") return "Menunggu giliran";
@@ -546,7 +550,7 @@
     const shelf = q => {
       const hit = list.filter(c => `${c.name} ${c.description} ${c.subject} ${c.names.join(" ")}`.toLowerCase().includes(q));
       const groups = Map.groupBy ? Map.groupBy(hit, c => c.subject) : hit.reduce((m, c) => m.set(c.subject, [...(m.get(c.subject) || []), c]), new Map());
-      $("#rows").innerHTML = [...groups].sort(([a], [b]) => (a === "Lainnya") - (b === "Lainnya") || a.localeCompare(b)).map(([subject, all]) => `<section class="group"><h3>${esc(subject)}</h3><div class="trees">${all.map(c => `<a data-go href="/c/${esc(c.slug)}"><div><h4>${esc(c.name)}</h4><p>${state(c)}</p></div>${mini(c)}</a>`).join("")}</div></section>`).join("")
+      $("#rows").innerHTML = [...groups].sort(([a], [b]) => (a === "Lainnya") - (b === "Lainnya") || a.localeCompare(b)).map(([subject, all]) => `<section class="group"><h3>${esc(subject)}</h3><div class="trees">${all.map(c => `<a data-go href="${courseUrl(esc(c.slug))}"><div><h4>${esc(c.name)}</h4><p>${state(c)}</p></div>${mini(c)}</a>`).join("")}</div></section>`).join("")
         || `<p class="none">${q ? "Tidak ada yang cocok. Coba kata lain." : "Belum ada materi."}</p>`;
     };
     shelf("");
@@ -610,7 +614,8 @@
       if (!slug) { course = run = null; document.title = "STUD"; return await drawHome(); }
       if (course?.slug === slug && $(".course")) return show(true);
       run = null;
-      course = FILE || await api("/api/courses/" + slug);
+      course = SHELF ? SHELF.courses.find(c => c.slug === slug) : FILE || await api("/api/courses/" + slug);
+      if (!course) throw Object.assign(new Error(), { status: 404 });
       drawCourse();
       show(false);
     } catch (e) {
