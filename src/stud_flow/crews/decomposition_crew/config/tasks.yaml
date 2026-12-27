@@ -109,6 +109,11 @@ validate_concept_graph:
     The learner is always free to approach concepts in any order — this link is
     informational, not prescriptive. Format: concept B "enriches" concept A means
     knowing B makes A easier to grasp, but A can still be understood without B.
+    The links are drawn as a map that grows from the basics, so:
+    - a link always points from a concept to a MORE BASIC one, never in both directions, no cycles;
+    - keep only the 1 or 2 strongest links per concept; 1 to 3 concepts have none;
+    - list concepts from the most basic to the most advanced.
+    Example: "stack" links to "array", and "array" never links to "stack".
 
     OPERATION 3 — Contextual Dimensions:
     For each concept, articulate:
@@ -130,7 +135,7 @@ validate_concept_graph:
       "why" (string: motivational hook for learning this concept),
       "opportunities" (string: real-world applications, be specific),
       "disasters" (string: what goes wrong when misunderstood),
-      "depends_on" (array of concept IDs: concepts whose knowledge enriches this one,
+      "depends_on" (array of concept IDs: more basic concepts whose knowledge enriches this one,
         may be empty if genuinely standalone)
     "split_log": array of objects documenting any concepts that were split:
       "original_id" (string), "original_name" (string),

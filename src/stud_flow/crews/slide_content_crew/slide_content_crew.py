@@ -1,3 +1,4 @@
+"""Lesson writer crew: turns an approved outline into short interactive cards."""
 from typing import List
 
 from crewai import Agent, Crew, Process, Task
@@ -5,22 +6,16 @@ from crewai.agents.agent_builder.base_agent import BaseAgent
 from crewai.project import CrewBase, agent, crew, task
 
 from stud_flow.llm import get_llm
-from stud_flow.models.slide_models import SlideDeck
+from stud_flow.models.lesson_models import Lesson
 from stud_flow.tools.image_search_tool import ImageSearchTool
-from stud_flow.tools.mermaid_tool import GenerateMermaidDiagramTool
 
 
 @CrewBase
 class SlideContentCrew:
     """
-    Generates complete slide content for a single atomic concept.
+    Writes the lesson of one concept: 7 to 9 short cards, most of them interactive.
 
-    Receives the approved structural outline (from SlideFramingCrew) via kickoff inputs
-    and produces a fully populated SlideDeck with title, body, visual description,
-    and speaker note for every slide.
-
-    Visuals: agent uses generate_mermaid_diagram (primary) or search_image (fallback).
-    Single task: generate_slide_content → SlideDeck
+    Receives the approved outline (from SlideFramingCrew) and source excerpts via kickoff inputs.
     LLM model configurable via GENERATOR_AGENT_MODEL env var.
     """
 
@@ -31,68 +26,26 @@ class SlideContentCrew:
     tasks_config = "config/tasks.yaml"
 
     @agent
-    def slide_content_generator(self) -> Agent:
+    def lesson_writer(self) -> Agent:
         return Agent(
-            config=self.agents_config["slide_content_generator"],  # type: ignore[index]
+            config=self.agents_config["lesson_writer"],  # type: ignore[index]
             tools=[
-                GenerateMermaidDiagramTool(),
-                ImageSearchTool(),
+                ImageSearchTool(max_calls=2),
             ],
             llm=get_llm("GENERATOR_AGENT_MODEL"),
             verbose=True,
         )
 
     @task
-    def generate_slide_content(self) -> Task:
+    def write_lesson(self) -> Task:
         return Task(
-            config=self.tasks_config["generate_slide_content"],  # type: ignore[index]
-            output_pydantic=SlideDeck,
+            config=self.tasks_config["write_lesson"],  # type: ignore[index]
+            output_pydantic=Lesson,
         )
 
     @crew
     def crew(self) -> Crew:
-        """Creates the Slide Content Crew (per-concept deck generation)."""
-        return Crew(
-            agents=self.agents,
-            tasks=self.tasks,
-            process=Process.sequential,
-            verbose=True,
-        )
-
-
-@CrewBase
-class CourseIntroCrew:
-    """
-    Generates the gateway deck for the course.
-    """
-
-    agents: List[BaseAgent]
-    tasks: List[Task]
-
-    agents_config = "config/agents.yaml"
-    tasks_config = "config/tasks.yaml"
-
-    @agent
-    def slide_content_generator(self) -> Agent:
-        return Agent(
-            config=self.agents_config["slide_content_generator"],  # type: ignore[index]
-            tools=[
-                GenerateMermaidDiagramTool(),
-            ],
-            llm=get_llm("GENERATOR_AGENT_MODEL"),
-            verbose=True,
-        )
-
-    @task
-    def generate_course_intro(self) -> Task:
-        return Task(
-            config=self.tasks_config["generate_course_intro"],  # type: ignore[index]
-            output_pydantic=SlideDeck,
-        )
-
-    @crew
-    def crew(self) -> Crew:
-        """Creates the Course Intro Crew."""
+        """Creates the Slide Content Crew (one lesson per concept)."""
         return Crew(
             agents=self.agents,
             tasks=self.tasks,

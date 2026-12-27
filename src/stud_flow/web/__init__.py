@@ -28,7 +28,7 @@ from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from stud_flow import store
-from stud_flow.view import build_view
+from stud_flow.view import build_view, ready_ids
 
 STATIC = Path(__file__).parent / "static"
 MAX_QUEUE = 5
@@ -135,8 +135,8 @@ def create_app(local: bool = False) -> FastAPI:
             rows.append({
                 "slug": c["slug"], "name": c["course_name"], "description": c.get("course_description", ""),
                 "status": c.get("status", "done"), "message": c.get("message", ""),
-                "total": len(tree), "ready": len(c.get("slide_decks") or []),
-                "ready_ids": [d["concept_id"] for d in c.get("slide_decks") or []],
+                "total": len(tree), "ready": len(ready_ids(c)),
+                "ready_ids": ready_ids(c),
                 "edges": [[x["id"], x.get("depends_on", [])] for x in tree],
             })
         return rows
@@ -183,8 +183,6 @@ def create_app(local: bool = False) -> FastAPI:
         for c in (found.get("concept_tree") or {}).get("verified_concept_tree", []):
             if c["id"] == concept_id:
                 return render_page(f"{c['name']} · {found['course_name']}")
-        if concept_id == "pengantar":
-            return render_page(f"Pengantar · {found['course_name']}")
         raise HTTPException(404, "Konsep tidak ditemukan.")
 
     app.mount("/static", StaticFiles(directory=STATIC), name="static")

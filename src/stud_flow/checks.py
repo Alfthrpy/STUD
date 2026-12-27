@@ -2,14 +2,17 @@
 from __future__ import annotations
 
 import random
+import re
 
 from stud_flow.models.decomposition_models import VerifiedConceptTree
-from stud_flow.models.slide_models import PedagogyAuditResult, SlideDeck, SlideOutline
+from stud_flow.models.lesson_models import INTERACTIVE, SHOWING, Card, Lesson
+from stud_flow.models.slide_models import PedagogyAuditResult, SlideOutline
 from stud_flow.store import slugify
 
 PASS_THRESHOLD = 0.8
 MAX_KEY_POINTS = 4
 MAX_SLIDES = 10
+MAX_CARD_WORDS = 35
 REQUIRED_SECTIONS = ("why", "core", "visual_hook", "disasters", "opportunities")
 _GENERIC_VISUALS = {"", "none", "null", "n/a", "-", "image", "picture", "gambar", "visual", "foto"}
 
@@ -52,14 +55,16 @@ def sanitize_tree(tree: VerifiedConceptTree) -> list[str]:
                 stack.extend(accepted[node])
         return False
 
-    # Terima sisi satu per satu; sisi yang menutup siklus dibuang.
+    # Terima sisi satu per satu; sisi yang menutup siklus dibuang. Daftar diurutkan dari yang paling
+    # dasar, jadi sisi ke konsep yang lebih awal didahulukan.
+    rank = {cid: i for i, cid in enumerate(unique)}
     accepted: dict[str, list[str]] = {cid: [] for cid in unique}
-    for c in unique.values():
-        for dep in c.depends_on:
-            if reaches(dep, c.id):
-                fixes.append(f"siklus diputus: {c.id} -> {dep}")
-            else:
-                accepted[c.id].append(dep)
+    links = [(c.id, dep) for c in unique.values() for dep in c.depends_on]
+    for cid, dep in sorted(links, key=lambda x: rank[x[1]] > rank[x[0]]):
+        if reaches(dep, cid):
+            fixes.append(f"siklus diputus: {cid} -> {dep}")
+        else:
+            accepted[cid].append(dep)
     for cid, deps in accepted.items():
         unique[cid].depends_on = deps
     return fixes
@@ -99,38 +104,105 @@ def finalize_audit(audit: PedagogyAuditResult) -> None:
 
 
 # ── Deck ──────────────────────────────────────────────────────────────────────
-def finalize_deck(
-    deck: SlideDeck, concept_id: str, concept_name: str, source_ids: set[str], image_urls: dict[str, str]
+def _tidy(value):
+    """Tanda pisah panjang jadi koma; model tetap memakainya walau sudah dilarang."""
+    if isinstance(value, str):
+        return re.sub(r"(?<=\w)\s*—\s*(?=\w)|(?<=\S)\s+[—–]\s+(?=\S)", ", ", value)
+    if isinstance(value, list):
+        return [_tidy(v) for v in value]
+    if isinstance(value, dict):
+        return {k: v if k in ("code", "image_url") else _tidy(v) for k, v in value.items()}
+    return value
+
+
+def _words(text: str) -> int:
+    return len(text.split())
+
+
+def card_problem(c: Card) -> str:
+    """Alasan kartu tidak bisa ditampilkan, atau "" bila lengkap."""
+    if not c.title.strip():
+        return "title kosong"
+    if c.type == "choice":
+        if len(c.options) < 2 or len(set(c.options)) != len(c.options):
+            return "butuh minimal 2 options yang berbeda"
+        if not 0 <= c.answer_index < len(c.options):
+            return "answer_index di luar options"
+    elif c.type == "order":
+        if not 3 <= len(c.items) <= 6 or len(set(c.items)) != len(c.items):
+            return "butuh 3 sampai 6 items yang berbeda"
+    elif c.type == "match":
+        if not 3 <= len(c.pairs) <= 5:
+            return "butuh 3 sampai 5 pairs"
+        if len({p.left for p in c.pairs}) != len(c.pairs) or len({p.right for p in c.pairs}) != len(c.pairs):
+            return "sisi kiri dan kanan pairs tidak boleh ada yang sama"
+    elif c.type == "cells":
+        if not c.frames or any(not 1 <= len(f.values) <= 10 for f in c.frames):
+            return "tiap frame butuh 1 sampai 10 values"
+        if any(not a.isdigit() or int(a) >= len(f.values) for f in c.frames for a in f.active):
+            return "active harus indeks 0-based yang ada di values"
+    elif c.type == "flow":
+        ids = {n.id for n in c.nodes}
+        if not 2 <= len(ids) <= 9 or len(ids) != len(c.nodes):
+            return "butuh 2 sampai 9 nodes dengan id berbeda"
+        if not c.edges or any(e.source not in ids or e.target not in ids for e in c.edges):
+            return "edges harus menunjuk id di nodes"
+        if any(a not in ids for f in c.frames for a in f.active):
+            return "active harus id di nodes"
+    elif c.type == "code":
+        lines = c.code.strip("\n").splitlines()
+        if not 1 <= len(lines) <= 16:
+            return "code harus 1 sampai 16 baris"
+        if any(not a.isdigit() or not 1 <= int(a) <= len(lines) for f in c.frames for a in f.active):
+            return "active harus nomor baris 1-based yang ada di code"
+    elif c.type == "chart":
+        if not 1 <= len(c.series) <= 5 or len(c.stops) < 2:
+            return "butuh 1 sampai 5 series dan minimal 2 stops"
+        if any(len(s.values) != len(c.series) or min(s.values) < 0 for s in c.stops):
+            return "tiap stop butuh satu angka tidak negatif per series"
+    elif c.type == "compare":
+        if not 2 <= len(c.columns) <= 4 or not c.rows or any(len(r) != len(c.columns) for r in c.rows):
+            return "butuh 2 sampai 4 columns dan tiap baris sama panjang"
+    elif c.type == "image" and not c.image_url:
+        return "image_url kosong"
+    return ""
+
+
+def finalize_lesson(
+    lesson: Lesson, concept_id: str, concept_name: str, source_ids: set[str], image_urls: dict[str, str]
 ) -> list[str]:
-    """Pasang ID yang benar dan buang sitasi / URL gambar yang tidak pernah diberikan ke model."""
-    fixes: list[str] = []
-    deck.concept_id, deck.concept_name = concept_id, concept_name
-    deck.total_slides = len(deck.slides)
-    for i, s in enumerate(deck.slides, 1):
-        s.slide_number = i
-        cited = list(dict.fromkeys(x.strip().strip("[]") for x in s.sources))
-        unknown = [x for x in cited if x not in source_ids]
-        if unknown:
-            fixes.append(f"slide {i}: sitasi tak dikenal dibuang {unknown}")
-        s.sources = [x for x in cited if x in source_ids]
-        if s.comparison and any(len(r) != len(s.comparison.columns) for r in s.comparison.rows):
-            fixes.append(f"slide {i}: tabel perbandingan tidak rapi dibuang")
-            s.comparison = None
-        if s.illustration_url:
-            if s.mermaid_diagram.strip() or s.illustration_url not in image_urls:
-                if not s.mermaid_diagram.strip():
-                    fixes.append(f"slide {i}: URL gambar karangan dibuang")
-                s.illustration_url = s.illustration_caption = s.illustration_attribution = ""
-            else:
-                s.illustration_attribution = image_urls[s.illustration_url]
-    valid = [q for q in deck.quiz if len(q.options) >= 2 and 0 <= q.answer_index < len(q.options)]
-    if len(valid) != len(deck.quiz):
-        fixes.append(f"{len(deck.quiz) - len(valid)} soal kuis tanpa jawaban sah dibuang")
-    # LLM hampir selalu menaruh jawaban di posisi yang sama
-    rng = random.Random(concept_id)
-    for q in valid:
-        right = q.options[q.answer_index]
-        rng.shuffle(q.options)
-        q.answer_index = q.options.index(right)
-    deck.quiz = valid
-    return fixes
+    """Buang yang tidak sah, acak jawaban, dan kembalikan catatan untuk penulis (kosong = lolos)."""
+    notes: list[str] = []
+    lesson.concept_id, lesson.concept_name = concept_id, concept_name
+    lesson.cards = [Card.model_validate(_tidy(c.model_dump())) for c in lesson.cards]
+    lesson.summary = _tidy(lesson.summary)
+    rng = random.Random(concept_id)  # LLM hampir selalu menaruh jawaban di posisi yang sama
+    good: list[Card] = []
+    for i, c in enumerate(lesson.cards, 1):
+        if c.type == "image" and c.image_url not in image_urls:
+            notes.append(f"card {i} (image): image_url was not returned by the image tool")
+            continue
+        if problem := card_problem(c):
+            notes.append(f"card {i} ({c.type}): {problem}")
+            continue
+        if c.type == "image":
+            c.image_credit = image_urls[c.image_url]
+        if c.type == "choice":
+            right = c.options[c.answer_index]
+            rng.shuffle(c.options)
+            c.answer_index = c.options.index(right)
+        if _words(c.text) > MAX_CARD_WORDS:
+            notes.append(f"card {i}: text has {_words(c.text)} words, the limit is {MAX_CARD_WORDS}")
+        c.sources = [x for x in dict.fromkeys(x.strip().strip("[]") for x in c.sources) if x in source_ids]
+        good.append(c)
+    lesson.cards = good
+    kinds = [c.type for c in good]
+    if len(good) < 6:
+        notes.append(f"only {len(good)} usable cards, 7 to 9 are needed")
+    if sum(k in INTERACTIVE for k in kinds) < 3:
+        notes.append("at least 3 cards must be choice, order or match")
+    if len({k for k in kinds if k in SHOWING}) < 2:
+        notes.append("at least 2 different showing types are needed (cells, flow, code, chart, compare, image)")
+    if kinds.count("say") > 1:
+        notes.append("at most 1 say card")
+    return notes

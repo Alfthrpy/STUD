@@ -6,7 +6,7 @@ from typing import Optional
 from pydantic import BaseModel, Field
 
 from stud_flow.models.decomposition_models import VerifiedConceptTree
-from stud_flow.models.slide_models import SlideDeck
+from stud_flow.models.lesson_models import Lesson
 
 
 class StudFlowState(BaseModel):
@@ -15,7 +15,7 @@ class StudFlowState(BaseModel):
 
     Populated sequentially as the flow advances through phases:
       Phase 1 → verified_concept_tree
-      Phase 2 → slide_decks (one entry per concept)
+      Phase 2 → lessons (one entry per concept)
 
     Phases whose output is already present are skipped, which is how a run resumes.
     """
@@ -31,5 +31,4 @@ class StudFlowState(BaseModel):
     verified_concept_tree: Optional[VerifiedConceptTree] = None
 
     # ── Accumulated results ───────────────────────────────────────────────────
-    gateway_deck: Optional[SlideDeck] = None
-    slide_decks: list[SlideDeck] = Field(default_factory=list)
+    lessons: list[Lesson] = Field(default_factory=list)

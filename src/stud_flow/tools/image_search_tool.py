@@ -194,7 +194,7 @@ class ImageSearchTool(BaseTool):
         "(e.g., diagrams, photos of hardware, scientific visualizations). "
         "⚠️ You have a LIMITED number of image searches — use them wisely! "
         "Only search for nodes where a real photo/image truly aids understanding. "
-        "For process flows or relationships, use Mermaid diagrams in content instead. "
+        "Not for processes or relationships: those are drawn from data, not searched. "
         "Use simple English for query and choose broad keywords that are likely to yield good results (e.g., 'Server network', 'Microprocessor', 'Algorithm flowchart'). Avoid long descriptive phrases."
     )
 
@@ -225,7 +225,7 @@ class ImageSearchTool(BaseTool):
         if self._call_count >= self.max_calls:
             msg = (
                 f"⚠️ Image search limit reached ({self.max_calls}/{self.max_calls}). "
-                f"Use Mermaid diagrams for remaining nodes that need visuals."
+                f"Continue without an image."
             )
             logger.warning(f"Tool call blocked: {msg}")
             return msg
@@ -246,7 +246,7 @@ class ImageSearchTool(BaseTool):
         if not images:
             return (
                 f"No images found for: '{query}'. "
-                f"Consider using a Mermaid diagram instead. "
+                f"Continue without an image unless a much broader query could work. "
                 f"({remaining} image searches remaining)"
             )
 

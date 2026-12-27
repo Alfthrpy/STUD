@@ -1,6 +1,6 @@
 # STUD
 
-STUD memecah satu mata kuliah menjadi pohon konsep, lalu menulis materi untuk tiap konsep: penjelasan, diagram, contoh, sumber, dan kuis. Hasilnya dibaca lewat web, dan tiap mata kuliah serta tiap konsep punya alamat sendiri.
+STUD memecah satu mata kuliah menjadi pohon konsep, lalu menulis materi interaktif untuk tiap konsep: 7 sampai 9 kartu pendek, satu ide per layar, tebak dulu baru dijelaskan. Hasilnya dibuka lewat web sebagai peta yang bisa digeser, dan tiap mata kuliah serta tiap konsep punya alamat sendiri.
 
 ## Mulai
 
@@ -26,10 +26,9 @@ uv run kickoff --slug <slug>        # lanjutkan run yang terputus
 
 | Alamat | Isi |
 |---|---|
-| `/` | Semua pohon dan formulir pembuatan |
-| `/c/{slug}` | Pohon konsep satu mata kuliah |
+| `/` | Semua peta dan formulir pembuatan |
+| `/c/{slug}` | Peta konsep satu mata kuliah |
 | `/c/{slug}/{konsep}` | Materi satu konsep |
-| `/c/{slug}/pengantar` | Pengantar mata kuliah |
 | `/api/courses`, `/api/courses/{slug}` | Data JSON |
 | `/api/courses/{slug}/export` | Unduh sebagai satu berkas HTML |
 | `/api/docs` | Dokumentasi API |
@@ -47,17 +46,28 @@ Membuat materi memakai saldo OpenRouter pemilik server. Karena itu:
 ## Cara kerja
 
 ```
-mata kuliah ─► DecompositionCrew ─► pohon konsep ─► CourseIntroCrew ─► pengantar
+mata kuliah ─► DecompositionCrew ─► pohon konsep
                                          │
                                          └─► tiap konsep (3 sekaligus):
                                              sumber ─► SlideFramingCrew ⟲ audit ─► SlideContentCrew
 ```
 
-Kode, bukan LLM, yang menangani hal-hal yang bisa dihitung (`checks.py`): graf bebas siklus, skor aturan audit yang bisa dihitung, dan sitasi, gambar, atau kuis yang tidak sah dibuang.
+Kode, bukan LLM, yang menangani hal-hal yang bisa dihitung (`checks.py`): graf bebas siklus, skor aturan audit yang bisa dihitung, dan sitasi, gambar, atau kartu yang tidak sah dibuang.
 
 **Sumber (hybrid, tanpa embedding).** Untuk tiap konsep dicari kutipan dari PDF di `references/` (BM25, per halaman), lalu Wikipedia dan OpenAlex. Buku tidak wajib. Lihat [references/README.md](references/README.md).
 
-**Tata letak.** LLM mengisi data terstruktur (langkah, tabel perbandingan, kode, diagram), bukan HTML. Viewer memilih susunan halaman dari isi yang tersedia dan lebar layar. Pohon digambar dari graf prasyarat: bercabang ke samping di layar lebar, menjadi daftar bercabang di layar sempit.
+**Kartu, bukan esai.** LLM memilih jenis kartu dan mengisi datanya (`models/lesson_models.py`); gambar dan interaksinya digambar oleh viewer, jadi tidak ada HTML atau kode dari LLM yang dijalankan.
+
+| Jenis | Isinya |
+|---|---|
+| `choice`, `order`, `match` | menebak, mengurutkan, memasangkan; yang salah muncul lagi di akhir |
+| `cells`, `flow`, `code` | deret kotak, graf kecil, atau kode yang berubah langkah demi langkah |
+| `chart` | batang yang bergerak saat digeser |
+| `compare`, `image`, `say` | tabel, foto, satu kalimat inti |
+
+Kartu yang datanya tidak lengkap dibuang, dan penulis diminta memperbaiki satu kali. Untuk jenis baru: tambah di `CardType`, `card_problem()`, prompt `slide_content_crew/config/tasks.yaml`, dan `DRAW` di `app.js`.
+
+**Peta.** Digambar dari graf prasyarat: mendatar di layar lebar, bertingkat ke bawah di HP. Tidak ada konsep yang dikunci. Kemajuan disimpan di browser masing-masing.
 
 ## Pengaturan
 

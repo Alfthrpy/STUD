@@ -10,7 +10,7 @@ import os
 import requests
 from crewai import LLM
 
-DEFAULT_MODEL = "openrouter/deepseek/deepseek-v3.2"
+DEFAULT_MODEL = "openrouter/deepseek/deepseek-v4-flash"
 
 ROLE_ENVS = (
     "DECOMPOSITION_AGENT_MODEL",
