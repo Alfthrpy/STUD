@@ -1,0 +1,2224 @@
+{
+ "slug": "permintaan-penawaran-dan-harga",
+ "status": "done",
+ "message": "",
+ "course_name": "Permintaan, Penawaran, dan Harga",
+ "course_description": "Kenapa harga naik turun, keseimbangan pasar, elastisitas, dan inflasi. Contoh sehari-hari di Indonesia, untuk pemula.",
+ "course_language": "Bahasa Indonesia",
+ "max_concepts": 6,
+ "created_at": "2026-12-27T12:13:52+00:00",
+ "updated_at": "2026-12-27T12:35:39+00:00",
+ "concept_tree": {
+  "verified_concept_tree": [
+   {
+    "id": "preferensi-subjektif",
+    "name": "Preferensi Subjektif",
+    "description": "Penilaian individu terhadap manfaat dan biaya yang bersifat pribadi dan tidak dapat diukur secara objektif.",
+    "core_truth": "Keputusan ekonomi didasarkan pada perbandingan manfaat dan biaya yang dirasakan secara subjektif oleh setiap individu.",
+    "is_core": true,
+    "why": "Mengapa penting? Karena setiap keputusan ekonomi berasal dari penilaian pribadi individu. Tanpa memahami preferensi subjektif, kita tidak dapat menjelaskan mengapa orang yang berbeda memberikan nilai yang berbeda pada barang yang sama, dan mengapa harga bisa berbeda.",
+    "opportunities": "Digunakan dalam pemasaran untuk segmentasi pasar, dalam ekonomi untuk analisis utilitas, dalam kebijakan publik untuk memahami perilaku konsumen. Contoh: perusahaan menggunakan survei preferensi untuk menentukan fitur produk.",
+    "disasters": "Kesalahan umum adalah menganggap preferensi sebagai objektif atau seragam. Jika pembuat kebijakan mengabaikan preferensi subjektif, mereka bisa menerapkan kebijakan yang tidak sesuai dengan keinginan masyarakat, menyebabkan inefisiensi.",
+    "depends_on": [],
+    "search_terms": [
+     "subjective valuation",
+     "preferensi subjektif",
+     "utility"
+    ]
+   },
+   {
+    "id": "biaya-kesempatan",
+    "name": "Biaya Kesempatan",
+    "description": "Nilai dari alternatif terbaik yang dikorbankan ketika membuat pilihan.",
+    "core_truth": "Setiap pilihan ekonomi mengharuskan pengorbanan alternatif lain karena sumber daya terbatas.",
+    "is_core": true,
+    "why": "Konsep ini membantu kita membuat keputusan rasional dengan mempertimbangkan apa yang dikorbankan. Setiap pilihan memiliki biaya yang tidak terlihat.",
+    "opportunities": "Digunakan dalam pengambilan keputusan bisnis (alokasi sumber daya), keuangan pribadi (memilih investasi), kebijakan pemerintah (memilih proyek). Contoh: memilih antara kuliah atau bekerja, biaya kesempatan adalah gaji yang hilang.",
+    "disasters": "Jika mengabaikan biaya kesempatan, seseorang bisa membuat keputusan yang tampaknya menguntungkan tetapi sebenarnya merugikan. Misalnya, perusahaan yang hanya fokus pada biaya akuntansi tanpa mempertimbangkan biaya kesempatan modal.",
+    "depends_on": [
+     "preferensi-subjektif"
+    ],
+    "search_terms": [
+     "opportunity cost",
+     "biaya kesempatan",
+     "alternative cost"
+    ]
+   },
+   {
+    "id": "harga-sebagai-sinyal",
+    "name": "Harga sebagai Sinyal",
+    "description": "Harga adalah mekanisme transmisi informasi antara pembeli dan penjual tentang kelangkaan dan nilai.",
+    "core_truth": "Harga muncul dari interaksi antara pembeli yang mengejar kepuasan dan penjual yang mengejar keuntungan, dan membawa informasi tentang keinginan dan biaya.",
+    "is_core": true,
+    "why": "Harga bukan hanya angka, tetapi pembawa informasi penting tentang kelangkaan dan nilai. Memahami sinyal harga membantu kita membaca pasar.",
+    "opportunities": "Pasar saham menggunakan harga sebagai sinyal untuk alokasi modal; harga minyak memberi sinyal kelangkaan energi; dalam ekonomi digital, harga dinamis (surge pricing) memberi sinyal permintaan.",
+    "disasters": "Jika harga distorsi (misalnya oleh subsidi atau kontrol harga), sinyal menjadi rusak, menyebabkan kekurangan atau kelebihan pasokan. Contoh: kebijakan harga maksimum menyebabkan antrean dan pasar gelap.",
+    "depends_on": [
+     "preferensi-subjektif",
+     "biaya-kesempatan"
+    ],
+    "search_terms": [
+     "price signal",
+     "harga sebagai sinyal",
+     "price mechanism"
+    ]
+   },
+   {
+    "id": "hukum-permintaan",
+    "name": "Hukum Permintaan",
+    "description": "Kuantitas barang yang diminta cenderung berbanding terbalik dengan harganya, dengan asumsi faktor lain tetap.",
+    "core_truth": "Ketika harga lebih tinggi, jumlah yang diminta oleh pembeli cenderung lebih rendah, karena pembeli mengevaluasi trade-off antara harga dan manfaat.",
+    "is_core": true,
+    "why": "Menjelaskan hubungan dasar antara harga dan kuantitas yang diminta. Ini adalah fondasi analisis permintaan.",
+    "opportunities": "Digunakan dalam penetapan harga, peramalan penjualan, analisis dampak pajak. Contoh: perusahaan menurunkan harga untuk meningkatkan penjualan, sesuai hukum permintaan.",
+    "disasters": "Jika hukum permintaan diabaikan, bisa terjadi kesalahan penetapan harga. Misalnya, menaikkan harga justru bisa menurunkan pendapatan jika permintaan elastis.",
+    "depends_on": [
+     "harga-sebagai-sinyal",
+     "preferensi-subjektif"
+    ],
+    "search_terms": [
+     "law of demand",
+     "hukum permintaan",
+     "demand curve"
+    ]
+   },
+   {
+    "id": "hukum-penawaran",
+    "name": "Hukum Penawaran",
+    "description": "Kuantitas barang yang ditawarkan cenderung berbanding lurus dengan harganya, dengan asumsi faktor lain tetap.",
+    "core_truth": "Ketika harga lebih tinggi, jumlah yang ditawarkan oleh penjual cenderung lebih tinggi, karena penjual mengejar keuntungan dari harga yang lebih tinggi.",
+    "is_core": true,
+    "why": "Menjelaskan mengapa produsen bersedia menawarkan lebih banyak ketika harga naik. Penting untuk memahami sisi produsen.",
+    "opportunities": "Digunakan dalam analisis biaya produksi, strategi pasokan, kebijakan pertanian. Contoh: petani menanam lebih banyak ketika harga komoditas tinggi.",
+    "disasters": "Jika mengabaikan hukum penawaran, kebijakan seperti kuota produksi bisa menyebabkan ketidakseimbangan. Juga, asumsi bahwa penawaran selalu responsif terhadap harga bisa salah jika ada hambatan.",
+    "depends_on": [
+     "harga-sebagai-sinyal",
+     "biaya-kesempatan"
+    ],
+    "search_terms": [
+     "law of supply",
+     "hukum penawaran",
+     "supply curve"
+    ]
+   },
+   {
+    "id": "elastisitas",
+    "name": "Elastisitas",
+    "description": "Ukuran responsivitas kuantitas yang diminta atau ditawarkan terhadap perubahan harga.",
+    "core_truth": "Setiap hubungan harga-kuantitas memiliki sensitivitas yang melekat, yang dipengaruhi oleh ketersediaan substitusi, waktu, dan proporsi pendapatan.",
+    "is_core": true,
+    "why": "Mengukur seberapa sensitif permintaan atau penawaran terhadap perubahan harga. Ini penting untuk menentukan dampak perubahan harga terhadap total pendapatan atau kuantitas.",
+    "opportunities": "Digunakan dalam strategi harga (misalnya, diskon untuk barang elastis), kebijakan pajak (barang inelastis dikenai pajak lebih tinggi), analisis pasar (substitusi). Contoh: perusahaan menentukan apakah menaikkan harga akan meningkatkan pendapatan berdasarkan elastisitas permintaan.",
+    "disasters": "Kesalahan umum adalah menganggap semua barang memiliki elastisitas yang sama. Jika perusahaan menaikkan harga barang elastis, pendapatan bisa turun drastis. Juga, mengabaikan elastisitas dalam kebijakan pajak bisa menyebabkan beban pajak yang tidak diinginkan.",
+    "depends_on": [
+     "hukum-permintaan",
+     "hukum-penawaran"
+    ],
+    "search_terms": [
+     "elasticity",
+     "elastisitas",
+     "price elasticity of demand"
+    ]
+   }
+  ],
+  "corrections_log": [],
+  "added_concepts": [],
+  "removed_concepts": [],
+  "integrity_score": 100.0,
+  "subject": "Ekonomi dan bisnis"
+ },
+ "lessons": [
+  {
+   "concept_id": "preferensi-subjektif",
+   "concept_name": "Preferensi Subjektif",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Kenapa harga Rp5.000 terasa murah bagi satu orang tapi mahal bagi yang lain?",
+     "text": "",
+     "options": [
+      "Karena kualitas barangnya berbeda",
+      "Karena harganya berbeda",
+      "Karena penilaian manfaat bersifat pribadi"
+     ],
+     "answer_index": 2,
+     "why": "Barangnya identik, harganya sama. Yang berbeda adalah seberapa besar manfaat yang dirasakan masing-masing.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "compare",
+     "title": "Dua orang, satu kopi, dua penilaian",
+     "text": "Barang dan harga sama, tapi manfaat yang dirasakan berbeda.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      "Aspek",
+      "Andi",
+      "Budi"
+     ],
+     "rows": [
+      [
+       "Tingkat haus (1–10)",
+       "8",
+       "3"
+      ],
+      [
+       "Manfaat dirasakan",
+       "Tinggi",
+       "Rendah"
+      ],
+      [
+       "Biaya Rp5.000 terasa",
+       "2 dari 10",
+       "5 dari 10"
+      ],
+      [
+       "Keputusan",
+       "Beli ✅",
+       "Tidak beli ❌"
+      ]
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S2"
+     ]
+    },
+    {
+     "type": "say",
+     "title": "Inilah Preferensi Subjektif",
+     "text": "Penilaian manfaat dan biaya yang bersifat pribadi. Setiap orang punya skala nilai unik. Tidak bisa diukur secara objektif, hanya bisa dipahami dari sudut pandang individu.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S2"
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Dari penilaian ke keputusan",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Satu barang, harga tetap",
+       "values": [],
+       "active": [
+        "kopi"
+       ]
+      },
+      {
+       "note": "Penilaian subjektif berbeda",
+       "values": [],
+       "active": [
+        "kopi",
+        "andi",
+        "budi"
+       ]
+      },
+      {
+       "note": "Keputusan pun berbeda",
+       "values": [],
+       "active": [
+        "kopi",
+        "andi",
+        "budi",
+        "beli",
+        "tidak"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "kopi",
+       "label": "Kopi Rp5.000"
+      },
+      {
+       "id": "andi",
+       "label": "Andi (haus 8)"
+      },
+      {
+       "id": "budi",
+       "label": "Budi (haus 3)"
+      },
+      {
+       "id": "beli",
+       "label": "Beli"
+      },
+      {
+       "id": "tidak",
+       "label": "Tidak beli"
+      }
+     ],
+     "edges": [
+      {
+       "source": "kopi",
+       "target": "andi",
+       "label": ""
+      },
+      {
+       "source": "kopi",
+       "target": "budi",
+       "label": ""
+      },
+      {
+       "source": "andi",
+       "target": "beli",
+       "label": "manfaat > biaya"
+      },
+      {
+       "source": "budi",
+       "target": "tidak",
+       "label": "manfaat < biaya"
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Apa yang salah dari: 'Semua orang pasti lebih suka diskon 30% daripada hadiah gratis'?",
+     "text": "",
+     "options": [
+      "Itu benar, semua orang suka diskon",
+      "Diskon 30% lebih kecil dari hadiah",
+      "Mengabaikan preferensi subjektif tiap orang"
+     ],
+     "answer_index": 2,
+     "why": "Sebagian orang lebih suka hadiah langsung meski nilainya lebih kecil. Preferensi tidak seragam.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "match",
+     "title": "Cocokkan orang dengan prioritasnya saat beli smartphone",
+     "text": "Smartphone yang sama, prioritas berbeda.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [
+      {
+       "left": "Fotografer",
+       "right": "Kamera terbaik"
+      },
+      {
+       "left": "Gamer",
+       "right": "Prosesor cepat"
+      },
+      {
+       "left": "Pelajar",
+       "right": "Harga terjangkau"
+      },
+      {
+       "left": "Traveler",
+       "right": "Baterai tahan lama"
+      }
+     ],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "cells",
+     "title": "Fitur favorit? Tergantung orangnya",
+     "text": "Setiap orang menyoroti fitur yang berbeda dari produk yang sama.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Empat fitur smartphone",
+       "values": [
+        "Kamera",
+        "Baterai",
+        "Prosesor",
+        "Harga"
+       ],
+       "active": []
+      },
+      {
+       "note": "Andi: kamera paling penting",
+       "values": [
+        "Kamera",
+        "Baterai",
+        "Prosesor",
+        "Harga"
+       ],
+       "active": [
+        "0"
+       ]
+      },
+      {
+       "note": "Budi: baterai prioritas utama",
+       "values": [
+        "Kamera",
+        "Baterai",
+        "Prosesor",
+        "Harga"
+       ],
+       "active": [
+        "1"
+       ]
+      },
+      {
+       "note": "Citra: cari harga termurah",
+       "values": [
+        "Kamera",
+        "Baterai",
+        "Prosesor",
+        "Harga"
+       ],
+       "active": [
+        "3"
+       ]
+      }
+     ],
+     "numbered": true,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Pemerintah subsidi Rp1 juta untuk panel surya. Banyak warga tak tertarik. Kenapa?",
+     "text": "",
+     "options": [
+      "Setiap warga punya preferensi dan kondisi berbeda",
+      "Subsidinya terlalu kecil untuk semua orang",
+      "Panel surya belum tersedia di pasaran"
+     ],
+     "answer_index": 0,
+     "why": "Yang tinggal di apartemen atau tak peduli lingkungan tak merasa manfaat. Subsidi seragam mengabaikan preferensi subjektif.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S3"
+     ]
+    }
+   ],
+   "summary": [
+    "Setiap orang menilai manfaat dan biaya secara berbeda.",
+    "Keputusan ekonomi lahir dari perbandingan subjektif individu.",
+    "Mengabaikan preferensi subjektif menyebabkan kebijakan tidak tepat sasaran."
+   ],
+   "references": [
+    {
+     "id": "S2",
+     "title": "Interindividual differences in the subjective valuation of leisure time utility",
+     "locator": "Sonia Hornberger dkk., 1993",
+     "url": "https://doi.org/10.1080/00140139308967880"
+    },
+    {
+     "id": "S3",
+     "title": "The Cost of Power Outages in the Business and Public Sectors in Israel: Revealed Preference vs. Subjective Valuation",
+     "locator": "Michael Beenstock dkk., 1997",
+     "url": "https://doi.org/10.5547/issn0195-6574-ej-vol18-no2-3"
+    }
+   ]
+  },
+  {
+   "concept_id": "biaya-kesempatan",
+   "concept_name": "Biaya Kesempatan",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Pilih novel atau tiket bioskop?",
+     "text": "Kamu punya Rp20.000. Novel Rp20.000, tiket bioskop Rp20.000. Kamu pilih novel. Apa yang sebenarnya kamu bayar?",
+     "options": [
+      "Harga cetak novel",
+      "Tiket bioskop yang terlewat",
+      "Tidak ada biaya tambahan",
+      "Rp20.000 (uang di dompet)"
+     ],
+     "answer_index": 1,
+     "why": "Uangmu Rp20.000 tetap keluar, tapi biaya sesungguhnya adalah tiket bioskop yang harus kamu korbankan.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "flow",
+     "title": "Lihat apa yang terjadi",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Dua pilihan dengan harga sama",
+       "values": [],
+       "active": [
+        "a",
+        "b",
+        "c"
+       ]
+      },
+      {
+       "note": "Kamu ambil novel",
+       "values": [],
+       "active": [
+        "a",
+        "b"
+       ]
+      },
+      {
+       "note": "Tiket bioskop = biaya kesempatan",
+       "values": [],
+       "active": [
+        "a",
+        "b",
+        "d"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "a",
+       "label": "Uang Rp20rb"
+      },
+      {
+       "id": "b",
+       "label": "Novel"
+      },
+      {
+       "id": "c",
+       "label": "Tiket bioskop"
+      },
+      {
+       "id": "d",
+       "label": "Biaya kesempatan"
+      }
+     ],
+     "edges": [
+      {
+       "source": "a",
+       "target": "b",
+       "label": "dibeli"
+      },
+      {
+       "source": "a",
+       "target": "c",
+       "label": "dilewatkan"
+      },
+      {
+       "source": "c",
+       "target": "d",
+       "label": "alternatif terbaik"
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "say",
+     "title": "Biaya Kesempatan = nilai alternatif terbaik",
+     "text": "Setiap pilihan punya biaya tak terlihat: nilai opsi terbaik yang kamu lewatkan. Bukan total uangmu, hanya satu alternatif paling berharga yang dikorbankan.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S2"
+     ]
+    },
+    {
+     "type": "choice",
+     "title": "Les matematika atau main game?",
+     "text": "Kamu punya 2 jam. Les gratis (bermanfaat) atau main game (seru). Kamu pilih les. Apa biaya kesempatannya?",
+     "options": [
+      "Kesenangan main game",
+      "Biaya les",
+      "Tidak ada biaya",
+      "2 jam waktu yang dipakai"
+     ],
+     "answer_index": 0,
+     "why": "Biaya kesempatan adalah alternatif terbaik yang dilewatkan, yaitu keseruan main game.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "flow",
+     "title": "Kuliah atau kerja? Hitung bersama",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Dua jalur setelah lulus",
+       "values": [],
+       "active": [
+        "lulus",
+        "kuliah",
+        "kerja"
+       ]
+      },
+      {
+       "note": "Kamu pilih kuliah",
+       "values": [],
+       "active": [
+        "lulus",
+        "kuliah"
+       ]
+      },
+      {
+       "note": "Gaji Rp4jt/bln yang hilang = biaya kesempatan",
+       "values": [],
+       "active": [
+        "lulus",
+        "kuliah",
+        "gaji",
+        "byk"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "lulus",
+       "label": "Lulus SMA"
+      },
+      {
+       "id": "kuliah",
+       "label": "Kuliah"
+      },
+      {
+       "id": "kerja",
+       "label": "Kerja"
+      },
+      {
+       "id": "gaji",
+       "label": "Gaji Rp4jt/bln"
+      },
+      {
+       "id": "byk",
+       "label": "Biaya kesempatan"
+      }
+     ],
+     "edges": [
+      {
+       "source": "lulus",
+       "target": "kuliah",
+       "label": "pilih"
+      },
+      {
+       "source": "lulus",
+       "target": "kerja",
+       "label": "lewatkan"
+      },
+      {
+       "source": "kerja",
+       "target": "gaji",
+       "label": "penghasilan"
+      },
+      {
+       "source": "gaji",
+       "target": "byk",
+       "label": "dikorbankan"
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Apa jebakan yang sering terjadi?",
+     "text": "Kamu buka katering. Sewa Rp5jt, bahan Rp3jt, omzet Rp10jt. Kamu keluar dari kerja (gaji Rp4jt/bln). Berapa laba ekonomi?",
+     "options": [
+      "Rugi Rp2jt",
+      "Untung Rp5jt",
+      "Untung Rp10jt",
+      "Untung Rp2jt"
+     ],
+     "answer_index": 0,
+     "why": "Rp10jt - Rp5jt - Rp3jt - Rp4jt (gaji hilang) = rugi Rp2jt. Laba akuntansi positif, ekonomi negatif.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "compare",
+     "title": "Biaya akuntansi vs biaya kesempatan",
+     "text": "Perusahaan bangun pabrik di tanah sendiri. Tanah bisa disewakan.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      "Biaya",
+      "Akuntansi",
+      "Biaya Kesempatan"
+     ],
+     "rows": [
+      [
+       "Tanah (milik sendiri)",
+       "Rp0",
+       "Rp50 jt/thn"
+      ],
+      [
+       "Modal (uang sendiri)",
+       "Rp0",
+       "Rp30 jt/thn"
+      ],
+      [
+       "Gaji pemilik",
+       "Rp0",
+       "Rp120 jt/thn"
+      ],
+      [
+       "Total",
+       "Rp0",
+       "Rp200 jt/thn"
+      ]
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Berapa biaya kesempatan jalan tol?",
+     "text": "Anggaran Rp100 M. Rumah sakit (manfaat Rp300 M) atau jalan tol (manfaat Rp250 M). Jika pilih jalan tol, berapa biaya kesempatannya?",
+     "options": [
+      "Rp100 M (anggaran)",
+      "Rp300 M (manfaat rumah sakit)",
+      "Rp250 M (manfaat jalan tol)",
+      "Rp50 M (selisih)"
+     ],
+     "answer_index": 1,
+     "why": "Biaya kesempatan adalah nilai alternatif terbaik yang dilewatkan, yaitu manfaat rumah sakit Rp300 M.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    }
+   ],
+   "summary": [
+    "Setiap pilihan mengorbankan alternatif terbaik yang dilewatkan.",
+    "Biaya kesempatan bukan total uang, melainkan nilai satu opsi terbaik.",
+    "Mengabaikan biaya kesempatan membuat keputusan tampak untung padahal rugi."
+   ],
+   "references": [
+    {
+     "id": "S2",
+     "title": "Opportunity Cost Consideration",
+     "locator": "Stephen A. Spiller, 2011",
+     "url": "https://doi.org/10.1086/660045"
+    }
+   ]
+  },
+  {
+   "concept_id": "harga-sebagai-sinyal",
+   "concept_name": "Harga sebagai Sinyal",
+   "cards": [
+    {
+     "type": "say",
+     "title": "Harga itu kode",
+     "text": "Harga naik atau turun bukan angka biasa. Ia membawa pesan: barang langka? banyak peminat? biaya naik?",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "flow",
+     "title": "Harga lahir dari tarik-ulur dua pihak",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Pembeli cari murah, penjual cari untung.",
+       "values": [],
+       "active": [
+        "pembeli",
+        "penjual"
+       ]
+      },
+      {
+       "note": "Pembeli bilang 'Rp15.000', penjual bilang 'Rp25.000'.",
+       "values": [],
+       "active": [
+        "tawar-rendah",
+        "minta-tinggi"
+       ]
+      },
+      {
+       "note": "Mereka bertemu di Rp18.000. Itulah harga.",
+       "values": [],
+       "active": [
+        "harga"
+       ]
+      },
+      {
+       "note": "Harga Rp18.000 mengirim sinyal ke pasar.",
+       "values": [],
+       "active": [
+        "sinyal"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "pembeli",
+       "label": "Pembeli"
+      },
+      {
+       "id": "penjual",
+       "label": "Penjual"
+      },
+      {
+       "id": "tawar-rendah",
+       "label": "Tawar rendah"
+      },
+      {
+       "id": "minta-tinggi",
+       "label": "Minta tinggi"
+      },
+      {
+       "id": "harga",
+       "label": "Rp18.000"
+      },
+      {
+       "id": "sinyal",
+       "label": "Sinyal ke pasar"
+      }
+     ],
+     "edges": [
+      {
+       "source": "pembeli",
+       "target": "tawar-rendah",
+       "label": "mau Rp15.000"
+      },
+      {
+       "source": "penjual",
+       "target": "minta-tinggi",
+       "label": "minta Rp25.000"
+      },
+      {
+       "source": "tawar-rendah",
+       "target": "harga",
+       "label": "naik"
+      },
+      {
+       "source": "minta-tinggi",
+       "target": "harga",
+       "label": "turun"
+      },
+      {
+       "source": "harga",
+       "target": "sinyal",
+       "label": "kirim info"
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "chart",
+     "title": "Tarif listrik yang ikut kesibukan",
+     "text": "Contoh tarif, bukan tarif PLN. Harga naik saat banyak yang memakai, tanda listrik sedang langka.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [
+      "Harga per kWh (Rp)"
+     ],
+     "unit": "Rp",
+     "stops": [
+      {
+       "label": "00.00",
+       "values": [
+        500.0
+       ]
+      },
+      {
+       "label": "06.00",
+       "values": [
+        500.0
+       ]
+      },
+      {
+       "label": "10.00",
+       "values": [
+        1000.0
+       ]
+      },
+      {
+       "label": "14.00",
+       "values": [
+        1500.0
+       ]
+      },
+      {
+       "label": "18.00",
+       "values": [
+        1500.0
+       ]
+      },
+      {
+       "label": "22.00",
+       "values": [
+        500.0
+       ]
+      }
+     ],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S2"
+     ]
+    },
+    {
+     "type": "choice",
+     "title": "Kenapa antrean bensin panjang?",
+     "text": "Pemerintah batasi harga bensin Rp5.000/liter. Biaya produksi Rp8.000.",
+     "options": [
+      "Bensin melimpah, semua beli",
+      "Harga jadi Rp3.000",
+      "Pompa bensin libur",
+      "Harga terlalu murah: yang mau beli banyak, yang mau jual sedikit"
+     ],
+     "answer_index": 3,
+     "why": "Harga yang ditahan tidak mengirim sinyal langka. Pembeli tidak berhemat, penjual enggan memasok, jadilah antrean.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "compare",
+     "title": "Sinyal harga di dua pasar",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      "",
+      "Minyak",
+      "Gojek Hujan"
+     ],
+     "rows": [
+      [
+       "Sinyal dari",
+       "harga minyak naik",
+       "tarif naik 2×"
+      ],
+      [
+       "Artinya",
+       "minyak langka",
+       "order penuh, driver sedikit"
+      ],
+      [
+       "Keputusan",
+       "hemat energi",
+       "tunggu atau pesan"
+      ]
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Lemon di supermarket: sinyal apa?",
+     "text": "Hari biasa Rp8.000/kg. Hari ini Rp18.000/kg.",
+     "options": [
+      "Stok habis atau permintaan naik drastis",
+      "Lemon kualitas jelek",
+      "Kasir salah harga",
+      "Sedang diskon"
+     ],
+     "answer_index": 0,
+     "why": "Harga naik mengirim sinyal: lemon langka atau banyak yang cari. Pasar bicara lewat harga.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Kamu lihat harga masker Rp100.000 (biasa Rp5.000). Apa tindakanmu?",
+     "text": "",
+     "options": [
+      "Beli banyak, stok untuk 3 tahun",
+      "Diamkan, harga akan turun lagi",
+      "Lapor pemerintah",
+      "Cari informasi: apakah wabah?"
+     ],
+     "answer_index": 3,
+     "why": "Sinyal harga mengatakan 'masker langka'. Cari tahu penyebabnya dulu sebelum bertindak.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    }
+   ],
+   "summary": [
+    "Harga adalah sinyal alami tentang kelangkaan dan nilai.",
+    "Harga muncul dari tarik-ulur pembeli dan penjual.",
+    "Sinyal harga rusak jika diatur paksa, akibatnya antrean atau krisis."
+   ],
+   "references": [
+    {
+     "id": "S2",
+     "title": "Chance-Constrained Optimization of Demand Response to Price Signals",
+     "locator": "Gianluca Dorini dkk., 2013",
+     "url": "https://doi.org/10.1109/tsg.2013.2258412"
+    }
+   ]
+  },
+  {
+   "concept_id": "hukum-permintaan",
+   "concept_name": "Hukum Permintaan",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Es kopi di pinggir jalan",
+     "text": "Hari ini panas, kamu jual es kopi. Harga segelas Rp5.000, kamu jual 50 gelas. Besok harga naik jadi Rp10.000. Kira-kira berapa gelas yang laku?",
+     "options": [
+      "50 gelas, sama saja",
+      "20 gelas, karena lebih mahal",
+      "0 gelas, semua marah",
+      "75 gelas, karena orang pikir es kopi lebih istimewa"
+     ],
+     "answer_index": 1,
+     "why": "Saat harga naik, pembeli mengurangi jumlah yang dibeli. Itulah inti Hukum Permintaan.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "chart",
+     "title": "Harga naik, permintaan turun",
+     "text": "Geser penggeser untuk melihat sendiri.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [
+      "Jumlah gelas terjual"
+     ],
+     "unit": "gelas",
+     "stops": [
+      {
+       "label": "Rp5.000",
+       "values": [
+        50.0
+       ]
+      },
+      {
+       "label": "Rp7.000",
+       "values": [
+        35.0
+       ]
+      },
+      {
+       "label": "Rp10.000",
+       "values": [
+        20.0
+       ]
+      },
+      {
+       "label": "Rp12.000",
+       "values": [
+        10.0
+       ]
+      }
+     ],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "say",
+     "title": "Hukum Permintaan",
+     "text": "Ketika harga naik, jumlah barang yang diminta turun, dengan asumsi faktor lain tetap. Ini hubungan terbalik.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "flow",
+     "title": "Mengapa pembeli mundur?",
+     "text": "Setiap pembeli membandingkan harga dengan manfaat.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "h1",
+       "label": "Harga Rp10.000"
+      },
+      {
+       "id": "m1",
+       "label": "Manfaat: segar"
+      },
+      {
+       "id": "k1",
+       "label": "Kurang sebanding, tidak beli"
+      },
+      {
+       "id": "h2",
+       "label": "Harga Rp5.000"
+      },
+      {
+       "id": "m2",
+       "label": "Manfaat: segar"
+      },
+      {
+       "id": "k2",
+       "label": "Sebanding, beli"
+      }
+     ],
+     "edges": [
+      {
+       "source": "h1",
+       "target": "k1",
+       "label": "harga > manfaat"
+      },
+      {
+       "source": "m1",
+       "target": "k1",
+       "label": ""
+      },
+      {
+       "source": "h2",
+       "target": "k2",
+       "label": "harga ≤ manfaat"
+      },
+      {
+       "source": "m2",
+       "target": "k2",
+       "label": ""
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Harga turun, yang terjadi...",
+     "text": "Harga es kopi turun dari Rp5.000 jadi Rp3.000. Apa yang terjadi pada jumlah permintaan?",
+     "options": [
+      "Jumlah permintaan tetap",
+      "Penjual rugi",
+      "Jumlah permintaan turun",
+      "Jumlah permintaan naik"
+     ],
+     "answer_index": 3,
+     "why": "Saat harga turun, lebih banyak pembeli bersedia membeli. Hukum Permintaan: harga dan jumlah permintaan bergerak berlawanan arah.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Jebakan: semua konstan",
+     "text": "Kamu lihat es kopi laku 40 gelas di harga Rp7.000, padahal kemarin Rp5.000 laku 50 gelas. Lalu gaji orang naik. Apa kesimpulanmu?",
+     "options": [
+      "Hukum Permintaan tidak berlaku",
+      "Selain harga, ada faktor lain berubah (gaji naik)",
+      "Harga naik justru meningkatkan permintaan",
+      "Es kopi bukan barang normal"
+     ],
+     "answer_index": 1,
+     "why": "Hukum Permintaan hanya berlaku jika faktor lain tetap (ceteris paribus). Gaji naik mengubah permintaan, membuat perbandingan tidak adil.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "cells",
+     "title": "Harga Rp5.000 vs Rp10.000",
+     "text": "Daftar calon pembeli dan keputusan mereka.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Harga Rp5.000: 5 orang bersedia",
+       "values": [
+        "Sari",
+        "Budi",
+        "Tono",
+        "Dewi",
+        "Aji",
+        "Rina",
+        "Eka"
+       ],
+       "active": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+       ]
+      },
+      {
+       "note": "Harga naik Rp10.000: hanya 2 orang yang tetap mau",
+       "values": [
+        "Sari",
+        "Budi",
+        "Tono",
+        "Dewi",
+        "Aji",
+        "Rina",
+        "Eka"
+       ],
+       "active": [
+        "0",
+        "1"
+       ]
+      },
+      {
+       "note": "3 pembeli mundur karena harga terlalu tinggi",
+       "values": [
+        "Sari",
+        "Budi",
+        "Tono",
+        "Dewi",
+        "Aji",
+        "Rina",
+        "Eka"
+       ],
+       "active": [
+        "2",
+        "3",
+        "4"
+       ]
+      }
+     ],
+     "numbered": true,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "match",
+     "title": "Pasangkan: harga dan permintaan",
+     "text": "Cocokkan perubahan harga dengan perubahan jumlah permintaan.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [
+      {
+       "left": "Harga naik Rp2.000",
+       "right": "Permintaan turun"
+      },
+      {
+       "left": "Harga turun Rp1.000",
+       "right": "Permintaan naik"
+      },
+      {
+       "left": "Harga tetap",
+       "right": "Permintaan tetap"
+      },
+      {
+       "left": "Harga naik 3x lipat",
+       "right": "Permintaan turun drastis"
+      }
+     ],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    }
+   ],
+   "summary": [
+    "Hukum Permintaan: harga naik, jumlah diminta turun.",
+    "Hubungan ini berlaku jika faktor lain dianggap tetap.",
+    "Pembeli membandingkan harga dengan manfaat sebelum membeli."
+   ],
+   "references": []
+  },
+  {
+   "concept_id": "hukum-penawaran",
+   "concept_name": "Hukum Penawaran",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Kamu petani kopi. Harga kopi naik dari Rp20.000 jadi Rp35.000 per kg.",
+     "text": "Apa reaksi pertamamu?",
+     "options": [
+      "Biarkan saja, harga tidak penting",
+      "Perluas lahan dan tanam lebih banyak kopi",
+      "Kurangi panen karena takut harga turun lagi"
+     ],
+     "answer_index": 1,
+     "why": "Penjual mengejar untung. Harga lebih tinggi = potensi laba lebih besar, jadi kamu ingin menjual lebih banyak. ",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "chart",
+     "title": "Harga Naik → Petani Kopi Menawarkan Lebih Banyak",
+     "text": "Geser untuk melihat perubahan jumlah kopi yang ditawarkan.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Harga Rp15.000",
+       "values": [
+        "200"
+       ],
+       "active": []
+      },
+      {
+       "note": "Harga naik jadi Rp25.000",
+       "values": [
+        "350"
+       ],
+       "active": []
+      },
+      {
+       "note": "Harga naik lagi jadi Rp35.000",
+       "values": [
+        "500"
+       ],
+       "active": []
+      },
+      {
+       "note": "Harga Rp45.000",
+       "values": [
+        "650"
+       ],
+       "active": []
+      }
+     ],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [
+      "Kopi yang ditawarkan (kg/bln)"
+     ],
+     "unit": "kg",
+     "stops": [
+      {
+       "label": "Harga Rp15.000",
+       "values": [
+        200.0
+       ]
+      },
+      {
+       "label": "Harga Rp25.000",
+       "values": [
+        350.0
+       ]
+      },
+      {
+       "label": "Harga Rp35.000",
+       "values": [
+        500.0
+       ]
+      },
+      {
+       "label": "Harga Rp45.000",
+       "values": [
+        650.0
+       ]
+      }
+     ],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "say",
+     "title": "Nama Konsep: Hukum Penawaran",
+     "text": "Ini disebut Hukum Penawaran: kuantitas yang ditawarkan berbanding lurus dengan harga. Asumsi: ceteris paribus (faktor lain tetap).",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S2"
+     ]
+    },
+    {
+     "type": "choice",
+     "title": "Apa Maksud \"Ceteris Paribus\" dalam Hukum Ini?",
+     "text": "",
+     "options": [
+      "Penjual punya kuasa penuh atas harga",
+      "Semua harga di pasar naik bersamaan",
+      "Faktor lain di luar harga dianggap tetap"
+     ],
+     "answer_index": 2,
+     "why": "Ceteris paribus artinya 'faktor lain tetap'. Kita lihat hubungan harga ↔ jumlah, sementara biaya produksi, teknologi, dll. tidak berubah.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Kesalahan Umum: Harga Naik, Tapi Penawaran Tidak Bisa Naik",
+     "text": "Kapasitas produksi sudah mentok.",
+     "options": [
+      "Penawaran tetap karena kapasitas pabrik maksimal",
+      "Pabrik tutup karena harga terlalu tinggi",
+      "Penawaran langsung naik 200% mengikuti harga"
+     ],
+     "answer_index": 0,
+     "why": "Hukum Penawaran berlaku ceteris paribus. Jika ada hambatan fisik (kapasitas habis), jumlah tidak bisa naik meski harga naik.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "flow",
+     "title": "Kenapa harga tinggi mendorong produksi?",
+     "text": "Inilah rantai logika di balik Hukum Penawaran.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Harga di pasar naik.",
+       "values": [],
+       "active": [
+        "harga_naik"
+       ]
+      },
+      {
+       "note": "Penjual melihat peluang laba.",
+       "values": [],
+       "active": [
+        "harga_naik",
+        "laba_potensial"
+       ]
+      },
+      {
+       "note": "Produsen tingkatkan produksi.",
+       "values": [],
+       "active": [
+        "harga_naik",
+        "laba_potensial",
+        "tingkatkan_produksi"
+       ]
+      },
+      {
+       "note": "Hasil: lebih banyak barang ditawarkan.",
+       "values": [],
+       "active": [
+        "harga_naik",
+        "laba_potensial",
+        "tingkatkan_produksi",
+        "tawaran_naik"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "harga_naik",
+       "label": "Harga Naik"
+      },
+      {
+       "id": "laba_potensial",
+       "label": "Laba Potensial Naik"
+      },
+      {
+       "id": "tingkatkan_produksi",
+       "label": "Tingkatkan Produksi"
+      },
+      {
+       "id": "tawaran_naik",
+       "label": "Jumlah Ditawarkan Naik"
+      }
+     ],
+     "edges": [
+      {
+       "source": "harga_naik",
+       "target": "laba_potensial",
+       "label": ""
+      },
+      {
+       "source": "laba_potensial",
+       "target": "tingkatkan_produksi",
+       "label": ""
+      },
+      {
+       "source": "tingkatkan_produksi",
+       "target": "tawaran_naik",
+       "label": ""
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "match",
+     "title": "Pasangkan: Harga → Reaksi Penjual",
+     "text": "Pasangkan situasi harga dengan reaksi penjual.",
+     "options": [],
+     "answer_index": 0,
+     "why": "Penawaran cenderung bergerak searah dengan harga, selama faktor lain tetap.",
+     "items": [],
+     "pairs": [
+      {
+       "left": "Harga gandum naik",
+       "right": "Petani gandum tanam lebih luas"
+      },
+      {
+       "left": "Harga beras turun",
+       "right": "Petani beras kurangi produksi"
+      },
+      {
+       "left": "Harga emas stabil",
+       "right": "Penambang emas produksi tetap"
+      }
+     ],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Kamu Promotor Konser. Apa yang Kamu Lakukan?",
+     "text": "Harga tiket naik 3× lipat.",
+     "options": [
+      "Menambah jadwal konser di kota lain",
+      "Menurunkan harga tiket jadi lebih murah",
+      "Membatalkan semua konser"
+     ],
+     "answer_index": 0,
+     "why": "Sebagai penjual, harga tinggi = sinyal untung. Promotor menambah konser untuk menjual lebih banyak tiket.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    }
+   ],
+   "summary": [
+    "Hukum Penawaran: jumlah ditawarkan naik saat harga naik, asalkan faktor lain tetap.",
+    "Kurva penawaran memiliki kemiringan positif: harga dan kuantitas bergerak searah.",
+    "Ceteris paribus penting, jika ada hambatan, penawaran mungkin tidak bisa merespons harga."
+   ],
+   "references": [
+    {
+     "id": "S2",
+     "title": "The Law of Supply and Demand",
+     "locator": "John Atkinson Hobson, 1992",
+     "url": "https://doi.org/10.4324/9780203383780-21"
+    }
+   ]
+  },
+  {
+   "concept_id": "elastisitas",
+   "concept_name": "Elastisitas",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Kedai kopi naikkan harga 20%, apa yang terjadi?",
+     "text": "Kedai favoritmu menaikkan harga kopi 20%. Kamu punya banyak pilihan: teh, susu, atau kopi lain.",
+     "options": [
+      "Penjualan kopi turun 40%",
+      "Penjualan kopi tetap sama",
+      "Penjualan kopi turun 5%"
+     ],
+     "answer_index": 0,
+     "why": "Kopi punya banyak substitusi. Pelanggan beralih ke teh atau susu, penurunan kuantitas lebih besar dari kenaikan harga.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "say",
+     "title": "Elastisitas = %ΔQ / %ΔP",
+     "text": "Kopi: -40% / 20% = -2 (elastis). Obat: -5% / 20% = -0,25 (inelastis). Angkanya menunjukkan seberapa sensitif.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Mana yang elastis? Mana yang inelastis?",
+     "text": "Klik barang yang PALING elastis.",
+     "options": [
+      "Garam dapur",
+      "Mobil mewah",
+      "Listrik rumah tangga"
+     ],
+     "answer_index": 1,
+     "why": "Mobil mewah punya banyak substitusi (merek lain, sewa, tunda beli). Garam dan listrik tidak punya pengganti dekat.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "compare",
+     "title": "3 faktor penentu elastisitas",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      "Faktor",
+      "Membuat elastis",
+      "Membuat inelastis"
+     ],
+     "rows": [
+      [
+       "Substitusi",
+       "Banyak pengganti",
+       "Tidak ada pengganti"
+      ],
+      [
+       "Waktu",
+       "Jangka panjang",
+       "Jangka pendek"
+      ],
+      [
+       "Proporsi pendapatan",
+       "Porsi besar",
+       "Porsi kecil"
+      ]
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Kesalahan: naikkan harga = untung besar?",
+     "text": "Toko A naikkan harga sepatu 30%. Sepatu itu elastis. Apa yang paling mungkin terjadi?",
+     "options": [
+      "Pendapatan tetap sama",
+      "Pendapatan naik karena harga lebih tinggi",
+      "Pendapatan turun karena kuantitas anjlok lebih dari 30%"
+     ],
+     "answer_index": 2,
+     "why": "Barang elastis: % kuantitas turun > % harga naik. Total pendapatan (harga × kuantitas) justru mengecil.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "flow",
+     "title": "Panduan: naikkan harga atau diskon?",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Mulai dari sini",
+       "values": [],
+       "active": [
+        "a"
+       ]
+      },
+      {
+       "note": "Elastis? Beri diskon agar kuantitas melonjak.",
+       "values": [],
+       "active": [
+        "a",
+        "b",
+        "d"
+       ]
+      },
+      {
+       "note": "Inelastis? Naikkan harga, kuantitas sedikit turun.",
+       "values": [],
+       "active": [
+        "a",
+        "c",
+        "e"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "a",
+       "label": "Barang kamu"
+      },
+      {
+       "id": "b",
+       "label": "Elastis >1?"
+      },
+      {
+       "id": "c",
+       "label": "Inelastis <1?"
+      },
+      {
+       "id": "d",
+       "label": "Beri diskon"
+      },
+      {
+       "id": "e",
+       "label": "Naikkan harga"
+      }
+     ],
+     "edges": [
+      {
+       "source": "a",
+       "target": "b",
+       "label": ""
+      },
+      {
+       "source": "a",
+       "target": "c",
+       "label": ""
+      },
+      {
+       "source": "b",
+       "target": "d",
+       "label": "ya"
+      },
+      {
+       "source": "c",
+       "target": "e",
+       "label": "ya"
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Pajak mana yang penerimaannya lebih stabil?",
+     "text": "Lihat dari elastisitas saja. Soal adil atau tidak, itu pertanyaan lain.",
+     "options": [
+      "Tiket konser artis terkenal",
+      "Obat resep dokter"
+     ],
+     "answer_index": 1,
+     "why": "Obat inelastis, orang tetap beli meski harga naik. Tiket konser elastis, pajak tinggi bisa bikin konser sepi.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    }
+   ],
+   "summary": [
+    "Elastisitas = % perubahan kuantitas / % perubahan harga.",
+    "Barang elastis (>1): kenaikan harga turunkan pendapatan.",
+    "Barang inelastis (<1): kenaikan harga naikkan pendapatan."
+   ],
+   "references": []
+  }
+ ]
+}
