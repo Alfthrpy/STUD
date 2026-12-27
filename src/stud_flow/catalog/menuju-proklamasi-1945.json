@@ -563,6 +563,36 @@
      "locator": "Nourouzzaman. Shiddiqi, 1975",
      "url": "https://doi.org/10.82308/25029"
     }
+   ],
+   "terms": [
+    {
+     "term": "Romusha",
+     "meaning": "Kerja paksa pada masa pendudukan Jepang."
+    },
+    {
+     "term": "PETA",
+     "meaning": "Pembela Tanah Air, tentara sukarela bentukan Jepang."
+    },
+    {
+     "term": "Heiho",
+     "meaning": "Pembantu prajurit Jepang yang direkrut dari penduduk."
+    },
+    {
+     "term": "KNIL",
+     "meaning": "Tentara Hindia Belanda."
+    },
+    {
+     "term": "Kalijati",
+     "meaning": "Tempat Belanda menyerah kepada Jepang, di Subang, Jawa Barat."
+    },
+    {
+     "term": "Pendudukan",
+     "meaning": "Penguasaan suatu wilayah oleh tentara asing."
+    },
+    {
+     "term": "BPUPKI",
+     "meaning": "Badan yang menyelidiki persiapan kemerdekaan dan merancang dasar negara."
+    }
    ]
   },
   {
@@ -881,7 +911,28 @@
     "Celah ini dimanfaatkan untuk proklamasi tanpa izin Jepang pada 17 Agustus 1945.",
     "Kekosongan memberi peluang tetapi juga risiko ketidakpastian hukum internasional."
    ],
-   "references": []
+   "references": [],
+   "terms": [
+    {
+     "term": "Sekutu",
+     "meaning": "Kelompok negara lawan Jepang di Perang Dunia II, termasuk Amerika Serikat dan Inggris."
+    },
+    {
+     "term": "Kekosongan kekuasaan",
+     "meaning": "Masa ketika tidak ada pemerintah yang benar-benar memegang kendali.",
+     "also": [
+      "kekosongan"
+     ]
+    },
+    {
+     "term": "Legitimasi",
+     "meaning": "Pengakuan bahwa sebuah kekuasaan itu sah."
+    },
+    {
+     "term": "Proklamasi",
+     "meaning": "Pengumuman resmi kepada umum."
+    }
+   ]
   },
   {
    "concept_id": "bpupki-dan-ppki",
@@ -1244,6 +1295,39 @@
      "locator": "I Dewa Gede Sarjana, 2020",
      "url": "https://doi.org/10.31228/osf.io/v2cj8"
     }
+   ],
+   "terms": [
+    {
+     "term": "Sekutu",
+     "meaning": "Kelompok negara lawan Jepang di Perang Dunia II, termasuk Amerika Serikat dan Inggris."
+    },
+    {
+     "term": "BPUPKI",
+     "meaning": "Badan yang menyelidiki persiapan kemerdekaan dan merancang dasar negara."
+    },
+    {
+     "term": "PPKI",
+     "meaning": "Panitia yang mengesahkan UUD 1945 dan memilih presiden."
+    },
+    {
+     "term": "Pancasila",
+     "meaning": "Lima sila yang menjadi dasar negara Indonesia."
+    },
+    {
+     "term": "Piagam Jakarta",
+     "meaning": "Rancangan pembukaan UUD, hasil rumusan 22 Juni 1945."
+    },
+    {
+     "term": "UUD",
+     "meaning": "Undang-Undang Dasar, hukum tertinggi negara.",
+     "also": [
+      "UUD 1945"
+     ]
+    },
+    {
+     "term": "Proklamasi",
+     "meaning": "Pengumuman resmi kepada umum."
+    }
    ]
   },
   {
@@ -1535,7 +1619,49 @@
     "Ketegangan antara golongan muda dan tua justru mempercepat proklamasi kemerdekaan.",
     "Konflik internal bisa menjadi katalis perubahan jika dikelola dengan dialog dan kompromi."
    ],
-   "references": []
+   "references": [],
+   "terms": [
+    {
+     "term": "PPKI",
+     "meaning": "Panitia yang mengesahkan UUD 1945 dan memilih presiden."
+    },
+    {
+     "term": "Kekosongan kekuasaan",
+     "meaning": "Masa ketika tidak ada pemerintah yang benar-benar memegang kendali.",
+     "also": [
+      "kekosongan"
+     ]
+    },
+    {
+     "term": "Golongan muda",
+     "meaning": "Pemuda yang mendesak proklamasi segera, seperti Sukarni dan Wikana.",
+     "also": [
+      "muda"
+     ]
+    },
+    {
+     "term": "Golongan tua",
+     "meaning": "Tokoh yang ingin lewat jalur resmi, seperti Soekarno dan Hatta.",
+     "also": [
+      "tua"
+     ]
+    },
+    {
+     "term": "Rengasdengklok",
+     "meaning": "Kota kecil di Karawang, tempat Soekarno dan Hatta dibawa 16 Agustus 1945."
+    },
+    {
+     "term": "Maeda",
+     "meaning": "Perwira angkatan laut Jepang. Rumahnya dipakai merumuskan naskah.",
+     "also": [
+      "Laksamana Maeda"
+     ]
+    },
+    {
+     "term": "Proklamasi",
+     "meaning": "Pengumuman resmi kepada umum."
+    }
+   ]
   },
   {
    "concept_id": "naskah-proklamasi",
@@ -1873,7 +1999,49 @@
     "Bukan sekadar seremoni, melainkan pernyataan kedaulatan dan dasar hukum Indonesia.",
     "'Pemindahan kekuasaan' artinya mengambil alih kendali dari Jepang."
    ],
-   "references": []
+   "references": [],
+   "terms": [
+    {
+     "term": "Golongan muda",
+     "meaning": "Pemuda yang mendesak proklamasi segera, seperti Sukarni dan Wikana.",
+     "also": [
+      "muda"
+     ]
+    },
+    {
+     "term": "Rengasdengklok",
+     "meaning": "Kota kecil di Karawang, tempat Soekarno dan Hatta dibawa 16 Agustus 1945."
+    },
+    {
+     "term": "Maeda",
+     "meaning": "Perwira angkatan laut Jepang. Rumahnya dipakai merumuskan naskah.",
+     "also": [
+      "Laksamana Maeda"
+     ]
+    },
+    {
+     "term": "Pegangsaan Timur",
+     "meaning": "Jalan di Jakarta tempat proklamasi dibacakan, rumah Soekarno.",
+     "also": [
+      "Pegangsaan"
+     ]
+    },
+    {
+     "term": "Pemindahan kekuasaan",
+     "meaning": "Beralihnya kendali pemerintahan ke tangan bangsa Indonesia."
+    },
+    {
+     "term": "Kedaulatan",
+     "meaning": "Hak penuh sebuah negara untuk mengatur dirinya sendiri.",
+     "also": [
+      "berdaulat"
+     ]
+    },
+    {
+     "term": "Proklamasi",
+     "meaning": "Pengumuman resmi kepada umum."
+    }
+   ]
   },
   {
    "concept_id": "proklamasi-kemerdekaan",
@@ -2128,6 +2296,51 @@
      "title": "Fungsi, Peran, dan Kategori Sintaksis Bahasa Indonesia dalam kalimat Berita dan Kalimat Seruan pada Naskah Pidato Bung Karno 17 Agustus 1945",
      "locator": "Armita Enggarwati dkk., 2021",
      "url": "https://doi.org/10.29240/estetik.v4i1.2209"
+    }
+   ],
+   "terms": [
+    {
+     "term": "UUD",
+     "meaning": "Undang-Undang Dasar, hukum tertinggi negara.",
+     "also": [
+      "UUD 1945"
+     ]
+    },
+    {
+     "term": "Kekosongan kekuasaan",
+     "meaning": "Masa ketika tidak ada pemerintah yang benar-benar memegang kendali.",
+     "also": [
+      "kekosongan"
+     ]
+    },
+    {
+     "term": "Golongan muda",
+     "meaning": "Pemuda yang mendesak proklamasi segera, seperti Sukarni dan Wikana.",
+     "also": [
+      "muda"
+     ]
+    },
+    {
+     "term": "Golongan tua",
+     "meaning": "Tokoh yang ingin lewat jalur resmi, seperti Soekarno dan Hatta.",
+     "also": [
+      "tua"
+     ]
+    },
+    {
+     "term": "Rengasdengklok",
+     "meaning": "Kota kecil di Karawang, tempat Soekarno dan Hatta dibawa 16 Agustus 1945."
+    },
+    {
+     "term": "Sayuti Melik",
+     "meaning": "Pemuda yang mengetik naskah proklamasi."
+    },
+    {
+     "term": "Kedaulatan",
+     "meaning": "Hak penuh sebuah negara untuk mengatur dirinya sendiri.",
+     "also": [
+      "berdaulat"
+     ]
     }
    ]
   }

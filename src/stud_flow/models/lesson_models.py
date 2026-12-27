@@ -87,10 +87,18 @@ class SourceRef(BaseModel):
     url: str = ""
 
 
+class Term(BaseModel):
+    """Satu istilah di glosarium materi."""
+    term: str
+    meaning: str
+    also: list[str] = Field(default_factory=list)  # tulisan lain yang dipakai di kartu
+
+
 class Lesson(BaseModel):
     """Output of: write_lesson"""
     concept_id: str = ""
     concept_name: str = ""
     cards: list[Card]
     summary: list[str] = Field(default_factory=list)  # 3 kalimat yang layak diingat
+    terms: list[Term] = Field(default_factory=list)  # glosarium
     references: list[SourceRef] = Field(default_factory=list)  # diisi kode

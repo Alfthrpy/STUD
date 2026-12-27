@@ -456,7 +456,37 @@
     "Semua perhitungan probabilitas harus konsisten dengan ketiga aksioma ini.",
     "Aksioma ini menjadi fondasi untuk teorema peluang seperti hukum bilangan besar."
    ],
-   "references": []
+   "references": [],
+   "terms": [
+    {
+     "term": "Aksioma",
+     "meaning": "Aturan dasar yang diterima tanpa dibuktikan."
+    },
+    {
+     "term": "Non-negativitas",
+     "meaning": "Peluang tidak pernah kurang dari 0."
+    },
+    {
+     "term": "Normalisasi",
+     "meaning": "Peluang seluruh ruang sampel sama dengan 1."
+    },
+    {
+     "term": "Aditivitas",
+     "meaning": "Peluang kejadian yang saling lepas boleh dijumlahkan."
+    },
+    {
+     "term": "Saling lepas",
+     "meaning": "Dua kejadian yang tidak bisa terjadi bersamaan."
+    },
+    {
+     "term": "P(A∪B)",
+     "meaning": "Peluang A atau B terjadi, termasuk keduanya."
+    },
+    {
+     "term": "Prima",
+     "meaning": "Bilangan yang hanya habis dibagi 1 dan dirinya sendiri."
+    }
+   ]
   },
   {
    "concept_id": "prob-fungsi",
@@ -749,7 +779,36 @@
     "Nilai 0 berarti tidak mungkin, nilai 1 berarti pasti.",
     "Setiap kejadian mendapat tepat satu nilai probabilitas, tidak lebih dari 1."
    ],
-   "references": []
+   "references": [],
+   "terms": [
+    {
+     "term": "Kejadian",
+     "meaning": "Kumpulan hasil yang sedang kita perhatikan, misalnya \"muncul genap\"."
+    },
+    {
+     "term": "Ruang sampel",
+     "meaning": "Semua hasil yang mungkin dari sebuah percobaan."
+    },
+    {
+     "term": "Probabilitas",
+     "meaning": "Angka 0 sampai 1 yang menunjukkan seberapa mungkin sesuatu terjadi.",
+     "also": [
+      "peluang"
+     ]
+    },
+    {
+     "term": "Fungsi probabilitas",
+     "meaning": "Aturan yang memberi tiap kejadian satu angka peluang."
+    },
+    {
+     "term": "Bilangan real",
+     "meaning": "Semua angka di garis bilangan, termasuk pecahan."
+    },
+    {
+     "term": "Seimbang",
+     "meaning": "Semua sisi punya peluang yang sama."
+    }
+   ]
   },
   {
    "concept_id": "ketidakpastian-kejadian",
@@ -1085,7 +1144,24 @@
     "Semakin dekat ke 1, semakin mungkin kejadian itu terjadi.",
     "Probabilitas kecil bukan berarti mustahil, tetap mungkin terjadi."
    ],
-   "references": []
+   "references": [],
+   "terms": [
+    {
+     "term": "Kejadian",
+     "meaning": "Kumpulan hasil yang sedang kita perhatikan, misalnya \"muncul genap\"."
+    },
+    {
+     "term": "Probabilitas",
+     "meaning": "Angka 0 sampai 1 yang menunjukkan seberapa mungkin sesuatu terjadi.",
+     "also": [
+      "peluang"
+     ]
+    },
+    {
+     "term": "Seimbang",
+     "meaning": "Semua sisi punya peluang yang sama."
+    }
+   ]
   },
   {
    "concept_id": "nilai-harapan",
@@ -1368,7 +1444,24 @@
     "Ini adalah rata-rata jangka panjang, bukan hasil yang pasti terjadi.",
     "Gunakan untuk membandingkan pilihan dalam ketidakpastian."
    ],
-   "references": []
+   "references": [],
+   "terms": [
+    {
+     "term": "Probabilitas",
+     "meaning": "Angka 0 sampai 1 yang menunjukkan seberapa mungkin sesuatu terjadi.",
+     "also": [
+      "peluang"
+     ]
+    },
+    {
+     "term": "Seimbang",
+     "meaning": "Semua sisi punya peluang yang sama."
+    },
+    {
+     "term": "Nilai harapan",
+     "meaning": "Rata-rata hasil kalau percobaan diulang sangat banyak."
+    }
+   ]
   },
   {
    "concept_id": "kebebasan-kejadian",
@@ -1612,6 +1705,38 @@
      "title": "Statistical Independence in Probability, Analysis, and Number Theory",
      "locator": "Mark Kac, 1959",
      "url": "https://doi.org/10.5948/upo9781614440123"
+    }
+   ],
+   "terms": [
+    {
+     "term": "Kejadian",
+     "meaning": "Kumpulan hasil yang sedang kita perhatikan, misalnya \"muncul genap\"."
+    },
+    {
+     "term": "Probabilitas",
+     "meaning": "Angka 0 sampai 1 yang menunjukkan seberapa mungkin sesuatu terjadi.",
+     "also": [
+      "peluang"
+     ]
+    },
+    {
+     "term": "Bebas",
+     "meaning": "Terjadinya satu kejadian tidak mengubah peluang kejadian lain."
+    },
+    {
+     "term": "Tanpa pengembalian",
+     "meaning": "Benda yang sudah diambil tidak dimasukkan lagi."
+    },
+    {
+     "term": "P(A∩B)",
+     "meaning": "Peluang A dan B terjadi bersamaan."
+    },
+    {
+     "term": "Sistem seri",
+     "meaning": "Susunan yang baru jalan kalau semua bagiannya jalan.",
+     "also": [
+      "seri"
+     ]
     }
    ]
   },
@@ -2014,6 +2139,38 @@
      "title": "Conditionals and conditional probability.",
      "locator": "Jonathan St. B. T. Evans dkk., 2003",
      "url": "https://doi.org/10.1037/0278-7393.29.2.321"
+    }
+   ],
+   "terms": [
+    {
+     "term": "Ruang sampel",
+     "meaning": "Semua hasil yang mungkin dari sebuah percobaan."
+    },
+    {
+     "term": "Probabilitas",
+     "meaning": "Angka 0 sampai 1 yang menunjukkan seberapa mungkin sesuatu terjadi.",
+     "also": [
+      "peluang"
+     ]
+    },
+    {
+     "term": "P(A∩B)",
+     "meaning": "Peluang A dan B terjadi bersamaan."
+    },
+    {
+     "term": "P(A|B)",
+     "meaning": "Peluang A, setelah diketahui B terjadi."
+    },
+    {
+     "term": "Salah-positif",
+     "meaning": "Hasil tes positif pada orang yang sebenarnya sehat.",
+     "also": [
+      "positif palsu"
+     ]
+    },
+    {
+     "term": "Bersyarat",
+     "meaning": "Dihitung setelah ada informasi tambahan."
     }
    ]
   }

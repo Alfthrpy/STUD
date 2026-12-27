@@ -55,7 +55,7 @@ def build_view(course: dict) -> dict:
             "description": c.get("description", ""), "why": c.get("why", ""),
             "uses": c.get("opportunities", ""), "pitfall": c.get("disasters", ""), "depends_on": c.get("depends_on", []),
             "ready": bool(cards), "cards": cards,
-            "summary": lesson.get("summary", []), "references": lesson.get("references", []),
+            "summary": lesson.get("summary", []), "terms": lesson.get("terms", []), "references": lesson.get("references", []),
         })
     return {
         "slug": course["slug"],

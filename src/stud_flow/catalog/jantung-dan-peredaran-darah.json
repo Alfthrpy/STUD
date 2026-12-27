@@ -500,7 +500,40 @@
     "Volume total darah selalu tetap sekitar 5 L pada dewasa.",
     "Aliran kontinu: debit keluar jantung = debit kembali ke jantung."
    ],
-   "references": []
+   "references": [],
+   "terms": [
+    {
+     "term": "Fluida",
+     "meaning": "Zat yang bisa mengalir, seperti cairan dan gas."
+    },
+    {
+     "term": "Arteri",
+     "meaning": "Pembuluh yang membawa darah keluar dari jantung."
+    },
+    {
+     "term": "Vena",
+     "meaning": "Pembuluh yang membawa darah kembali ke jantung."
+    },
+    {
+     "term": "Kapiler",
+     "meaning": "Pembuluh terkecil, tempat zat berpindah ke sel."
+    },
+    {
+     "term": "Aorta",
+     "meaning": "Arteri terbesar, keluar dari jantung kiri."
+    },
+    {
+     "term": "Ventrikel",
+     "meaning": "Ruang bawah jantung yang memompa darah keluar.",
+     "also": [
+      "Bilik"
+     ]
+    },
+    {
+     "term": "VAD",
+     "meaning": "Alat yang membantu ventrikel memompa darah."
+    }
+   ]
   },
   {
    "concept_id": "jantung-pompa-tekanan",
@@ -716,7 +749,52 @@
     "Gradien tekanan mendorong darah dari tekanan tinggi ke rendah.",
     "Tanpa kontraksi jantung, gradien hilang dan aliran darah berhenti."
    ],
-   "references": []
+   "references": [],
+   "terms": [
+    {
+     "term": "Vena",
+     "meaning": "Pembuluh yang membawa darah kembali ke jantung."
+    },
+    {
+     "term": "Ventrikel",
+     "meaning": "Ruang bawah jantung yang memompa darah keluar.",
+     "also": [
+      "Bilik"
+     ]
+    },
+    {
+     "term": "Serambi",
+     "meaning": "Ruang atas jantung yang menerima darah.",
+     "also": [
+      "Atrium"
+     ]
+    },
+    {
+     "term": "Gradien",
+     "meaning": "Selisih tekanan antara dua tempat.",
+     "also": [
+      "gradien tekanan"
+     ]
+    },
+    {
+     "term": "mmHg",
+     "meaning": "Satuan tekanan darah, milimeter air raksa."
+    },
+    {
+     "term": "Kontraksi",
+     "meaning": "Otot memendek dan menekan.",
+     "also": [
+      "berkontraksi"
+     ]
+    },
+    {
+     "term": "Ejection fraction",
+     "meaning": "Persentase darah di ventrikel yang terpompa tiap detak.",
+     "also": [
+      "EF"
+     ]
+    }
+   ]
   },
   {
    "concept_id": "aliran-dari-tekanan-tinggi-ke-rendah",
@@ -1033,7 +1111,43 @@
     "Penyempitan pembuluh menaikkan tekanan di hulu dan menurunkan di hilir.",
     "Prinsip ini menjelaskan aliran balik vena, bunyi Korotkoff, dan kerja stent."
    ],
-   "references": []
+   "references": [],
+   "terms": [
+    {
+     "term": "Arteriol",
+     "meaning": "Cabang kecil arteri sebelum kapiler."
+    },
+    {
+     "term": "Vena kava",
+     "meaning": "Vena terbesar, masuk ke jantung kanan."
+    },
+    {
+     "term": "Gradien",
+     "meaning": "Selisih tekanan antara dua tempat.",
+     "also": [
+      "gradien tekanan"
+     ]
+    },
+    {
+     "term": "mmHg",
+     "meaning": "Satuan tekanan darah, milimeter air raksa."
+    },
+    {
+     "term": "Sistol",
+     "meaning": "Saat ventrikel memompa. Tekanan mencapai puncak.",
+     "also": [
+      "sistolik"
+     ]
+    },
+    {
+     "term": "Stenosis",
+     "meaning": "Penyempitan pembuluh atau katup."
+    },
+    {
+     "term": "Resistensi",
+     "meaning": "Hambatan yang dilawan aliran darah."
+    }
+   ]
   },
   {
    "concept_id": "sirkuit-seri-pulmonal-sistemik",
@@ -1349,6 +1463,42 @@
      "title": "Broncho-pulmonary Circuits: A Synoptic Appraisal",
      "locator": "P Vanderhoeft, 1964",
      "url": "https://doi.org/10.1136/thx.19.6.537"
+    }
+   ],
+   "terms": [
+    {
+     "term": "Arteri",
+     "meaning": "Pembuluh yang membawa darah keluar dari jantung."
+    },
+    {
+     "term": "Vena kava",
+     "meaning": "Vena terbesar, masuk ke jantung kanan."
+    },
+    {
+     "term": "Ventrikel",
+     "meaning": "Ruang bawah jantung yang memompa darah keluar.",
+     "also": [
+      "Bilik"
+     ]
+    },
+    {
+     "term": "Serambi",
+     "meaning": "Ruang atas jantung yang menerima darah.",
+     "also": [
+      "Atrium"
+     ]
+    },
+    {
+     "term": "Pulmonal",
+     "meaning": "Berhubungan dengan paru-paru."
+    },
+    {
+     "term": "Sistemik",
+     "meaning": "Berhubungan dengan seluruh tubuh."
+    },
+    {
+     "term": "Septum",
+     "meaning": "Dinding pemisah sisi kanan dan kiri jantung."
     }
    ]
   },
@@ -1734,6 +1884,36 @@
      "locator": "Carl A. Goresky dkk., 1970",
      "url": "https://doi.org/10.1161/01.res.27.5.739"
     }
+   ],
+   "terms": [
+    {
+     "term": "Vena",
+     "meaning": "Pembuluh yang membawa darah kembali ke jantung."
+    },
+    {
+     "term": "Arteriol",
+     "meaning": "Cabang kecil arteri sebelum kapiler."
+    },
+    {
+     "term": "Venul",
+     "meaning": "Pembuluh kecil yang menampung darah dari kapiler."
+    },
+    {
+     "term": "Difusi",
+     "meaning": "Perpindahan zat dari tempat pekat ke tempat yang lebih encer."
+    },
+    {
+     "term": "Emfisema",
+     "meaning": "Penyakit paru yang merusak kantong udara dan kapilernya."
+    },
+    {
+     "term": "Dialisis",
+     "meaning": "Cuci darah dengan mesin saat ginjal tidak mampu."
+    },
+    {
+     "term": "Semipermeabel",
+     "meaning": "Hanya bisa dilewati zat tertentu."
+    }
    ]
   },
   {
@@ -2023,7 +2203,46 @@
     "Sistol ≈ 120 mmHg, diastol ≈ 80 mmHg, keduanya penting dalam diagnosis.",
     "Gelombang tekanan merambat sebagai denyut nadi; mengabaikan variasi siklus bisa menyebabkan kesalahan klinis."
    ],
-   "references": []
+   "references": [],
+   "terms": [
+    {
+     "term": "Kapiler",
+     "meaning": "Pembuluh terkecil, tempat zat berpindah ke sel."
+    },
+    {
+     "term": "Aorta",
+     "meaning": "Arteri terbesar, keluar dari jantung kiri."
+    },
+    {
+     "term": "mmHg",
+     "meaning": "Satuan tekanan darah, milimeter air raksa."
+    },
+    {
+     "term": "Kontraksi",
+     "meaning": "Otot memendek dan menekan.",
+     "also": [
+      "berkontraksi"
+     ]
+    },
+    {
+     "term": "Relaksasi",
+     "meaning": "Otot mengendur kembali."
+    },
+    {
+     "term": "Sistol",
+     "meaning": "Saat ventrikel memompa. Tekanan mencapai puncak.",
+     "also": [
+      "sistolik"
+     ]
+    },
+    {
+     "term": "Diastol",
+     "meaning": "Saat ventrikel mengisi. Tekanan paling rendah.",
+     "also": [
+      "diastolik"
+     ]
+    }
+   ]
   }
  ]
 }

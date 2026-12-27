@@ -6,7 +6,7 @@ import random
 import re
 
 from stud_flow.models.decomposition_models import VerifiedConceptTree
-from stud_flow.models.lesson_models import INTERACTIVE, SHOWING, Card, Lesson, LessonReview
+from stud_flow.models.lesson_models import INTERACTIVE, SHOWING, Card, Lesson, LessonReview, Term
 from stud_flow.models.slide_models import PedagogyAuditResult, SlideOutline
 from stud_flow.store import slugify
 
@@ -180,6 +180,7 @@ def finalize_lesson(
     lesson.concept_id, lesson.concept_name = concept_id, concept_name
     lesson.cards = [Card.model_validate(_tidy(c.model_dump())) for c in lesson.cards]
     lesson.summary = _tidy(lesson.summary)
+    lesson.terms = [Term.model_validate(_tidy(t.model_dump())) for t in lesson.terms if t.term.strip() and t.meaning.strip()][:7]
     rng = random.Random(concept_id)  # LLM hampir selalu menaruh jawaban di posisi yang sama
     good: list[Card] = []
     for i, c in enumerate(lesson.cards, 1):

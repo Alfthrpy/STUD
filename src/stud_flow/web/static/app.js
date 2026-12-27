@@ -7,7 +7,7 @@
   const $ = (s, el = document) => el.querySelector(s);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const rich = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
-  const ICON = { check: "M4 13l5 5L20 6", x: "M5 5l14 14M19 5L5 19", plus: "M12 5v14M5 12h14", minus: "M5 12h14", fit: "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" };
+  const ICON = { check: "M4 13l5 5L20 6", x: "M5 5l14 14M19 5L5 19", plus: "M12 5v14M5 12h14", minus: "M5 12h14", fit: "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5", book: "M12 6v14M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2z" };
   const icon = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const phone = matchMedia("(max-width: 899px)");
@@ -337,7 +337,7 @@
     new ResizeObserver((_, ro) => {
       if (!c.isConnected) return ro.disconnect();
       if (c.clientWidth === W && c.clientHeight === H) return;
-      c.inert = phone.matches && !!run;
+      c.inert = !!run;
       const wide = c.clientWidth !== W;
       W = c.clientWidth; H = c.clientHeight;
       clearTimeout(wait);
@@ -353,22 +353,88 @@
   const num = v => v.toLocaleString("id-ID", { maximumFractionDigits: 2 });
   let run = null;  /* { n, queue, at, first, right, card, frame, state } */
 
-  function openLesson(id) {
-    const n = tree.byId.get(id), panel = $(".panel");
+  function openLesson(id, glide) {
+    const n = tree.byId.get(id), panel = $(".panel"), from = app.querySelector(`.node[data-id="${CSS.escape(id)}"]`)?.getBoundingClientRect();
     if (run?.n.id === id && run.n.ready && $(".sheet")) return;
     panel.style.setProperty("--ink", n.ink);
-    panel.innerHTML = `<div class="sheet" style="--c:${n.ink}"><div class="top"><button class="x" data-close aria-label="Kembali ke peta">${icon("x")}</button><div class="track" role="progressbar" aria-label="${esc(n.name)}" aria-valuemin="0" aria-valuemax="100"><i></i></div></div><div class="stage"></div><div class="foot"></div></div>`;
+    const terms = n.ready && n.terms || [];
+    panel.innerHTML = `<div class="sheet ${terms.length ? "" : "bare"}" style="--c:${n.ink}"><div class="top"><button class="x" data-close aria-label="Kembali ke peta">${icon("x")}</button><div class="track" role="progressbar" aria-label="${esc(n.name)}" aria-valuemin="0" aria-valuemax="100"><i></i></div>${terms.length ? `<button class="x books" data-book aria-label="Glosarium">${icon("book")}</button>` : ""}</div><div class="stage"></div>${terms.length ? `<section class="side gl" aria-label="Glosarium">${glossary(terms)}</section>` : ""}<div class="foot"></div>${terms.length ? `<dialog class="book gl">${glossary(terms)}<button class="btn" data-shut>Tutup</button></dialog>` : ""}</div>`;
     run = { n, queue: [...(n.why ? [{ type: "intro", title: n.name, text: n.description }] : []), ...n.cards], at: 0, ask: 0, hit: 0 };
+    if (glide && from && !phone.matches && !calm.matches && !$(".course").classList.contains("open")) {  /* simpulnya membesar jadi halaman */
+      const at = `at ${from.left + from.width / 2}px ${from.top + from.height / 2}px`;
+      panel.animate([{ clipPath: `circle(30px ${at})` }, { clipPath: `circle(${Math.hypot(innerWidth, innerHeight)}px ${at})` }], { duration: 520, easing: "cubic-bezier(.5, 0, .2, 1)" });
+    }
     if (n.ready) return showCard();
     run.n = { ...n, ready: false };
     $(".stage").innerHTML = `<div class="card in end">${face("read")}<h2 tabindex="-1">${esc(n.name)}</h2><p>${course.status === "failed" ? "Materi ini belum sempat ditulis." : "Materinya masih ditulis. Halaman ini terbuka sendiri kalau sudah jadi."}</p></div>`;
     $(".foot").innerHTML = '<button class="btn quiet" data-close>Kembali ke peta</button>';
   }
 
+  /* Kartu pembuka: simpulnya sendiri yang jadi panggung */
+  const ART = {
+    why: '<svg viewBox="0 0 56 56" aria-hidden="true"><rect class="a-drop" x="17" y="4" width="22" height="13" rx="4"/><rect class="a-drop two" x="11" y="20" width="34" height="13" rx="4"/><rect class="hot" x="4" y="36" width="48" height="15" rx="5"/></svg>',
+    uses: '<svg viewBox="0 0 56 56" aria-hidden="true"><g class="a-spin"><circle class="teeth" cx="28" cy="28" r="21"/><circle class="hot" cx="28" cy="28" r="17"/><circle class="hole" cx="28" cy="28" r="7"/></g></svg>',
+    pitfall: '<svg viewBox="0 0 56 56" aria-hidden="true"><g class="a-split"><path class="hot" d="M9 14h20l-6 10 7 7-8 12H9a5 5 0 0 1-5-5V19a5 5 0 0 1 5-5z"/><path class="hot right" d="M35 14h12a5 5 0 0 1 5 5v19a5 5 0 0 1-5 5H28l8-12-7-7z"/></g></svg>',
+  };
+  function cover(n) {
+    const done = doneSet(), near = (list, side) => list.length ? `<ul class="${side}">${list.slice(0, 3).map(x => `<li>${done.has(x.id) ? icon("check") : ""}${esc(x.name)}</li>`).join("")}</ul>` : "";
+    const before = n.depends_on.map(id => tree.byId.get(id)).filter(Boolean), after = tree.order.filter(x => x.depends_on.includes(n.id));
+    return `<div class="card in t-intro"><div class="spot"><svg class="ties" aria-hidden="true"></svg>${near(before, "from")}<div class="core">${face("wave")}<h2 tabindex="-1">${rich(n.name)}</h2></div>${near(after, "to")}</div>
+      <p class="lead">${rich(n.description)}</p>
+      <ul class="three">${[["why", "Kenapa wajib paham"], ["uses", "Kepakai di mana"], ["pitfall", "Kalau salah paham"]].filter(([k]) => n[k]).map(([k, t]) => `<li class="${k}">${ART[k]}<div><h3>${t}</h3><p>${rich(n[k])}</p></div></li>`).join("")}</ul></div>`;
+  }
+  function laySpot() {
+    const box = $(".spot"), core = $(".core", box), svg = $(".ties", box);
+    if (phone.matches) return;
+    const mid = core.offsetTop + core.offsetHeight / 2;
+    svg.innerHTML = [...box.querySelectorAll(".from li, .to li")].map((e, i) => {
+      const y = e.offsetTop + e.offsetHeight / 2, left = e.parentElement.className === "from";
+      return `<path pathLength="1" style="--i:${i}" d="${left ? curve(e.offsetLeft + e.offsetWidth, y, core.offsetLeft, mid) : curve(core.offsetLeft + core.offsetWidth, mid, e.offsetLeft, y)}"/>`;
+    }).join("");
+  }
+
+  /* Glosarium: istilah di kartu bisa disentuh, dan daftarnya menyala mengikuti kartu */
+  const patterns = terms => terms.map(t => new RegExp(`(?<![\\p{L}\\p{N}])(?:${[t.term, ...(t.also || [])].sort((a, b) => b.length - a.length).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\p{L}\\p{N}])`, "iu"));
+  function gloss() {
+    const terms = run?.n.terms || [], card = $(".stage .card");
+    if (!terms.length || !card) return;
+    const find = run.find ||= patterns(terms), used = new Set([...app.querySelectorAll(".stage .term, .foot .term")].map(e => +e.dataset.term - 1));
+    for (const p of app.querySelectorAll(".stage .card > p, .stage .three p, .stage .note, .foot .tell p")) {
+      const walk = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), nodes = [];
+      while (walk.nextNode()) if (!walk.currentNode.parentElement.closest(".term, code")) nodes.push(walk.currentNode);
+      for (let t of nodes) for (;;) {
+        /* Yang paling awal didahulukan; kalau sama, yang paling panjang */
+        const hit = find.map((r, i) => ({ i, m: used.has(i) ? null : r.exec(t.data) })).filter(h => h.m).sort((a, b) => a.m.index - b.m.index || b.m[0].length - a.m[0].length)[0];
+        if (!hit) break;
+        const word = t.splitText(hit.m.index), rest = word.splitText(hit.m[0].length), b = document.createElement("button");
+        b.className = "term"; b.dataset.term = hit.i + 1; b.textContent = word.data;
+        word.replaceWith(b); used.add(hit.i); t = rest;
+      }
+    }
+    const text = card.textContent;
+    app.querySelectorAll(".gl [data-t]").forEach(e => e.classList.toggle("on", find[+e.dataset.t].test(text)));
+    const side = $(".side"), lit = $(".side .on");
+    if (side && side.scrollHeight > side.clientHeight) side.scrollTo({ top: lit ? lit.offsetTop - side.offsetTop - 60 : 0, behavior: "smooth" });
+  }
+  function define(b) {
+    const i = b.dataset.term - 1, t = run.n.terms[i], row = $(`.side [data-t="${i}"]`);
+    if (row?.offsetParent) { row.scrollIntoView({ block: "nearest" }); row.classList.remove("ping"); void row.offsetWidth; row.classList.add("ping"); return; }
+    $(".tip")?.remove();
+    const tip = document.createElement("div"), r = b.getBoundingClientRect();
+    tip.className = "tip"; tip.setAttribute("role", "status"); tip.style.setProperty("--ink", run.n.ink);
+    tip.innerHTML = `<b>${esc(t.term)}</b>${rich(t.meaning)}`;
+    document.body.append(tip);
+    const w = tip.offsetWidth, h = tip.offsetHeight, up = r.top - h - 12 > 8;
+    tip.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + "px";
+    tip.style.top = (up ? r.top - h - 12 : r.bottom + 12) + "px";
+    setTimeout(() => ["pointerdown", "keydown", "wheel"].forEach(k => addEventListener(k, () => tip.remove(), { once: true, capture: true })));
+  }
+  const glossary = terms => `<h3>Glosarium</h3><dl>${terms.map((t, i) => `<div data-t="${i}"><dt>${esc(t.term)}</dt><dd>${rich(t.meaning)}</dd></div>`).join("")}</dl>`;
+  addEventListener("resize", () => { if (run?.card?.type === "flow") { layFlow(run.card); if (run.card.frames.length) showFrame(run.frame); } if (run?.card?.type === "intro") laySpot(); });
+
   const pips = c => c.frames.length > 1 ? `<div class="pips">${c.frames.map((_, i) => `<button data-frame="${i}" aria-label="Langkah ${i + 1}"><i></i></button>`).join("")}</div>` : "";
   const DRAW = {
     say: () => "",
-    intro: () => `<dl class="intro">${[["Kenapa wajib paham", run.n.why], ["Kepakai di mana", run.n.uses], ["Kalau salah paham", run.n.pitfall]].filter(x => x[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${rich(v)}</dd></div>`).join("")}</dl>`,
     choice: c => `<div class="opts">${c.options.map((o, i) => `<button class="opt" data-pick="${i}"><span>${rich(o)}</span></button>`).join("")}</div>`,
     order: c => {
       let mix = shuffle(c.items);
@@ -384,7 +450,8 @@
     cells: c => `<div class="cells"></div><p class="note" aria-live="polite"></p>${pips(c)}`,
     flow: c => `<div class="flow"></div>${c.frames.length ? `<p class="note" aria-live="polite"></p>${pips(c)}` : ""}`,
     code: c => `<div class="code" tabindex="0"><ol>${c.code.replace(/^\n+|\s+$/g, "").split("\n").map(l => `<li>${paintCode(l, /[;{}]\s*$/m.test(c.code))}</li>`).join("")}</ol></div>${c.frames.length ? `<p class="note" aria-live="polite"></p>${pips(c)}` : ""}`,
-    chart: c => `<div class="chart">${c.series.map(s => `<div class="row"><span>${rich(s)}</span><b></b><div class="bar"><i></i></div></div>`).join("")}<div><label for="stop"></label><input id="stop" type="range" min="0" max="${c.stops.length - 1}" value="0"></div></div>`,
+    chart: c => c.series.length === 1 ? `<div class="chart cols"><p class="ser">${rich(c.series[0])}</p><div class="plot" aria-hidden="true">${c.stops.map((s, i) => `<button class="col" tabindex="-1" data-stop="${i}" title="${esc(s.label)}: ${num(s.values[0])} ${esc(c.unit)}"><b></b><i></i><span>${esc(s.label)}</span></button>`).join("")}</div><div><label for="stop"></label><input id="stop" type="range" min="0" max="${c.stops.length - 1}" value="0"></div></div>`
+      : `<div class="chart">${c.series.map(s => `<div class="row"><span>${rich(s)}</span><b></b><div class="bar"><i></i></div></div>`).join("")}<div><label for="stop"></label><input id="stop" type="range" min="0" max="${c.stops.length - 1}" value="0"></div></div>`,
     compare: c => `<div class="tablewrap" tabindex="0"><table class="tbl"><thead><tr>${c.columns.map(x => `<th scope="col">${rich(x)}</th>`).join("")}</tr></thead><tbody>${c.rows.map(r => `<tr>${r.map((x, i) => i ? `<td>${rich(x)}</td>` : `<th scope="row">${rich(x)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`,
     image: c => `<figure class="pic"><img src="${esc(c.image_url)}" alt="${esc(c.title)}" referrerpolicy="no-referrer"><figcaption>${esc(c.image_credit)}</figcaption></figure>`,
   };
@@ -409,12 +476,15 @@
       g.append(old); document.body.append(g);
       g.animate([{}, { transform: "translateX(-90px) rotate(-3deg)", opacity: 0 }], { duration: 200, easing: "ease-in" }).onfinish = () => g.remove();
     }
-    body.innerHTML = `<div class="card in t-${c.type}"><h2 tabindex="-1">${rich(c.title)}</h2>${c.text ? `<p>${rich(c.text)}</p>` : ""}${c.type === "say" ? "" : `<div class="act">${DRAW[c.type](c)}</div>`}</div>`;
+    if (c.type === "intro") body.innerHTML = cover(run.n);
+    else body.innerHTML = `<div class="card in t-${c.type}"><h2 tabindex="-1">${rich(c.title)}</h2>${c.text ? `<p>${rich(c.text)}</p>` : ""}${c.type === "say" ? "" : `<div class="act">${DRAW[c.type](c)}</div>`}</div>`;
     body.scrollTop = 0;
+    if (c.type === "intro") laySpot();
     if (c.type === "flow") layFlow(c);
     if (c.type === "chart") { const s = $("#stop"); s.oninput = () => showStop(c, +s.value); void s.offsetWidth; showStop(c, 0); }
     if (c.frames.length) showFrame(0);
     foot();
+    gloss();
     $("h2", body).focus({ preventScroll: true });
     const card = $(".card", body);
     setTimeout(() => card.classList.remove("in"), 1100);
@@ -428,7 +498,7 @@
     f.className = "foot " + (tell ? tell.ok ? "ok" : "no" : "");
     f.innerHTML = `<div aria-live="polite">${tell ? `<div class="tell">${face(tell.ok ? "happy" : "oops")}<strong>${tell.ok ? run.streak > 2 ? `${run.streak} beruntun!` : shuffle(["Betul!", "Kena!", "Mantap!"])[0] : "Belum tepat"}</strong><p>${tell.html}</p></div>` : ""}</div>`
       + (c.type === "order" && !run.answered ? '<button class="btn" data-check disabled>Cek urutan</button>' : `<button class="btn" data-next ${run.answered ? "" : "disabled"}>${c.type === "intro" ? "Mulai" : run.answered ? "Lanjut" : c.type === "match" ? "Pasangkan semuanya" : "Pilih satu"}</button>`);
-    if (tell) $(".stage").scrollTop = 0;
+    if (tell) { $(".stage").scrollTop = 0; gloss(); }
   }
   function answer(ok, html) {
     run.answered = true; run.ask++;
@@ -479,6 +549,7 @@
       $(".code li.on")?.scrollIntoView({ block: "nearest", inline: "nearest" });
     }
     $(".note").innerHTML = rich(f.note);
+    gloss();
     app.querySelectorAll("[data-frame]").forEach((b, j) => j === i ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"));
   }
 
@@ -496,14 +567,21 @@
   function showStop(c, i) {
     const s = c.stops[i], tops = c.stops.map(t => Math.max(...t.values, 1e-9)), max = Math.max(...tops);
     const top = c.series.length > 1 && max / Math.min(...tops) > 40 ? tops[i] : max;
+    app.querySelectorAll(".chart .col").forEach((b, j) => {
+      const v = c.stops[j].values[0];
+      b.classList.toggle("on", j === i); b.classList.toggle("past", j < i);
+      $("i", b).style.height = v / max * 100 + "%";
+      $("b", b).textContent = j === i ? num(v) + (c.unit ? " " + c.unit : "") : "";
+    });
     app.querySelectorAll(".chart .row").forEach((r, j) => { count($("b", r), s.values[j], c.unit ? " " + c.unit : ""); $("i", r).style.width = s.values[j] / top * 100 + "%"; });
     $(".chart label").textContent = s.label;
-    $("#stop").setAttribute("aria-valuetext", s.label);
+    $("#stop").setAttribute("aria-valuetext", c.series.length === 1 ? `${s.label}: ${num(s.values[0])} ${c.unit}` : s.label);
   }
 
   /* Graf kecil: berlapis dari atas ke bawah, atau melingkar kalau alurnya kembali ke awal */
   function layFlow(c) {
-    const box = $(".flow"), W = Math.min(box.parentElement.clientWidth, 500), pos = new Map();
+    const box = $(".flow"), room = box.parentElement.clientWidth, pos = new Map();
+    let W = Math.min(room, phone.matches ? 500 : 900), flat = false, snake = 0;
     const out = id => c.edges.filter(e => e.source === id).map(e => e.target);
     const lv = new Map(), path = new Set();
     let loop = false;
@@ -518,22 +596,31 @@
     c.nodes.forEach(n => deep(n.id));
     let H, nw = 128;
     if (loop) {
+      W = Math.min(room, 860);
       const N = c.nodes.length, ring = [c.nodes[0].id];
       while (ring.length < N) ring.push(out(ring.at(-1)).find(x => !ring.includes(x)) ?? c.nodes.find(n => !ring.includes(n.id)).id);
       nw = Math.min(124, W * .33);
-      const rx = (W - nw) / 2 - 4, ry = Math.max(92, N * 25);
+      const rx = (W - nw) / 2 - 4, ry = Math.max(92, N * (phone.matches ? 25 : 20));
       H = ry * 2 + 64;
       ring.forEach((id, i) => { const a = i / N * 2 * Math.PI - Math.PI / 2; pos.set(id, [W / 2 + rx * Math.cos(a), H / 2 + ry * Math.sin(a)]); });
     } else {
       const rows = [];
       c.nodes.forEach(n => (rows[lv.get(n.id)] ||= []).push(n.id));
       const most = Math.max(...rows.map(r => r.length)), gap = rows.length > 5 ? 74 : 90;
-      nw = Math.min(170, W / most - 12);
-      H = (rows.length - 1) * gap + 56;
+      const word = Math.max(0, ...c.edges.flatMap(e => (e.label || "").split(" ")).map(w => w.length));  /* jarak antar simpul mengikuti kata terpanjang di garis */
+      const far = word ? Math.min(156, Math.max(88, word * 9.6 + 42)) : 46, many = rows.length;
+      const slim = Math.min(200, Math.min(room, 1080) / many - far);
+      flat = !phone.matches && many > 1 && most < 4 && slim >= 96;
+      if (!flat && !phone.matches && most === 1 && many > 4) snake = Math.min(4, Math.max(2, Math.floor((room + far) / (160 + far))));
+      nw = flat ? slim : snake ? Math.min(200, (Math.min(room, 1080) + far) / snake - far) : Math.min(170, W / most - 12);
+      const step = flat ? Math.min(290, (Math.min(room, 1080) - nw) / (many - 1)) : 0;
+      if (flat) W = step * (many - 1) + nw;
+      if (snake) W = (nw + far) * snake - far;
+      H = flat ? most * 104 + 24 : snake ? (Math.ceil(many / snake) - 1) * 132 + 76 : (many - 1) * gap + 56;
       rows.forEach((r, y) => {
-        const pull = id => { const s = c.edges.filter(e => e.target === id && pos.has(e.source)).map(e => pos.get(e.source)[0]); return s.length ? s.reduce((a, b) => a + b) / s.length : W / 2; };
+        const pull = id => { const s = c.edges.filter(e => e.target === id && pos.has(e.source)).map(e => pos.get(e.source)[+flat]); return s.length ? s.reduce((a, b) => a + b) / s.length : (flat ? H : W) / 2; };
         if (y) r.sort((a, b) => pull(a) - pull(b));
-        r.forEach((id, i) => pos.set(id, [W * (i + .5) / r.length, 28 + y * gap]));
+        r.forEach((id, i) => pos.set(id, snake ? [nw / 2 + (nw + far) * ((y / snake | 0) % 2 ? snake - 1 - y % snake : y % snake), 38 + (y / snake | 0) * 132] : flat ? [nw / 2 + y * step, 12 + (H - 24) * (i + .5) / r.length] : [W * (i + .5) / r.length, 28 + y * gap]));
       });
     }
     box.style.cssText = `width:${W}px;height:${H}px`;
@@ -546,10 +633,10 @@
     for (const e of c.edges) {
       if (e.source === e.target) continue;
       const P = pos.get(e.source), Q = pos.get(e.target);
-      const skip = !loop && lv.get(e.target) - lv.get(e.source) > 1 && Math.abs(P[0] - Q[0]) < 30;
-      const mid = [(P[0] + Q[0]) / 2 + (skip ? W * .36 : 0), (P[1] + Q[1]) / 2], a = rim(e.source, skip ? mid : Q), b = rim(e.target, skip ? mid : P);
+      const skip = !loop && !snake && lv.get(e.target) - lv.get(e.source) > 1 && Math.abs(P[+flat] - Q[+flat]) < 30;
+      const mid = [(P[0] + Q[0]) / 2 + (skip && !flat ? W * .36 : 0), (P[1] + Q[1]) / 2 + (skip && flat ? Math.min(150, H - P[1] + 40) : 0)], a = rim(e.source, skip ? mid : Q), b = rim(e.target, skip ? mid : P);
       lines += `<path class="e" data-a="${esc(e.source)}" data-b="${esc(e.target)}" marker-end="url(#tip)" d="M${a}${skip ? `Q${mid} ` : "L"}${b}"/>`;
-      if (e.label) labels += `<span class="l" style="left:${skip ? (a[0] + 2 * mid[0] + b[0]) / 4 : (a[0] + b[0]) / 2}px;top:${(a[1] + b[1]) / 2}px">${rich(e.label)}</span>`;
+      if (e.label) labels += `<span class="l" style="left:${skip ? (a[0] + 2 * mid[0] + b[0]) / 4 : (a[0] + b[0]) / 2}px;top:${skip ? (a[1] + 2 * mid[1] + b[1]) / 4 : (a[1] + b[1]) / 2}px${flat || snake ? `;max-width:${Math.abs(b[0] - a[0]) < 40 ? 160 : Math.max(70, Math.abs(b[0] - a[0]) - 22)}px` : ""}">${rich(e.label)}</span>`;
     }
     $("svg", box).insertAdjacentHTML("beforeend", lines);
     box.insertAdjacentHTML("beforeend", labels);
@@ -581,7 +668,6 @@
     const f = $(".foot");
     f.className = "foot";
     f.innerHTML = `<div class="pair">${up ? `<a class="btn" data-go href="${esc(href(up.id))}">Lanjut ke ${esc(up.name)}</a>` : ""}<button class="btn ${up ? "quiet" : ""}" data-close>Lihat peta</button></div>`;
-    if (!phone.matches) { refresh(run.fresh); run.fresh = null; }
     $(".stage h2").focus({ preventScroll: true });
     burst($(".stage .face"), 34);
   }
@@ -620,7 +706,7 @@
     $(".course").classList.remove("open");
     $(".canvas").inert = false;
     refresh(fresh);
-    if (phone.matches) { const up = nextUp(); frame((fresh && up?.id) || id, true); }
+    const up = nextUp(); frame((fresh && up?.id) || id, true);
     app.querySelector(`.node[data-id="${CSS.escape(id || "")}"]`)?.focus({ preventScroll: true });
   }
 
@@ -628,17 +714,21 @@
     const b = e.target.closest("button");
     if (!b || b.disabled) return;
     $(".card.in")?.classList.remove("in");
+    if (b.dataset.term) return define(b);
+    if ("book" in b.dataset) return $(".book").showModal();
+    if ("shut" in b.dataset) return $(".book").close();
     if ("close" in b.dataset) go(href(""));
     if (!run?.card) return;
     if (b.dataset.pick) pick(b);
     else if (b.dataset.seq) sequence(b);
     else if (b.dataset.pair) pair(b);
+    else if (b.dataset.stop) { const s = $("#stop"); s.value = b.dataset.stop; showStop(run.card, +s.value); s.focus({ preventScroll: true }); }
     else if (b.dataset.frame) showFrame(+b.dataset.frame);
     else if ("check" in b.dataset) check();
     else if ("next" in b.dataset) next();
   });
   addEventListener("keydown", e => {
-    if (!run || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!run || $(".book")?.open || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === "Escape") return void go(href(""));
     if (!run.card || e.target.closest?.("input, textarea, select, summary, .canvas")) return;
     if (/^[1-9]$/.test(e.key)) $(`[data-pick="${e.key - 1}"]:not([disabled]), [data-seq="${e.key - 1}"]`)?.click();
@@ -847,7 +937,7 @@
   function show(glide) {
     const { id } = place(), n = tree.byId.get(id);
     document.title = n ? `${n.name} · ${course.name}` : course.name;
-    if (n) { openLesson(id); $(".course").classList.add("open"); $(".canvas").inert = phone.matches; refresh(); if (!phone.matches) frame(id, glide); }
+    if (n) { openLesson(id, glide); $(".course").classList.add("open"); $(".canvas").inert = true; refresh(); if (!phone.matches) frame(id, glide); }
     else if (run) closeLesson();
     if (!n && !glide) frame(nextUp()?.id, false);
     poll();

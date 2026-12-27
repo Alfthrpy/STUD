@@ -282,6 +282,7 @@ def test_shipped_catalog_is_complete():
         course = json.loads(path.read_text(encoding="utf-8"))
         shown = view.build_view(course)["concepts"]
         assert all(c["why"] and c["uses"] and c["pitfall"] for c in shown), path.name
+        assert all(len(c["terms"]) >= 3 for c in shown), path.name
         assert course["slug"] == path.stem and course["status"] == "done" and all(c["ready"] for c in shown), path.name
         assert course["concept_tree"]["subject"] in checks.SUBJECTS
         for lesson in course["lessons"]:

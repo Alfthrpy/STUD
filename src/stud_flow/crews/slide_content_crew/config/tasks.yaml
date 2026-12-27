@@ -82,11 +82,14 @@ write_lesson:
     - Concrete values, never "data A" or "element X".
     - No em dashes, no "it is not X, it is Y", no hype, no section names in titles.
     - summary: 3 sentences worth remembering, max 14 words each.
+    - terms: 4 to 7 words from your own cards that a beginner may not know, each with term (spelled exactly
+      as on the cards), meaning (one plain sentence, max 14 words) and also (other spellings on the cards, may
+      be empty). Never give away the answer to a choice card.
     - Check every value, index, line number and answer by working through it once.
 
   expected_output: >
     A valid JSON object with keys "concept_id", "concept_name", "cards" (array of 7 to 9 card
-    objects, each with "type", "title" and the fields of its type; omit unused fields) and
-    "summary" (array of 3 strings).
+    objects, each with "type", "title" and the fields of its type; omit unused fields),
+    "summary" (array of 3 strings) and "terms" (array of 4 to 7 objects).
   agent: lesson_writer
   output_file: output/lessons/{concept_id}.json

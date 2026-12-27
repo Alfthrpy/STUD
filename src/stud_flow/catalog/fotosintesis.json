@@ -516,6 +516,36 @@
      "locator": "Shimon Schuldiner dkk., 1972",
      "url": "https://doi.org/10.1111/j.1432-1033.1972.tb01667.x"
     }
+   ],
+   "terms": [
+    {
+     "term": "Kloroplas",
+     "meaning": "Bagian sel daun tempat fotosintesis berlangsung."
+    },
+    {
+     "term": "Tilakoid",
+     "meaning": "Kantong pipih di dalam kloroplas. Membrannya menangkap cahaya."
+    },
+    {
+     "term": "Stroma",
+     "meaning": "Cairan yang mengisi kloroplas, tempat gula dibuat."
+    },
+    {
+     "term": "Klorofil",
+     "meaning": "Pigmen hijau yang menyerap cahaya merah dan biru."
+    },
+    {
+     "term": "Elektron",
+     "meaning": "Partikel bermuatan negatif. Perpindahannya membawa energi."
+    },
+    {
+     "term": "Enzim",
+     "meaning": "Protein yang mempercepat reaksi di dalam sel."
+    },
+    {
+     "term": "Mitokondria",
+     "meaning": "Bagian sel yang membongkar gula untuk menghasilkan ATP."
+    }
    ]
   },
   {
@@ -896,6 +926,36 @@
      "locator": "Jianfeng Xu, 2005",
      "url": "https://openalex.org/W2358028275"
     }
+   ],
+   "terms": [
+    {
+     "term": "Kloroplas",
+     "meaning": "Bagian sel daun tempat fotosintesis berlangsung."
+    },
+    {
+     "term": "Klorofil",
+     "meaning": "Pigmen hijau yang menyerap cahaya merah dan biru."
+    },
+    {
+     "term": "Karotenoid",
+     "meaning": "Pigmen kuning sampai jingga yang membantu menyerap cahaya dan melindungi klorofil."
+    },
+    {
+     "term": "Pigmen",
+     "meaning": "Zat berwarna yang menyerap cahaya."
+    },
+    {
+     "term": "Foton",
+     "meaning": "Paket energi terkecil dari cahaya."
+    },
+    {
+     "term": "Elektron",
+     "meaning": "Partikel bermuatan negatif. Perpindahannya membawa energi."
+    },
+    {
+     "term": "Tereksitasi",
+     "meaning": "Naik ke tingkat energi yang lebih tinggi setelah menyerap cahaya."
+    }
    ]
   },
   {
@@ -1270,6 +1330,28 @@
      "locator": "Lianhong Gu dkk., 2019",
      "url": "https://doi.org/10.1111/nph.15796"
     }
+   ],
+   "terms": [
+    {
+     "term": "Tilakoid",
+     "meaning": "Kantong pipih di dalam kloroplas. Membrannya menangkap cahaya."
+    },
+    {
+     "term": "Elektron",
+     "meaning": "Partikel bermuatan negatif. Perpindahannya membawa energi."
+    },
+    {
+     "term": "ATP",
+     "meaning": "Molekul pembawa energi yang siap dipakai sel."
+    },
+    {
+     "term": "NADPH",
+     "meaning": "Molekul pembawa elektron berenergi untuk membuat gula."
+    },
+    {
+     "term": "Isotop",
+     "meaning": "Atom dari unsur yang sama dengan massa berbeda."
+    }
    ]
   },
   {
@@ -1562,6 +1644,36 @@
      "locator": "Brigitte Gontero dkk., 1988",
      "url": "https://doi.org/10.1111/j.1432-1033.1988.tb14018.x"
     }
+   ],
+   "terms": [
+    {
+     "term": "Stroma",
+     "meaning": "Cairan yang mengisi kloroplas, tempat gula dibuat."
+    },
+    {
+     "term": "ATP",
+     "meaning": "Molekul pembawa energi yang siap dipakai sel."
+    },
+    {
+     "term": "NADPH",
+     "meaning": "Molekul pembawa elektron berenergi untuk membuat gula."
+    },
+    {
+     "term": "Rubisco",
+     "meaning": "Enzim yang mengikat CO₂ di awal siklus Calvin."
+    },
+    {
+     "term": "RuBP",
+     "meaning": "Molekul 5 karbon yang menerima CO₂, lalu dibentuk lagi di akhir siklus."
+    },
+    {
+     "term": "G3P",
+     "meaning": "Gula 3 karbon, hasil yang keluar dari siklus Calvin."
+    },
+    {
+     "term": "3-PGA",
+     "meaning": "Molekul 3 karbon yang terbentuk setelah CO₂ diikat."
+    }
    ]
   },
   {
@@ -1832,7 +1944,25 @@
     "Oksigen berasal dari pemecahan air, karbohidrat dari CO₂.",
     "Keduanya esensial bagi kehidupan di Bumi."
    ],
-   "references": []
+   "references": [],
+   "terms": [
+    {
+     "term": "Fiksasi",
+     "meaning": "Pengikatan CO₂ dari udara ke molekul lain."
+    },
+    {
+     "term": "Glukosa",
+     "meaning": "Gula sederhana, sumber energi utama sel."
+    },
+    {
+     "term": "Karbohidrat",
+     "meaning": "Kelompok zat yang mencakup gula, pati, dan selulosa."
+    },
+    {
+     "term": "Pati",
+     "meaning": "Banyak glukosa yang dirangkai untuk disimpan."
+    }
+   ]
   },
   {
    "concept_id": "light-intensity",
@@ -2064,6 +2194,35 @@
      "title": "ANALISIS INTENSITAS CAHAYA TERHADAP ENERGI LISTRIK YANG DIHASILKAN PANEL SURYA",
      "locator": "Mukhamad Khumaidi Usman, 2020",
      "url": "https://doi.org/10.30591/polektro.v9i2.2047"
+    }
+   ],
+   "terms": [
+    {
+     "term": "Klorofil",
+     "meaning": "Pigmen hijau yang menyerap cahaya merah dan biru."
+    },
+    {
+     "term": "Foton",
+     "meaning": "Paket energi terkecil dari cahaya."
+    },
+    {
+     "term": "Titik jenuh",
+     "meaning": "Batas ketika tambahan cahaya tidak lagi menaikkan laju.",
+     "also": [
+      "jenuh"
+     ]
+    },
+    {
+     "term": "Fotoinhibisi",
+     "meaning": "Turunnya fotosintesis karena cahaya terlalu kuat."
+    },
+    {
+     "term": "Faktor pembatas",
+     "meaning": "Hal yang jumlahnya paling kurang, sehingga menahan laju proses.",
+     "also": [
+      "membatasi",
+      "pembatas"
+     ]
     }
    ]
   }

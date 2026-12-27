@@ -590,7 +590,37 @@
     "Linked List menyimpan node tersebar terhubung pointer, akses berurutan O(n).",
     "Pilih array untuk banyak baca, linked list untuk banyak sisip atau hapus."
    ],
-   "references": []
+   "references": [],
+   "terms": [
+    {
+     "term": "Linked list",
+     "meaning": "Rangkaian node yang saling menunjuk."
+    },
+    {
+     "term": "Node",
+     "meaning": "Satu simpul berisi data dan penunjuk ke simpul lain."
+    },
+    {
+     "term": "Pointer",
+     "meaning": "Alamat yang menunjuk ke lokasi data lain."
+    },
+    {
+     "term": "Indeks",
+     "meaning": "Nomor posisi elemen, biasanya mulai dari 0."
+    },
+    {
+     "term": "Kontigu",
+     "meaning": "Berurutan tanpa celah di memori."
+    },
+    {
+     "term": "Akses acak",
+     "meaning": "Mengambil elemen mana pun langsung, tanpa melewati yang lain."
+    },
+    {
+     "term": "Head",
+     "meaning": "Penunjuk ke node pertama."
+    }
+   ]
   },
   {
    "concept_id": "tipe-data-abstrak",
@@ -907,6 +937,36 @@
      "title": "Programming with abstract data types",
      "locator": "Barbara H. Liskov dkk., 1974",
      "url": "https://doi.org/10.1145/800233.807045"
+    }
+   ],
+   "terms": [
+    {
+     "term": "Array",
+     "meaning": "Deretan elemen yang disimpan berjejer di memori."
+    },
+    {
+     "term": "Pointer",
+     "meaning": "Alamat yang menunjuk ke lokasi data lain."
+    },
+    {
+     "term": "ADT",
+     "meaning": "Tipe data abstrak: daftar operasi tanpa menyebut cara kerjanya."
+    },
+    {
+     "term": "Antarmuka",
+     "meaning": "Daftar operasi yang boleh dipakai dari luar."
+    },
+    {
+     "term": "Implementasi",
+     "meaning": "Cara operasi dijalankan di dalam."
+    },
+    {
+     "term": "ArrayList",
+     "meaning": "List di Java yang isinya disimpan dalam array."
+    },
+    {
+     "term": "LinkedList",
+     "meaning": "List di Java yang isinya disimpan sebagai node."
     }
    ]
   },
@@ -1283,6 +1343,36 @@
      "locator": "hal. 21, Mathematical Background",
      "url": "https://opendatastructures.org/"
     }
+   ],
+   "terms": [
+    {
+     "term": "Array",
+     "meaning": "Deretan elemen yang disimpan berjejer di memori."
+    },
+    {
+     "term": "Indeks",
+     "meaning": "Nomor posisi elemen, biasanya mulai dari 0."
+    },
+    {
+     "term": "O(1)",
+     "meaning": "Waktunya tetap, seberapa pun banyak datanya."
+    },
+    {
+     "term": "O(n)",
+     "meaning": "Waktunya tumbuh sebanding dengan jumlah data."
+    },
+    {
+     "term": "O(log n)",
+     "meaning": "Waktunya tumbuh sangat pelan karena data dibagi dua terus."
+    },
+    {
+     "term": "Big-O",
+     "meaning": "Notasi untuk laju pertumbuhan waktu atau memori."
+    },
+    {
+     "term": "Trade-off",
+     "meaning": "Mendapat satu hal dengan mengorbankan hal lain."
+    }
    ]
   },
   {
@@ -1595,7 +1685,36 @@
     "Akses ke indeks mana pun langsung, O(1), karena alamat dihitung dari base.",
     "Sisip dan hapus di tengah butuh geser semua elemen, biaya O(n)."
    ],
-   "references": []
+   "references": [],
+   "terms": [
+    {
+     "term": "Array",
+     "meaning": "Deretan elemen yang disimpan berjejer di memori."
+    },
+    {
+     "term": "Indeks",
+     "meaning": "Nomor posisi elemen, biasanya mulai dari 0."
+    },
+    {
+     "term": "Akses acak",
+     "meaning": "Mengambil elemen mana pun langsung, tanpa melewati yang lain."
+    },
+    {
+     "term": "O(1)",
+     "meaning": "Waktunya tetap, seberapa pun banyak datanya."
+    },
+    {
+     "term": "O(n)",
+     "meaning": "Waktunya tumbuh sebanding dengan jumlah data."
+    },
+    {
+     "term": "Buffer overflow",
+     "meaning": "Menulis melewati batas memori yang disediakan.",
+     "also": [
+      "di luar batas"
+     ]
+    }
+   ]
   },
   {
    "concept_id": "struktur-data-tertaut",
@@ -1995,6 +2114,39 @@
      "locator": "hal. 90, Discussion and Exercises",
      "url": "https://opendatastructures.org/"
     }
+   ],
+   "terms": [
+    {
+     "term": "Linked list",
+     "meaning": "Rangkaian node yang saling menunjuk."
+    },
+    {
+     "term": "Node",
+     "meaning": "Satu simpul berisi data dan penunjuk ke simpul lain."
+    },
+    {
+     "term": "Pointer",
+     "meaning": "Alamat yang menunjuk ke lokasi data lain."
+    },
+    {
+     "term": "O(1)",
+     "meaning": "Waktunya tetap, seberapa pun banyak datanya."
+    },
+    {
+     "term": "O(n)",
+     "meaning": "Waktunya tumbuh sebanding dengan jumlah data."
+    },
+    {
+     "term": "Head",
+     "meaning": "Penunjuk ke node pertama."
+    },
+    {
+     "term": "null",
+     "meaning": "Penanda \"tidak menunjuk ke mana-mana\".",
+     "also": [
+      "None"
+     ]
+    }
    ]
   },
   {
@@ -2323,6 +2475,42 @@
      "title": "Open Data Structures (Pat Morin)",
      "locator": "hal. 17, The Queue, Stack, and Deque Interfaces",
      "url": "https://opendatastructures.org/"
+    }
+   ],
+   "terms": [
+    {
+     "term": "Array",
+     "meaning": "Deretan elemen yang disimpan berjejer di memori."
+    },
+    {
+     "term": "Push",
+     "meaning": "Menaruh elemen di puncak stack."
+    },
+    {
+     "term": "Pop",
+     "meaning": "Mengambil elemen dari puncak stack."
+    },
+    {
+     "term": "Top",
+     "meaning": "Elemen paling atas di stack.",
+     "also": [
+      "puncak"
+     ]
+    },
+    {
+     "term": "LIFO",
+     "meaning": "Last In, First Out. Terakhir masuk, pertama keluar."
+    },
+    {
+     "term": "FIFO",
+     "meaning": "First In, First Out. Pertama masuk, pertama keluar."
+    },
+    {
+     "term": "Rekursif",
+     "meaning": "Fungsi atau struktur yang memuat dirinya sendiri dalam ukuran lebih kecil.",
+     "also": [
+      "rekursi"
+     ]
     }
    ]
   },
@@ -2760,6 +2948,28 @@
      "title": "Open Data Structures (Pat Morin)",
      "locator": "hal. 17, The Queue, Stack, and Deque Interfaces",
      "url": "https://opendatastructures.org/"
+    }
+   ],
+   "terms": [
+    {
+     "term": "LIFO",
+     "meaning": "Last In, First Out. Terakhir masuk, pertama keluar."
+    },
+    {
+     "term": "FIFO",
+     "meaning": "First In, First Out. Pertama masuk, pertama keluar."
+    },
+    {
+     "term": "Enqueue",
+     "meaning": "Menambah elemen di belakang queue."
+    },
+    {
+     "term": "Dequeue",
+     "meaning": "Mengambil elemen dari depan queue."
+    },
+    {
+     "term": "CPU",
+     "meaning": "Prosesor, bagian komputer yang menjalankan perintah."
     }
    ]
   },
@@ -3283,6 +3493,45 @@
      "title": "Wikipedia: Binary tree",
      "locator": "",
      "url": "https://en.wikipedia.org/wiki/Binary_tree"
+    }
+   ],
+   "terms": [
+    {
+     "term": "Linked list",
+     "meaning": "Rangkaian node yang saling menunjuk."
+    },
+    {
+     "term": "Node",
+     "meaning": "Satu simpul berisi data dan penunjuk ke simpul lain."
+    },
+    {
+     "term": "null",
+     "meaning": "Penanda \"tidak menunjuk ke mana-mana\".",
+     "also": [
+      "None"
+     ]
+    },
+    {
+     "term": "Rekursif",
+     "meaning": "Fungsi atau struktur yang memuat dirinya sendiri dalam ukuran lebih kecil.",
+     "also": [
+      "rekursi"
+     ]
+    },
+    {
+     "term": "Base case",
+     "meaning": "Kondisi yang menghentikan rekursi."
+    },
+    {
+     "term": "Subpohon",
+     "meaning": "Bagian pohon yang juga berbentuk pohon."
+    },
+    {
+     "term": "Akar",
+     "meaning": "Node paling atas di pohon.",
+     "also": [
+      "root"
+     ]
     }
    ]
   }

@@ -512,6 +512,23 @@
      "locator": "Michael Beenstock dkk., 1997",
      "url": "https://doi.org/10.5547/issn0195-6574-ej-vol18-no2-3"
     }
+   ],
+   "terms": [
+    {
+     "term": "Preferensi",
+     "meaning": "Apa yang lebih disukai seseorang menurut penilaiannya sendiri.",
+     "also": [
+      "preferensi subjektif"
+     ]
+    },
+    {
+     "term": "Manfaat",
+     "meaning": "Kepuasan atau kegunaan yang dirasakan dari suatu barang."
+    },
+    {
+     "term": "Subsidi",
+     "meaning": "Bantuan pemerintah supaya harga lebih murah bagi pembeli atau penjual."
+    }
    ]
   },
   {
@@ -892,6 +909,39 @@
      "locator": "Stephen A. Spiller, 2011",
      "url": "https://doi.org/10.1086/660045"
     }
+   ],
+   "terms": [
+    {
+     "term": "Manfaat",
+     "meaning": "Kepuasan atau kegunaan yang dirasakan dari suatu barang."
+    },
+    {
+     "term": "Biaya kesempatan",
+     "meaning": "Nilai pilihan terbaik yang dilepas."
+    },
+    {
+     "term": "Alternatif",
+     "meaning": "Pilihan lain yang tersedia."
+    },
+    {
+     "term": "Laba ekonomi",
+     "meaning": "Pendapatan dikurangi semua biaya, termasuk biaya kesempatan."
+    },
+    {
+     "term": "Laba akuntansi",
+     "meaning": "Pendapatan dikurangi uang yang benar-benar dikeluarkan.",
+     "also": [
+      "akuntansi"
+     ]
+    },
+    {
+     "term": "Omzet",
+     "meaning": "Total uang penjualan sebelum dikurangi biaya."
+    },
+    {
+     "term": "Modal",
+     "meaning": "Uang atau barang yang dipakai untuk menjalankan usaha."
+    }
    ]
   },
   {
@@ -1229,6 +1279,24 @@
      "title": "Chance-Constrained Optimization of Demand Response to Price Signals",
      "locator": "Gianluca Dorini dkk., 2013",
      "url": "https://doi.org/10.1109/tsg.2013.2258412"
+    }
+   ],
+   "terms": [
+    {
+     "term": "Sinyal",
+     "meaning": "Informasi yang dibawa oleh perubahan harga."
+    },
+    {
+     "term": "Langka",
+     "meaning": "Jumlahnya lebih sedikit daripada yang diinginkan orang."
+    },
+    {
+     "term": "Permintaan",
+     "meaning": "Jumlah yang mau dan mampu dibeli pada tiap tingkat harga."
+    },
+    {
+     "term": "Pasar",
+     "meaning": "Tempat bertemunya pembeli dan penjual, tidak harus berupa bangunan."
     }
    ]
   },
@@ -1584,7 +1652,21 @@
     "Hubungan ini berlaku jika faktor lain dianggap tetap.",
     "Pembeli membandingkan harga dengan manfaat sebelum membeli."
    ],
-   "references": []
+   "references": [],
+   "terms": [
+    {
+     "term": "Manfaat",
+     "meaning": "Kepuasan atau kegunaan yang dirasakan dari suatu barang."
+    },
+    {
+     "term": "Permintaan",
+     "meaning": "Jumlah yang mau dan mampu dibeli pada tiap tingkat harga."
+    },
+    {
+     "term": "Ceteris paribus",
+     "meaning": "Bahasa Latin untuk \"hal lain dianggap tetap\"."
+    }
+   ]
   },
   {
    "concept_id": "hukum-penawaran",
@@ -1942,6 +2024,36 @@
      "locator": "John Atkinson Hobson, 1992",
      "url": "https://doi.org/10.4324/9780203383780-21"
     }
+   ],
+   "terms": [
+    {
+     "term": "Sinyal",
+     "meaning": "Informasi yang dibawa oleh perubahan harga."
+    },
+    {
+     "term": "Penawaran",
+     "meaning": "Jumlah yang mau dijual pada tiap tingkat harga."
+    },
+    {
+     "term": "Pasar",
+     "meaning": "Tempat bertemunya pembeli dan penjual, tidak harus berupa bangunan."
+    },
+    {
+     "term": "Ceteris paribus",
+     "meaning": "Bahasa Latin untuk \"hal lain dianggap tetap\"."
+    },
+    {
+     "term": "Laba",
+     "meaning": "Pendapatan dikurangi biaya."
+    },
+    {
+     "term": "Kapasitas",
+     "meaning": "Jumlah terbanyak yang bisa diproduksi."
+    },
+    {
+     "term": "Kuantitas",
+     "meaning": "Jumlah barang."
+    }
    ]
   },
   {
@@ -2218,7 +2330,39 @@
     "Barang elastis (>1): kenaikan harga turunkan pendapatan.",
     "Barang inelastis (<1): kenaikan harga naikkan pendapatan."
    ],
-   "references": []
+   "references": [],
+   "terms": [
+    {
+     "term": "Elastis",
+     "meaning": "Jumlah yang dibeli berubah banyak saat harga berubah."
+    },
+    {
+     "term": "Inelastis",
+     "meaning": "Jumlah yang dibeli hanya berubah sedikit saat harga berubah."
+    },
+    {
+     "term": "Substitusi",
+     "meaning": "Barang pengganti yang fungsinya mirip."
+    },
+    {
+     "term": "Kuantitas",
+     "meaning": "Jumlah barang."
+    },
+    {
+     "term": "ΔQ",
+     "meaning": "Perubahan jumlah barang.",
+     "also": [
+      "%ΔQ"
+     ]
+    },
+    {
+     "term": "ΔP",
+     "meaning": "Perubahan harga.",
+     "also": [
+      "%ΔP"
+     ]
+    }
+   ]
   }
  ]
 }
