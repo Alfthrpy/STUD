@@ -121,6 +121,9 @@ validate_concept_graph:
       OPPORTUNITIES: where is this concept applied in the real world? Be specific.
       DISASTERS: what goes catastrophically wrong when this concept is misunderstood?
         Include technical failures, design errors, or conceptual traps.
+      These three and the description are shown to the learner on the opening card. Write each as one or two
+      short sentences, at most 25 words, in plain everyday words with one concrete example. Start with the point
+      itself: no openers such as "Why is this important?", "Used in", or "A common mistake is".
 
     CRITICAL LANGUAGE INSTRUCTION:
     You MUST write ALL output text in {course_language}.

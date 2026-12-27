@@ -13,12 +13,12 @@
    {
     "id": "pendudukan-jepang",
     "name": "Pendudukan Jepang di Indonesia",
-    "description": "Masa ketika Indonesia berada di bawah kekuasaan militer Jepang dari tahun 1942 hingga 1945 yang membentuk konteks utama persiapan kemerdekaan.",
+    "description": "Tahun 1942 sampai 1945 Indonesia dikuasai militer Jepang setelah Belanda menyerah.",
     "core_truth": "Pendudukan Jepang menciptakan kondisi di mana struktur pemerintahan kolonial Belanda runtuh dan digantikan oleh administrasi Jepang yang kemudian memfasilitasi persiapan kemerdekaan Indonesia.",
     "is_core": true,
-    "why": "Mempelajari pendudukan Jepang penting karena ini adalah periode yang secara fundamental mengubah peta kekuasaan di Indonesia, mengakhiri kolonialisme Belanda, dan membuka ruang bagi gerakan kemerdekaan untuk bergerak lebih leluasa.",
-    "opportunities": "Analisis sejarah tentang bagaimana suatu kekuatan asing dapat secara tidak sengaja menciptakan kondisi yang memungkinkan lahirnya negara baru; digunakan dalam studi perbandingan dekolonisasi di Asia.",
-    "disasters": "Menganggap pendudukan Jepang sebagai 'pembebas' semata tanpa melihat motif eksploitasi sumber daya dan kerja paksa (romusha) yang terjadi, sehingga mengaburkan penderitaan rakyat.",
+    "why": "Masa ini meruntuhkan kekuasaan Belanda dan jadi latar semua peristiwa menuju 1945.",
+    "opportunities": "Membantu membaca kenapa banyak negara Asia merdeka tak lama setelah Perang Dunia II.",
+    "disasters": "Menganggap Jepang pembebas, lalu lupa pada romusha dan perampasan hasil bumi.",
     "depends_on": [],
     "search_terms": [
      "Japanese occupation of Indonesia",
@@ -29,12 +29,12 @@
    {
     "id": "kekosongan-kekuasaan",
     "name": "Kekosongan Kekuasaan",
-    "description": "Situasi setelah Jepang menyerah kepada Sekutu pada Agustus 1945 yang menciptakan kekosongan pemerintahan, dimanfaatkan untuk memproklamasikan kemerdekaan.",
+    "description": "Jepang sudah menyerah, Sekutu belum tiba. Ada jeda ketika tidak ada yang benar-benar memegang kendali.",
     "core_truth": "Kekosongan kekuasaan adalah kondisi yang memungkinkan proklamasi terjadi tanpa campur tangan Jepang, tetapi juga menimbulkan ketidakpastian status kemerdekaan di mata internasional.",
     "is_core": true,
-    "why": "Konsep ini menjelaskan momen kritis mengapa proklamasi bisa terjadi pada tanggal 17 Agustus 1945 tanpa izin Jepang, yang menjadi syarat utama agar kemerdekaan diakui sebagai tindakan bangsa sendiri.",
-    "opportunities": "Digunakan dalam analisis politik dan hukum internasional untuk memahami momen transisi kekuasaan; relevan untuk studi tentang revolusi dan peralihan rezim.",
-    "disasters": "Menyalahartikan bahwa kekosongan kekuasaan berarti tidak ada risiko, padahal justru menimbulkan ketidakpastian hukum; gagal melihat bahwa kekosongan ini juga membuka celah bagi konflik internal.",
+    "why": "Jeda beberapa minggu inilah yang membuat proklamasi mungkin dilakukan saat itu.",
+    "opportunities": "Dipakai untuk membaca pergantian kekuasaan di negara lain, termasuk risikonya.",
+    "disasters": "Mengira jeda berarti aman. Tentara Jepang masih bersenjata dan Belanda ingin kembali.",
     "depends_on": [
      "pendudukan-jepang"
     ],
@@ -47,12 +47,12 @@
    {
     "id": "bpupki-dan-ppki",
     "name": "BPUPKI dan PPKI",
-    "description": "Dua badan yang dibentuk oleh Jepang untuk menyelidiki dan mempersiapkan kemerdekaan Indonesia, yang menghasilkan dasar negara dan konstitusi.",
+    "description": "Dua badan bentukan Jepang. BPUPKI merumuskan dasar negara, PPKI mengesahkan UUD.",
     "core_truth": "BPUPKI dan PPKI adalah instrumen formal yang digunakan oleh Jepang untuk mengelola transisi kemerdekaan, namun juga dimanfaatkan oleh tokoh nasional untuk mempercepat proklamasi.",
     "is_core": true,
-    "why": "Mempelajari BPUPKI dan PPKI penting karena di dalam kedua badan ini lahir Pancasila sebagai dasar negara dan UUD 1945, yang menjadi fondasi Indonesia hingga kini.",
-    "opportunities": "Studi tentang proses perumusan konstitusi dalam situasi penjajahan; digunakan dalam sejarah ketatanegaraan Indonesia sebagai contoh diplomasi antara tokoh nasional dan penguasa asing.",
-    "disasters": "Menganggap BPUPKI dan PPKI sebagai lembaga yang sepenuhnya independen tanpa menyadari bahwa Jepang masih memiliki kendali, sehingga melebih-lebihkan peran Jepang atau meremehkan peran tokoh nasional.",
+    "why": "Dasar negara dan UUD 1945 dibahas di sini, jadi jejaknya masih terasa sampai sekarang.",
+    "opportunities": "Risalah sidangnya masih dibaca saat orang memperdebatkan makna konstitusi.",
+    "disasters": "Mengira keduanya sepenuhnya bebas, atau sebaliknya, sekadar boneka Jepang.",
     "depends_on": [
      "pendudukan-jepang"
     ],
@@ -66,12 +66,12 @@
    {
     "id": "rengasdengklok",
     "name": "Peristiwa Rengasdengklok",
-    "description": "Peristiwa penculikan Soekarno dan Hatta oleh golongan muda pada 16 Agustus 1945 untuk mendesak segera diproklamasikannya kemerdekaan.",
+    "description": "Golongan muda membawa Soekarno dan Hatta ke Rengasdengklok pada 16 Agustus 1945.",
     "core_truth": "Peristiwa Rengasdengklok menunjukkan adanya ketegangan antara golongan muda dan tua mengenai waktu proklamasi, yang menjadi katalis bagi percepatan deklarasi kemerdekaan.",
     "is_core": true,
-    "why": "Peristiwa ini menunjukkan bagaimana perbedaan strategi antara golongan muda dan tua justru memicu percepatan proklamasi, mengajarkan bahwa konflik internal bisa menjadi pendorong perubahan.",
-    "opportunities": "Digunakan dalam studi kepemimpinan dan pengambilan keputusan dalam situasi krisis; relevan untuk memahami dinamika antara aktivis dan pemimpin dalam gerakan kebangsaan.",
-    "disasters": "Menganggap Rengasdengklok sebagai aksi kudeta yang merusak persatuan, padahal justru menjadi titik temu antara dua golongan; gagal melihat bahwa penculikan adalah bentuk negosiasi, bukan pemberontakan.",
+    "why": "Di sini terlihat proklamasi lahir dari perdebatan, bukan berjalan mulus.",
+    "opportunities": "Contoh nyata dua kelompok yang beda cara tapi sama tujuan, lalu mencari titik temu.",
+    "disasters": "Mengira teks proklamasi ditulis di Rengasdengklok. Perumusannya di Jakarta, di rumah Maeda.",
     "depends_on": [
      "kekosongan-kekuasaan",
      "bpupki-dan-ppki"
@@ -85,12 +85,12 @@
    {
     "id": "naskah-proklamasi",
     "name": "Naskah Proklamasi",
-    "description": "Rumusan teks proklamasi yang disusun pada malam 16-17 Agustus 1945 dan ditandatangani oleh Soekarno dan Hatta atas nama bangsa Indonesia.",
+    "description": "Teks singkat yang dirumuskan menjelang subuh 17 Agustus 1945, ditandatangani Soekarno dan Hatta.",
     "core_truth": "Naskah proklamasi adalah dokumen sejarah yang dirumuskan secara singkat dan padat, mencerminkan kesepakatan politik antara golongan tua dan muda.",
     "is_core": true,
-    "why": "Mempelajari naskah proklamasi penting karena teks ini bukan sekadar kata-kata, melainkan pernyataan hukum yang menjadi dasar legitimasi kemerdekaan Indonesia.",
-    "opportunities": "Digunakan dalam studi linguistik sejarah untuk menganalisis gaya bahasa dan makna tersirat; menjadi objek kajian filologi untuk memahami proses perubahan teks asli hingga versi resmi.",
-    "disasters": "Menganggap naskah proklamasi hanya sebagai simbol tanpa memahami isi pernyataan 'peralihan kekuasaan' yang memiliki implikasi hukum; salah membaca maksud kata 'wakil-wakil bangsa Indonesia'.",
+    "why": "Dua kalimat ini menyatakan Indonesia berdiri sebagai negara sendiri.",
+    "opportunities": "Membandingkan tulisan tangan dan versi ketikan melatihmu membaca sumber sejarah.",
+    "disasters": "Hanya hafal bunyinya, tanpa paham apa maksud \"pemindahan kekuasaan\".",
     "depends_on": [
      "rengasdengklok"
     ],
@@ -103,12 +103,12 @@
    {
     "id": "proklamasi-kemerdekaan",
     "name": "Proklamasi Kemerdekaan Indonesia",
-    "description": "Pembacaan teks proklamasi oleh Soekarno pada 17 Agustus 1945 di Jakarta yang menandai lahirnya negara Indonesia merdeka.",
+    "description": "Soekarno membacakan teks proklamasi di Jakarta, 17 Agustus 1945.",
     "core_truth": "Proklamasi adalah pernyataan formal kedaulatan yang dilakukan pada saat kekosongan kekuasaan, dan menjadi dasar hukum bagi berdirinya negara Indonesia.",
     "is_core": true,
-    "why": "Ini adalah puncak dari perjuangan kemerdekaan Indonesia; mempelajarinya berarti memahami momen lahirnya bangsa dan bagaimana sebuah deklarasi sederhana mengubah sejarah dunia.",
-    "opportunities": "Digunakan dalam studi hukum internasional sebagai contoh deklarasi kemerdekaan yang sukses; menjadi model bagi gerakan kemerdekaan di negara lain; bahan ajar kewarganegaraan dan sejarah nasional.",
-    "disasters": "Menganggap proklamasi sebagai akhir perjuangan, padahal justru awal dari perang mempertahankan kemerdekaan; mengabaikan fakta bahwa proklamasi belum otomatis diakui dunia; merayakan tanpa memahami konteks kekosongan kekuasaan.",
+    "why": "Ini titik yang memisahkan Indonesia sebagai jajahan dan sebagai negara.",
+    "opportunities": "Jadi rujukan saat membahas kapan dan bagaimana sebuah negara dianggap lahir.",
+    "disasters": "Mengira perjuangan selesai hari itu. Perang dan diplomasi berlanjut sampai 1949.",
     "depends_on": [
      "naskah-proklamasi",
      "kekosongan-kekuasaan"

@@ -13,12 +13,12 @@
    {
     "id": "fluida-darah-dalam-sistem-tertutup",
     "name": "Darah sebagai Fluida dalam Sistem Tertutup",
-    "description": "Darah bertindak sebagai fluida yang bergerak dalam jaringan pembuluh yang membentuk lingkaran tertutup, sehingga volume darah yang meninggalkan jantung selalu sama dengan yang kembali ke jantung.",
+    "description": "Darah mengalir di dalam pembuluh yang membentuk lingkaran, jadi yang keluar dari jantung akan kembali ke jantung.",
     "core_truth": "Darah adalah fluida yang bersirkulasi di dalam sistem pembuluh yang tertutup pada tubuh manusia, sehingga massa fluida dalam sistem tetap konstan dan aliran bersifat kontinu.",
     "is_core": true,
-    "why": "Konsep ini fundamental karena menjelaskan mengapa volume darah selalu konstan dan mengapa peredaran darah bersifat kontinu. Tanpa pemahaman ini, sulit mengerti mengapa darah bisa mengalir kembali ke jantung.",
-    "opportunities": "Diterapkan dalam teknik pengukuran aliran darah (misal, prinsip kontinuitas dalam hemodinamika), dan dalam perancangan alat bantu jantung (ventricular assist device) yang harus menjaga volume sirkulasi.",
-    "disasters": "Jika tidak dipahami, bisa salah mengartikan bahwa darah bisa 'habis' di suatu tempat, menyebabkan kesalahan dalam perhitungan dosis obat atau penanganan syok. Juga bisa mengabaikan pentingnya sistem tertutup dalam transfusi atau dialisis.",
+    "why": "Ini alasan darah bisa berputar terus tanpa perlu diganti setiap saat.",
+    "opportunities": "Mesin jantung-paru saat operasi bekerja sebagai bagian dari lingkaran yang sama.",
+    "disasters": "Mengira darah habis terpakai di ujung tubuh. Yang diambil sel itu isinya, seperti oksigen.",
     "depends_on": [],
     "search_terms": [
      "blood as fluid",
@@ -30,12 +30,12 @@
    {
     "id": "jantung-pompa-tekanan",
     "name": "Jantung sebagai Pompa Penghasil Gradien Tekanan",
-    "description": "Jantung adalah pompa otot yang berkontraksi secara ritmis untuk menciptakan perbedaan tekanan antara ruang jantung dan pembuluh darah, yang merupakan gaya dorong utama aliran darah.",
+    "description": "Jantung adalah otot yang memompa. Saat berkontraksi, ia menaikkan tekanan dan mendorong darah keluar.",
     "core_truth": "Jantung adalah pompa otot yang menghasilkan gradien tekanan untuk menggerakkan darah, sehingga tanpa kontraksi jantung tidak ada aliran darah.",
     "is_core": true,
-    "why": "Jantung adalah motor utama peredaran darah. Memahami fungsinya sebagai pompa yang menciptakan perbedaan tekanan membantu menjelaskan mengapa darah bisa mengalir dari jantung ke seluruh tubuh dan kembali.",
-    "opportunities": "Digunakan dalam diagnosis gagal jantung (menilai kemampuan pompa), perancangan alat pacu jantung (pacemaker), dan pengembangan obat inotropik yang mempengaruhi kontraksi jantung.",
-    "disasters": "Misunderstanding dapat menyebabkan penanganan hipertensi yang keliru (hanya fokus pada pembuluh tanpa mempertimbangkan pompa), atau gagal mengenali syok kardiogenik akibat kegagalan pompa.",
+    "why": "Tanpa beda tekanan dari jantung, darah berhenti mengalir.",
+    "opportunities": "Alat bantu jantung membantu memompa saat otot jantung terlalu lemah.",
+    "disasters": "Mengira jantung menyedot dan membuat darah. Tugasnya memompa.",
     "depends_on": [
      "fluida-darah-dalam-sistem-tertutup"
     ],
@@ -49,12 +49,12 @@
    {
     "id": "aliran-dari-tekanan-tinggi-ke-rendah",
     "name": "Aliran Darah dari Tekanan Tinggi ke Rendah",
-    "description": "Darah selalu mengalir dari area dengan tekanan lebih tinggi (misal arteri dekat jantung) ke area dengan tekanan lebih rendah (misal vena dekat jantung), mengikuti gradien tekanan sepanjang sistem pembuluh.",
+    "description": "Darah bergerak dari tempat bertekanan tinggi ke tempat bertekanan rendah.",
     "core_truth": "Aliran darah terjadi dari daerah bertekanan tinggi ke daerah bertekanan rendah, sehingga setiap penyempitan atau pelebaran pembuluh mengubah resistensi dan tekanan lokal.",
     "is_core": true,
-    "why": "Prinsip dasar aliran fluida yang menjelaskan arah aliran darah. Tanpa prinsip ini, sulit memahami bagaimana darah bisa bergerak melawan gravitasi (misal dari kaki ke jantung) dan bagaimana resistensi pembuluh mempengaruhi aliran.",
-    "opportunities": "Diterapkan dalam pengukuran tekanan darah (sphygmomanometer), perancangan stent untuk mengatasi penyempitan, dan pemahaman tentang aliran balik vena (venous return).",
-    "disasters": "Jika diabaikan, bisa menganggap bahwa darah bisa mengalir ke mana saja tanpa aturan, menyebabkan kesalahan dalam interpretasi auskultasi bunyi Korotkoff, atau dalam penanganan emboli udara.",
+    "why": "Satu aturan ini cukup untuk menebak arah aliran darah di seluruh tubuh.",
+    "opportunities": "Pemasangan stent melebarkan pembuluh yang sempit supaya hambatan alirannya turun.",
+    "disasters": "Mengira darah mengalir ke mana saja. Arahnya selalu ditentukan beda tekanan.",
     "depends_on": [
      "jantung-pompa-tekanan"
     ],
@@ -68,12 +68,12 @@
    {
     "id": "sirkuit-seri-pulmonal-sistemik",
     "name": "Dua Sirkuit Seri: Pulmonal dan Sistemik",
-    "description": "Sistem peredaran darah manusia terdiri dari sirkuit pulmonal (menuju dan dari paru-paru) dan sirkuit sistemik (menuju dan dari seluruh tubuh) yang terhubung secara seri melalui jantung, sehingga darah melewati kedua sirkuit dalam satu siklus lengkap.",
+    "description": "Ada dua putaran yang bersambung: jantung ke paru-paru, lalu jantung ke seluruh tubuh.",
     "core_truth": "Sistem peredaran darah terdiri dari dua sirkuit yang terhubung seri: sirkuit pulmonal (paru-paru) dan sirkuit sistemik (tubuh), sehingga setiap tetes darah harus melalui paru-paru untuk oksigenasi sebelum diedarkan ke tubuh.",
     "is_core": true,
-    "why": "Konsep ini menjelaskan organisasi peredaran darah manusia yang unik: darah harus melalui paru-paru untuk oksigenasi sebelum ke tubuh. Ini kunci untuk memahami perbedaan fungsi jantung kanan dan kiri.",
-    "opportunities": "Penting dalam bedah jantung (misal, koreksi cacat septum), pemahaman sirkulasi janin, dan pengelolaan hipertensi pulmonal. Juga dasar untuk terapi oksigenasi.",
-    "disasters": "Kesalahan pemahaman dapat menyebabkan misdiagnosis shunt jantung, atau mengabaikan bahwa beban kerja ventrikel kanan dan kiri berbeda, berakibat pada penanganan gagal jantung yang salah.",
+    "why": "Inilah alasan jantung punya sisi kanan dan kiri dengan tugas berbeda.",
+    "opportunities": "Dokter memakai peta dua sirkuit ini saat menangani sekat jantung yang bocor.",
+    "disasters": "Mengira arteri selalu membawa darah kaya oksigen. Arteri paru justru sebaliknya.",
     "depends_on": [
      "fluida-darah-dalam-sistem-tertutup",
      "jantung-pompa-tekanan"
@@ -89,12 +89,12 @@
    {
     "id": "pertukaran-di-kapiler",
     "name": "Pertukaran Zat di Kapiler",
-    "description": "Kapiler adalah pembuluh darah terkecil dengan dinding tipis yang memungkinkan pertukaran oksigen, karbon dioksida, nutrisi, dan limbah antara darah dan sel-sel jaringan secara difusi.",
+    "description": "Kapiler adalah pembuluh paling kecil, tempat oksigen, nutrisi, dan limbah berpindah.",
     "core_truth": "Pertukaran zat (oksigen, karbon dioksida, nutrisi, limbah) antara darah dan sel terjadi di kapiler, sehingga kapiler merupakan satu-satunya tempat di mana darah berinteraksi langsung dengan jaringan.",
     "is_core": true,
-    "why": "Kapiler adalah tempat satu-satunya di mana darah memberikan oksigen dan nutrisi ke sel serta mengambil limbah. Tanpa ini, sel tidak bisa bertahan.",
-    "opportunities": "Diterapkan dalam pemberian obat secara intravena (bioavailabilitas), dialisis ginjal (pertukaran di membran), dan pemahaman edema (kelebihan cairan interstisial).",
-    "disasters": "Jika tidak dipahami, bisa menganggap bahwa oksigenasi terjadi di arteri atau vena, sehingga salah dalam interpretasi gas darah. Juga bisa mengabaikan faktor-faktor yang mempengaruhi difusi, seperti luas permukaan kapiler pada penyakit paru.",
+    "why": "Semua kerja jantung baru berguna di sini, saat isinya sampai ke sel.",
+    "opportunities": "Mesin cuci darah meniru cara ini: zat berpindah lewat selaput tipis.",
+    "disasters": "Mengira oksigen diserahkan di arteri besar. Dindingnya terlalu tebal untuk itu.",
     "depends_on": [
      "sirkuit-seri-pulmonal-sistemik",
      "fluida-darah-dalam-sistem-tertutup"
@@ -109,12 +109,12 @@
    {
     "id": "tekanan-darah-sistol-diastol",
     "name": "Fluktuasi Tekanan Darah dalam Siklus Jantung",
-    "description": "Tekanan darah berubah secara periodik selama siklus jantung: mencapai puncak (tekanan sistol) saat ventrikel berkontraksi dan terendah (tekanan diastol) saat ventrikel relaksasi, mencerminkan fase pompa dan pengisian jantung.",
+    "description": "Tekanan darah naik saat jantung memompa (sistol) dan turun saat jantung mengisi (diastol).",
     "core_truth": "Tekanan darah bervariasi selama siklus jantung: tekanan maksimum saat ventrikel berkontraksi (sistol) dan minimum saat ventrikel relaksasi (diastol), sehingga denyut nadi merupakan gelombang tekanan yang merambat di arteri.",
     "is_core": true,
-    "why": "Tekanan darah tidak konstan; fluktuasi ini mencerminkan kesehatan jantung dan pembuluh. Pengukuran tekanan darah sistolik dan diastolik adalah indikator vital.",
-    "opportunities": "Diagnosis hipertensi, monitoring pasien di ICU, perancangan alat pengukur tekanan darah otomatis. Juga terkait dengan gelombang nadi yang digunakan dalam analisis hemodinamik.",
-    "disasters": "Salah interpretasi tekanan sistolik dan diastolik dapat menyebabkan kesalahan diagnosis hipertensi atau hipotensi. Juga, mengabaikan variasi siklus dapat membuat keputusan klinis yang tidak tepat (misal, memberikan obat vasopresor tanpa mempertimbangkan fase siklus).",
+    "why": "Kamu jadi paham kenapa tensi selalu ditulis dengan dua angka, misalnya 120/80.",
+    "opportunities": "Alat tensi di puskesmas dan jam tangan pintar membaca naik turunnya tekanan ini.",
+    "disasters": "Menyimpulkan sakit dari satu kali ukur. Tensi berubah karena aktivitas, stres, dan waktu.",
     "depends_on": [
      "jantung-pompa-tekanan",
      "aliran-dari-tekanan-tinggi-ke-rendah"

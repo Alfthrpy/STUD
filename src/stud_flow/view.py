@@ -52,7 +52,8 @@ def build_view(course: dict) -> dict:
                  if k["type"] != "image" or re.match(r"https://", k.get("image_url") or "")]
         concepts.append({
             "id": c["id"], "name": c["name"], "is_core": bool(c.get("is_core")),
-            "description": c.get("description", ""), "depends_on": c.get("depends_on", []),
+            "description": c.get("description", ""), "why": c.get("why", ""),
+            "uses": c.get("opportunities", ""), "pitfall": c.get("disasters", ""), "depends_on": c.get("depends_on", []),
             "ready": bool(cards), "cards": cards,
             "summary": lesson.get("summary", []), "references": lesson.get("references", []),
         })

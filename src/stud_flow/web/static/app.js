@@ -358,7 +358,7 @@
     if (run?.n.id === id && run.n.ready && $(".sheet")) return;
     panel.style.setProperty("--ink", n.ink);
     panel.innerHTML = `<div class="sheet" style="--c:${n.ink}"><div class="top"><button class="x" data-close aria-label="Kembali ke peta">${icon("x")}</button><div class="track" role="progressbar" aria-label="${esc(n.name)}" aria-valuemin="0" aria-valuemax="100"><i></i></div></div><div class="stage"></div><div class="foot"></div></div>`;
-    run = { n, queue: [...n.cards], at: 0, ask: 0, hit: 0 };
+    run = { n, queue: [...(n.why ? [{ type: "intro", title: n.name, text: n.description }] : []), ...n.cards], at: 0, ask: 0, hit: 0 };
     if (n.ready) return showCard();
     run.n = { ...n, ready: false };
     $(".stage").innerHTML = `<div class="card in end">${face("read")}<h2 tabindex="-1">${esc(n.name)}</h2><p>${course.status === "failed" ? "Materi ini belum sempat ditulis." : "Materinya masih ditulis. Halaman ini terbuka sendiri kalau sudah jadi."}</p></div>`;
@@ -368,6 +368,7 @@
   const pips = c => c.frames.length > 1 ? `<div class="pips">${c.frames.map((_, i) => `<button data-frame="${i}" aria-label="Langkah ${i + 1}"><i></i></button>`).join("")}</div>` : "";
   const DRAW = {
     say: () => "",
+    intro: () => `<dl class="intro">${[["Kenapa wajib paham", run.n.why], ["Kepakai di mana", run.n.uses], ["Kalau salah paham", run.n.pitfall]].filter(x => x[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${rich(v)}</dd></div>`).join("")}</dl>`,
     choice: c => `<div class="opts">${c.options.map((o, i) => `<button class="opt" data-pick="${i}"><span>${rich(o)}</span></button>`).join("")}</div>`,
     order: c => {
       let mix = shuffle(c.items);
@@ -426,7 +427,7 @@
     const f = $(".foot"), c = run.card;
     f.className = "foot " + (tell ? tell.ok ? "ok" : "no" : "");
     f.innerHTML = `<div aria-live="polite">${tell ? `<div class="tell">${face(tell.ok ? "happy" : "oops")}<strong>${tell.ok ? run.streak > 2 ? `${run.streak} beruntun!` : shuffle(["Betul!", "Kena!", "Mantap!"])[0] : "Belum tepat"}</strong><p>${tell.html}</p></div>` : ""}</div>`
-      + (c.type === "order" && !run.answered ? '<button class="btn" data-check disabled>Cek urutan</button>' : `<button class="btn" data-next ${run.answered ? "" : "disabled"}>${run.answered ? "Lanjut" : c.type === "match" ? "Pasangkan semuanya" : "Pilih satu"}</button>`);
+      + (c.type === "order" && !run.answered ? '<button class="btn" data-check disabled>Cek urutan</button>' : `<button class="btn" data-next ${run.answered ? "" : "disabled"}>${c.type === "intro" ? "Mulai" : run.answered ? "Lanjut" : c.type === "match" ? "Pasangkan semuanya" : "Pilih satu"}</button>`);
     if (tell) $(".stage").scrollTop = 0;
   }
   function answer(ok, html) {

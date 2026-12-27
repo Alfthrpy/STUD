@@ -116,6 +116,9 @@ code { font: .92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; bac
 .track.glow { animation: glow .6s ease-out; } @keyframes glow { 30% { box-shadow: 0 0 0 5px color-mix(in oklab, var(--c) 45%, transparent); } }
 .card h2 { font-weight: 700; font-size: clamp(23px, 2.1vw, 29px); line-height: 1.22; letter-spacing: -.012em; text-wrap: balance; }
 .card > p { margin-top: 12px; font-size: 18px; color: #d5d7de; text-wrap: pretty; }
+.t-intro h2 { font-size: clamp(27px, 2.6vw, 36px); font-weight: 800; }
+.intro { display: grid; gap: 18px; } .intro div { padding-left: 16px; border-left: 4px solid var(--ink); } .intro dt { font-size: 15px; font-weight: 700; color: var(--ink); } .intro dd { margin: 3px 0 0; font-size: 17px; line-height: 1.45; text-wrap: pretty; }
+.card.in .intro div { animation: land .55s calc(var(--k, 0) * 130ms + 260ms) var(--spring) backwards; }
 .t-say h2 { font-size: clamp(28px, 2.8vw, 38px); }
 .t-say > p { font-size: 20px; margin-top: 18px; }
 .act { margin-top: 28px; }

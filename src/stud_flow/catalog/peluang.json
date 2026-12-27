@@ -13,12 +13,12 @@
    {
     "id": "aksioma-kolmogorov",
     "name": "Aksioma Probabilitas Kolmogorov",
-    "description": "Tiga aksioma yang menjadi fondasi teori peluang: non-negativitas, normalisasi total, dan aditivitas untuk kejadian saling lepas.",
+    "description": "Tiga aturan dasar peluang: tidak boleh negatif, totalnya 1, dan kejadian yang saling lepas dijumlahkan.",
     "core_truth": "Aksioma Kolmogorov menetapkan bahwa P(E) ≥ 0, P(S)=1, dan untuk kejadian saling lepas, P(∪Ei)=ΣP(Ei).",
     "is_core": true,
-    "why": "Aksioma ini adalah fondasi teori peluang. Memahami aksioma memastikan bahwa semua perhitungan probabilitas konsisten dan logis.",
-    "opportunities": "Digunakan dalam pembuktian teorema-teorema probabilitas, seperti hukum bilangan besar dan teorema limit pusat.",
-    "disasters": "Jika aksioma dilanggar, maka probabilitas bisa menjadi tidak konsisten, seperti nilai negatif atau total lebih dari 1, yang menyebabkan kontradiksi dalam analisis.",
+    "why": "Semua rumus peluang lain bisa diturunkan dari tiga aturan ini.",
+    "opportunities": "Dipakai untuk mengecek apakah angka peluang dari sebuah model masuk akal.",
+    "disasters": "Menjumlahkan peluang kejadian yang tumpang tindih, sampai totalnya lebih dari 1.",
     "depends_on": [],
     "search_terms": [
      "Kolmogorov axioms",
@@ -31,12 +31,12 @@
    {
     "id": "prob-fungsi",
     "name": "Fungsi Probabilitas",
-    "description": "Probabilitas adalah fungsi yang memetakan setiap kejadian ke bilangan real antara 0 dan 1, mengukur seberapa mungkin kejadian tersebut terjadi.",
+    "description": "Peluang memberi setiap kejadian satu angka dari 0 sampai 1.",
     "core_truth": "Probabilitas adalah fungsi dari himpunan kejadian ke bilangan real antara 0 dan 1, dengan nilai 0 berarti tidak mungkin dan 1 berarti pasti.",
     "is_core": true,
-    "why": "Mengapa perlu mempelajari fungsi probabilitas? Karena ini adalah dasar untuk mengukur ketidakpastian secara kuantitatif. Tanpa fungsi probabilitas, kita tidak bisa menetapkan angka pada kemungkinan suatu kejadian.",
-    "opportunities": "Digunakan dalam semua bidang yang melibatkan ketidakpastian, seperti peramalan cuaca, asuransi, analisis risiko, dan machine learning.",
-    "disasters": "Kesalahan dalam mendefinisikan fungsi probabilitas dapat menyebabkan kesimpulan yang salah, misalnya dalam pengambilan keputusan berdasarkan probabilitas yang tidak tepat.",
+    "why": "\"Mungkin\" jadi bisa dihitung dan dibandingkan, bukan cuma dirasa.",
+    "opportunities": "Prakiraan cuaca, premi asuransi, dan filter spam semuanya memakai angka ini.",
+    "disasters": "Menganggap semua hasil sama mungkin, padahal belum tentu dadunya seimbang.",
     "depends_on": [
      "aksioma-kolmogorov"
     ],
@@ -50,12 +50,12 @@
    {
     "id": "ketidakpastian-kejadian",
     "name": "Pengukuran Ketidakpastian Kejadian",
-    "description": "Teori peluang menyediakan kerangka untuk mengukur tingkat ketidakpastian suatu kejadian tunggal melalui nilai probabilitas yang ditetapkan.",
+    "description": "Angka peluang menunjukkan seberapa yakin kita bahwa sebuah kejadian akan terjadi.",
     "core_truth": "Teori peluang adalah cabang matematika yang mempelajari ketidakpastian dan memberikan angka kuantitatif yang mewakili kemungkinan suatu kejadian terjadi.",
     "is_core": true,
-    "why": "Untuk mengkuantifikasi seberapa mungkin suatu kejadian terjadi, yang penting dalam pengambilan keputusan di bawah ketidakpastian.",
-    "opportunities": "Aplikasi dalam diagnosis medis, di mana probabilitas penyakit berdasarkan gejala, dan dalam pengujian hipotesis.",
-    "disasters": "Misinterpretasi probabilitas kejadian tunggal, seperti menganggap probabilitas 0,1 berarti kejadian pasti tidak terjadi, padahal masih mungkin.",
+    "why": "Keputusan sehari-hari sering diambil sebelum hasilnya pasti.",
+    "opportunities": "Dokter dan pasien menimbang peluang berhasil dan risiko sebelum memilih tindakan.",
+    "disasters": "Mengira peluang 10% berarti tidak akan terjadi. Satu dari sepuluh itu cukup sering.",
     "depends_on": [
      "prob-fungsi"
     ],
@@ -70,12 +70,12 @@
    {
     "id": "nilai-harapan",
     "name": "Nilai Harapan",
-    "description": "Nilai harapan adalah rata-rata tertimbang dari semua hasil yang mungkin dalam suatu eksperimen, di mana setiap hasil diberi bobot sesuai dengan probabilitas kemunculannya.",
+    "description": "Rata-rata hasil kalau percobaan diulang sangat banyak, dengan bobot peluang masing-masing.",
     "core_truth": "Nilai harapan adalah rata-rata tertimbang dari semua hasil yang mungkin, dengan bobot berupa probabilitas masing-masing hasil.",
     "is_core": true,
-    "why": "Nilai harapan memberikan gambaran tentang hasil rata-rata dari suatu eksperimen acak, yang penting untuk perencanaan dan evaluasi.",
-    "opportunities": "Digunakan dalam analisis investasi untuk menghitung return ekspektasian, dalam game theory, dan dalam evaluasi model prediktif.",
-    "disasters": "Menganggap nilai harapan sebagai hasil yang pasti, padahal nilai harapan adalah rata-rata jangka panjang, bukan hasil tunggal.",
+    "why": "Kamu bisa menilai sebuah taruhan atau tawaran sebelum ikut.",
+    "opportunities": "Dipakai menghitung premi asuransi dan membandingkan pilihan investasi.",
+    "disasters": "Mengira itu hasil yang pasti muncul. Rata-rata dadu 3,5, tapi tidak ada sisi 3,5.",
     "depends_on": [
      "prob-fungsi"
     ],
@@ -90,12 +90,12 @@
    {
     "id": "kebebasan-kejadian",
     "name": "Kebebasan Dua Kejadian",
-    "description": "Dua kejadian dikatakan bebas jika probabilitas keduanya terjadi bersamaan sama dengan hasil kali probabilitas masing-masing kejadian.",
+    "description": "Dua kejadian bebas kalau terjadinya yang satu tidak mengubah peluang yang lain.",
     "core_truth": "Kebebasan dua kejadian berarti peluang keduanya terjadi sama dengan hasil kali peluang masing-masing kejadian.",
     "is_core": true,
-    "why": "Konsep ini penting untuk memahami hubungan antara kejadian dan untuk memodelkan sistem di mana kejadian tidak saling mempengaruhi.",
-    "opportunities": "Dalam analisis reliabilitas sistem, di mana komponen diasumsikan independen, dan dalam machine learning untuk asumsi naif Bayes.",
-    "disasters": "Mengasumsikan kebebasan ketika kejadian sebenarnya bergantung dapat menyebabkan kesalahan besar, seperti dalam analisis risiko gempa bumi.",
+    "why": "Peluang dua kejadian boleh langsung dikalikan hanya kalau keduanya bebas.",
+    "opportunities": "Insinyur memakainya untuk menghitung peluang dua mesin cadangan mati bersamaan.",
+    "disasters": "Mengira koin \"berutang\" gambar setelah lima kali angka. Koin tidak punya ingatan.",
     "depends_on": [
      "prob-fungsi",
      "ketidakpastian-kejadian"
@@ -111,12 +111,12 @@
    {
     "id": "prob-bersyarat",
     "name": "Probabilitas Bersyarat",
-    "description": "Probabilitas suatu kejadian A terjadi dengan syarat kejadian B telah terjadi, dinotasikan P(A|B) = P(A∩B)/P(B) dengan P(B) > 0.",
+    "description": "Peluang A setelah kita tahu B terjadi, ditulis P(A|B).",
     "core_truth": "Probabilitas bersyarat P(A|B) = P(A∩B)/P(B) untuk P(B) > 0, dan merupakan konsep fundamental untuk memperbarui keyakinan berdasarkan informasi baru.",
     "is_core": true,
-    "why": "Tanpa probabilitas bersyarat, kita tidak dapat memperbarui keyakinan setelah memperoleh informasi baru — yang merupakan inti dari inferensi statistik.",
-    "opportunities": "Penerapan penting dalam diagnosis medis (probabilitas penyakit setelah hasil tes), filter spam, dan pembelajaran mesin probabilistik.",
-    "disasters": "Mengabaikan kondisi dapat menyebabkan kekeliruan prosekutor (prosecutor's fallacy) di pengadilan atau kesalahan diagnosis medis yang fatal.",
+    "why": "Informasi baru mengubah peluang, dan ini cara menghitung perubahannya.",
+    "opportunities": "Dipakai membaca hasil tes kesehatan dan menyaring email spam.",
+    "disasters": "Menyamakan P(A|B) dengan P(B|A). Hasil tes positif belum tentu berarti sakit.",
     "depends_on": [
      "prob-fungsi",
      "ketidakpastian-kejadian"

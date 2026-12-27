@@ -13,12 +13,12 @@
    {
     "id": "organisasi-data-memori",
     "name": "Organisasi Data dalam Memori",
-    "description": "Konsep fundamental tentang bagaimana data diatur dan disimpan dalam memori komputer menggunakan alokasi kontigu (array) atau tidak kontigu (linked list), yang menentukan cara data diakses dan dimanipulasi.",
+    "description": "Data bisa disimpan berjejer di memori, atau tersebar dan saling menunjuk.",
     "core_truth": "Keputusan antara alokasi memori kontigu dan tidak kontigu adalah pilihan arsitektural yang memengaruhi kemampuan akses acak vs. fleksibilitas penyisipan/penghapusan.",
     "is_core": true,
-    "why": "Mengapa penting? Karena pemahaman tentang organisasi memori adalah fondasi untuk memilih struktur data yang tepat. Tanpa ini, Anda tidak akan mengerti mengapa array memiliki akses acak cepat sementara linked list lambat dalam pencarian.",
-    "opportunities": "Digunakan dalam sistem operasi untuk manajemen memori, dalam database untuk penyimpanan data, dan dalam desain compiler untuk alokasi variabel.",
-    "disasters": "Kesalahan umum adalah menganggap semua struktur data memiliki akses acak yang sama, sehingga memilih struktur yang salah untuk aplikasi yang membutuhkan banyak penyisipan, mengakibatkan performa buruk.",
+    "why": "Cara menyimpannya menentukan operasi mana yang cepat dan mana yang lambat.",
+    "opportunities": "Database dan sistem operasi memilih susunan data sesuai cara data itu dibaca.",
+    "disasters": "Mengira semua struktur sama cepatnya, lalu aplikasinya lemot saat data membesar.",
     "depends_on": [],
     "search_terms": [
      "memory organization",
@@ -32,12 +32,12 @@
    {
     "id": "tipe-data-abstrak",
     "name": "Tipe Data Abstrak (ADT)",
-    "description": "Konsep pemisahan antara antarmuka (operasi apa yang disediakan) dan implementasi (bagaimana operasi tersebut dijalankan), memungkinkan struktur data diganti tanpa mengubah kode yang menggunakannya.",
+    "description": "Memisahkan apa yang bisa dilakukan dari bagaimana cara kerjanya di dalam.",
     "core_truth": "Setiap struktur data dapat didefinisikan secara independen dari implementasi fisiknya melalui spesifikasi operasi dan perilaku yang dijanjikan.",
     "is_core": true,
-    "why": "Mengapa penting? ADT memungkinkan Anda memisahkan 'apa' dari 'bagaimana', sehingga kode menjadi modular dan mudah dipelihara. Tanpa ADT, perubahan implementasi akan merusak seluruh kode.",
-    "opportunities": "Digunakan dalam perpustakaan standar seperti STL di C++ atau Collections di Java, di mana Anda bisa mengganti ArrayList dengan LinkedList tanpa mengubah kode yang menggunakan list.",
-    "disasters": "Kesalahan umum adalah menggabungkan antarmuka dan implementasi, sehingga ketika implementasi berubah, seluruh kode harus diubah. Ini menyebabkan kode yang rapuh dan sulit diubah.",
+    "why": "Kamu bisa mengganti isi mesinnya tanpa membongkar kode yang memakainya.",
+    "opportunities": "Di Java, kode yang memakai `List` tetap jalan saat `ArrayList` diganti `LinkedList`.",
+    "disasters": "Kode bergantung pada detail dalam, jadi satu perubahan kecil merusak banyak tempat.",
     "depends_on": [],
     "search_terms": [
      "abstract data type",
@@ -50,12 +50,12 @@
    {
     "id": "kompleksitas-waktu-ruang",
     "name": "Kompleksitas Waktu dan Ruang",
-    "description": "Pengukuran kuantitatif efisiensi operasi struktur data menggunakan notasi Big-O untuk membandingkan pertumbuhan waktu eksekusi dan penggunaan memori seiring bertambahnya ukuran data.",
+    "description": "Big-O menunjukkan seberapa cepat waktu dan memori membengkak saat data bertambah.",
     "core_truth": "Notasi Big-O menyediakan bahasa universal untuk membandingkan trade-off kinerja antar struktur data tanpa bergantung pada perangkat keras atau implementasi spesifik.",
     "is_core": true,
-    "why": "Mengapa penting? Karena tanpa analisis kompleksitas, Anda tidak dapat memprediksi bagaimana algoritma akan berperilaku pada data besar. Ini adalah kunci untuk memilih struktur data yang efisien.",
-    "opportunities": "Digunakan dalam pengembangan aplikasi skala besar seperti mesin pencari, di mana pemilihan struktur data yang tepat berdasarkan kompleksitas dapat menghemat jutaan dolar biaya server.",
-    "disasters": "Kesalahan umum adalah mengabaikan kompleksitas dan hanya fokus pada fungsionalitas, sehingga aplikasi menjadi lambat saat data bertambah. Misalnya, menggunakan list tanpa memperhatikan biaya pencarian O(n) untuk data besar.",
+    "why": "Kamu bisa menebak kode mana yang ambruk di data besar sebelum menjalankannya.",
+    "opportunities": "Dipakai saat memilih algoritma pencarian untuk jutaan pengguna.",
+    "disasters": "Mengetes dengan 10 data, merasa cepat, lalu macet di 10 juta.",
     "depends_on": [],
     "search_terms": [
      "time complexity",
@@ -69,12 +69,12 @@
    {
     "id": "struktur-data-kontigu",
     "name": "Struktur Data Kontigu: Array",
-    "description": "Koleksi data yang disimpan dalam blok memori berurutan di mana setiap elemen dapat diakses secara langsung melalui indeks dalam waktu konstan, dengan trade-off pada biaya penyisipan dan penghapusan.",
+    "description": "Array menyimpan elemen berjejer, jadi elemen mana pun bisa langsung diambil lewat indeks.",
     "core_truth": "Akses acak dengan waktu O(1) diperoleh dengan mengorbankan fleksibilitas perubahan ukuran dan biaya O(n) untuk penyisipan/penghapusan di tengah.",
     "is_core": true,
-    "why": "Mengapa penting? Array adalah struktur data paling dasar yang digunakan di mana-mana. Memahami trade-off-nya adalah langkah pertama untuk menguasai struktur data lain.",
-    "opportunities": "Digunakan dalam implementasi tabel hash, buffer video, penyimpanan matriks, dan sebagai dasar untuk struktur data lain seperti heap.",
-    "disasters": "Kesalahan umum adalah menggunakan array untuk aplikasi yang membutuhkan banyak penyisipan di tengah, menyebabkan biaya O(n) yang besar. Juga, tidak mengelola ukuran array dapat menyebabkan buffer overflow.",
+    "why": "Struktur paling dasar ini dipakai untuk membangun banyak struktur lain.",
+    "opportunities": "Piksel gambar, tabel hash, dan heap umumnya disimpan dalam array.",
+    "disasters": "Sering menyisipkan di tengah. Setiap kali, elemen setelahnya harus digeser.",
     "depends_on": [
      "organisasi-data-memori",
      "kompleksitas-waktu-ruang"
@@ -91,12 +91,12 @@
    {
     "id": "struktur-data-tertaut",
     "name": "Struktur Data Tertaut: Linked List",
-    "description": "Koleksi data di mana setiap elemen (node) menyimpan data dan pointer ke node berikutnya, memungkinkan penyisipan dan penghapusan yang efisien di posisi mana pun tanpa pergeseran data massal.",
+    "description": "Setiap elemen menyimpan data dan penunjuk ke elemen berikutnya.",
     "core_truth": "Pengorbanan akses acak digantikan dengan kemampuan penyisipan dan penghapusan O(1) di posisi mana pun jika pointer ke node sudah diketahui.",
     "is_core": true,
-    "why": "Mengapa penting? Linked list menyediakan fleksibilitas dalam penyisipan dan penghapusan yang tidak dimiliki array, membuatnya ideal untuk aplikasi yang dinamis.",
-    "opportunities": "Digunakan dalam implementasi stack dan queue, dalam sistem file untuk alokasi blok, dan dalam editor teks untuk menyimpan perubahan.",
-    "disasters": "Kesalahan umum adalah mengabaikan overhead memori dari pointer dan tidak memahami bahwa akses acak adalah O(n), sehingga menggunakannya untuk aplikasi yang membutuhkan pencarian sering.",
+    "why": "Menyisipkan cukup mengubah penunjuk, tanpa menggeser elemen lain.",
+    "opportunities": "Dipakai di antrean, tumpukan, dan daftar blok memori kosong.",
+    "disasters": "Memakainya untuk sering mengambil elemen ke-n. Kamu harus menelusuri dari depan.",
     "depends_on": [
      "organisasi-data-memori",
      "kompleksitas-waktu-ruang"
@@ -113,12 +113,12 @@
    {
     "id": "stack",
     "name": "Stack sebagai ADT LIFO",
-    "description": "Tipe data abstrak yang mengikuti prinsip Last In First Out (LIFO), di mana hanya elemen teratas yang dapat diakses, dan operasi push serta pop dilakukan pada ujung yang sama.",
+    "description": "Tumpukan: yang terakhir masuk adalah yang pertama keluar (LIFO).",
     "core_truth": "Stack menyediakan disiplin akses yang ketat di mana elemen terakhir yang dimasukkan adalah yang pertama dikeluarkan, memastikan urutan pemrosesan yang terprediksi.",
     "is_core": true,
-    "why": "Mengapa penting? Stack digunakan dalam banyak algoritma seperti manajemen memori, parsing, dan evaluasi ekspresi. Memahami stack adalah kunci untuk memahami rekursi.",
-    "opportunities": "Digunakan dalam implementasi undo/redo di editor, manajemen fungsi panggilan di compiler, dan dalam algoritma backtracking.",
-    "disasters": "Kesalahan umum adalah mengabaikan batasan akses dan mencoba mengakses elemen di tengah stack, yang melanggar prinsip LIFO dan menyebabkan kesalahan logika.",
+    "why": "Pemanggilan fungsi dan rekursi bekerja dengan cara ini.",
+    "opportunities": "Tombol undo dan tombol kembali di browser memakai tumpukan.",
+    "disasters": "Rekursi tanpa titik henti menumpuk panggilan terus sampai stack overflow.",
     "depends_on": [
      "tipe-data-abstrak",
      "struktur-data-kontigu"
@@ -133,12 +133,12 @@
    {
     "id": "queue",
     "name": "Queue sebagai ADT FIFO",
-    "description": "Tipe data abstrak yang mengikuti prinsip First In First Out (FIFO), di mana elemen baru ditambahkan di belakang dan elemen dihapus dari depan.",
+    "description": "Antrean: yang pertama masuk adalah yang pertama keluar (FIFO).",
     "core_truth": "Queue menjamin bahwa elemen yang pertama masuk adalah yang pertama keluar, menciptakan urutan pemrosesan yang adil dan terprediksi.",
     "is_core": true,
-    "why": "Mengapa penting? Queue digunakan dalam penjadwalan tugas, buffering data, dan pemrosesan antrian. Ini adalah fondasi untuk banyak sistem real-time.",
-    "opportunities": "Digunakan dalam sistem antrian di bank, penjadwalan CPU, dan dalam algoritma BFS (Breadth-First Search) pada graf.",
-    "disasters": "Kesalahan umum adalah mencampuradukkan urutan FIFO dengan LIFO, atau mengimplementasikan queue dengan array tanpa mengelola sirkular, yang menyebabkan pemborosan memori.",
+    "why": "Banyak pekerjaan harus dilayani sesuai urutan datangnya.",
+    "opportunities": "Antrean cetak, pesan masuk di server, dan penelusuran BFS memakainya.",
+    "disasters": "Tertukar dengan stack, sehingga yang datang duluan malah dilayani terakhir.",
     "depends_on": [
      "tipe-data-abstrak",
      "struktur-data-kontigu"
@@ -153,12 +153,12 @@
    {
     "id": "pohon-biner",
     "name": "Pohon Biner untuk Data Hirarkis",
-    "description": "Struktur data rekursif di mana setiap node memiliki paling banyak dua anak, menyediakan cara alami untuk merepresentasikan hubungan hierarkis dan memungkinkan operasi traversal dan pencarian rekursif.",
+    "description": "Setiap simpul punya paling banyak dua anak, sehingga data tersusun bertingkat.",
     "core_truth": "Struktur rekursif pohon biner memungkinkan algoritma divide-and-conquer yang membagi masalah menjadi submasalah yang lebih kecil secara alami.",
     "is_core": true,
-    "why": "Mengapa penting? Pohon biner adalah dasar untuk struktur data canggih seperti binary search tree, heap, dan expression tree. Ini penting untuk memahami data hierarkis.",
-    "opportunities": "Digunakan dalam database untuk indeks, dalam kompresi data (Huffman tree), dan dalam algoritma pencarian seperti binary search tree.",
-    "disasters": "Kesalahan umum adalah mengabaikan sifat rekursif pohon, sehingga implementasi menjadi rumit. Juga, tidak memahami traversal dapat menyebabkan kesalahan dalam pemrosesan data.",
+    "why": "Dasar untuk pohon pencarian dan heap, yang membuat pencarian dan prioritas jadi cepat.",
+    "opportunities": "Kompresi Huffman dan antrean prioritas dibangun di atasnya.",
+    "disasters": "Mengira pohon selalu cepat. Kalau tumbuh ke satu sisi, pencariannya selambat linked list.",
     "depends_on": [
      "kompleksitas-waktu-ruang",
      "struktur-data-tertaut"

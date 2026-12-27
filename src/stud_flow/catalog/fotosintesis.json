@@ -13,12 +13,12 @@
    {
     "id": "chloroplast-location",
     "name": "Lokasi Fotosintesis di Kloroplas",
-    "description": "Fotosintesis terjadi di dalam kloroplas, dengan reaksi terang berlangsung di membran tilakoid dan siklus Calvin di stroma, memungkinkan pemisahan tahapan secara spasial.",
+    "description": "Kloroplas adalah \"dapur\" fotosintesis. Reaksi terang terjadi di membran tilakoid, siklus Calvin di stroma.",
     "core_truth": "Kloroplas adalah organel tempat fotosintesis berlangsung, dengan tilakoid untuk reaksi terang dan stroma untuk siklus Calvin.",
     "is_core": true,
-    "why": "Memahami di mana tepatnya fotosintesis terjadi adalah dasar untuk memahami seluruh proses. Tanpa mengetahui lokasi, mustahil menghubungkan struktur dengan fungsi.",
-    "opportunities": "Digunakan dalam rekayasa genetika untuk meningkatkan efisiensi fotosintesis dengan memodifikasi kloroplas; dalam bioteknologi untuk produksi biofuel; dalam penelitian seluler untuk memahami organel.",
-    "disasters": "Kesalahan umum adalah menganggap fotosintesis terjadi di sitoplasma atau mitokondria, yang mengacaukan pemahaman tentang rantai transpor elektron dan gradien proton. Ini menyebabkan miskonsepsi tentang sumber energi dan produk.",
+    "why": "Setiap tahap punya tempatnya sendiri. Tahu tempatnya bikin urutan prosesnya masuk akal, bukan hafalan.",
+    "opportunities": "Peneliti merekayasa kloroplas supaya tanaman pangan lebih efisien memanen cahaya.",
+    "disasters": "Kloroplas tertukar dengan mitokondria, padahal yang satu membuat gula dan yang satu membongkarnya.",
     "depends_on": [],
     "search_terms": [
      "chloroplast",
@@ -32,12 +32,12 @@
    {
     "id": "light-energy-capture",
     "name": "Penangkapan Energi Cahaya oleh Pigmen",
-    "description": "Konsep ini menjelaskan bagaimana pigmen fotosintetik, terutama klorofil, menyerap energi dari foton cahaya sebagai langkah awal dalam konversi energi cahaya menjadi energi kimia.",
+    "description": "Pigmen seperti klorofil menyerap cahaya. Inilah langkah pertama mengubah cahaya jadi energi kimia.",
     "core_truth": "Pigmen klorofil dalam kloroplas menyerap foton cahaya pada panjang gelombang tertentu, memicu eksitasi elektron yang menjadi sumber energi untuk reaksi terang.",
     "is_core": true,
-    "why": "Penangkapan energi cahaya adalah langkah pertama yang memicu seluruh proses. Tanpa ini, tidak ada energi yang masuk ke sistem.",
-    "opportunities": "Digunakan dalam pengembangan panel surya biomimetik yang meniru pigmen fotosintetik; dalam pertanian untuk mengoptimalkan penyerapan cahaya oleh tanaman; dalam desain sensor cahaya.",
-    "disasters": "Kesalahan umum adalah menganggap semua pigmen menyerap semua panjang gelombang, padahal klorofil hanya menyerap merah dan biru, sehingga daun tampak hijau karena memantulkan hijau. Hal ini menyebabkan kesalahan dalam memilih spektrum cahaya buatan.",
+    "why": "Tanpa cahaya yang tertangkap, tahap berikutnya tidak punya energi sama sekali.",
+    "opportunities": "Lampu tanam di kebun dalam ruangan memilih warna yang paling banyak diserap daun.",
+    "disasters": "Mengira daun hijau paling suka cahaya hijau. Justru hijau yang paling banyak dipantulkannya.",
     "depends_on": [
      "chloroplast-location"
     ],
@@ -51,12 +51,12 @@
    {
     "id": "light-reactions",
     "name": "Reaksi Terang",
-    "description": "Reaksi terang adalah tahap fotosintesis yang bergantung langsung pada cahaya, menghasilkan ATP, NADPH, dan oksigen melalui pemecahan molekul air.",
+    "description": "Tahap yang butuh cahaya langsung. Air dipecah, lalu jadilah ATP, NADPH, dan oksigen.",
     "core_truth": "Reaksi terang adalah serangkaian reaksi yang bergantung langsung pada cahaya, menghasilkan ATP dan NADPH melalui pemecahan molekul air dan pelepasan oksigen.",
     "is_core": true,
-    "why": "Reaksi terang mengubah energi cahaya menjadi energi kimia (ATP dan NADPH) yang diperlukan untuk mengikat karbon dioksida.",
-    "opportunities": "Digunakan dalam produksi hidrogen biologis dengan mengoptimalkan pemecahan air; dalam rekayasa metabolisme untuk meningkatkan hasil panen; dalam sel bahan bakar bio.",
-    "disasters": "Kesalahan umum adalah menganggap oksigen berasal dari CO2, padahal dari air. Ini menyebabkan miskonsepsi tentang peran air dan sumber oksigen atmosfer.",
+    "why": "Di sinilah energi cahaya berubah jadi ATP dan NADPH, bekal untuk membuat gula.",
+    "opportunities": "Ilmuwan meniru pemecahan air ini untuk menghasilkan hidrogen sebagai bahan bakar.",
+    "disasters": "Mengira oksigen berasal dari CO₂. Asalnya dari air.",
     "depends_on": [
      "light-energy-capture"
     ],
@@ -70,12 +70,12 @@
    {
     "id": "calvin-cycle",
     "name": "Siklus Calvin",
-    "description": "Siklus Calvin adalah tahap fotosintesis yang menggunakan ATP dan NADPH dari reaksi terang untuk mereduksi karbon dioksida menjadi gula, tanpa memerlukan cahaya secara langsung.",
+    "description": "Tahap yang memakai ATP dan NADPH untuk mengubah CO₂ jadi gula, tanpa memakai cahaya secara langsung.",
     "core_truth": "Siklus Calvin adalah rangkaian reaksi reduksi yang tidak memerlukan cahaya secara langsung, menggunakan ATP dan NADPH untuk mengikat dan mereduksi CO2 menjadi gula.",
     "is_core": true,
-    "why": "Siklus Calvin adalah tahap fiksasi karbon yang menghasilkan gula, sumber energi dan karbon bagi organisme.",
-    "opportunities": "Digunakan dalam peningkatan produktivitas tanaman melalui rekayasa enzim Rubisco; dalam produksi biofuel dari alga; dalam pemahaman perubahan iklim karena penyerapan CO2.",
-    "disasters": "Kesalahan umum adalah menganggap siklus Calvin membutuhkan cahaya langsung, padahal ia berlangsung di stroma dan hanya membutuhkan ATP/NADPH dari reaksi terang. Ini menyebabkan kebingungan tentang reaksi gelap.",
+    "why": "Inilah saat karbon dari udara berubah jadi bahan tubuh tanaman, dan akhirnya jadi makananmu.",
+    "opportunities": "Peneliti memperbaiki enzim Rubisco supaya panen lebih besar.",
+    "disasters": "Tertipu nama \"reaksi gelap\", lalu mengira tahap ini hanya jalan di malam hari.",
     "depends_on": [
      "light-reactions"
     ],
@@ -89,12 +89,12 @@
    {
     "id": "photosynthesis-products",
     "name": "Produk Fotosintesis: Oksigen dan Karbohidrat",
-    "description": "Fotosintesis menghasilkan oksigen sebagai produk sampingan dari pemecahan air dan karbohidrat sebagai bentuk penyimpanan energi kimia yang digunakan untuk pertumbuhan dan metabolisme.",
+    "description": "Hasilnya dua: karbohidrat yang menyimpan energi, dan oksigen sebagai hasil samping.",
     "core_truth": "Produk utama fotosintesis adalah oksigen yang dilepaskan ke atmosfer dan karbohidrat yang digunakan sebagai sumber energi dan bahan baku untuk pertumbuhan.",
     "is_core": true,
-    "why": "Produk fotosintesis adalah dasar dari rantai makanan dan sumber oksigen atmosfer. Memahami produk ini menjelaskan mengapa fotosintesis vital bagi kehidupan.",
-    "opportunities": "Digunakan dalam pertanian untuk meningkatkan hasil karbohidrat; dalam industri pangan dan bioenergi; dalam pemantauan lingkungan untuk mengukur produktivitas primer.",
-    "disasters": "Kesalahan umum adalah menganggap oksigen adalah produk utama dan karbohidrat hanya sampingan, padahal keduanya penting. Juga, menganggap semua karbohidrat langsung digunakan, padahal disimpan sebagai pati.",
+    "why": "Hampir semua rantai makanan dan oksigen yang kamu hirup berawal dari sini.",
+    "opportunities": "Petani dan industri pangan mengejar tanaman yang menyimpan lebih banyak pati dan gula.",
+    "disasters": "Mengira semua gula langsung dipakai. Sebagian disimpan sebagai pati atau dijadikan selulosa.",
     "depends_on": [
      "calvin-cycle",
      "light-reactions"
@@ -111,12 +111,12 @@
    {
     "id": "light-intensity",
     "name": "Intensitas Cahaya sebagai Faktor Pembatas",
-    "description": "Intensitas cahaya mempengaruhi laju fotosintesis karena menentukan jumlah foton yang tersedia untuk reaksi terang. Pada intensitas rendah, laju fotosintesis terbatas; pada intensitas tinggi, laju mencapai titik jenuh.",
+    "description": "Makin terang, fotosintesis makin cepat, tapi hanya sampai titik jenuh.",
     "core_truth": "Intensitas cahaya yang rendah membatasi laju fotosintesis karena jumlah foton tidak mencukupi untuk menggerakkan reaksi terang, sedangkan pada intensitas sangat tinggi dapat menyebabkan fotoinhibisi.",
     "is_core": false,
-    "why": "Memahami efek intensitas cahaya membantu petani dan peneliti mengoptimalkan pencahayaan untuk pertumbuhan tanaman, misalnya di rumah kaca.",
-    "opportunities": "Digunakan dalam desain rumah kaca untuk mengatur pencahayaan buatan; dalam penelitian ekofisiologi untuk memahami adaptasi tanaman terhadap naungan.",
-    "disasters": "Kesalahan umum adalah menganggap semakin tinggi intensitas cahaya selalu meningkatkan laju fotosintesis, padahal setelah titik jenuh tidak ada peningkatan dan bahkan terjadi fotoinhibisi yang merusak klorofil.",
+    "why": "Kamu jadi tahu kapan menambah cahaya berguna dan kapan percuma.",
+    "opportunities": "Rumah kaca mengatur lampu dan peneduh supaya tanaman tumbuh cepat tanpa boros listrik.",
+    "disasters": "Menambah cahaya terus-menerus. Lewat titik jenuh, hasilnya tidak naik dan daun bisa rusak.",
     "depends_on": [
      "light-reactions"
     ],

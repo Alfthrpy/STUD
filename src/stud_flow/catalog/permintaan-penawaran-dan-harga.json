@@ -13,12 +13,12 @@
    {
     "id": "preferensi-subjektif",
     "name": "Preferensi Subjektif",
-    "description": "Penilaian individu terhadap manfaat dan biaya yang bersifat pribadi dan tidak dapat diukur secara objektif.",
+    "description": "Setiap orang menilai manfaat barang yang sama dengan caranya sendiri.",
     "core_truth": "Keputusan ekonomi didasarkan pada perbandingan manfaat dan biaya yang dirasakan secara subjektif oleh setiap individu.",
     "is_core": true,
-    "why": "Mengapa penting? Karena setiap keputusan ekonomi berasal dari penilaian pribadi individu. Tanpa memahami preferensi subjektif, kita tidak dapat menjelaskan mengapa orang yang berbeda memberikan nilai yang berbeda pada barang yang sama, dan mengapa harga bisa berbeda.",
-    "opportunities": "Digunakan dalam pemasaran untuk segmentasi pasar, dalam ekonomi untuk analisis utilitas, dalam kebijakan publik untuk memahami perilaku konsumen. Contoh: perusahaan menggunakan survei preferensi untuk menentukan fitur produk.",
-    "disasters": "Kesalahan umum adalah menganggap preferensi sebagai objektif atau seragam. Jika pembuat kebijakan mengabaikan preferensi subjektif, mereka bisa menerapkan kebijakan yang tidak sesuai dengan keinginan masyarakat, menyebabkan inefisiensi.",
+    "why": "Ini titik awal kenapa orang mau membeli, dan kenapa harga yang sama terasa beda.",
+    "opportunities": "Perusahaan memakai survei untuk tahu fitur mana yang dihargai tiap kelompok pembeli.",
+    "disasters": "Menganggap semua orang seperti kamu, lalu membuat produk yang tidak ada peminatnya.",
     "depends_on": [],
     "search_terms": [
      "subjective valuation",
@@ -29,12 +29,12 @@
    {
     "id": "biaya-kesempatan",
     "name": "Biaya Kesempatan",
-    "description": "Nilai dari alternatif terbaik yang dikorbankan ketika membuat pilihan.",
+    "description": "Nilai pilihan terbaik yang kamu lepas saat memilih yang lain.",
     "core_truth": "Setiap pilihan ekonomi mengharuskan pengorbanan alternatif lain karena sumber daya terbatas.",
     "is_core": true,
-    "why": "Konsep ini membantu kita membuat keputusan rasional dengan mempertimbangkan apa yang dikorbankan. Setiap pilihan memiliki biaya yang tidak terlihat.",
-    "opportunities": "Digunakan dalam pengambilan keputusan bisnis (alokasi sumber daya), keuangan pribadi (memilih investasi), kebijakan pemerintah (memilih proyek). Contoh: memilih antara kuliah atau bekerja, biaya kesempatan adalah gaji yang hilang.",
-    "disasters": "Jika mengabaikan biaya kesempatan, seseorang bisa membuat keputusan yang tampaknya menguntungkan tetapi sebenarnya merugikan. Misalnya, perusahaan yang hanya fokus pada biaya akuntansi tanpa mempertimbangkan biaya kesempatan modal.",
+    "why": "Setiap keputusan punya harga yang tidak tertulis di struk.",
+    "opportunities": "Dipakai saat memilih kuliah atau kerja, menabung atau belanja, proyek A atau B.",
+    "disasters": "Merasa sesuatu gratis karena tidak keluar uang, padahal waktumu terpakai.",
     "depends_on": [
      "preferensi-subjektif"
     ],
@@ -47,12 +47,12 @@
    {
     "id": "harga-sebagai-sinyal",
     "name": "Harga sebagai Sinyal",
-    "description": "Harga adalah mekanisme transmisi informasi antara pembeli dan penjual tentang kelangkaan dan nilai.",
+    "description": "Harga membawa kabar tentang seberapa langka dan seberapa dicari suatu barang.",
     "core_truth": "Harga muncul dari interaksi antara pembeli yang mengejar kepuasan dan penjual yang mengejar keuntungan, dan membawa informasi tentang keinginan dan biaya.",
     "is_core": true,
-    "why": "Harga bukan hanya angka, tetapi pembawa informasi penting tentang kelangkaan dan nilai. Memahami sinyal harga membantu kita membaca pasar.",
-    "opportunities": "Pasar saham menggunakan harga sebagai sinyal untuk alokasi modal; harga minyak memberi sinyal kelangkaan energi; dalam ekonomi digital, harga dinamis (surge pricing) memberi sinyal permintaan.",
-    "disasters": "Jika harga distorsi (misalnya oleh subsidi atau kontrol harga), sinyal menjadi rusak, menyebabkan kekurangan atau kelebihan pasokan. Contoh: kebijakan harga maksimum menyebabkan antrean dan pasar gelap.",
+    "why": "Jutaan orang bisa menyesuaikan diri tanpa saling bicara, cukup lewat harga.",
+    "opportunities": "Tarif ojek online naik saat hujan supaya lebih banyak pengemudi mau jalan.",
+    "disasters": "Menahan harga terlalu rendah, lalu heran kenapa barangnya hilang dan antrean mengular.",
     "depends_on": [
      "preferensi-subjektif",
      "biaya-kesempatan"
@@ -66,12 +66,12 @@
    {
     "id": "hukum-permintaan",
     "name": "Hukum Permintaan",
-    "description": "Kuantitas barang yang diminta cenderung berbanding terbalik dengan harganya, dengan asumsi faktor lain tetap.",
+    "description": "Kalau harga naik, jumlah yang dibeli cenderung turun, selama hal lain tetap.",
     "core_truth": "Ketika harga lebih tinggi, jumlah yang diminta oleh pembeli cenderung lebih rendah, karena pembeli mengevaluasi trade-off antara harga dan manfaat.",
     "is_core": true,
-    "why": "Menjelaskan hubungan dasar antara harga dan kuantitas yang diminta. Ini adalah fondasi analisis permintaan.",
-    "opportunities": "Digunakan dalam penetapan harga, peramalan penjualan, analisis dampak pajak. Contoh: perusahaan menurunkan harga untuk meningkatkan penjualan, sesuai hukum permintaan.",
-    "disasters": "Jika hukum permintaan diabaikan, bisa terjadi kesalahan penetapan harga. Misalnya, menaikkan harga justru bisa menurunkan pendapatan jika permintaan elastis.",
+    "why": "Ini cara menebak reaksi pembeli sebelum harga diubah.",
+    "opportunities": "Diskon, harga paket, dan cukai rokok semuanya mengandalkan hukum ini.",
+    "disasters": "Menyalahkan harga saat penjualan berubah, padahal selera atau pendapatan yang bergeser.",
     "depends_on": [
      "harga-sebagai-sinyal",
      "preferensi-subjektif"
@@ -85,12 +85,12 @@
    {
     "id": "hukum-penawaran",
     "name": "Hukum Penawaran",
-    "description": "Kuantitas barang yang ditawarkan cenderung berbanding lurus dengan harganya, dengan asumsi faktor lain tetap.",
+    "description": "Kalau harga naik, jumlah yang dijual cenderung ikut naik, selama hal lain tetap.",
     "core_truth": "Ketika harga lebih tinggi, jumlah yang ditawarkan oleh penjual cenderung lebih tinggi, karena penjual mengejar keuntungan dari harga yang lebih tinggi.",
     "is_core": true,
-    "why": "Menjelaskan mengapa produsen bersedia menawarkan lebih banyak ketika harga naik. Penting untuk memahami sisi produsen.",
-    "opportunities": "Digunakan dalam analisis biaya produksi, strategi pasokan, kebijakan pertanian. Contoh: petani menanam lebih banyak ketika harga komoditas tinggi.",
-    "disasters": "Jika mengabaikan hukum penawaran, kebijakan seperti kuota produksi bisa menyebabkan ketidakseimbangan. Juga, asumsi bahwa penawaran selalu responsif terhadap harga bisa salah jika ada hambatan.",
+    "why": "Kamu jadi melihat pasar dari sisi penjual, bukan cuma pembeli.",
+    "opportunities": "Petani memperluas tanaman yang harganya sedang bagus.",
+    "disasters": "Mengira pasokan langsung bertambah. Panen dan pabrik butuh waktu.",
     "depends_on": [
      "harga-sebagai-sinyal",
      "biaya-kesempatan"
@@ -104,12 +104,12 @@
    {
     "id": "elastisitas",
     "name": "Elastisitas",
-    "description": "Ukuran responsivitas kuantitas yang diminta atau ditawarkan terhadap perubahan harga.",
+    "description": "Ukuran seberapa besar jumlah yang dibeli atau dijual berubah saat harga berubah.",
     "core_truth": "Setiap hubungan harga-kuantitas memiliki sensitivitas yang melekat, yang dipengaruhi oleh ketersediaan substitusi, waktu, dan proporsi pendapatan.",
     "is_core": true,
-    "why": "Mengukur seberapa sensitif permintaan atau penawaran terhadap perubahan harga. Ini penting untuk menentukan dampak perubahan harga terhadap total pendapatan atau kuantitas.",
-    "opportunities": "Digunakan dalam strategi harga (misalnya, diskon untuk barang elastis), kebijakan pajak (barang inelastis dikenai pajak lebih tinggi), analisis pasar (substitusi). Contoh: perusahaan menentukan apakah menaikkan harga akan meningkatkan pendapatan berdasarkan elastisitas permintaan.",
-    "disasters": "Kesalahan umum adalah menganggap semua barang memiliki elastisitas yang sama. Jika perusahaan menaikkan harga barang elastis, pendapatan bisa turun drastis. Juga, mengabaikan elastisitas dalam kebijakan pajak bisa menyebabkan beban pajak yang tidak diinginkan.",
+    "why": "Menentukan apakah menaikkan harga menambah pendapatan atau malah menguranginya.",
+    "opportunities": "Toko memakainya untuk memilih barang yang didiskon, pemerintah untuk merancang pajak.",
+    "disasters": "Menaikkan harga barang yang banyak penggantinya, lalu pembeli pindah semua.",
     "depends_on": [
      "hukum-permintaan",
      "hukum-penawaran"
