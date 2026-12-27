@@ -780,7 +780,7 @@
       <ol class="path"><li class="rail" aria-hidden="true"><i></i><span class="walker">${face()}</span></li>${STEPS.map(([t, p, art], i) => `<li class="step" style="--c:${INKS[i]}"><div><h2>${t}</h2><p>${p}</p></div><div class="art" aria-hidden="true">${art}</div></li>`).join("")}</ol>
       <section class="study"><h2>Penelitian di baliknya</h2>
         <p class="title">Perancangan Arsitektur Agentic AI Berbasis Multi-Agent untuk Generasi Media Edukasi yang Konsisten dan Adaptif</p>
-        <p>Itu judul skripsi S1 yang melahirkan STUD. Pertanyaannya: bisakah beberapa agen AI yang berbagi peran, dari perencana, penulis, sampai penilai, menghasilkan media belajar yang lebih terarah daripada satu model yang bekerja sendirian?</p>
+        <p>Itu judul skripsi S1 di Universitas Islam Negeri Sunan Gunung Djati Bandung yang melahirkan STUD. Pertanyaannya: bisakah beberapa agen AI yang berbagi peran, dari perencana, penulis, sampai penilai, menghasilkan media belajar yang lebih terarah daripada satu model yang bekerja sendirian?</p>
         <p>Fondasinya disusun lewat revisi demi revisi bersama dosen pembimbing. Dari bimbingan itulah datang aturan yang masih dipegang sampai sekarang: pohonnya harus menggambarkan keilmuannya, dan tiap konsep harus menjawab kenapa ia ada, apa gunanya, dan apa bahayanya kalau diabaikan. Terima kasih untuk dosen pembimbing terbaik.</p>
         <dl>${BASIS.map(([t, p]) => `<div><dt>${t}</dt><dd>${p}</dd></div>`).join("")}</dl>
         <h3>Yang berubah sejak skripsi</h3><p>Slide panjang diganti kartu interaktif, pencarian rujukan diperluas ke Wikipedia dan OpenAlex, dan reviewer yang mengerjakan soal tanpa melihat kunci ditambahkan. Bagian ini belum ikut diuji di skripsi.</p></section>
