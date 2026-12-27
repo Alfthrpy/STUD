@@ -74,7 +74,7 @@ def catalog_row(course: dict) -> dict:
     ready = ready_ids(course)
     return {
         "slug": course["slug"], "name": course["course_name"], "description": course.get("course_description", ""),
-        "subject": tree.get("subject") or "Lainnya",
+        "subject": tree.get("subject") or "Lainnya", "by_visitor": bool(course.get("public")),
         "status": course.get("status", "done"), "message": course.get("message", ""),
         "total": len(concepts), "ready": len(ready), "ready_ids": ready, "names": [c["name"] for c in concepts],
         "edges": [[c["id"], c.get("depends_on", [])] for c in concepts],

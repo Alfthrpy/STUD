@@ -89,6 +89,7 @@ def add_to_catalog(slug: str) -> Path:
     if not course or course.get("status") != "done":
         raise ValueError(f"{slug!r} belum selesai atau tidak ada")
     CATALOG.mkdir(exist_ok=True)
+    course = {k: v for k, v in course.items() if k not in ("owner", "public", "hidden")}
     dest = CATALOG / f"{slug}.json"
     dest.write_text(json.dumps(course, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return dest

@@ -60,6 +60,7 @@ from stud_flow.models.lesson_models import Lesson, LessonReview, SourceRef
 from stud_flow.models.slide_models import PedagogyAuditResult
 from stud_flow.models.state import StudFlowState
 from stud_flow.runner import run_crew
+from stud_flow.screening import TopicRejected, screen
 from stud_flow.tools.image_search_tool import ISSUED_IMAGES
 
 # ── Tunable constants 
@@ -384,6 +385,8 @@ def kickoff() -> None:
         print(f"  Slug: {course['slug']} (lanjutkan bila terputus: kickoff --slug {course['slug']})")
 
     try:
+        if course.get("public") and not course.get("concept_tree"):
+            screen(course["course_name"], course.get("course_description", ""))
         StudFlow().kickoff(inputs={
             "slug": course["slug"],
             "course_name": course["course_name"],
@@ -393,11 +396,23 @@ def kickoff() -> None:
             "verified_concept_tree": course.get("concept_tree"),
             "lessons": course.get("lessons") or [],
         })
+    except TopicRejected as e:
+        course.update(status="rejected", message=str(e))
+        store.save(course)
+        print(f"  ✖ Topik ditolak: {e}")
     except Exception as e:
         latest = store.load(course["slug"]) or course
-        latest.update(status="failed", message=str(e)[:300])
+        latest.update(status="failed", message=public_message(e))
         store.save(latest)
         raise
+
+
+def public_message(error: Exception) -> str:
+    """Pesan yang boleh dilihat pengunjung; galat penyedia LLM bisa memuat detail akun, jadi hanya masuk log."""
+    text = str(error)
+    ours = ("Materi gagal ditulis", "Model tidak tersedia", "Dekomposisi tidak")
+    found = next((text[text.index(p):] for p in ours if p in text), "")
+    return found[:300] or "Layanan AI sedang bermasalah."
 
 
 def plot() -> None:

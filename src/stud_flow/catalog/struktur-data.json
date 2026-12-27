@@ -1,0 +1,3290 @@
+{
+ "slug": "struktur-data",
+ "status": "done",
+ "message": "",
+ "course_name": "Struktur Data",
+ "course_description": "Array, linked list, stack, queue, tree, hash table, dan binary search. Untuk mahasiswa semester awal.",
+ "course_language": "Bahasa Indonesia",
+ "max_concepts": 8,
+ "created_at": "2026-12-27T11:58:26+00:00",
+ "updated_at": "2026-12-27T12:27:27+00:00",
+ "concept_tree": {
+  "verified_concept_tree": [
+   {
+    "id": "organisasi-data-memori",
+    "name": "Organisasi Data dalam Memori",
+    "description": "Konsep fundamental tentang bagaimana data diatur dan disimpan dalam memori komputer menggunakan alokasi kontigu (array) atau tidak kontigu (linked list), yang menentukan cara data diakses dan dimanipulasi.",
+    "core_truth": "Keputusan antara alokasi memori kontigu dan tidak kontigu adalah pilihan arsitektural yang memengaruhi kemampuan akses acak vs. fleksibilitas penyisipan/penghapusan.",
+    "is_core": true,
+    "why": "Mengapa penting? Karena pemahaman tentang organisasi memori adalah fondasi untuk memilih struktur data yang tepat. Tanpa ini, Anda tidak akan mengerti mengapa array memiliki akses acak cepat sementara linked list lambat dalam pencarian.",
+    "opportunities": "Digunakan dalam sistem operasi untuk manajemen memori, dalam database untuk penyimpanan data, dan dalam desain compiler untuk alokasi variabel.",
+    "disasters": "Kesalahan umum adalah menganggap semua struktur data memiliki akses acak yang sama, sehingga memilih struktur yang salah untuk aplikasi yang membutuhkan banyak penyisipan, mengakibatkan performa buruk.",
+    "depends_on": [],
+    "search_terms": [
+     "memory organization",
+     "contiguous allocation",
+     "linked allocation",
+     "organisasi memori",
+     "alokasi kontigu",
+     "alokasi tidak kontigu"
+    ]
+   },
+   {
+    "id": "tipe-data-abstrak",
+    "name": "Tipe Data Abstrak (ADT)",
+    "description": "Konsep pemisahan antara antarmuka (operasi apa yang disediakan) dan implementasi (bagaimana operasi tersebut dijalankan), memungkinkan struktur data diganti tanpa mengubah kode yang menggunakannya.",
+    "core_truth": "Setiap struktur data dapat didefinisikan secara independen dari implementasi fisiknya melalui spesifikasi operasi dan perilaku yang dijanjikan.",
+    "is_core": true,
+    "why": "Mengapa penting? ADT memungkinkan Anda memisahkan 'apa' dari 'bagaimana', sehingga kode menjadi modular dan mudah dipelihara. Tanpa ADT, perubahan implementasi akan merusak seluruh kode.",
+    "opportunities": "Digunakan dalam perpustakaan standar seperti STL di C++ atau Collections di Java, di mana Anda bisa mengganti ArrayList dengan LinkedList tanpa mengubah kode yang menggunakan list.",
+    "disasters": "Kesalahan umum adalah menggabungkan antarmuka dan implementasi, sehingga ketika implementasi berubah, seluruh kode harus diubah. Ini menyebabkan kode yang rapuh dan sulit diubah.",
+    "depends_on": [],
+    "search_terms": [
+     "abstract data type",
+     "ADT",
+     "interface vs implementation",
+     "tipe data abstrak",
+     "antarmuka vs implementasi"
+    ]
+   },
+   {
+    "id": "kompleksitas-waktu-ruang",
+    "name": "Kompleksitas Waktu dan Ruang",
+    "description": "Pengukuran kuantitatif efisiensi operasi struktur data menggunakan notasi Big-O untuk membandingkan pertumbuhan waktu eksekusi dan penggunaan memori seiring bertambahnya ukuran data.",
+    "core_truth": "Notasi Big-O menyediakan bahasa universal untuk membandingkan trade-off kinerja antar struktur data tanpa bergantung pada perangkat keras atau implementasi spesifik.",
+    "is_core": true,
+    "why": "Mengapa penting? Karena tanpa analisis kompleksitas, Anda tidak dapat memprediksi bagaimana algoritma akan berperilaku pada data besar. Ini adalah kunci untuk memilih struktur data yang efisien.",
+    "opportunities": "Digunakan dalam pengembangan aplikasi skala besar seperti mesin pencari, di mana pemilihan struktur data yang tepat berdasarkan kompleksitas dapat menghemat jutaan dolar biaya server.",
+    "disasters": "Kesalahan umum adalah mengabaikan kompleksitas dan hanya fokus pada fungsionalitas, sehingga aplikasi menjadi lambat saat data bertambah. Misalnya, menggunakan list tanpa memperhatikan biaya pencarian O(n) untuk data besar.",
+    "depends_on": [],
+    "search_terms": [
+     "time complexity",
+     "space complexity",
+     "Big-O notation",
+     "kompleksitas waktu",
+     "kompleksitas ruang",
+     "notasi Big-O"
+    ]
+   },
+   {
+    "id": "struktur-data-kontigu",
+    "name": "Struktur Data Kontigu: Array",
+    "description": "Koleksi data yang disimpan dalam blok memori berurutan di mana setiap elemen dapat diakses secara langsung melalui indeks dalam waktu konstan, dengan trade-off pada biaya penyisipan dan penghapusan.",
+    "core_truth": "Akses acak dengan waktu O(1) diperoleh dengan mengorbankan fleksibilitas perubahan ukuran dan biaya O(n) untuk penyisipan/penghapusan di tengah.",
+    "is_core": true,
+    "why": "Mengapa penting? Array adalah struktur data paling dasar yang digunakan di mana-mana. Memahami trade-off-nya adalah langkah pertama untuk menguasai struktur data lain.",
+    "opportunities": "Digunakan dalam implementasi tabel hash, buffer video, penyimpanan matriks, dan sebagai dasar untuk struktur data lain seperti heap.",
+    "disasters": "Kesalahan umum adalah menggunakan array untuk aplikasi yang membutuhkan banyak penyisipan di tengah, menyebabkan biaya O(n) yang besar. Juga, tidak mengelola ukuran array dapat menyebabkan buffer overflow.",
+    "depends_on": [
+     "organisasi-data-memori",
+     "kompleksitas-waktu-ruang"
+    ],
+    "search_terms": [
+     "array",
+     "contiguous memory",
+     "random access",
+     "array",
+     "memori kontigu",
+     "akses acak"
+    ]
+   },
+   {
+    "id": "struktur-data-tertaut",
+    "name": "Struktur Data Tertaut: Linked List",
+    "description": "Koleksi data di mana setiap elemen (node) menyimpan data dan pointer ke node berikutnya, memungkinkan penyisipan dan penghapusan yang efisien di posisi mana pun tanpa pergeseran data massal.",
+    "core_truth": "Pengorbanan akses acak digantikan dengan kemampuan penyisipan dan penghapusan O(1) di posisi mana pun jika pointer ke node sudah diketahui.",
+    "is_core": true,
+    "why": "Mengapa penting? Linked list menyediakan fleksibilitas dalam penyisipan dan penghapusan yang tidak dimiliki array, membuatnya ideal untuk aplikasi yang dinamis.",
+    "opportunities": "Digunakan dalam implementasi stack dan queue, dalam sistem file untuk alokasi blok, dan dalam editor teks untuk menyimpan perubahan.",
+    "disasters": "Kesalahan umum adalah mengabaikan overhead memori dari pointer dan tidak memahami bahwa akses acak adalah O(n), sehingga menggunakannya untuk aplikasi yang membutuhkan pencarian sering.",
+    "depends_on": [
+     "organisasi-data-memori",
+     "kompleksitas-waktu-ruang"
+    ],
+    "search_terms": [
+     "linked list",
+     "singly linked list",
+     "doubly linked list",
+     "pointer",
+     "linked list",
+     "senarai tertaut"
+    ]
+   },
+   {
+    "id": "stack",
+    "name": "Stack sebagai ADT LIFO",
+    "description": "Tipe data abstrak yang mengikuti prinsip Last In First Out (LIFO), di mana hanya elemen teratas yang dapat diakses, dan operasi push serta pop dilakukan pada ujung yang sama.",
+    "core_truth": "Stack menyediakan disiplin akses yang ketat di mana elemen terakhir yang dimasukkan adalah yang pertama dikeluarkan, memastikan urutan pemrosesan yang terprediksi.",
+    "is_core": true,
+    "why": "Mengapa penting? Stack digunakan dalam banyak algoritma seperti manajemen memori, parsing, dan evaluasi ekspresi. Memahami stack adalah kunci untuk memahami rekursi.",
+    "opportunities": "Digunakan dalam implementasi undo/redo di editor, manajemen fungsi panggilan di compiler, dan dalam algoritma backtracking.",
+    "disasters": "Kesalahan umum adalah mengabaikan batasan akses dan mencoba mengakses elemen di tengah stack, yang melanggar prinsip LIFO dan menyebabkan kesalahan logika.",
+    "depends_on": [
+     "tipe-data-abstrak",
+     "struktur-data-kontigu"
+    ],
+    "search_terms": [
+     "stack",
+     "LIFO",
+     "tumpukan",
+     "ADT stack"
+    ]
+   },
+   {
+    "id": "queue",
+    "name": "Queue sebagai ADT FIFO",
+    "description": "Tipe data abstrak yang mengikuti prinsip First In First Out (FIFO), di mana elemen baru ditambahkan di belakang dan elemen dihapus dari depan.",
+    "core_truth": "Queue menjamin bahwa elemen yang pertama masuk adalah yang pertama keluar, menciptakan urutan pemrosesan yang adil dan terprediksi.",
+    "is_core": true,
+    "why": "Mengapa penting? Queue digunakan dalam penjadwalan tugas, buffering data, dan pemrosesan antrian. Ini adalah fondasi untuk banyak sistem real-time.",
+    "opportunities": "Digunakan dalam sistem antrian di bank, penjadwalan CPU, dan dalam algoritma BFS (Breadth-First Search) pada graf.",
+    "disasters": "Kesalahan umum adalah mencampuradukkan urutan FIFO dengan LIFO, atau mengimplementasikan queue dengan array tanpa mengelola sirkular, yang menyebabkan pemborosan memori.",
+    "depends_on": [
+     "tipe-data-abstrak",
+     "struktur-data-kontigu"
+    ],
+    "search_terms": [
+     "queue",
+     "FIFO",
+     "antrian",
+     "ADT queue"
+    ]
+   },
+   {
+    "id": "pohon-biner",
+    "name": "Pohon Biner untuk Data Hirarkis",
+    "description": "Struktur data rekursif di mana setiap node memiliki paling banyak dua anak, menyediakan cara alami untuk merepresentasikan hubungan hierarkis dan memungkinkan operasi traversal dan pencarian rekursif.",
+    "core_truth": "Struktur rekursif pohon biner memungkinkan algoritma divide-and-conquer yang membagi masalah menjadi submasalah yang lebih kecil secara alami.",
+    "is_core": true,
+    "why": "Mengapa penting? Pohon biner adalah dasar untuk struktur data canggih seperti binary search tree, heap, dan expression tree. Ini penting untuk memahami data hierarkis.",
+    "opportunities": "Digunakan dalam database untuk indeks, dalam kompresi data (Huffman tree), dan dalam algoritma pencarian seperti binary search tree.",
+    "disasters": "Kesalahan umum adalah mengabaikan sifat rekursif pohon, sehingga implementasi menjadi rumit. Juga, tidak memahami traversal dapat menyebabkan kesalahan dalam pemrosesan data.",
+    "depends_on": [
+     "kompleksitas-waktu-ruang",
+     "struktur-data-tertaut"
+    ],
+    "search_terms": [
+     "binary tree",
+     "tree traversal",
+     "recursive structure",
+     "pohon biner",
+     "traversal pohon",
+     "struktur rekursif"
+    ]
+   }
+  ],
+  "corrections_log": [
+   {
+    "concept_id": "stack",
+    "field_corrected": "depends_on",
+    "original": "[\"tipe-data-abstrak\",\"struktur-data-kontigu\"]",
+    "corrected": "[\"tipe-data-abstrak\",\"struktur-data-kontigu\",\"struktur-data-tertaut\"]",
+    "reason": "Stack dapat diimplementasikan menggunakan linked list juga, tidak hanya array. Ketergantungan pada linked list perlu ditambahkan karena implementasi stack dengan linked list sangat umum (mencegah stack overflow, alokasi dinamis)."
+   },
+   {
+    "concept_id": "queue",
+    "field_corrected": "depends_on",
+    "original": "[\"tipe-data-abstrak\",\"struktur-data-kontigu\"]",
+    "corrected": "[\"tipe-data-abstrak\",\"struktur-data-kontigu\",\"struktur-data-tertaut\"]",
+    "reason": "Queue dapat diimplementasikan menggunakan linked list (linked list queue) dan ini sangat umum karena menghindari masalah circular array. Ketergantungan pada linked list harus ditambahkan."
+   },
+   {
+    "concept_id": "pohon-biner",
+    "field_corrected": "depends_on",
+    "original": "[\"kompleksitas-waktu-ruang\",\"struktur-data-tertaut\"]",
+    "corrected": "[\"kompleksitas-waktu-ruang\",\"struktur-data-tertaut\",\"rekursi\"]",
+    "reason": "Traversal dan banyak operasi pada pohon biner (inorder, preorder, postorder) sangat bergantung pada rekursi. Tanpa konsep rekursi terlebih dahulu, sulit memahami implementasi pohon biner. Rekursi ditambahkan sebagai konsep baru dan dependensi."
+   },
+   {
+    "concept_id": "binary-search-tree",
+    "field_corrected": "depends_on",
+    "original": "null (tidak ada dalam daftar awal)",
+    "corrected": "[\"pohon-biner\",\"kompleksitas-waktu-ruang\"]",
+    "reason": "BST adalah perluasan dari pohon biner dengan properti tambahan, sehingga sangat bergantung pada pemahaman pohon biner dan analisis kompleksitas."
+   },
+   {
+    "concept_id": "struktur-data-graf",
+    "field_corrected": "depends_on",
+    "original": "null (tidak ada dalam daftar awal)",
+    "corrected": "[\"struktur-data-tertaut\",\"struktur-data-kontigu\",\"kompleksitas-waktu-ruang\"]",
+    "reason": "Representasi graf menggunakan adjacency list (linked list) dan adjacency matrix (array 2D), sehingga bergantung pada kedua struktur tersebut dan analisis kompleksitas."
+   },
+   {
+    "concept_id": "rekursi",
+    "field_corrected": "name",
+    "original": "null",
+    "corrected": "Rekursi dalam Struktur Data",
+    "reason": "Konsep baru ditambahkan sebagai prasyarat penting untuk traversal pohon dan operasi rekursif pada struktur data lainnya."
+   },
+   {
+    "concept_id": "binary-search-tree",
+    "field_corrected": "name",
+    "original": "null",
+    "corrected": "Binary Search Tree (BST)",
+    "reason": "Konsep baru ditambahkan sebagai struktur data lanjutan penting yang tidak tercakup dalam pohon biner dasar."
+   },
+   {
+    "concept_id": "struktur-data-graf",
+    "field_corrected": "name",
+    "original": "null",
+    "corrected": "Struktur Data Graf",
+    "reason": "Konsep baru ditambahkan karena graf adalah struktur data fundamental dalam Struktur Data yang tidak tercakup dalam konsep yang ada."
+   }
+  ],
+  "added_concepts": [
+   "rekursi",
+   "binary-search-tree",
+   "struktur-data-graf"
+  ],
+  "removed_concepts": [],
+  "integrity_score": 0.92,
+  "subject": "Komputer"
+ },
+ "lessons": [
+  {
+   "concept_id": "organisasi-data-memori",
+   "concept_name": "Organisasi Data dalam Memori",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Cari kontak Dewi, cara mana lebih cepat?",
+     "text": "100 kontak disimpan dengan dua cara berbeda. Tebak cara yang lebih cepat untuk menemukan nama \"Dewi\".",
+     "options": [
+      "Semua nama urut A–Z dalam satu buku",
+      "Setiap nama di kartu terpisah, tersebar di meja"
+     ],
+     "answer_index": 0,
+     "why": "Buku berurutan: langsung buka halaman D. Kartu terpisah: cek satu per satu dari awal.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "cells",
+     "title": "Akses langsung dengan indeks",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "5 data disimpan berurutan dalam satu blok memori",
+       "values": [
+        "10",
+        "25",
+        "7",
+        "42",
+        "18"
+       ],
+       "active": []
+      },
+      {
+       "note": "Akses indeks ke-2: langsung hitung base + 2 × ukuran",
+       "values": [
+        "10",
+        "25",
+        "7",
+        "42",
+        "18"
+       ],
+       "active": [
+        "2"
+       ]
+      },
+      {
+       "note": "Akses indeks ke-4: base + 4 × ukuran, langsung dapat!",
+       "values": [
+        "10",
+        "25",
+        "7",
+        "42",
+        "18"
+       ],
+       "active": [
+        "4"
+       ]
+      }
+     ],
+     "numbered": true,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "flow",
+     "title": "Ikuti pointer satu per satu",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "5 node tersebar di memori, terhubung pointer",
+       "values": [],
+       "active": []
+      },
+      {
+       "note": "Mulai dari node pertama (head)",
+       "values": [],
+       "active": [
+        "n0"
+       ]
+      },
+      {
+       "note": "Cari node ke-3: ikuti 2 pointer",
+       "values": [],
+       "active": [
+        "n0",
+        "n1",
+        "n2"
+       ]
+      },
+      {
+       "note": "Cari node ke-5: ikuti 4 pointer dari awal",
+       "values": [],
+       "active": [
+        "n0",
+        "n1",
+        "n2",
+        "n3",
+        "n4"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "n0",
+       "label": "10"
+      },
+      {
+       "id": "n1",
+       "label": "25"
+      },
+      {
+       "id": "n2",
+       "label": "7"
+      },
+      {
+       "id": "n3",
+       "label": "42"
+      },
+      {
+       "id": "n4",
+       "label": "18"
+      }
+     ],
+     "edges": [
+      {
+       "source": "n0",
+       "target": "n1",
+       "label": "ptr"
+      },
+      {
+       "source": "n1",
+       "target": "n2",
+       "label": "ptr"
+      },
+      {
+       "source": "n2",
+       "target": "n3",
+       "label": "ptr"
+      },
+      {
+       "source": "n3",
+       "target": "n4",
+       "label": "ptr"
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "say",
+     "title": "Dua cara simpan data di memori",
+     "text": "KONTIGU (Array): data berurutan dalam satu blok, akses acak O(1). TIDAK KONTIGU (Linked List): node tersebar, terhubung pointer, akses berurutan O(n).",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "compare",
+     "title": "Perbandingan Array dan Linked List",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      "Aspek",
+      "Array",
+      "Linked List"
+     ],
+     "rows": [
+      [
+       "Letak memori",
+       "Berurutan",
+       "Tersebar"
+      ],
+      [
+       "Akses elemen ke-5",
+       "O(1), langsung",
+       "O(n), lewati 4 node"
+      ],
+      [
+       "Sisip di tengah",
+       "O(n), geser data",
+       "O(1) kalau node-nya sudah di tangan"
+      ],
+      [
+       "Memori tambahan",
+       "Tidak ada",
+       "1 pointer per node"
+      ]
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Kesalahan umum tentang linked list",
+     "text": "Mana pernyataan yang SALAH?",
+     "options": [
+      "Cocok untuk sering menyisipkan data di tengah",
+      "Bisa akses elemen ke-5 secara langsung tanpa traversal",
+      "Ukurannya bisa berubah dinamis",
+      "Pakai memori ekstra untuk pointer"
+     ],
+     "answer_index": 1,
+     "why": "Linked list tidak punya akses acak. Butuh 4 langkah dari head untuk capai node ke-5.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Pilih struktur untuk antrian pesanan",
+     "text": "Antrian pesanan makanan: sering tambah pesanan baru dan ambil pesanan paling lama. Mana yang lebih efisien?",
+     "options": [
+      "Array (memori kontigu)",
+      "Linked List (memori tidak kontigu)"
+     ],
+     "answer_index": 1,
+     "why": "Tambah/hapus di depan array butuh geser semua data (O(n)). Linked list cukup ubah pointer (O(1)).",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "order",
+     "title": "Langkah akses elemen ke-4 di linked list",
+     "text": "Urutkan langkah yang benar untuk membaca data di node ke-4 (dimulai dari node pertama sebagai node ke-1).",
+     "options": [],
+     "answer_index": 0,
+     "why": "Linked list tidak punya akses acak. Kamu harus ikuti rantai pointer satu per satu dari awal.",
+     "items": [
+      "Mulai dari head (node pertama)",
+      "Ikuti pointer ke node ke-2",
+      "Ikuti pointer ke node ke-3",
+      "Ikuti pointer ke node ke-4",
+      "Baca data di node ke-4"
+     ],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    }
+   ],
+   "summary": [
+    "Array menyimpan data berurutan di memori, memberi akses acak cepat O(1).",
+    "Linked List menyimpan node tersebar terhubung pointer, akses berurutan O(n).",
+    "Pilih array untuk banyak baca, linked list untuk banyak sisip atau hapus."
+   ],
+   "references": []
+  },
+  {
+   "concept_id": "tipe-data-abstrak",
+   "concept_name": "Tipe Data Abstrak (ADT)",
+   "cards": [
+    {
+     "type": "cells",
+     "title": "Dua cara simpan data, satu antarmuka",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Antarmuka: tambah, cari, hapus",
+       "values": [
+        "tambah(Algoritma)",
+        "cari(Algoritma)",
+        "hapus(Algoritma)"
+       ],
+       "active": [
+        "0",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "note": "Array: data berurutan di memori",
+       "values": [
+        "0: Algoritma",
+        "1: Struktur",
+        "2: Data",
+        "kosong",
+        "kosong"
+       ],
+       "active": [
+        "0",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "note": "LinkedList: data terhubung pointer",
+       "values": [
+        "head → Algoritma",
+        "→ Struktur",
+        "→ Data",
+        "→ null",
+        ""
+       ],
+       "active": [
+        "0",
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "note": "Tambah buku: panggil tambah(ADT)",
+       "values": [
+        "tambah(ADT)",
+        "Algoritma",
+        "Struktur",
+        "Data",
+        "ADT"
+       ],
+       "active": [
+        "0",
+        "4"
+       ]
+      }
+     ],
+     "numbered": true,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "say",
+     "title": "ADT = janji operasi, bukan cara kerja",
+     "text": "Antarmuka hanya daftar operasi (tambah, cari, hapus). Implementasi adalah isi di balik layar. Keduanya dipisah.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Remote control vs sirkuit dalam",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      "",
+      "Antarmuka (remote)",
+      "Implementasi (sirkuit)"
+     ],
+     "rows": [
+      [
+       "Apa yang kamu lihat",
+       "Tombol: volume, ganti channel",
+       "PCB, kapasitor, resistor"
+      ],
+      [
+       "Apa yang kamu pakai",
+       "Tekan tombol",
+       "— tidak peduli"
+      ],
+      [
+       "Bisa diganti?",
+       "Tetap sama",
+       "Bisa pakai merek lain"
+      ]
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Kesalahan klasik: campur aduk",
+     "text": "Kita punya fungsi cariBuku(judul). Mana yang salah?",
+     "options": [
+      "cariBuku(judul) panggil LinkedList.cari(judul)",
+      "cariBuku(judul) panggil Array.cari(judul)",
+      "cariBuku(judul) langsung akses array[index]"
+     ],
+     "answer_index": 2,
+     "why": "Akses array langsung mengikat kode ke implementasi. Ganti ke linked list? Semua kode itu harus ditulis ulang.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "code",
+     "title": "Ganti ArrayList ke LinkedList: satu baris",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Satu-satunya baris yang menyebut implementasi",
+       "values": [],
+       "active": [
+        "7"
+       ]
+      },
+      {
+       "note": "Baris ini hanya memakai operasi List, jadi tidak ikut berubah",
+       "values": [],
+       "active": [
+        "9",
+        "10",
+        "12"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "// File: AplikasiToko.java\nimport java.util.*;\n\npublic class AplikasiToko {\n    public static void main(String[] args) {\n        // Hanya ganti baris ini:\n        List<String> buku = new ArrayList<>();\n        \n        buku.add(\"Algoritma\");\n        buku.add(\"Struktur Data\");\n        \n        String cari = buku.get(0);\n        System.out.println(cari);  // Algoritma\n    }\n}",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "choice",
+     "title": "Situasi baru: ganti database",
+     "text": "Aplikasi chat-mu pakai MySQL. Bos minta ganti ke MongoDB. Kode yang benar adalah…",
+     "options": [
+      "tambahPesan(text) panggil Database.tambah(text)",
+      "tambahPesan(text) langsung SQL INSERT",
+      "tambahPesan(text) buka koneksi MySQL langsung"
+     ],
+     "answer_index": 0,
+     "why": "Fungsi antarmuka tidak tahu database apa di belakangnya. Ganti implementasi, cukup 1 baris deklarasi.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "match",
+     "title": "Cocokkan: konsep ADT",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [
+      {
+       "left": "Antarmuka",
+       "right": "Daftar operasi yang dijanjikan"
+      },
+      {
+       "left": "Implementasi",
+       "right": "Kode di balik layar"
+      },
+      {
+       "left": "Keuntungan ADT",
+       "right": "Ganti cara kerja tanpa rusak pemakaian"
+      }
+     ],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S2",
+      "S3"
+     ]
+    }
+   ],
+   "summary": [
+    "ADT memisahkan antarmuka (operasi) dari implementasi (cara kerja).",
+    "Kode klien hanya bergantung pada antarmuka, bukan implementasi.",
+    "Ganti implementasi kapan saja tanpa mengubah kode yang memakai ADT."
+   ],
+   "references": [
+    {
+     "id": "S1",
+     "title": "Open Data Structures (Pat Morin)",
+     "locator": "hal. 16, Interfaces",
+     "url": "https://opendatastructures.org/"
+    },
+    {
+     "id": "S2",
+     "title": "Programming with abstract data types",
+     "locator": "Barbara H. Liskov dkk., 1974",
+     "url": "https://doi.org/10.1145/942572.807045"
+    },
+    {
+     "id": "S3",
+     "title": "Programming with abstract data types",
+     "locator": "Barbara H. Liskov dkk., 1974",
+     "url": "https://doi.org/10.1145/800233.807045"
+    }
+   ]
+  },
+  {
+   "concept_id": "kompleksitas-waktu-ruang",
+   "concept_name": "Kompleksitas Waktu dan Ruang",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Cari nama di 1000 buku catatan, tebak!",
+     "text": "Kamu punya 1000 buku catatan tidak berlabel. Mana strategi paling cepat?",
+     "options": [
+      "Buka satu per satu dari buku pertama",
+      "Gunakan kartu indeks yang menunjukkan letak",
+      "Minta bantuan 5 teman mencari bersama"
+     ],
+     "answer_index": 1,
+     "why": "Kartu indeks langsung memberi posisi, tidak perlu scan semua buku. Itulah intuisi O(1).",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "chart",
+     "title": "Jumlah langkah: indeks vs cari satu per satu",
+     "text": "Buku bertambah, langkah lewat indeks tetap satu.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [
+      "Cari Linear O(n)",
+      "Indeks O(1)"
+     ],
+     "unit": "langkah",
+     "stops": [
+      {
+       "label": "10 buku",
+       "values": [
+        10,
+        1
+       ]
+      },
+      {
+       "label": "100 buku",
+       "values": [
+        100,
+        1
+       ]
+      },
+      {
+       "label": "1000 buku",
+       "values": [
+        1000,
+        1
+       ]
+      }
+     ],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S2"
+     ]
+    },
+    {
+     "type": "say",
+     "title": "Big-O: ukur laju pertumbuhan, bukan kecepatan",
+     "text": "Big-O fokus pada faktor dominan saat n besar. O(n) artinya waktu tumbuh linear terhadap data. O(1) artinya tetap, tidak peduli sebesar apa data.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S2"
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "5 Kelas Big-O yang wajib dikenal",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      "Notasi",
+      "Nama",
+      "n=1000"
+     ],
+     "rows": [
+      [
+       "O(1)",
+       "Konstan",
+       "1 langkah"
+      ],
+      [
+       "O(log n)",
+       "Logaritmik",
+       "~10 langkah"
+      ],
+      [
+       "O(n)",
+       "Linear",
+       "1000 langkah"
+      ],
+      [
+       "O(n log n)",
+       "Linearithmic",
+       "~10000 langkah"
+      ],
+      [
+       "O(n²)",
+       "Kuadratik",
+       "1.000.000 langkah"
+      ]
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S2"
+     ]
+    },
+    {
+     "type": "choice",
+     "title": "Aplikasi kontak kamu lemot, apa yang salah?",
+     "text": "Kode fitur cari sudah benar. Tapi saat 1 juta kontak, butuh 1 menit.",
+     "options": [
+      "Hardware server kurang cepat",
+      "Tidak pakai indeks, pencarian O(n) bukan O(1)",
+      "Tidak masalah, yang penting fungsinya jalan"
+     ],
+     "answer_index": 1,
+     "why": "Mengabaikan kompleksitas adalah kesalahan umum. Fungsi berjalan, tapi tanpa analisis Big-O aplikasi tak terukur.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "cells",
+     "title": "Lihat sendiri: cari 'Rina' di array 5 nama",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Cek index 0: Adi, bukan Rina",
+       "values": [
+        "Adi",
+        "Budi",
+        "Citra",
+        "Rina",
+        "Eka"
+       ],
+       "active": [
+        "0"
+       ]
+      },
+      {
+       "note": "Cek index 1: Budi, bukan Rina",
+       "values": [
+        "Adi",
+        "Budi",
+        "Citra",
+        "Rina",
+        "Eka"
+       ],
+       "active": [
+        "1"
+       ]
+      },
+      {
+       "note": "Cek index 2: Citra, bukan Rina",
+       "values": [
+        "Adi",
+        "Budi",
+        "Citra",
+        "Rina",
+        "Eka"
+       ],
+       "active": [
+        "2"
+       ]
+      },
+      {
+       "note": "Index 3: Rina ditemukan! 4 langkah = O(n)",
+       "values": [
+        "Adi",
+        "Budi",
+        "Citra",
+        "Rina",
+        "Eka"
+       ],
+       "active": [
+        "3"
+       ]
+      }
+     ],
+     "numbered": true,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "match",
+     "title": "Cocokkan struktur data dengan kompleksitasnya",
+     "text": "Setiap operasi punya Big-O berbeda. Pasangkan!",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [
+      {
+       "left": "Akses array[index]",
+       "right": "O(1)"
+      },
+      {
+       "left": "Cari di list tak urut",
+       "right": "O(n)"
+      },
+      {
+       "left": "Cari di sorted array (biner)",
+       "right": "O(log n)"
+      },
+      {
+       "left": "Sortir bubble",
+       "right": "O(n²)"
+      }
+     ],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S3"
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Trade-off: waktu vs ruang",
+     "text": "Kadang kita korbankan memori untuk kecepatan, atau sebaliknya.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      "Struktur",
+      "Waktu Cari",
+      "Ruang"
+     ],
+     "rows": [
+      [
+       "List biasa",
+       "O(n)",
+       "Rendah (hanya data)"
+      ],
+      [
+       "Sorted Array + Binary Search",
+       "O(log n)",
+       "Rendah"
+      ],
+      [
+       "Hash Table",
+       "O(1) rata-rata",
+       "Tinggi (+ tabel hash)"
+      ],
+      [
+       "Trie",
+       "O(panjang kata)",
+       "Sangat tinggi"
+      ]
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    }
+   ],
+   "summary": [
+    "Big-O mengukur laju pertumbuhan waktu/memori, bukan kecepatan absolut.",
+    "Fokus pada faktor dominan: O(1), O(log n), O(n), O(n log n), O(n²).",
+    "Pilih struktur data berdasarkan Big-O agar aplikasi tetap cepat di data besar."
+   ],
+   "references": [
+    {
+     "id": "S2",
+     "title": "Open Data Structures (Pat Morin)",
+     "locator": "hal. 26, Asymptotic Notation",
+     "url": "https://opendatastructures.org/"
+    },
+    {
+     "id": "S3",
+     "title": "Open Data Structures (Pat Morin)",
+     "locator": "hal. 21, Mathematical Background",
+     "url": "https://opendatastructures.org/"
+    }
+   ]
+  },
+  {
+   "concept_id": "struktur-data-kontigu",
+   "concept_name": "Struktur Data Kontigu: Array",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Coba tebak: mana yang lebih cepat?",
+     "text": "Kamu punya 10 lembar kertas nilai ulangan. Ingin melihat nilai siswa ke-7. Mana caranya?",
+     "options": [
+      "Menghitung dari lembar pertama sampai ke-7",
+      "Langsung ke tumpukan ke-7 karena semua seukuran"
+     ],
+     "answer_index": 1,
+     "why": "Kalau semua lembar ukurannya sama dan berurutan, kamu bisa hitung posisinya langsung, tanpa menghitung satu per satu.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "cells",
+     "title": "Lihat bagaimana akses langsung bekerja",
+     "text": "Tiap kotak berisi nilai, tiap indeks adalah nomor loker.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Empat nilai ujian disimpan berurutan.",
+       "values": [
+        "85",
+        "92",
+        "78",
+        "66"
+       ],
+       "active": []
+      },
+      {
+       "note": "Kita ingin nilai siswa indeks ke-2",
+       "values": [
+        "85",
+        "92",
+        "78",
+        "66"
+       ],
+       "active": [
+        "2"
+       ]
+      },
+      {
+       "note": "Geser ke indeks 2, langsung dapat 78.",
+       "values": [
+        "85",
+        "92",
+        "78",
+        "66"
+       ],
+       "active": [
+        "2"
+       ]
+      }
+     ],
+     "numbered": true,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "say",
+     "title": "Itulah array: blok memori berurutan",
+     "text": "Array menyimpan semua elemen dalam satu blok memori tanpa celah. Akses ke indeks mana pun langsung: alamat = base + (indeks × ukuran elemen). Ini akses acak O(1).",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "cells",
+     "title": "Sisip di tengah? Semua harus geser",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Array awal: 4 nilai siswa.",
+       "values": [
+        "85",
+        "92",
+        "78",
+        "66"
+       ],
+       "active": []
+      },
+      {
+       "note": "Sisip 88 di indeks 1, perlu ruang.",
+       "values": [
+        "85",
+        "92",
+        "78",
+        "66",
+        ""
+       ],
+       "active": [
+        "4"
+       ]
+      },
+      {
+       "note": "Geser 66, 78, 92 ke kanan.",
+       "values": [
+        "85",
+        "92",
+        "92",
+        "78",
+        "66"
+       ],
+       "active": [
+        "2",
+        "3",
+        "4"
+       ]
+      },
+      {
+       "note": "Sekarang indeks 1 kosong, isi 88.",
+       "values": [
+        "85",
+        "88",
+        "92",
+        "78",
+        "66"
+       ],
+       "active": [
+        "1"
+       ]
+      }
+     ],
+     "numbered": true,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Berapa biaya sisip di tengah?",
+     "text": "Bayangkan array berisi 1000 data. Kamu sisip di indeks ke-0 (paling depan). Ada berapa elemen yang harus digeser?",
+     "options": [
+      "1000 elemen",
+      "1 elemen",
+      "500 elemen"
+     ],
+     "answer_index": 0,
+     "why": "Semua 1000 elemen harus geser satu langkah ke kanan. Itu biaya O(n), linier, bukan konstan.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "cells",
+     "title": "Bahaya: menulis di luar batas array",
+     "text": "Array hanya punya 4 slot. Apa yang terjadi jika kita menulis di indeks 5?",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Array 4 elemen. Indeks 0-3 aman.",
+       "values": [
+        "85",
+        "92",
+        "78",
+        "66"
+       ],
+       "active": [
+        "0",
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "note": "Menulis ke indeks 5: di luar batas!",
+       "values": [
+        "85",
+        "92",
+        "78",
+        "66"
+       ],
+       "active": []
+      },
+      {
+       "note": "Data lain di memori bisa rusak.",
+       "values": [
+        "85",
+        "92",
+        "78",
+        "66",
+        "???",
+        "TERKORUPSI"
+       ],
+       "active": [
+        "5"
+       ]
+      }
+     ],
+     "numbered": true,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Kapan array adalah pilihan tepat?",
+     "text": "Dari empat skenario ini, mana yang paling cocok menggunakan array?",
+     "options": [
+      "Menyimpan daftar belanja yang sering ditambah/hapus di tengah",
+      "Menyimpan antrean pemesanan tiket",
+      "Menyimpan log chat yang terus bertambah",
+      "Menyimpan nilai 40 siswa dan sering mengakses per peringkat"
+     ],
+     "answer_index": 3,
+     "why": "Ukuran tetap (40 siswa) dan akses acak sering, itulah kekuatan array. Tiga lainnya butuh sisip/hapus sering atau ukuran dinamis.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    }
+   ],
+   "summary": [
+    "Array menyimpan data dalam blok memori berurutan tanpa celah.",
+    "Akses ke indeks mana pun langsung, O(1), karena alamat dihitung dari base.",
+    "Sisip dan hapus di tengah butuh geser semua elemen, biaya O(n)."
+   ],
+   "references": []
+  },
+  {
+   "concept_id": "struktur-data-tertaut",
+   "concept_name": "Struktur Data Tertaut: Linked List",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Rapat dadakan, 20 orang datang",
+     "text": "Kursi berjajar. Setiap orang baru harus duduk di tengah. Cara mana yang paling cepat?",
+     "options": [
+      "Lepaskan rantai kursi, pasang kursi baru di tengah, sambung lagi",
+      "Geser semua kursi ke kanan, sisipkan kursi kosong"
+     ],
+     "answer_index": 0,
+     "why": "Melepas dan menyambung kembali lebih cepat daripada menggeser puluhan kursi. Inilah ide dasar linked list.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "flow",
+     "title": "Lihat bagaimana node saling terhubung",
+     "text": "Setiap node berisi skor pemain dan panah ke node berikutnya. Head adalah awal.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Head menunjuk node pertama (skor 85)",
+       "values": [],
+       "active": [
+        "head"
+       ]
+      },
+      {
+       "note": "Panah dari 85 ke 92, itulah pointer next",
+       "values": [],
+       "active": [
+        "n1"
+       ]
+      },
+      {
+       "note": "Panah dari 92 ke 78, dan seterusnya",
+       "values": [],
+       "active": [
+        "n2"
+       ]
+      },
+      {
+       "note": "Node terakhir (43) menunjuk null",
+       "values": [],
+       "active": [
+        "n4",
+        "nullNode"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "head",
+       "label": "head"
+      },
+      {
+       "id": "n1",
+       "label": "85"
+      },
+      {
+       "id": "n2",
+       "label": "92"
+      },
+      {
+       "id": "n3",
+       "label": "78"
+      },
+      {
+       "id": "n4",
+       "label": "43"
+      },
+      {
+       "id": "nullNode",
+       "label": "null"
+      }
+     ],
+     "edges": [
+      {
+       "source": "head",
+       "target": "n1",
+       "label": ""
+      },
+      {
+       "source": "n1",
+       "target": "n2",
+       "label": "next"
+      },
+      {
+       "source": "n2",
+       "target": "n3",
+       "label": "next"
+      },
+      {
+       "source": "n3",
+       "target": "n4",
+       "label": "next"
+      },
+      {
+       "source": "n4",
+       "target": "nullNode",
+       "label": "next"
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1",
+      "S2"
+     ]
+    },
+    {
+     "type": "say",
+     "title": "Inilah Linked List",
+     "text": "Setiap node menyimpan data dan pointer ke node berikutnya. Head adalah pintu masuk. Node terakhir menunjuk null (None).",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Sisipkan node baru di tengah",
+     "text": "Kamu punya list: 10 → 20 → 30 → null. Ingin sisipkan 25 setelah 20. Apa yang harus diubah?",
+     "options": [
+      "Ubah pointer 10, 20, dan 30",
+      "Ubah pointer 20 dan 25 saja",
+      "Salin semua data ke array baru"
+     ],
+     "answer_index": 1,
+     "why": "Cukup arahkan pointer 20 ke 25, lalu pointer 25 ke 30. Tidak perlu menggeser data lain.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S2"
+     ]
+    },
+    {
+     "type": "cells",
+     "title": "Sisipkan 25 secara visual",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Keadaan awal",
+       "values": [
+        "10",
+        "20",
+        "30",
+        "null"
+       ],
+       "active": []
+      },
+      {
+       "note": "Buat node 25, pointer ke 30",
+       "values": [
+        "10",
+        "20",
+        "25",
+        "30",
+        "null"
+       ],
+       "active": [
+        "2"
+       ]
+      },
+      {
+       "note": "Ubah pointer 20 ke 25",
+       "values": [
+        "10",
+        "20",
+        "25",
+        "30",
+        "null"
+       ],
+       "active": [
+        "1",
+        "2"
+       ]
+      }
+     ],
+     "numbered": true,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S2"
+     ]
+    },
+    {
+     "type": "choice",
+     "title": "Akses elemen ke-3: cepat atau lambat?",
+     "text": "Kamu ingin membaca data di node ke-3 dari head.",
+     "options": [
+      "Jalan dari head, hitung satu per satu, O(n)",
+      "Langsung ambil seperti array, O(1)"
+     ],
+     "answer_index": 0,
+     "why": "Tidak ada nomor indeks. Kamu harus menelusuri dari head sampai node ke-3. Akses acak selalu O(n).",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Array vs Linked List",
+     "text": "Mana yang unggul untuk tiap situasi?",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      "Aspek",
+      "Array",
+      "Linked List"
+     ],
+     "rows": [
+      [
+       "Akses indeks ke-i",
+       "O(1), langsung",
+       "O(n), jalan"
+      ],
+      [
+       "Sisip di tengah",
+       "O(n), geser data",
+       "O(1) kalau node-nya sudah di tangan"
+      ],
+      [
+       "Hapus di tengah",
+       "O(n), geser data",
+       "O(1) kalau node-nya sudah di tangan"
+      ],
+      [
+       "Ukuran",
+       "Tetap saat dibuat",
+       "Bertambah kapan saja"
+      ]
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1",
+      "S2"
+     ]
+    },
+    {
+     "type": "match",
+     "title": "Cocokkan: struktur yang tepat",
+     "text": "Pasangkan situasi dengan struktur data terbaik.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [
+      {
+       "left": "Cari data ke-100 dari daftar",
+       "right": "Array"
+      },
+      {
+       "left": "Antrean printer masuk/keluar",
+       "right": "Queue linked list"
+      },
+      {
+       "left": "Undo/redo di editor teks",
+       "right": "Doubly linked list"
+      },
+      {
+       "left": "Sisipkan nama di tengah-tengah",
+       "right": "Singly linked list"
+      }
+     ],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S3"
+     ]
+    }
+   ],
+   "summary": [
+    "Setiap node menyimpan data dan pointer ke node berikutnya.",
+    "Sisip dan hapus di posisi mana pun hanya O(1).",
+    "Kekurangan: akses acak selalu O(n) karena harus menelusuri dari head."
+   ],
+   "references": [
+    {
+     "id": "S1",
+     "title": "Open Data Structures (Pat Morin)",
+     "locator": "hal. 73, SLList: A Singly-Linked List",
+     "url": "https://opendatastructures.org/"
+    },
+    {
+     "id": "S2",
+     "title": "Open Data Structures (Pat Morin)",
+     "locator": "hal. 73, SLList: A Singly-Linked List",
+     "url": "https://opendatastructures.org/"
+    },
+    {
+     "id": "S3",
+     "title": "Open Data Structures (Pat Morin)",
+     "locator": "hal. 90, Discussion and Exercises",
+     "url": "https://opendatastructures.org/"
+    }
+   ]
+  },
+  {
+   "concept_id": "stack",
+   "concept_name": "Stack sebagai ADT LIFO",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Kamu menumpuk 3 buku: Merah, Biru, Hijau. Buku mana yang bisa kamu ambil duluan?",
+     "text": "",
+     "options": [
+      "Merah (paling bawah)",
+      "Semua bisa diambil",
+      "Biru (di tengah)",
+      "Hijau (paling atas)"
+     ],
+     "answer_index": 3,
+     "why": "Kamu hanya bisa mengambil buku paling atas. Buku terakhir ditaruh (Hijau) adalah yang pertama diambil, itulah LIFO.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "cells",
+     "title": "Lihat stack dalam aksi: push dan pop",
+     "text": "Angka di kotak adalah isi stack. Puncak (top) ada di ujung kanan.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Push(5): tumpukan bertambah",
+       "values": [
+        "5"
+       ],
+       "active": [
+        "0"
+       ]
+      },
+      {
+       "note": "Push(3): 3 di atas 5",
+       "values": [
+        "5",
+        "3"
+       ],
+       "active": [
+        "1"
+       ]
+      },
+      {
+       "note": "Push(7): 7 di puncak",
+       "values": [
+        "5",
+        "3",
+        "7"
+       ],
+       "active": [
+        "2"
+       ]
+      },
+      {
+       "note": "Pop(): ambil 7 (puncak)",
+       "values": [
+        "5",
+        "3"
+       ],
+       "active": [
+        "1"
+       ]
+      },
+      {
+       "note": "Pop(): ambil 3, tersisa 5",
+       "values": [
+        "5"
+       ],
+       "active": [
+        "0"
+       ]
+      }
+     ],
+     "numbered": true,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "say",
+     "title": "Inilah Stack, LIFO",
+     "text": "Stack = tumpukan. Hanya elemen teratas (top) yang bisa diakses. Push = tambah di atas. Pop = ambil dari atas. Last In, First Out.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S2"
+     ]
+    },
+    {
+     "type": "choice",
+     "title": "Kita push(2), push(4), push(6), lalu pop(). Angka berapa yang keluar?",
+     "text": "",
+     "options": [
+      "4",
+      "Tidak bisa ditentukan",
+      "6",
+      "2"
+     ],
+     "answer_index": 2,
+     "why": "6 yang terakhir masuk, maka 6 yang pertama keluar. Itulah prinsip Last In First Out.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Stack Seperti Tumpukan Piring",
+     "text": "Metafora ini membantu kamu mengingat aturan LIFO.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      "Konsep",
+      "Tumpukan Piring",
+      "Stack"
+     ],
+     "rows": [
+      [
+       "Tambah",
+       "Taruh piring baru di atas",
+       "push(nilai)"
+      ],
+      [
+       "Ambil",
+       "Ambil piring paling atas",
+       "pop()"
+      ],
+      [
+       "Akses",
+       "Lihat piring teratas",
+       "top()"
+      ],
+      [
+       "Aturan",
+       "Terakhir ditaruh, pertama diambil",
+       "LIFO"
+      ]
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "choice",
+     "title": "Stack berisi [5, 8, 2] (5 dasar, 2 puncak). Mana yang MELANGGAR aturan stack?",
+     "text": "",
+     "options": [
+      "Pop lalu Pop → 2 lalu 8",
+      "Push(9) → 9 jadi puncak baru",
+      "Lihat nilai 8 tanpa menghapus apa pun",
+      "Pop() → 2 keluar"
+     ],
+     "answer_index": 2,
+     "why": "Stack hanya mengizinkan akses ke puncak (2). Melihat 8 berarti mengakses elemen tengah, melanggar disiplin LIFO.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "match",
+     "title": "Cocokkan stack dengan contoh pemakaiannya",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [
+      {
+       "left": "Undo di teks",
+       "right": "Stack riwayat perubahan"
+      },
+      {
+       "left": "Panggilan fungsi",
+       "right": "Stack activation record"
+      },
+      {
+       "left": "Backtracking maze",
+       "right": "Stack jalur tempuh"
+      },
+      {
+       "left": "Evaluasi 3 4 +",
+       "right": "Stack operand"
+      }
+     ],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Browser: buka A → B → C. Tombol Kembali bekerja seperti apa?",
+     "text": "",
+     "options": [
+      "Array acak",
+      "Priority Queue",
+      "Stack (LIFO)",
+      "Queue (FIFO)"
+     ],
+     "answer_index": 2,
+     "why": "Halaman terakhir (C) dikembalikan duluan, LIFO. Riwayat browser adalah stack.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    }
+   ],
+   "summary": [
+    "Stack adalah tumpukan dengan akses terbatas ke elemen teratas.",
+    "Prinsip LIFO: elemen terakhir masuk adalah pertama keluar.",
+    "Stack digunakan di undo, rekursi, dan evaluasi ekspresi."
+   ],
+   "references": [
+    {
+     "id": "S1",
+     "title": "Open Data Structures (Pat Morin)",
+     "locator": "hal. 18, The List Interface: Linear Sequences",
+     "url": "https://opendatastructures.org/"
+    },
+    {
+     "id": "S2",
+     "title": "Open Data Structures (Pat Morin)",
+     "locator": "hal. 17, The Queue, Stack, and Deque Interfaces",
+     "url": "https://opendatastructures.org/"
+    }
+   ]
+  },
+  {
+   "concept_id": "queue",
+   "concept_name": "Queue sebagai ADT FIFO",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Siapa yang mendapat makanan pertama?",
+     "text": "Di kantin, 3 siswa datang berurutan: Rina, Soni, Tono. Hanya 1 porsi nasi goreng tersisa.",
+     "options": [
+      "Soni",
+      "Tono",
+      "Rina",
+      "Mereka berbagi"
+     ],
+     "answer_index": 2,
+     "why": "Rina datang pertama, jadi dia dilayani duluan. Itulah prinsip FIFO (First In, First Out).",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "cells",
+     "title": "Antrean dari depan ke belakang",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Rina datang, antri",
+       "values": [
+        "Rina"
+       ],
+       "active": [
+        "0"
+       ]
+      },
+      {
+       "note": "Soni datang, antri di belakang",
+       "values": [
+        "Rina",
+        "Soni"
+       ],
+       "active": [
+        "1"
+       ]
+      },
+      {
+       "note": "Tono datang, antri di belakang",
+       "values": [
+        "Rina",
+        "Soni",
+        "Tono"
+       ],
+       "active": [
+        "2"
+       ]
+      },
+      {
+       "note": "Loket buka, Rina keluar!",
+       "values": [
+        "Soni",
+        "Tono"
+       ],
+       "active": [
+        "0"
+       ]
+      },
+      {
+       "note": "Soni dilayani, keluar!",
+       "values": [
+        "Tono"
+       ],
+       "active": [
+        "0"
+       ]
+      },
+      {
+       "note": "Tono dilayani. Antrean kosong.",
+       "values": [
+        ""
+       ],
+       "active": []
+      }
+     ],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "say",
+     "title": "Ini dia: Queue (FIFO)",
+     "text": "Queue = First In, First Out. Elemen baru masuk di belakang (enqueue). Elemen tertua keluar dari depan (dequeue). Sama persis seperti antrean tadi.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1",
+      "S3"
+     ]
+    },
+    {
+     "type": "cells",
+     "title": "Enqueue dan Dequeue bertahap",
+     "text": "Perhatikan: tambah Ayu, Beno, Cika, lalu ambil satu per satu dari depan.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Queue kosong",
+       "values": [
+        ""
+       ],
+       "active": []
+      },
+      {
+       "note": "enqueue('Ayu') → depan",
+       "values": [
+        "Ayu"
+       ],
+       "active": [
+        "0"
+       ]
+      },
+      {
+       "note": "enqueue('Beno') → belakang",
+       "values": [
+        "Ayu",
+        "Beno"
+       ],
+       "active": [
+        "1"
+       ]
+      },
+      {
+       "note": "enqueue('Cika') → belakang",
+       "values": [
+        "Ayu",
+        "Beno",
+        "Cika"
+       ],
+       "active": [
+        "2"
+       ]
+      },
+      {
+       "note": "dequeue() → Ayu keluar",
+       "values": [
+        "Beno",
+        "Cika"
+       ],
+       "active": [
+        "0"
+       ]
+      },
+      {
+       "note": "dequeue() → Beno keluar",
+       "values": [
+        "Cika"
+       ],
+       "active": [
+        "0"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1",
+      "S2"
+     ]
+    },
+    {
+     "type": "choice",
+     "title": "Melihat depan tanpa menghapus",
+     "text": "Queue berisi [Ria, Sari, Tuti]. Kamu ingin tahu siapa yang paling depan tanpa mengeluarkannya.",
+     "options": [
+      "enqueue('...')",
+      "dequeue()",
+      "front()",
+      "isEmpty()"
+     ],
+     "answer_index": 2,
+     "why": "front() melihat nilai di depan tanpa menghapus. dequeue() akan mengeluarkan elemen.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "choice",
+     "title": "Queue atau Stack?",
+     "text": "Kamu menumpuk piring: piring pertama ditaruh paling bawah, piring terakhir di atas. Saat mengambil, piring mana yang kamu ambil duluan?",
+     "options": [
+      "Piring terakhir (atas)",
+      "Piring pertama (bawah)"
+     ],
+     "answer_index": 0,
+     "why": "Itu LIFO (stack): yang terakhir masuk keluar pertama. Queue (FIFO) mengambil yang pertama masuk.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1",
+      "S3"
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Queue di penjadwalan CPU",
+     "text": "CPU menjalankan proses secara bergiliran. Yang pertama masuk, pertama dijalankan.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Proses A masuk antrian CPU",
+       "values": [],
+       "active": [
+        "p1",
+        "antre"
+       ]
+      },
+      {
+       "note": "Proses B masuk, antri di belakang A",
+       "values": [],
+       "active": [
+        "p2",
+        "antre"
+       ]
+      },
+      {
+       "note": "CPU ambil A dulu (FIFO)",
+       "values": [],
+       "active": [
+        "antre",
+        "cpu"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "p1",
+       "label": "Proses A"
+      },
+      {
+       "id": "p2",
+       "label": "Proses B"
+      },
+      {
+       "id": "antre",
+       "label": "Queue CPU"
+      },
+      {
+       "id": "cpu",
+       "label": "CPU"
+      }
+     ],
+     "edges": [
+      {
+       "source": "p1",
+       "target": "antre",
+       "label": "enqueue"
+      },
+      {
+       "source": "p2",
+       "target": "antre",
+       "label": "enqueue"
+      },
+      {
+       "source": "antre",
+       "target": "cpu",
+       "label": "dequeue"
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "match",
+     "title": "Cocokkan: Situasi dengan Struktur",
+     "text": "Cocokkan setiap situasi dengan struktur data yang tepat.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [
+      {
+       "left": "Antrean kasir supermarket",
+       "right": "FIFO biasa"
+      },
+      {
+       "left": "Tumpukan piring kotor",
+       "right": "LIFO murni"
+      },
+      {
+       "left": "Spooler cetak printer",
+       "right": "Buffer FIFO"
+      },
+      {
+       "left": "Tombol undo di aplikasi",
+       "right": "Stack undo"
+      },
+      {
+       "left": "Daftar tunggu BFS graf",
+       "right": "Antrean BFS"
+      }
+     ],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1",
+      "S3"
+     ]
+    }
+   ],
+   "summary": [
+    "Queue mengikuti FIFO: yang pertama masuk keluar pertama.",
+    "Operasi utama: enqueue (tambah belakang), dequeue (hapus depan), front (lihat depan).",
+    "Queue dipakai untuk antrean, penjadwalan CPU, buffering, dan BFS."
+   ],
+   "references": [
+    {
+     "id": "S1",
+     "title": "Open Data Structures (Pat Morin)",
+     "locator": "hal. 17, The Queue, Stack, and Deque Interfaces",
+     "url": "https://opendatastructures.org/"
+    },
+    {
+     "id": "S2",
+     "title": "Open Data Structures (Pat Morin)",
+     "locator": "hal. 18, The List Interface: Linear Sequences",
+     "url": "https://opendatastructures.org/"
+    },
+    {
+     "id": "S3",
+     "title": "Open Data Structures (Pat Morin)",
+     "locator": "hal. 17, The Queue, Stack, and Deque Interfaces",
+     "url": "https://opendatastructures.org/"
+    }
+   ]
+  },
+  {
+   "concept_id": "pohon-biner",
+   "concept_name": "Pohon Biner untuk Data Hirarkis",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Turnamen tenis: bentuk apa yang cocok?",
+     "text": "8 pemain, setiap pertandingan 2 pemain. Pemenang lanjut. Bentuk bagan dari final ke pemain?",
+     "options": [
+      "Setiap node hanya punya 1 anak",
+      "Setiap node punya maksimal 2 anak",
+      "Setiap node boleh punya berapa pun anak"
+     ],
+     "answer_index": 1,
+     "why": "Setiap pertandingan = 2 pemain = 2 anak per node. Final → semifinal → perempatfinal: inilah pohon biner!",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "flow",
+     "title": "Bagan turnamen tenis sebagai pohon",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Final adalah akar (root) bagan",
+       "values": [
+        "F",
+        "S1",
+        "S2",
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+       ],
+       "active": [
+        "F"
+       ]
+      },
+      {
+       "note": "Final punya 2 anak: Semifinal 1 & 2",
+       "values": [
+        "F",
+        "S1",
+        "S2",
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+       ],
+       "active": [
+        "F",
+        "S1",
+        "S2"
+       ]
+      },
+      {
+       "note": "Setiap node punya 0 atau 2 anak, pohon biner!",
+       "values": [
+        "F",
+        "S1",
+        "S2",
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+       ],
+       "active": [
+        "F",
+        "S1",
+        "S2",
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "F",
+       "label": "Final"
+      },
+      {
+       "id": "S1",
+       "label": "Semifinal 1"
+      },
+      {
+       "id": "S2",
+       "label": "Semifinal 2"
+      },
+      {
+       "id": "P1",
+       "label": "Pemain A"
+      },
+      {
+       "id": "P2",
+       "label": "Pemain B"
+      },
+      {
+       "id": "P3",
+       "label": "Pemain C"
+      },
+      {
+       "id": "P4",
+       "label": "Pemain D"
+      }
+     ],
+     "edges": [
+      {
+       "source": "F",
+       "target": "S1",
+       "label": ""
+      },
+      {
+       "source": "F",
+       "target": "S2",
+       "label": ""
+      },
+      {
+       "source": "S1",
+       "target": "P1",
+       "label": ""
+      },
+      {
+       "source": "S1",
+       "target": "P2",
+       "label": ""
+      },
+      {
+       "source": "S2",
+       "target": "P3",
+       "label": ""
+      },
+      {
+       "source": "S2",
+       "target": "P4",
+       "label": ""
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "say",
+     "title": "Pohon Biner: Maksimal 2 Anak per Node",
+     "text": "Setiap node memiliki paling banyak 2 anak: anak kiri dan anak kanan. Definisi rekursif: setiap anak adalah akar dari pohon biner juga.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S4"
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Rekursif: subpohon juga pohon biner",
+     "text": "Setiap subpohon adalah pohon biner juga, sifat rekursif inilah yang membuat algoritma menjadi sederhana.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Pohon utuh: root = Final",
+       "values": [
+        "F",
+        "S1",
+        "S2",
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+       ],
+       "active": [
+        "F",
+        "S1",
+        "S2",
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+       ]
+      },
+      {
+       "note": "Subpohon kiri: root S1, anak P1 & P2",
+       "values": [
+        "F",
+        "S1",
+        "S2",
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+       ],
+       "active": [
+        "S1",
+        "P1",
+        "P2"
+       ]
+      },
+      {
+       "note": "Subpohon kanan: root S2, anak P3 & P4",
+       "values": [
+        "F",
+        "S1",
+        "S2",
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+       ],
+       "active": [
+        "S2",
+        "P3",
+        "P4"
+       ]
+      },
+      {
+       "note": "Daun (leaf): P1 tidak punya anak lagi",
+       "values": [
+        "F",
+        "S1",
+        "S2",
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+       ],
+       "active": [
+        "P1"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "F",
+       "label": "Final"
+      },
+      {
+       "id": "S1",
+       "label": "Semifinal 1"
+      },
+      {
+       "id": "S2",
+       "label": "Semifinal 2"
+      },
+      {
+       "id": "P1",
+       "label": "Pemain A"
+      },
+      {
+       "id": "P2",
+       "label": "Pemain B"
+      },
+      {
+       "id": "P3",
+       "label": "Pemain C"
+      },
+      {
+       "id": "P4",
+       "label": "Pemain D"
+      }
+     ],
+     "edges": [
+      {
+       "source": "F",
+       "target": "S1",
+       "label": ""
+      },
+      {
+       "source": "F",
+       "target": "S2",
+       "label": ""
+      },
+      {
+       "source": "S1",
+       "target": "P1",
+       "label": ""
+      },
+      {
+       "source": "S1",
+       "target": "P2",
+       "label": ""
+      },
+      {
+       "source": "S2",
+       "target": "P3",
+       "label": ""
+      },
+      {
+       "source": "S2",
+       "target": "P4",
+       "label": ""
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S4"
+     ]
+    },
+    {
+     "type": "choice",
+     "title": "Apa yang salah dengan kode ini?",
+     "text": "function hitung(node):\n  return 1 + hitung(node.kiri) + hitung(node.kanan)",
+     "options": [
+      "Fungsi ini sudah benar, tidak ada bug",
+      "Tidak ada pengecekan node null, error"
+     ],
+     "answer_index": 1,
+     "why": "Tanpa base case (node == null → 0), fungsi memanggil dirinya terus sampai stack overflow!",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Rekursi yang benar: hitung semua node",
+     "text": "Base case dulu, lalu divide-and-conquer ke kiri dan kanan.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Base case: node kosong, return 0",
+       "values": [],
+       "active": [
+        "2",
+        "3"
+       ]
+      },
+      {
+       "note": "Rekursi ke subpohon kiri",
+       "values": [],
+       "active": [
+        "4"
+       ]
+      },
+      {
+       "note": "Rekursi ke subpohon kanan",
+       "values": [],
+       "active": [
+        "5"
+       ]
+      },
+      {
+       "note": "Gabung: 1 + kiri + kanan",
+       "values": [],
+       "active": [
+        "6"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "function hitung(node):\n    if node == null:\n        return 0\n    kiri = hitung(node.kiri)\n    kanan = hitung(node.kanan)\n    return 1 + kiri + kanan",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "match",
+     "title": "Di mana pohon biner dipakai?",
+     "text": "Pohon biner adalah fondasi dari banyak struktur data canggih.",
+     "options": [],
+     "answer_index": 0,
+     "why": "Setiap aplikasi menggunakan sifat rekursif pohon biner dengan cara yang unik.",
+     "items": [],
+     "pairs": [
+      {
+       "left": "Pencarian cepat",
+       "right": "Binary Search Tree"
+      },
+      {
+       "left": "Antrian prioritas",
+       "right": "Heap"
+      },
+      {
+       "left": "Evaluasi rumus",
+       "right": "Expression Tree"
+      },
+      {
+       "left": "Kompresi file",
+       "right": "Huffman Tree"
+      }
+     ],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "order",
+     "title": "Urutkan langkah menghitung node pohon biner",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "Base case dulu, lalu divide-and-conquer: kiri, kanan, gabung.",
+     "items": [
+      "Periksa: jika node null, return 0",
+      "Hitung node di subpohon kiri (rekursif)",
+      "Hitung node di subpohon kanan (rekursif)",
+      "Return 1 + jumlah_kiri + jumlah_kanan"
+     ],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    }
+   ],
+   "summary": [
+    "Pohon biner: setiap node punya maksimal 2 anak (kiri & kanan).",
+    "Sifat rekursif memungkinkan algoritma divide-and-conquer yang efisien.",
+    "Pohon biner menjadi dasar BST, Heap, Expression Tree, dan Huffman Tree."
+   ],
+   "references": [
+    {
+     "id": "S1",
+     "title": "Open Data Structures (Pat Morin)",
+     "locator": "hal. 153, Discussion and Exercises",
+     "url": "https://opendatastructures.org/"
+    },
+    {
+     "id": "S4",
+     "title": "Wikipedia: Binary tree",
+     "locator": "",
+     "url": "https://en.wikipedia.org/wiki/Binary_tree"
+    }
+   ]
+  }
+ ]
+}

@@ -289,12 +289,114 @@ def test_shipped_catalog_is_complete():
 
 def test_create_needs_token_and_respects_queue(client):
     body, auth = {"course_name": "Struktur Data"}, {"X-Admin-Token": "rahasia"}
-    assert client.post("/api/courses", json=body).status_code == 401
+    assert client.post("/api/courses", json=body).status_code == 403
+    assert client.post("/api/courses", json=body, headers={"X-Admin-Token": "salah"}).status_code == 401
     assert client.post("/api/courses", json={"course_name": ""}, headers=auth).status_code == 422
     for _ in range(web.MAX_QUEUE):
         assert client.post("/api/courses", json=body, headers=auth).status_code == 202
     assert client.post("/api/courses", json=body, headers=auth).status_code == 429
-    assert client.post("/api/courses/struktur-data/resume", headers=auth).status_code == 409
+    assert client.post("/api/courses/struktur-data/resume", json={}, headers=auth).status_code == 409
+
+
+@pytest.fixture
+def public(client, monkeypatch):
+    monkeypatch.setenv("STUD_PUBLIC_QUOTA", "3")
+    monkeypatch.setenv("STUD_IP_HEADER", "x-forwarded-for")
+    monkeypatch.setattr(web, "MAX_QUEUE", 99)
+
+    def visitor(ip="1.1.1.1"):
+        c = TestClient(web.create_app(), base_url="https://testserver", headers={"x-forwarded-for": f"9.9.9.9, {ip}"})
+        assert c.get("/api/config").json()["left"] == 3
+        return c
+    return visitor
+
+
+ASK = {"course_name": "Fotosintesis", "max_concepts": 40}
+
+
+def test_public_gets_three_maps_then_stops(public):
+    c = public()
+    slugs = [c.post("/api/courses", json=ASK).json()["slug"] for _ in range(3)]
+    refused = c.post("/api/courses", json=ASK)
+    assert refused.status_code == 429 and "3 peta" in refused.json()["detail"]
+    assert c.get("/api/config").json()["left"] == 0
+    saved = store.load(slugs[0])
+    assert saved["max_concepts"] == 6 and saved["public"] and saved["owner"] not in c.get(f"/api/courses/{slugs[0]}").text
+
+
+def test_clearing_or_forging_the_cookie_does_not_help(public):
+    c = public()
+    c.cookies.clear()
+    assert c.post("/api/courses", json=ASK).status_code == 429
+    c.cookies.set("stud_visitor", "a" * 24 + "." + "b" * 32)
+    assert c.post("/api/courses", json=ASK).status_code == 429
+    made = 0
+    for _ in range(5):  # cookie baru terus, IP sama
+        fresh = public()
+        made += sum(fresh.post("/api/courses", json=ASK).status_code == 202 for _ in range(3))
+    assert made == 9
+    assert public(ip="2.2.2.2").post("/api/courses", json=ASK).status_code == 202
+
+
+def test_daily_cap_covers_everyone(public, monkeypatch):
+    monkeypatch.setenv("STUD_PUBLIC_DAILY", "4")
+    codes = [public(ip=f"1.1.1.{i}").post("/api/courses", json=ASK).status_code for i in range(3)]
+    c = public(ip="5.5.5.5")
+    codes += [c.post("/api/courses", json=ASK).status_code for _ in range(2)]
+    assert codes == [202, 202, 202, 202, 429] and c.get("/api/config").json()["left"] == 0
+
+
+def test_failed_run_gives_the_quota_back_and_hides_secrets(public, monkeypatch):
+    c = public()
+    slug = c.post("/api/courses", json=ASK).json()["slug"]
+    seen = []
+    monkeypatch.setattr(web.subprocess, "call", lambda *a, **k: seen.append(k["env"]) or 1)
+    c.app.state.worker.run(slug)
+    assert c.get("/api/config").json()["left"] == 3 and len(seen) == 2 and "STUD_ADMIN_TOKEN" not in seen[0]
+    assert slug not in [r["slug"] for r in c.get("/api/courses").json()]
+    from stud_flow.main import public_message
+    assert "sk-or" not in public_message(RuntimeError("401 key sk-or-v1-abc salah"))
+
+
+def test_public_cannot_do_admin_things(public):
+    c = public()
+    slug = store.create(make_course(), status="done")["slug"]
+    assert c.post(f"/api/courses/{slug}/hide", json={}).status_code == 401
+    assert c.post(f"/api/courses/{slug}/resume", json={}).status_code == 401
+    assert c.post(f"/api/courses/{slug}/hide", json={}, headers={"X-Admin-Token": "rahasia"}).status_code == 200
+    assert c.get(f"/c/{slug}").status_code == 404 and c.get("/api/courses").json() == []
+    assert c.get("/api/docs").status_code == 404
+    assert c.post("/api/courses", content="x" * 20_000).status_code == 413
+    assert "script-src 'self';" in c.get("/").headers["content-security-policy"]
+
+
+def test_screening_blocks_and_fails_closed(monkeypatch):
+    from stud_flow import screening
+    answers = iter(['{"allow": true, "reason": ""}', '```json\n{"allow": false, "reason": "Bukan topik belajar."}\n```', "boleh", "boleh"])
+    monkeypatch.setattr(screening, "get_llm", lambda *a, **k: type("L", (), {"call": lambda self, p: next(answers)})())
+    screening.screen("Fotosintesis", "")
+    with pytest.raises(screening.TopicRejected, match="Bukan topik"):
+        screening.screen("x", "")
+    with pytest.raises(RuntimeError):
+        screening.screen("x", "")
+
+
+def test_backup_uploads_only_changes_and_retries(tmp_path):
+    from stud_flow.web import backup
+    calls = []
+
+    class Api:
+        def upload_folder(self, **k):
+            calls.append(k)
+            if len(calls) == 1:
+                raise OSError("putus")
+    (tmp_path / "courses").mkdir()
+    saved = backup.stamp(tmp_path)
+    (tmp_path / "courses" / "a.json").write_text("{}")
+    (tmp_path / ".secret").write_text("x")
+    assert backup.push(Api(), "a/b", tmp_path, saved) == saved
+    saved = backup.push(Api(), "a/b", tmp_path, saved)
+    assert len(saved) == 1 and backup.push(Api(), "a/b", tmp_path, saved) == saved and len(calls) == 2
 
 
 def test_public_server_without_token_cannot_create(client, monkeypatch):
@@ -308,7 +410,7 @@ def test_crash_and_restart_become_resumable(client, monkeypatch):
     client.app.state.worker.run(slug)
     assert store.load(slug)["status"] == "failed"
     auth = {"X-Admin-Token": "rahasia"}
-    assert client.post(f"/api/courses/{slug}/resume", headers=auth).status_code == 202
+    assert client.post(f"/api/courses/{slug}/resume", json={}, headers=auth).status_code == 202
     web.create_app()
     assert store.load(slug)["status"] == "failed" and "dimulai ulang" in store.load(slug)["message"]
 

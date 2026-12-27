@@ -69,7 +69,7 @@ class CorrectionEntry(BaseModel):
 
 class VerifiedConceptTree(BaseModel):
     """Output of: verify_content_accuracy (final DecompositionCrew output)"""
-    verified_concept_tree: list[ValidatedConcept]
+    verified_concept_tree: list[ValidatedConcept] = Field(min_length=1)  # daftar kosong = ulangi
     corrections_log: list[CorrectionEntry] = Field(default_factory=list)
     added_concepts: list[str] = Field(default_factory=list)
     removed_concepts: list[str] = Field(default_factory=list)

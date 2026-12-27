@@ -1,0 +1,2071 @@
+{
+ "slug": "fotosintesis",
+ "status": "done",
+ "message": "",
+ "course_name": "Fotosintesis",
+ "course_description": "Reaksi terang, siklus Calvin, dan apa yang membuat laju fotosintesis naik atau turun. Untuk siswa SMA.",
+ "course_language": "Bahasa Indonesia",
+ "max_concepts": 6,
+ "created_at": "2026-12-27T12:13:52+00:00",
+ "updated_at": "2026-12-27T12:25:37+00:00",
+ "concept_tree": {
+  "verified_concept_tree": [
+   {
+    "id": "chloroplast-location",
+    "name": "Lokasi Fotosintesis di Kloroplas",
+    "description": "Fotosintesis terjadi di dalam kloroplas, dengan reaksi terang berlangsung di membran tilakoid dan siklus Calvin di stroma, memungkinkan pemisahan tahapan secara spasial.",
+    "core_truth": "Kloroplas adalah organel tempat fotosintesis berlangsung, dengan tilakoid untuk reaksi terang dan stroma untuk siklus Calvin.",
+    "is_core": true,
+    "why": "Memahami di mana tepatnya fotosintesis terjadi adalah dasar untuk memahami seluruh proses. Tanpa mengetahui lokasi, mustahil menghubungkan struktur dengan fungsi.",
+    "opportunities": "Digunakan dalam rekayasa genetika untuk meningkatkan efisiensi fotosintesis dengan memodifikasi kloroplas; dalam bioteknologi untuk produksi biofuel; dalam penelitian seluler untuk memahami organel.",
+    "disasters": "Kesalahan umum adalah menganggap fotosintesis terjadi di sitoplasma atau mitokondria, yang mengacaukan pemahaman tentang rantai transpor elektron dan gradien proton. Ini menyebabkan miskonsepsi tentang sumber energi dan produk.",
+    "depends_on": [],
+    "search_terms": [
+     "chloroplast",
+     "thylakoid",
+     "stroma",
+     "kloroplas",
+     "tilakoid",
+     "stroma"
+    ]
+   },
+   {
+    "id": "light-energy-capture",
+    "name": "Penangkapan Energi Cahaya oleh Pigmen",
+    "description": "Konsep ini menjelaskan bagaimana pigmen fotosintetik, terutama klorofil, menyerap energi dari foton cahaya sebagai langkah awal dalam konversi energi cahaya menjadi energi kimia.",
+    "core_truth": "Pigmen klorofil dalam kloroplas menyerap foton cahaya pada panjang gelombang tertentu, memicu eksitasi elektron yang menjadi sumber energi untuk reaksi terang.",
+    "is_core": true,
+    "why": "Penangkapan energi cahaya adalah langkah pertama yang memicu seluruh proses. Tanpa ini, tidak ada energi yang masuk ke sistem.",
+    "opportunities": "Digunakan dalam pengembangan panel surya biomimetik yang meniru pigmen fotosintetik; dalam pertanian untuk mengoptimalkan penyerapan cahaya oleh tanaman; dalam desain sensor cahaya.",
+    "disasters": "Kesalahan umum adalah menganggap semua pigmen menyerap semua panjang gelombang, padahal klorofil hanya menyerap merah dan biru, sehingga daun tampak hijau karena memantulkan hijau. Hal ini menyebabkan kesalahan dalam memilih spektrum cahaya buatan.",
+    "depends_on": [
+     "chloroplast-location"
+    ],
+    "search_terms": [
+     "light energy capture",
+     "pigment absorption",
+     "penangkapan energi cahaya",
+     "pigmen fotosintetik"
+    ]
+   },
+   {
+    "id": "light-reactions",
+    "name": "Reaksi Terang",
+    "description": "Reaksi terang adalah tahap fotosintesis yang bergantung langsung pada cahaya, menghasilkan ATP, NADPH, dan oksigen melalui pemecahan molekul air.",
+    "core_truth": "Reaksi terang adalah serangkaian reaksi yang bergantung langsung pada cahaya, menghasilkan ATP dan NADPH melalui pemecahan molekul air dan pelepasan oksigen.",
+    "is_core": true,
+    "why": "Reaksi terang mengubah energi cahaya menjadi energi kimia (ATP dan NADPH) yang diperlukan untuk mengikat karbon dioksida.",
+    "opportunities": "Digunakan dalam produksi hidrogen biologis dengan mengoptimalkan pemecahan air; dalam rekayasa metabolisme untuk meningkatkan hasil panen; dalam sel bahan bakar bio.",
+    "disasters": "Kesalahan umum adalah menganggap oksigen berasal dari CO2, padahal dari air. Ini menyebabkan miskonsepsi tentang peran air dan sumber oksigen atmosfer.",
+    "depends_on": [
+     "light-energy-capture"
+    ],
+    "search_terms": [
+     "light reactions",
+     "light-dependent reactions",
+     "reaksi terang",
+     "reaksi bergantung cahaya"
+    ]
+   },
+   {
+    "id": "calvin-cycle",
+    "name": "Siklus Calvin",
+    "description": "Siklus Calvin adalah tahap fotosintesis yang menggunakan ATP dan NADPH dari reaksi terang untuk mereduksi karbon dioksida menjadi gula, tanpa memerlukan cahaya secara langsung.",
+    "core_truth": "Siklus Calvin adalah rangkaian reaksi reduksi yang tidak memerlukan cahaya secara langsung, menggunakan ATP dan NADPH untuk mengikat dan mereduksi CO2 menjadi gula.",
+    "is_core": true,
+    "why": "Siklus Calvin adalah tahap fiksasi karbon yang menghasilkan gula, sumber energi dan karbon bagi organisme.",
+    "opportunities": "Digunakan dalam peningkatan produktivitas tanaman melalui rekayasa enzim Rubisco; dalam produksi biofuel dari alga; dalam pemahaman perubahan iklim karena penyerapan CO2.",
+    "disasters": "Kesalahan umum adalah menganggap siklus Calvin membutuhkan cahaya langsung, padahal ia berlangsung di stroma dan hanya membutuhkan ATP/NADPH dari reaksi terang. Ini menyebabkan kebingungan tentang reaksi gelap.",
+    "depends_on": [
+     "light-reactions"
+    ],
+    "search_terms": [
+     "Calvin cycle",
+     "light-independent reactions",
+     "siklus Calvin",
+     "reaksi gelap"
+    ]
+   },
+   {
+    "id": "photosynthesis-products",
+    "name": "Produk Fotosintesis: Oksigen dan Karbohidrat",
+    "description": "Fotosintesis menghasilkan oksigen sebagai produk sampingan dari pemecahan air dan karbohidrat sebagai bentuk penyimpanan energi kimia yang digunakan untuk pertumbuhan dan metabolisme.",
+    "core_truth": "Produk utama fotosintesis adalah oksigen yang dilepaskan ke atmosfer dan karbohidrat yang digunakan sebagai sumber energi dan bahan baku untuk pertumbuhan.",
+    "is_core": true,
+    "why": "Produk fotosintesis adalah dasar dari rantai makanan dan sumber oksigen atmosfer. Memahami produk ini menjelaskan mengapa fotosintesis vital bagi kehidupan.",
+    "opportunities": "Digunakan dalam pertanian untuk meningkatkan hasil karbohidrat; dalam industri pangan dan bioenergi; dalam pemantauan lingkungan untuk mengukur produktivitas primer.",
+    "disasters": "Kesalahan umum adalah menganggap oksigen adalah produk utama dan karbohidrat hanya sampingan, padahal keduanya penting. Juga, menganggap semua karbohidrat langsung digunakan, padahal disimpan sebagai pati.",
+    "depends_on": [
+     "calvin-cycle",
+     "light-reactions"
+    ],
+    "search_terms": [
+     "photosynthesis products",
+     "oxygen",
+     "carbohydrates",
+     "produk fotosintesis",
+     "oksigen",
+     "karbohidrat"
+    ]
+   },
+   {
+    "id": "light-intensity",
+    "name": "Intensitas Cahaya sebagai Faktor Pembatas",
+    "description": "Intensitas cahaya mempengaruhi laju fotosintesis karena menentukan jumlah foton yang tersedia untuk reaksi terang. Pada intensitas rendah, laju fotosintesis terbatas; pada intensitas tinggi, laju mencapai titik jenuh.",
+    "core_truth": "Intensitas cahaya yang rendah membatasi laju fotosintesis karena jumlah foton tidak mencukupi untuk menggerakkan reaksi terang, sedangkan pada intensitas sangat tinggi dapat menyebabkan fotoinhibisi.",
+    "is_core": false,
+    "why": "Memahami efek intensitas cahaya membantu petani dan peneliti mengoptimalkan pencahayaan untuk pertumbuhan tanaman, misalnya di rumah kaca.",
+    "opportunities": "Digunakan dalam desain rumah kaca untuk mengatur pencahayaan buatan; dalam penelitian ekofisiologi untuk memahami adaptasi tanaman terhadap naungan.",
+    "disasters": "Kesalahan umum adalah menganggap semakin tinggi intensitas cahaya selalu meningkatkan laju fotosintesis, padahal setelah titik jenuh tidak ada peningkatan dan bahkan terjadi fotoinhibisi yang merusak klorofil.",
+    "depends_on": [
+     "light-reactions"
+    ],
+    "search_terms": [
+     "intensitas cahaya",
+     "faktor pembatas",
+     "light intensity",
+     "limiting factor"
+    ]
+   }
+  ],
+  "corrections_log": [
+   {
+    "concept_id": "calvin-cycle",
+    "field_corrected": "description",
+    "original": "Siklus Calvin adalah tahap fotosintesis yang menggunakan ATP dan NADPH dari reaksi terang untuk mereduksi karbon dioksida menjadi gula, tanpa memerlukan cahaya secara langsung.",
+    "corrected": "Siklus Calvin adalah tahap fotosintesis yang menggunakan ATP dan NADPH dari reaksi terang untuk mereduksi karbon dioksida menjadi gula, namun reaksi ini tidak memerlukan cahaya secara langsung — istilah 'reaksi gelap' merujuk pada ketidakbergantungan langsung terhadap cahaya, bukan berarti berlangsung hanya dalam gelap.",
+    "reason": "Klarifikasi terminologi: 'reaksi gelap' (dark reactions) sering disalahartikan sebagai reaksi yang hanya terjadi di malam hari, padahal sebenarnya terjadi di siang hari bersamaan dengan reaksi terang (hanya tidak memerlukan cahaya langsung). Menambahkan penjelasan untuk mencegah miskonsepsi umum."
+   },
+   {
+    "concept_id": "calvin-cycle",
+    "field_corrected": "core_truth",
+    "original": "Siklus Calvin adalah rangkaian reaksi reduksi yang tidak memerlukan cahaya secara langsung, menggunakan ATP dan NADPH untuk mengikat dan mereduksi CO2 menjadi gula.",
+    "corrected": "Siklus Calvin adalah rangkaian reaksi reduksi yang tidak bergantung langsung pada cahaya (meskipun biasanya berlangsung di siang hari), menggunakan ATP dan NADPH untuk mengikat dan mereduksi CO2 menjadi gula.",
+    "reason": "Menambahkan klarifikasi bahwa 'tidak memerlukan cahaya secara langsung' tidak berarti hanya terjadi di malam hari, untuk mencegah miskonsepsi umum di kalangan pelajar."
+   },
+   {
+    "concept_id": "light-intensity",
+    "field_corrected": "core_truth",
+    "original": "Intensitas cahaya yang rendah membatasi laju fotosintesis karena jumlah foton tidak mencukupi untuk menggerakkan reaksi terang, sedangkan pada intensitas sangat tinggi dapat menyebabkan fotoinhibisi.",
+    "corrected": "Intensitas cahaya merupakan faktor pembatas: pada intensitas rendah laju fotosintesis terbatas oleh jumlah foton; pada intensitas sedang laju meningkat linear; pada intensitas tinggi laju mencapai titik jenuh dan selanjutnya dapat terjadi fotoinhibisi yang merusak sistem fotosintesis.",
+    "reason": "Menambahkan fase linear untuk akurasi ilmiah yang lebih lengkap. Pernyataan asli menyebutkan hanya dua kondisi (rendah dan sangat tinggi) tanpa menyebutkan fase respons linear yang merupakan bagian penting dari kurva respons cahaya fotosintesis."
+   },
+   {
+    "concept_id": "co2-concentration",
+    "field_corrected": "description",
+    "original": "Konsentrasi karbon dioksida di atmosfer mempengaruhi laju fiksasi karbon dalam siklus Calvin. CO2 adalah substrat bagi enzim Rubisco.",
+    "corrected": "Konsentrasi karbon dioksida di atmosfer mempengaruhi laju fiksasi karbon dalam siklus Calvin. CO2 adalah substrat bagi enzim Rubisco, namun Rubisco juga dapat mengikat O2 dalam proses fotorespirasi yang mengurangi efisiensi fotosintesis.",
+    "reason": "Menambahkan fakta penting bahwa Rubisco bersifat bifungsional (dapat mengikat O2 maupun CO2), yang merupakan inti dari pemahaman fotorespirasi — konsep kunci dalam fotosintesis. Informasi ini diperlukan agar gambaran tidak terlalu sederhana."
+   },
+   {
+    "concept_id": "co2-concentration",
+    "field_corrected": "disasters",
+    "original": "Kesalahan umum adalah menganggap CO2 selalu menjadi faktor pembatas, padahal pada konsentrasi tinggi dapat meningkatkan fotosintesis hanya sampai batas tertentu, dan juga dapat menyebabkan penurunan kualitas nutrisi tanaman.",
+    "corrected": "Kesalahan umum adalah menganggap CO2 selalu menjadi faktor pembatas, padahal pada konsentrasi tinggi dapat meningkatkan fotosintesis hanya sampai batas tertentu (titik jenuh CO2), dan juga dapat menyebabkan penurunan kualitas nutrisi tanaman karena peningkatan karbohidrat tidak diimbangi penyerapan mineral yang setara.",
+    "reason": "Menambahkan penjelasan mengapa terjadi penurunan kualitas nutrisi (dilusi nutrisi) pada tanaman yang tumbuh di atmosfer kaya CO2 — alasan ilmiahnya spesifik dan penting."
+   },
+   {
+    "concept_id": "water-availability",
+    "field_corrected": "description",
+    "original": "Air merupakan substrat dalam reaksi terang (fotolisis) dan juga menjaga turgor sel stomata. Kekurangan air menyebabkan penutupan stomata yang mengurangi masuknya CO2.",
+    "corrected": "Air merupakan substrat dalam reaksi terang (fotolisis) dan juga menjaga turgor sel stomata. Kekurangan air menyebabkan penutupan stomata yang mengurangi masuknya CO2, sehingga membatasi siklus Calvin meskipun reaksi terang tetap berlangsung.",
+    "reason": "Menambahkan hubungan sebab-akibat yang lebih eksplisit: penutupan stomata akibat kekurangan air secara tidak langsung membatasi siklus Calvin, bukan hanya reaksi terang. Ini memperjelas mekanisme dua jalur pembatasan air pada fotosintesis."
+   }
+  ],
+  "added_concepts": [
+   "photorespiration",
+   "photosynthetic-pigments-diversity"
+  ],
+  "removed_concepts": [],
+  "integrity_score": 0.92,
+  "subject": "Sains"
+ },
+ "lessons": [
+  {
+   "concept_id": "chloroplast-location",
+   "concept_name": "Lokasi Fotosintesis di Kloroplas",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Di mana tumbuhan membuat makanan?",
+     "text": "Bayangkan sel tumbuhan sebagai sebuah pabrik. Menurutmu, di bagian mana makanan (gula) dibuat?",
+     "options": [
+      "Di dalam cairan sel (sitoplasma)",
+      "Di dalam nukleus (inti sel)",
+      "Di dalam organel hijau bernama kloroplas",
+      "Di dalam mitokondria (pembangkit energi)"
+     ],
+     "answer_index": 2,
+     "why": "Kloroplas adalah satu-satunya organel yang memiliki pigmen klorofil untuk menangkap cahaya dan mengubahnya menjadi gula.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Pabrik dua lantai dalam kloroplas",
+     "text": "Tilakoid (lantai atas) menangkap cahaya → kirim ATP & NADPH ke stroma (lantai bawah) → stroma buat gula.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Cahaya masuk, tilakoid mulai bekerja",
+       "values": [],
+       "active": [
+        "cahaya",
+        "tilakoid"
+       ]
+      },
+      {
+       "note": "Tilakoid hasilkan ATP & NADPH",
+       "values": [],
+       "active": [
+        "tilakoid",
+        "atp_nadph"
+       ]
+      },
+      {
+       "note": "ATP & NADPH turun ke stroma",
+       "values": [],
+       "active": [
+        "atp_nadph",
+        "stroma"
+       ]
+      },
+      {
+       "note": "Stroma pakai energi untuk buat gula",
+       "values": [],
+       "active": [
+        "stroma",
+        "gula"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "cahaya",
+       "label": "Cahaya"
+      },
+      {
+       "id": "tilakoid",
+       "label": "Tilakoid"
+      },
+      {
+       "id": "atp_nadph",
+       "label": "ATP & NADPH"
+      },
+      {
+       "id": "stroma",
+       "label": "Stroma"
+      },
+      {
+       "id": "gula",
+       "label": "Gula"
+      }
+     ],
+     "edges": [
+      {
+       "source": "cahaya",
+       "target": "tilakoid",
+       "label": "ditangkap"
+      },
+      {
+       "source": "tilakoid",
+       "target": "atp_nadph",
+       "label": "menghasilkan"
+      },
+      {
+       "source": "atp_nadph",
+       "target": "stroma",
+       "label": "dikirim ke"
+      },
+      {
+       "source": "stroma",
+       "target": "gula",
+       "label": "menghasilkan"
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "choice",
+     "title": "Reaksi terang: di mana tepatnya?",
+     "text": "Cahaya ditangkap dan diubah menjadi energi kimia. Menurutmu, di bagian kloroplas mana ini terjadi?",
+     "options": [
+      "Di ruas antar tilakoid",
+      "Di membran tilakoid (kantong pipih)",
+      "Di stroma (cairan)",
+      "Di membran luar kloroplas"
+     ],
+     "answer_index": 1,
+     "why": "Membran tilakoid mengandung klorofil dan protein rantai transpor elektron, tempat penangkapan cahaya.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "choice",
+     "title": "Siklus Calvin: di mana terjadi?",
+     "text": "Setelah energi dari cahaya terkumpul, CO₂ diubah menjadi gula. Di mana tahap ini berlangsung?",
+     "options": [
+      "Di membran tilakoid",
+      "Di stroma (cairan kloroplas)",
+      "Di ribosom",
+      "Di mitokondria"
+     ],
+     "answer_index": 1,
+     "why": "Stroma mengandung enzim Rubisco dan enzim siklus Calvin lainnya, tempat fiksasi karbon menjadi gula.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Kesalahan umum: fotosintesis vs respirasi",
+     "text": "Banyak yang keliru mengira fotosintesis terjadi di mitokondria. Yuk bandingkan!",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      "Aspek",
+      "Fotosintesis",
+      "Respirasi seluler"
+     ],
+     "rows": [
+      [
+       "Organel",
+       "Kloroplas",
+       "Mitokondria"
+      ],
+      [
+       "Fungsi utama",
+       "Buat gula dari CO₂ + cahaya",
+       "Bakar gula jadi energi (ATP)"
+      ],
+      [
+       "Gas yang dipakai",
+       "CO₂",
+       "O₂"
+      ],
+      [
+       "Gas yang dihasilkan",
+       "O₂",
+       "CO₂"
+      ]
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "choice",
+     "title": "Apa jadinya jika fotosintesis di stroma saja?",
+     "text": "Bagaimana jika semua enzim fotosintesis digabung di stroma, tanpa tilakoid?",
+     "options": [
+      "Reaksi Calvin jalan dua kali lebih cepat",
+      "Reaksi terang gagal: tidak ada membran untuk rantai transpor elektron",
+      "Reaksi tetap jalan, karena stroma punya semua enzim"
+     ],
+     "answer_index": 1,
+     "why": "Rantai transpor elektron dan pembentukan gradien proton hanya bisa terjadi di membran tilakoid.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1",
+      "S3"
+     ]
+    },
+    {
+     "type": "match",
+     "title": "Cocokkan: komponen dengan lokasinya",
+     "text": "Ketuk komponen di kiri, lalu tempatnya di kanan.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [
+      {
+       "left": "Klorofil",
+       "right": "Membran tilakoid"
+      },
+      {
+       "left": "Rubisco (enzim)",
+       "right": "Stroma"
+      },
+      {
+       "left": "Rantai transpor elektron",
+       "right": "Tilakoid"
+      },
+      {
+       "left": "Siklus Calvin",
+       "right": "Cairan stroma"
+      }
+     ],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    }
+   ],
+   "summary": [
+    "Fotosintesis terjadi di kloroplas, bukan di sitoplasma atau mitokondria.",
+    "Reaksi terang berlangsung di membran tilakoid, siklus Calvin di stroma.",
+    "Pemisahan spasial memungkinkan dua tahap berjalan efisien dan bisa direkayasa."
+   ],
+   "references": [
+    {
+     "id": "S1",
+     "title": "Wikipedia: Chloroplast",
+     "locator": "",
+     "url": "https://en.wikipedia.org/wiki/Chloroplast"
+    },
+    {
+     "id": "S3",
+     "title": "Determination of DeltapH in Chloroplasts. 2. Fluorescent Amines as a Probe for the Determination of DeltapH in Chloroplasts",
+     "locator": "Shimon Schuldiner dkk., 1972",
+     "url": "https://doi.org/10.1111/j.1432-1033.1972.tb01667.x"
+    }
+   ]
+  },
+  {
+   "concept_id": "light-energy-capture",
+   "concept_name": "Penangkapan Energi Cahaya oleh Pigmen",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Kenapa daun tanaman terlihat hijau?",
+     "text": "Coba tebak, ini yang paling sering salah.",
+     "options": [
+      "Daun menyerap semua warna kecuali hijau",
+      "Daun tidak punya pigmen cahaya",
+      "Daun menyerap cahaya hijau paling banyak",
+      "Daun hanya menyerap cahaya malam hari"
+     ],
+     "answer_index": 0,
+     "why": "Klorofil menyerap merah dan biru, tetapi memantulkan hijau. Itu yang terlihat oleh mata.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "say",
+     "title": "Penangkapan Energi Cahaya",
+     "text": "Klorofil di kloroplas menangkap foton. Energi foton membuat elektron melompat ke tingkat energi lebih tinggi, awal dari semua energi fotosintesis.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "chart",
+     "title": "Klorofil Menyerap Merah dan Biru",
+     "text": "Gambaran kasar: serapan tinggi di biru dan merah, paling rendah di hijau.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [
+      "Klorofil"
+     ],
+     "unit": "% serapan",
+     "stops": [
+      {
+       "label": "400 nm",
+       "values": [
+        50.0
+       ]
+      },
+      {
+       "label": "450 nm",
+       "values": [
+        85.0
+       ]
+      },
+      {
+       "label": "500 nm",
+       "values": [
+        30.0
+       ]
+      },
+      {
+       "label": "550 nm",
+       "values": [
+        10.0
+       ]
+      },
+      {
+       "label": "600 nm",
+       "values": [
+        20.0
+       ]
+      },
+      {
+       "label": "650 nm",
+       "values": [
+        80.0
+       ]
+      },
+      {
+       "label": "700 nm",
+       "values": [
+        35.0
+       ]
+      }
+     ],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "flow",
+     "title": "Dari Foton ke Energi Kimia",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Foton tiba di daun",
+       "values": [],
+       "active": [
+        "foton"
+       ]
+      },
+      {
+       "note": "Klorofil menyerap foton",
+       "values": [],
+       "active": [
+        "foton",
+        "klorofil"
+       ]
+      },
+      {
+       "note": "Elektron tereksitasi",
+       "values": [],
+       "active": [
+        "klorofil",
+        "elektron"
+       ]
+      },
+      {
+       "note": "Energi masuk reaksi terang",
+       "values": [],
+       "active": [
+        "elektron",
+        "reaksi"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "foton",
+       "label": "Foton"
+      },
+      {
+       "id": "klorofil",
+       "label": "Klorofil"
+      },
+      {
+       "id": "elektron",
+       "label": "Elektron tereksitasi"
+      },
+      {
+       "id": "reaksi",
+       "label": "Reaksi terang"
+      }
+     ],
+     "edges": [
+      {
+       "source": "foton",
+       "target": "klorofil",
+       "label": "diserap"
+      },
+      {
+       "source": "klorofil",
+       "target": "elektron",
+       "label": "eksitasi"
+      },
+      {
+       "source": "elektron",
+       "target": "reaksi",
+       "label": "transfer energi"
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "match",
+     "title": "Pasangkan Pigmen dengan Perannya",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [
+      {
+       "left": "Klorofil a",
+       "right": "Pusat reaksi fotosistem"
+      },
+      {
+       "left": "Klorofil b",
+       "right": "Antena penangkap cahaya"
+      },
+      {
+       "left": "Karotenoid",
+       "right": "Perluas spektrum serapan"
+      }
+     ],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "choice",
+     "title": "Lampu Apa Paling Tidak Efektif?",
+     "text": "Tanaman indoor butuh lampu tambahan. Warna apa yang paling tidak membantu fotosintesis?",
+     "options": [
+      "Hijau",
+      "Ungu",
+      "Merah",
+      "Biru"
+     ],
+     "answer_index": 0,
+     "why": "Klorofil paling sedikit menyerap hijau, jadi lampu hijau paling kurang efisien.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "compare",
+     "title": "Aplikasi Penangkapan Cahaya",
+     "text": "Prinsip ini dipakai di berbagai bidang.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      "Bidang",
+      "Cara Kerja",
+      "Contoh"
+     ],
+     "rows": [
+      [
+       "Panel surya biomimetik",
+       "Meniru pigmen fotosintetik",
+       "Penyerapan cahaya selektif"
+      ],
+      [
+       "Pertanian indoor",
+       "Memilih spektrum lampu",
+       "Lampu merah+biru untuk tanaman"
+      ],
+      [
+       "Sensor cahaya",
+       "Pigmen peka cahaya",
+       "Detektor intensitas cahaya"
+      ]
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S2",
+      "S3"
+     ]
+    },
+    {
+     "type": "choice",
+     "title": "Spektrum Lampu Tumbuh Terbaik?",
+     "text": "Kamu membeli grow light untuk tanaman hias. Spektrum apa yang paling efisien?",
+     "options": [
+      "UV (ultraviolet)",
+      "Hijau (paling terang)",
+      "Merah + biru (sesuai serapan)",
+      "Putih biasa (semua warna)"
+     ],
+     "answer_index": 2,
+     "why": "Klorofil paling banyak menyerap merah dan biru. Lampu merah+biru paling efisien.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    }
+   ],
+   "summary": [
+    "Klorofil menyerap cahaya merah dan biru, memantulkan hijau, itulah warna daun.",
+    "Foton cahaya memicu eksitasi elektron, sumber energi untuk reaksi terang fotosintesis.",
+    "Pemahaman serapan pigmen membantu optimasi lampu tanaman dan panel surya biomimetik."
+   ],
+   "references": [
+    {
+     "id": "S1",
+     "title": "Engineering photosynthesis: integrating plant antenna complexes in synechocystis sp. PCC 6803 for enhanced light energy capture",
+     "locator": "Milena Zhivkovikj, 2025",
+     "url": "https://doi.org/10.5282/edoc.35363"
+    },
+    {
+     "id": "S2",
+     "title": "Functional Arrays for Light Energy Capture and Charge Separation",
+     "locator": "Lucia Flamigni, 2016",
+     "url": "https://doi.org/10.1002/tcr.201500295"
+    },
+    {
+     "id": "S3",
+     "title": "Study on light energy capture in grapery with espalier form",
+     "locator": "Jianfeng Xu, 2005",
+     "url": "https://openalex.org/W2358028275"
+    }
+   ]
+  },
+  {
+   "concept_id": "light-reactions",
+   "concept_name": "Reaksi Terang",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Saat tanaman terkena cahaya, gelembung apa yang muncul?",
+     "text": "Percobaan klasik: ranting Hydrilla di dalam air terkena sinar matahari. Gelembung naik.",
+     "options": [
+      "Karbon dioksida (CO₂)",
+      "Nitrogen (N₂)",
+      "Uap air (H₂O)",
+      "Oksigen (O₂)"
+     ],
+     "answer_index": 3,
+     "why": "Tanaman memecah molekul air dengan energi cahaya. Oksigen yang lepas membentuk gelembung.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "flow",
+     "title": "Reaksi Terang: dari cahaya ke ATP & NADPH",
+     "text": "Geser untuk melihat prosesnya.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Cahaya matahari masuk ke daun",
+       "values": [],
+       "active": [
+        "cahaya"
+       ]
+      },
+      {
+       "note": "Cahaya memecah H₂O → O₂ lepas",
+       "values": [],
+       "active": [
+        "h2o",
+        "o2"
+       ]
+      },
+      {
+       "note": "Elektron & H⁺ dari air diproses",
+       "values": [],
+       "active": [
+        "rantai"
+       ]
+      },
+      {
+       "note": "Hasil: ATP & NADPH siap pakai",
+       "values": [],
+       "active": [
+        "atp",
+        "nadph"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "cahaya",
+       "label": "Cahaya"
+      },
+      {
+       "id": "h2o",
+       "label": "H₂O"
+      },
+      {
+       "id": "o2",
+       "label": "O₂"
+      },
+      {
+       "id": "rantai",
+       "label": "Rantai Elektron"
+      },
+      {
+       "id": "atp",
+       "label": "ATP"
+      },
+      {
+       "id": "nadph",
+       "label": "NADPH"
+      }
+     ],
+     "edges": [
+      {
+       "source": "cahaya",
+       "target": "h2o",
+       "label": "memecah"
+      },
+      {
+       "source": "h2o",
+       "target": "o2",
+       "label": "lepas"
+      },
+      {
+       "source": "h2o",
+       "target": "rantai",
+       "label": "elektron + H⁺"
+      },
+      {
+       "source": "rantai",
+       "target": "atp",
+       "label": ""
+      },
+      {
+       "source": "rantai",
+       "target": "nadph",
+       "label": ""
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S3"
+     ]
+    },
+    {
+     "type": "cells",
+     "title": "O₂ dari H₂O, bukan dari CO₂",
+     "text": "Ilmuwan dulu kira O₂ berasal dari CO₂. Percobaan dengan isotop O-18 membuktikan aslinya.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "H₂O berlabel O-18 masuk ke tanaman.",
+       "values": [
+        "H₂¹⁸O",
+        "CO₂",
+        "→",
+        "?",
+        "?",
+        "?"
+       ],
+       "active": [
+        "0"
+       ]
+      },
+      {
+       "note": "Cahaya menyala. O₂ yang keluar berlabel ¹⁸O!",
+       "values": [
+        "H₂¹⁸O",
+        "CO₂",
+        "→",
+        "O₂ (¹⁸O)",
+        "ATP",
+        "NADPH"
+       ],
+       "active": [
+        "3"
+       ]
+      },
+      {
+       "note": "Coba label CO₂ saja. O₂ tetap tanpa label.",
+       "values": [
+        "H₂O",
+        "C¹⁸O₂",
+        "→",
+        "O₂ (tanpa label)",
+        "ATP",
+        "NADPH"
+       ],
+       "active": [
+        "3"
+       ]
+      }
+     ],
+     "numbered": true,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "say",
+     "title": "Reaksi Terang: jembatan antara cahaya dan energi kimia",
+     "text": "Terjadi di membran tilakoid. Mengubah H₂O + cahaya menjadi O₂, ATP, dan NADPH.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Sumber oksigen: anggapan umum vs fakta",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      "",
+      "Anggapan umum",
+      "Kebenaran"
+     ],
+     "rows": [
+      [
+       "O₂ berasal dari CO₂",
+       "✔ benar",
+       "✘ salah"
+      ],
+      [
+       "O₂ berasal dari H₂O",
+       "✘ salah",
+       "✔ benar"
+      ],
+      [
+       "Air cuma pelarut",
+       "✔ setuju",
+       "✘ tidak"
+      ]
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "match",
+     "title": "Cocokkan: masukan dan keluaran",
+     "text": "Pasangkan peran masing-masing.",
+     "options": [],
+     "answer_index": 0,
+     "why": "H₂O didonorkan elektronnya, cahaya sumber energi, O₂ hasil samping, ATP & NADPH produk utama.",
+     "items": [],
+     "pairs": [
+      {
+       "left": "H₂O",
+       "right": "Donor elektron"
+      },
+      {
+       "left": "Cahaya",
+       "right": "Sumber energi"
+      },
+      {
+       "left": "O₂",
+       "right": "Hasil samping"
+      },
+      {
+       "left": "ATP",
+       "right": "Mata uang energi"
+      },
+      {
+       "left": "NADPH",
+       "right": "Daya reduksi"
+      }
+     ],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "choice",
+     "title": "Apa yang terjadi jika tanaman kehabisan air?",
+     "text": "Di gurun, fotosintesis tetap butuh sedikit air. Kenapa?",
+     "options": [
+      "Air hanya untuk mendinginkan daun",
+      "Reaksi terang berhenti tanpa H₂O sebagai donor elektron",
+      "Fotosintesis bisa lanjut pakai CO₂ saja",
+      "Air hanya dipakai di reaksi gelap"
+     ],
+     "answer_index": 1,
+     "why": "Tanpa H₂O, rantai transpor elektron tidak punya sumber elektron. Seluruh reaksi terang berhenti.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    }
+   ],
+   "summary": [
+    "Reaksi terang mengubah cahaya jadi ATP dan NADPH.",
+    "Oksigen berasal dari pemecahan H₂O, bukan dari CO₂.",
+    "Merekayasa rantai elektron bisa meningkatkan hasil panen."
+   ],
+   "references": [
+    {
+     "id": "S1",
+     "title": "Enhancing the light reactions of photosynthesis: Strategies, controversies, and perspectives",
+     "locator": "Dario Leister, 2022",
+     "url": "https://doi.org/10.1016/j.molp.2022.08.005"
+    },
+    {
+     "id": "S2",
+     "title": "Enhancing photosynthesis in plants: the light reactions",
+     "locator": "Tanai Cardona dkk., 2018",
+     "url": "https://doi.org/10.1042/ebc20170015"
+    },
+    {
+     "id": "S3",
+     "title": "Sun‐induced Chl fluorescence and its importance for biophysical modeling of photosynthesis based on light reactions",
+     "locator": "Lianhong Gu dkk., 2019",
+     "url": "https://doi.org/10.1111/nph.15796"
+    }
+   ]
+  },
+  {
+   "concept_id": "calvin-cycle",
+   "concept_name": "Siklus Calvin",
+   "cards": [
+    {
+     "type": "flow",
+     "title": "3 fase Siklus Calvin",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Fiksasi: Rubisco mengikat CO₂ ke RuBP",
+       "values": [],
+       "active": [
+        "fiksasi"
+       ]
+      },
+      {
+       "note": "Reduksi: ATP + NADPH ubah 3-PGA jadi G3P",
+       "values": [],
+       "active": [
+        "reduksi"
+       ]
+      },
+      {
+       "note": "Regenerasi: sebagian G3P dipakai regenerasi RuBP",
+       "values": [],
+       "active": [
+        "regenerasi"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "fiksasi",
+       "label": "Fiksasi CO₂"
+      },
+      {
+       "id": "reduksi",
+       "label": "Reduksi"
+      },
+      {
+       "id": "regenerasi",
+       "label": "Regenerasi RuBP"
+      }
+     ],
+     "edges": [
+      {
+       "source": "fiksasi",
+       "target": "reduksi",
+       "label": "3-PGA"
+      },
+      {
+       "source": "reduksi",
+       "target": "regenerasi",
+       "label": "G3P"
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "cells",
+     "title": "Hitung molekul: 3 CO₂ jadi berapa G3P?",
+     "text": "Setiap 3 CO₂ masuk, siklus menghasilkan 1 molekul G3P (gula 3-karbon). Sisanya regenerasi RuBP.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "3 CO₂ + 3 RuBP masuk siklus",
+       "values": [
+        "3 CO₂",
+        "3 RuBP",
+        "",
+        "",
+        ""
+       ],
+       "active": [
+        "0",
+        "1"
+       ]
+      },
+      {
+       "note": "Dibantu 9 ATP + 6 NADPH",
+       "values": [
+        "3 CO₂",
+        "3 RuBP",
+        "9 ATP",
+        "6 NADPH",
+        ""
+       ],
+       "active": [
+        "2",
+        "3"
+       ]
+      },
+      {
+       "note": "Hasil: 1 G3P (gula) + regenerasi RuBP",
+       "values": [
+        "1 G3P ✅",
+        "3 RuBP 🔄",
+        "",
+        "",
+        ""
+       ],
+       "active": [
+        "0",
+        "1"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "say",
+     "title": "Siklus Calvin: pabrik gula di stroma",
+     "text": "Di dalam kloroplas, ada ruang cair bernama stroma. Di sinilah CO₂ diubah jadi gula, pakai energi dari reaksi terang, tapi tanpa cahaya langsung.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "choice",
+     "title": "Apa yang terjadi jika lampu dimatikan?",
+     "text": "Tiba-tiba gelap. Reaksi terang berhenti. Apakah Siklus Calvin langsung berhenti juga?",
+     "options": [
+      "Tidak, masih jalan sampai ATP/NADPH habis",
+      "Siklus berhenti, tapi tetap bisa fiksasi CO₂",
+      "Ya, karena butuh cahaya"
+     ],
+     "answer_index": 0,
+     "why": "Siklus Calvin tidak butuh cahaya langsung, hanya butuh ATP dan NADPH. Saat lampu mati, sisa ATP/NADPH masih bisa dipakai beberapa saat.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Reaksi Terang vs Siklus Calvin",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      "Aspek",
+      "Reaksi Terang",
+      "Siklus Calvin"
+     ],
+     "rows": [
+      [
+       "Butuh cahaya",
+       "Ya, langsung",
+       "Tidak, pakai ATP/NADPH"
+      ],
+      [
+       "Terjadi di",
+       "Membran tilakoid",
+       "Stroma"
+      ],
+      [
+       "Hasil utama",
+       "ATP & NADPH",
+       "G3P (gula)"
+      ]
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "choice",
+     "title": "Kenapa Rubisco kadang disebut 'malas'?",
+     "text": "Rubisco adalah enzim yang menangkap CO₂. Tapi kadang ia salah sasaran dan menangkap O₂. Ilmuwan ingin merekayasa Rubisco agar lebih efisien.",
+     "options": [
+      "Agar tanaman bisa hidup tanpa air",
+      "Agar fotosintesis lebih cepat dan hasil panen naik",
+      "Agar tanaman tidak perlu reaksi terang lagi"
+     ],
+     "answer_index": 1,
+     "why": "Rubisco yang lebih efisien bisa memfiksasi lebih banyak CO₂ per satuan energi, meningkatkan hasil panen dan produksi biofuel.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S3"
+     ]
+    }
+   ],
+   "summary": [
+    "Siklus Calvin mengubah CO₂ jadi gula di stroma tanpa cahaya langsung.",
+    "Ia menggunakan ATP dan NADPH dari reaksi terang sebagai sumber energi.",
+    "Tiga fasenya: fiksasi, reduksi, dan regenerasi RuBP."
+   ],
+   "references": [
+    {
+     "id": "S1",
+     "title": "Wikipedia: Calvin cycle",
+     "locator": "",
+     "url": "https://en.wikipedia.org/wiki/Calvin_cycle"
+    },
+    {
+     "id": "S3",
+     "title": "A functional five‐enzyme complex of chloroplasts involved in the Calvin cycle",
+     "locator": "Brigitte Gontero dkk., 1988",
+     "url": "https://doi.org/10.1111/j.1432-1033.1988.tb14018.x"
+    }
+   ]
+  },
+  {
+   "concept_id": "photosynthesis-products",
+   "concept_name": "Produk Fotosintesis: Oksigen dan Karbohidrat",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Tebak: apa yang dibuat daun ini?",
+     "text": "Sehelai daun terkena cahaya matahari. Ia menyerap CO₂ dan air. Dua hasil utama apa yang keluar?",
+     "options": [
+      "Air dan karbohidrat",
+      "CO₂ dan oksigen",
+      "Oksigen dan karbohidrat",
+      "Oksigen dan protein"
+     ],
+     "answer_index": 2,
+     "why": "Daun memecah air jadi oksigen dan mengubah CO₂ jadi karbohidrat (glukosa).",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "flow",
+     "title": "Proses dari awal sampai akhir",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Cahaya, CO₂, dan air masuk ke daun",
+       "values": [],
+       "active": [
+        "cahaya",
+        "co2",
+        "h2o",
+        "daun"
+       ]
+      },
+      {
+       "note": "Daun memecah air dan mengikat CO₂",
+       "values": [],
+       "active": [
+        "daun",
+        "o2",
+        "glukosa"
+       ]
+      },
+      {
+       "note": "Oksigen dilepaskan ke udara",
+       "values": [],
+       "active": [
+        "o2",
+        "udara"
+       ]
+      },
+      {
+       "note": "Glukosa disimpan sebagai pati",
+       "values": [],
+       "active": [
+        "glukosa",
+        "tanaman"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "cahaya",
+       "label": "Cahaya"
+      },
+      {
+       "id": "co2",
+       "label": "CO₂"
+      },
+      {
+       "id": "h2o",
+       "label": "Air"
+      },
+      {
+       "id": "daun",
+       "label": "Daun"
+      },
+      {
+       "id": "o2",
+       "label": "Oksigen"
+      },
+      {
+       "id": "glukosa",
+       "label": "Glukosa"
+      },
+      {
+       "id": "udara",
+       "label": "Udara"
+      },
+      {
+       "id": "tanaman",
+       "label": "Tanaman"
+      }
+     ],
+     "edges": [
+      {
+       "source": "cahaya",
+       "target": "daun",
+       "label": "masuk"
+      },
+      {
+       "source": "co2",
+       "target": "daun",
+       "label": "masuk"
+      },
+      {
+       "source": "h2o",
+       "target": "daun",
+       "label": "masuk"
+      },
+      {
+       "source": "daun",
+       "target": "o2",
+       "label": "hasil"
+      },
+      {
+       "source": "daun",
+       "target": "glukosa",
+       "label": "hasil"
+      },
+      {
+       "source": "o2",
+       "target": "udara",
+       "label": "lepas"
+      },
+      {
+       "source": "glukosa",
+       "target": "tanaman",
+       "label": "disimpan"
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "say",
+     "title": "Dua produk, dua peran hidup",
+     "text": "Oksigen dilepaskan ke udara sebagai hasil samping pemecahan air. Karbohidrat disimpan sebagai pati, cadangan energi dan bahan baku tumbuh.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "compare",
+     "title": "Miskonsepsi vs Fakta",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      "Miskonsepsi",
+      "Fakta"
+     ],
+     "rows": [
+      [
+       "Semua glukosa langsung dipakai",
+       "Glukosa disimpan sebagai pati"
+      ],
+      [
+       "Oksigen berasal dari CO₂",
+       "Oksigen berasal dari air (H₂O)"
+      ],
+      [
+       "Karbohidrat hanya sumber energi",
+       "Juga bahan baku pertumbuhan"
+      ]
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "match",
+     "title": "Cocokkan dengan prosesnya",
+     "text": "Di proses mana masing-masing dihasilkan atau dipakai?",
+     "options": [],
+     "answer_index": 0,
+     "why": "Air dipecah di reaksi terang dan melepas oksigen. CO₂ diikat di siklus Calvin dan jadi karbohidrat.",
+     "items": [],
+     "pairs": [
+      {
+       "left": "Oksigen",
+       "right": "Pemecahan air"
+      },
+      {
+       "left": "Karbohidrat",
+       "right": "Fiksasi CO₂"
+      },
+      {
+       "left": "Air (H₂O)",
+       "right": "Reaksi terang"
+      },
+      {
+       "left": "CO₂",
+       "right": "Siklus Calvin"
+      }
+     ],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    }
+   ],
+   "summary": [
+    "Fotosintesis menghasilkan oksigen dan karbohidrat.",
+    "Oksigen berasal dari pemecahan air, karbohidrat dari CO₂.",
+    "Keduanya esensial bagi kehidupan di Bumi."
+   ],
+   "references": []
+  },
+  {
+   "concept_id": "light-intensity",
+   "concept_name": "Intensitas Cahaya sebagai Faktor Pembatas",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Cahaya ditambah terus. Lajunya bagaimana?",
+     "text": "",
+     "options": [
+      "Naik terus tanpa batas",
+      "Naik, lalu mendatar",
+      "Tidak berubah sama sekali"
+     ],
+     "answer_index": 1,
+     "why": "Awalnya cahaya yang membatasi. Setelah cukup, giliran faktor lain, misalnya CO₂, yang membatasi."
+    },
+    {
+     "type": "chart",
+     "title": "Naik, jenuh, lalu bisa turun",
+     "text": "Gambaran kasar dengan skala 0 sampai 10. Geser cahayanya.",
+     "series": [
+      "Laju fotosintesis"
+     ],
+     "unit": "",
+     "stops": [
+      {
+       "label": "Gelap",
+       "values": [
+        0
+       ]
+      },
+      {
+       "label": "Remang",
+       "values": [
+        3
+       ]
+      },
+      {
+       "label": "Teduh",
+       "values": [
+        6
+       ]
+      },
+      {
+       "label": "Terang",
+       "values": [
+        9
+       ]
+      },
+      {
+       "label": "Sangat terang",
+       "values": [
+        10
+       ]
+      },
+      {
+       "label": "Berlebihan",
+       "values": [
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "type": "say",
+     "title": "Tiga fase respons cahaya",
+     "text": "Fase 1: Cahaya rendah, foton kurang, laju terbatas. Fase 2: Titik jenuh, mesinnya sudah bekerja penuh, laju mendatar. Fase 3: Fotoinhibisi, cahaya berlebih merusak klorofil, laju turun.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "flow",
+     "title": "Analoginya: mobil dan bahan bakar",
+     "text": "Foton = bensin, laju fotosintesis = kecepatan mobil.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Setetes bensin, mesin tidak bisa jalan",
+       "values": [],
+       "active": [
+        "a"
+       ]
+      },
+      {
+       "note": "Bensin cukup, mobil melaju stabil",
+       "values": [],
+       "active": [
+        "b"
+       ]
+      },
+      {
+       "note": "Bensin penuh + mesin overheat, rusak",
+       "values": [],
+       "active": [
+        "c"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "a",
+       "label": "Foton sedikit"
+      },
+      {
+       "id": "b",
+       "label": "Foton cukup"
+      },
+      {
+       "id": "c",
+       "label": "Foton berlebih"
+      }
+     ],
+     "edges": [
+      {
+       "source": "a",
+       "target": "b",
+       "label": "bertambah"
+      },
+      {
+       "source": "b",
+       "target": "c",
+       "label": "berlebihan"
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Kesalahan umum: makin terang makin baik?",
+     "text": "Misalkan laju fotosintesis bayam sudah jenuh. Petaninya menambah lampu lagi. Apa yang terjadi?",
+     "options": [
+      "Fotosintesis berhenti naik, energi terbuang",
+      "Fotosintesis naik terus karena lebih terang",
+      "Tanaman tumbuh dua kali lebih cepat"
+     ],
+     "answer_index": 0,
+     "why": "Setelah titik jenuh, menambah cahaya tidak menambah laju. Kalau berlebihan, malah bisa merusak klorofil (fotoinhibisi).",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Aplikasi: desain rumah kaca",
+     "text": "Misalkan selada di rumah kacamu jenuh pada 12.000 lux, tapi di musim hujan cahayanya hanya 3.000 lux. Apa tindakan terbaik?",
+     "options": [
+      "Biarkan saja, tanaman pasti beradaptasi",
+      "Ganti tanaman yang butuh lebih banyak cahaya",
+      "Beri lampu tambahan hingga 12000 lux"
+     ],
+     "answer_index": 2,
+     "why": "Karena cahaya di bawah titik jenuh membatasi fotosintesis, menambah lampu hingga 12000 lux meningkatkan laju hingga optimal.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1",
+      "S3"
+     ]
+    }
+   ],
+   "summary": [
+    "Intensitas cahaya rendah membatasi laju fotosintesis karena foton kurang.",
+    "Pada titik jenuh, laju konstan; cahaya berlebih menyebabkan fotoinhibisi.",
+    "Tiap tanaman punya titik jenuh berbeda, penting untuk desain rumah kaca."
+   ],
+   "references": [
+    {
+     "id": "S1",
+     "title": "Perancangan dan Realisasi Alat Pengukur Intensitas Cahaya",
+     "locator": "MUCHAMAD PAMUNGKAS dkk., 2015",
+     "url": "https://doi.org/10.26760/elkomika.v3i2.120"
+    },
+    {
+     "id": "S3",
+     "title": "ANALISIS INTENSITAS CAHAYA TERHADAP ENERGI LISTRIK YANG DIHASILKAN PANEL SURYA",
+     "locator": "Mukhamad Khumaidi Usman, 2020",
+     "url": "https://doi.org/10.30591/polektro.v9i2.2047"
+    }
+   ]
+  }
+ ]
+}

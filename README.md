@@ -59,6 +59,26 @@ uv run python -m stud_flow.exporter --katalog situs/index.html
 
 Isinya langsung tampil di halaman utama untuk semua orang, dikelompokkan per bidang ilmu, tanpa memakai saldo LLM. Baca dulu isinya sebelum dibagikan: pemeriksa otomatis menangkap banyak kesalahan, tapi tidak semuanya.
 
+### Membuka untuk publik
+
+`Dockerfile` siap dipakai di Hugging Face Spaces (Docker) atau hosting container lain. Isi ini sebagai *secret*, jangan di berkas:
+
+| Nama | Isi |
+| --- | --- |
+| `OPENROUTER_API_KEY` | Buat key khusus untuk server ini dan pasang batas kredit di OpenRouter |
+| `STUD_ADMIN_TOKEN` | Kata sandi panjang untuk masuk admin |
+| `STUD_SECRET` | Teks acak panjang untuk menandatangani cookie |
+| `HF_TOKEN` | Hanya bila memakai `STUD_BACKUP_DATASET` |
+
+Pengamannya:
+
+- API key hanya ada di server. Browser, hasil, dan pesan galat tidak pernah memuatnya.
+- Tiap pengunjung dapat 3 peta, dibatasi lagi per alamat IP dan per hari untuk semua orang, masing-masing paling banyak 6 konsep. Menghapus cookie tidak menambah jatah hari itu di luar batas IP dan harian.
+- Topik disaring sebelum pipeline jalan, dan baru muncul di katalog setelah lolos.
+- Admin bisa menarik peta dari katalog dengan tombol *Sembunyikan*.
+
+Tidak ada pembatas yang kebal. Batas kredit di OpenRouter adalah pagar terakhir, jadi jangan dilewatkan.
+
 ## Cara kerja
 
 ```

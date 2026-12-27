@@ -1,0 +1,2021 @@
+{
+ "slug": "peluang",
+ "status": "done",
+ "message": "",
+ "course_name": "Peluang",
+ "course_description": "Ruang sampel, peluang kejadian, peluang bersyarat, teorema Bayes, dan nilai harapan. Untuk pemula, dengan contoh sehari-hari.",
+ "course_language": "Bahasa Indonesia",
+ "max_concepts": 6,
+ "created_at": "2026-12-27T12:13:52+00:00",
+ "updated_at": "2026-12-27T12:26:09+00:00",
+ "concept_tree": {
+  "verified_concept_tree": [
+   {
+    "id": "aksioma-kolmogorov",
+    "name": "Aksioma Probabilitas Kolmogorov",
+    "description": "Tiga aksioma yang menjadi fondasi teori peluang: non-negativitas, normalisasi total, dan aditivitas untuk kejadian saling lepas.",
+    "core_truth": "Aksioma Kolmogorov menetapkan bahwa P(E) ≥ 0, P(S)=1, dan untuk kejadian saling lepas, P(∪Ei)=ΣP(Ei).",
+    "is_core": true,
+    "why": "Aksioma ini adalah fondasi teori peluang. Memahami aksioma memastikan bahwa semua perhitungan probabilitas konsisten dan logis.",
+    "opportunities": "Digunakan dalam pembuktian teorema-teorema probabilitas, seperti hukum bilangan besar dan teorema limit pusat.",
+    "disasters": "Jika aksioma dilanggar, maka probabilitas bisa menjadi tidak konsisten, seperti nilai negatif atau total lebih dari 1, yang menyebabkan kontradiksi dalam analisis.",
+    "depends_on": [],
+    "search_terms": [
+     "Kolmogorov axioms",
+     "axioms of probability",
+     "probability axioms",
+     "aksioma probabilitas",
+     "aksioma Kolmogorov"
+    ]
+   },
+   {
+    "id": "prob-fungsi",
+    "name": "Fungsi Probabilitas",
+    "description": "Probabilitas adalah fungsi yang memetakan setiap kejadian ke bilangan real antara 0 dan 1, mengukur seberapa mungkin kejadian tersebut terjadi.",
+    "core_truth": "Probabilitas adalah fungsi dari himpunan kejadian ke bilangan real antara 0 dan 1, dengan nilai 0 berarti tidak mungkin dan 1 berarti pasti.",
+    "is_core": true,
+    "why": "Mengapa perlu mempelajari fungsi probabilitas? Karena ini adalah dasar untuk mengukur ketidakpastian secara kuantitatif. Tanpa fungsi probabilitas, kita tidak bisa menetapkan angka pada kemungkinan suatu kejadian.",
+    "opportunities": "Digunakan dalam semua bidang yang melibatkan ketidakpastian, seperti peramalan cuaca, asuransi, analisis risiko, dan machine learning.",
+    "disasters": "Kesalahan dalam mendefinisikan fungsi probabilitas dapat menyebabkan kesimpulan yang salah, misalnya dalam pengambilan keputusan berdasarkan probabilitas yang tidak tepat.",
+    "depends_on": [
+     "aksioma-kolmogorov"
+    ],
+    "search_terms": [
+     "probability function",
+     "probability measure",
+     "fungsi peluang",
+     "ukuran probabilitas"
+    ]
+   },
+   {
+    "id": "ketidakpastian-kejadian",
+    "name": "Pengukuran Ketidakpastian Kejadian",
+    "description": "Teori peluang menyediakan kerangka untuk mengukur tingkat ketidakpastian suatu kejadian tunggal melalui nilai probabilitas yang ditetapkan.",
+    "core_truth": "Teori peluang adalah cabang matematika yang mempelajari ketidakpastian dan memberikan angka kuantitatif yang mewakili kemungkinan suatu kejadian terjadi.",
+    "is_core": true,
+    "why": "Untuk mengkuantifikasi seberapa mungkin suatu kejadian terjadi, yang penting dalam pengambilan keputusan di bawah ketidakpastian.",
+    "opportunities": "Aplikasi dalam diagnosis medis, di mana probabilitas penyakit berdasarkan gejala, dan dalam pengujian hipotesis.",
+    "disasters": "Misinterpretasi probabilitas kejadian tunggal, seperti menganggap probabilitas 0,1 berarti kejadian pasti tidak terjadi, padahal masih mungkin.",
+    "depends_on": [
+     "prob-fungsi"
+    ],
+    "search_terms": [
+     "uncertainty measurement",
+     "event probability",
+     "theory of probability",
+     "pengukuran ketidakpastian",
+     "peluang kejadian"
+    ]
+   },
+   {
+    "id": "nilai-harapan",
+    "name": "Nilai Harapan",
+    "description": "Nilai harapan adalah rata-rata tertimbang dari semua hasil yang mungkin dalam suatu eksperimen, di mana setiap hasil diberi bobot sesuai dengan probabilitas kemunculannya.",
+    "core_truth": "Nilai harapan adalah rata-rata tertimbang dari semua hasil yang mungkin, dengan bobot berupa probabilitas masing-masing hasil.",
+    "is_core": true,
+    "why": "Nilai harapan memberikan gambaran tentang hasil rata-rata dari suatu eksperimen acak, yang penting untuk perencanaan dan evaluasi.",
+    "opportunities": "Digunakan dalam analisis investasi untuk menghitung return ekspektasian, dalam game theory, dan dalam evaluasi model prediktif.",
+    "disasters": "Menganggap nilai harapan sebagai hasil yang pasti, padahal nilai harapan adalah rata-rata jangka panjang, bukan hasil tunggal.",
+    "depends_on": [
+     "prob-fungsi"
+    ],
+    "search_terms": [
+     "expected value",
+     "expectation",
+     "mean",
+     "nilai harapan",
+     "ekspektasi"
+    ]
+   },
+   {
+    "id": "kebebasan-kejadian",
+    "name": "Kebebasan Dua Kejadian",
+    "description": "Dua kejadian dikatakan bebas jika probabilitas keduanya terjadi bersamaan sama dengan hasil kali probabilitas masing-masing kejadian.",
+    "core_truth": "Kebebasan dua kejadian berarti peluang keduanya terjadi sama dengan hasil kali peluang masing-masing kejadian.",
+    "is_core": true,
+    "why": "Konsep ini penting untuk memahami hubungan antara kejadian dan untuk memodelkan sistem di mana kejadian tidak saling mempengaruhi.",
+    "opportunities": "Dalam analisis reliabilitas sistem, di mana komponen diasumsikan independen, dan dalam machine learning untuk asumsi naif Bayes.",
+    "disasters": "Mengasumsikan kebebasan ketika kejadian sebenarnya bergantung dapat menyebabkan kesalahan besar, seperti dalam analisis risiko gempa bumi.",
+    "depends_on": [
+     "prob-fungsi",
+     "ketidakpastian-kejadian"
+    ],
+    "search_terms": [
+     "statistical independence",
+     "independent events",
+     "independence",
+     "kebebasan statistik",
+     "kejadian bebas"
+    ]
+   },
+   {
+    "id": "prob-bersyarat",
+    "name": "Probabilitas Bersyarat",
+    "description": "Probabilitas suatu kejadian A terjadi dengan syarat kejadian B telah terjadi, dinotasikan P(A|B) = P(A∩B)/P(B) dengan P(B) > 0.",
+    "core_truth": "Probabilitas bersyarat P(A|B) = P(A∩B)/P(B) untuk P(B) > 0, dan merupakan konsep fundamental untuk memperbarui keyakinan berdasarkan informasi baru.",
+    "is_core": true,
+    "why": "Tanpa probabilitas bersyarat, kita tidak dapat memperbarui keyakinan setelah memperoleh informasi baru — yang merupakan inti dari inferensi statistik.",
+    "opportunities": "Penerapan penting dalam diagnosis medis (probabilitas penyakit setelah hasil tes), filter spam, dan pembelajaran mesin probabilistik.",
+    "disasters": "Mengabaikan kondisi dapat menyebabkan kekeliruan prosekutor (prosecutor's fallacy) di pengadilan atau kesalahan diagnosis medis yang fatal.",
+    "depends_on": [
+     "prob-fungsi",
+     "ketidakpastian-kejadian"
+    ],
+    "search_terms": [
+     "conditional probability",
+     "conditional probability formula",
+     "probabilitas bersyarat",
+     "peluang bersyarat"
+    ]
+   }
+  ],
+  "corrections_log": [
+   {
+    "concept_id": "ketidakpastian-kejadian",
+    "field_corrected": "core_truth",
+    "original": "Teori peluang mempelajari ketidakpastian dan memberikan angka kuantitatif yang mewakili kemungkinan suatu kejadian terjadi.",
+    "corrected": "Teori peluang adalah cabang matematika yang mempelajari ketidakpastian dan memberikan angka kuantitatif yang mewakili kemungkinan suatu kejadian terjadi.",
+    "reason": "Core truth sebelumnya merupakan pernyataan yang terlalu sempit karena hanya berbicara tentang apa yang dilakukan teori peluang, bukan esensi identitasnya. Koreksi ini menambahkan bahwa teori peluang adalah cabang matematika untuk presisi akademis."
+   },
+   {
+    "concept_id": "ketidakpastian-kejadian",
+    "field_corrected": "search_terms",
+    "original": "",
+    "corrected": "[\"uncertainty measurement\",\"event probability\",\"theory of probability\",\"pengukuran ketidakpastian\",\"peluang kejadian\"]",
+    "reason": "Mengganti 'uncertainty' dengan 'theory of probability' karena istilah sebelumnya terlalu umum dan kurang spesifik sebagai istilah pencarian untuk konsep ini."
+   },
+   {
+    "concept_id": "kebebasan-kejadian",
+    "field_corrected": "depends_on",
+    "original": "[\"ketidakpastian-kejadian\"]",
+    "corrected": "[\"prob-fungsi\",\"ketidakpastian-kejadian\"]",
+    "reason": "Kebebasan dua kejadian secara langsung bergantung pada fungsi probabilitas (definisi P(A∩B)=P(A)P(B) memerlukan fungsi probabilitas), bukan hanya pada pengukuran ketidakpastian. Ketergantungan pada 'prob-fungsi' sebelumnya dihilangkan, sehingga ditambahkan kembali."
+   }
+  ],
+  "added_concepts": [
+   "prob-bersyarat",
+   "teorema-bayes",
+   "variabel-acak",
+   "distribusi-prob",
+   "hukum-bilangan-besar",
+   "teorema-limit-pusat"
+  ],
+  "removed_concepts": [],
+  "integrity_score": 0.92,
+  "subject": "Matematika"
+ },
+ "lessons": [
+  {
+   "concept_id": "aksioma-kolmogorov",
+   "concept_name": "Aksioma Probabilitas Kolmogorov",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Tebak: mana peluang yang masuk akal?",
+     "text": "",
+     "options": [
+      "Hujan 0,7 | Tidak 0,4",
+      "Gambar 0,5 | Angka 0,5",
+      "1=0,2 | 2=0,2 | 3=0,2 | 4=0,2 | 5=0,2 | 6=−0,2"
+     ],
+     "answer_index": 1,
+     "why": "Opsi pertama total >1 (1,1). Opsi ketiga ada nilai negatif. Hanya opsi kedua yang semua ≥0 dan total=1.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "cells",
+     "title": "Dadu 6 sisi: uji tiga aksioma",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Semua nilai ≥ 0 → Aksioma 1",
+       "values": [
+        "P(1)=1/6",
+        "P(2)=1/6",
+        "P(3)=1/6",
+        "P(4)=1/6",
+        "P(5)=1/6",
+        "P(6)=1/6"
+       ],
+       "active": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      },
+      {
+       "note": "Total = 1 → Aksioma 2",
+       "values": [
+        "P(1)+...+P(6)",
+        "= 6×(1/6)",
+        "= 1"
+       ],
+       "active": [
+        "0",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "note": "Saling lepas → dijumlah → Aksioma 3",
+       "values": [
+        "P({2,4,6})",
+        "= P(2)+P(4)+P(6)",
+        "= 3/6",
+        "= 1/2"
+       ],
+       "active": [
+        "0",
+        "1",
+        "2",
+        "3"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "say",
+     "title": "Tiga Aksioma Kolmogorov",
+     "text": "Aksioma 1 (Non-Negativitas): P(E) ≥ 0\nAksioma 2 (Normalisasi): P(S) = 1\nAksioma 3 (Aditivitas): Jika A∩B=∅ maka P(A∪B)=P(A)+P(B)",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Mana yang melanggar aksioma?",
+     "text": "Tiap pilihan sudah memuat semua kemungkinan.",
+     "options": [
+      "P(X)=0,8 P(Y)=0,3",
+      "P(A)=0,3 P(B)=0,3 P(C)=0,4",
+      "P(1)=0,5 P(2)=0,25 P(3)=0,25"
+     ],
+     "answer_index": 0,
+     "why": "0,8+0,3=1,1 > 1, melanggar Aksioma 2. Jumlah peluang semua kemungkinan harus tepat 1.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "As atau Hati?",
+     "text": "Dari 52 kartu: As=4, Hati=13, As♥=1.",
+     "options": [
+      "4/52 × 13/52 = 1/52",
+      "4/52 + 13/52 − 1/52 = 16/52",
+      "4/52 + 13/52 = 17/52"
+     ],
+     "answer_index": 1,
+     "why": "As dan Hati tidak saling lepas (ada As Hati). Aksioma 3 hanya untuk kejadian saling lepas. Kurangi irisan: P(A∪B)=P(A)+P(B)−P(A∩B).",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "compare",
+     "title": "Ringkasan Tiga Aksioma",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      "Aksioma",
+      "Pernyataan",
+      "Contoh Dadu"
+     ],
+     "rows": [
+      [
+       "1: Non-Negatif",
+       "P(E) ≥ 0",
+       "P(3) = 1/6 ≥ 0 ✓"
+      ],
+      [
+       "2: Normalisasi",
+       "P(S) = 1",
+       "∑P(i) = 1 ✓"
+      ],
+      [
+       "3: Aditivitas",
+       "P(A∪B)=P(A)+P(B) jika A∩B=∅",
+       "P(genap)=P(2)+P(4)+P(6)"
+      ]
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "match",
+     "title": "Cocokkan aksioma dengan artinya",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "Ketiga aksioma ini adalah fondasi teori peluang modern.",
+     "items": [],
+     "pairs": [
+      {
+       "left": "Non-Negativitas",
+       "right": "P(E) ≥ 0"
+      },
+      {
+       "left": "Normalisasi",
+       "right": "P(S) = 1"
+      },
+      {
+       "left": "Aditivitas",
+       "right": "P(A∪B) = P(A)+P(B)"
+      }
+     ],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Peluang bilangan prima dari dadu?",
+     "text": "Dadu 6 sisi. Prima: {2,3,5}.",
+     "options": [
+      "1/6 + 1/6 + 1/6 = 1/2",
+      "1/6 × 1/6 × 1/6 = 1/216",
+      "Tidak bisa pakai aksioma"
+     ],
+     "answer_index": 0,
+     "why": "{2}, {3}, {5} saling lepas. Aksioma 3: jumlahkan peluang masing-masing. Hasil 3/6 = 1/2.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    }
+   ],
+   "summary": [
+    "Tiga aksioma Kolmogorov: non-negatif, normalisasi total, dan aditivitas.",
+    "Semua perhitungan probabilitas harus konsisten dengan ketiga aksioma ini.",
+    "Aksioma ini menjadi fondasi untuk teorema peluang seperti hukum bilangan besar."
+   ],
+   "references": []
+  },
+  {
+   "concept_id": "prob-fungsi",
+   "concept_name": "Fungsi Probabilitas",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Cuaca besok: seberapa yakin?",
+     "text": "Seorang meteorolog mengatakan: \"Peluang hujan besok adalah 0,7.\" Menurut kamu, apa arti angka 0,7 itu?",
+     "options": [
+      "Dari 10 hari dengan kondisi serupa, 7 hari akan hujan",
+      "Besok pasti hujan 70% dari waktu",
+      "Hujan akan turun selama 7 jam dari 10 jam"
+     ],
+     "answer_index": 0,
+     "why": "Probabilitas 0,7 artinya dari banyak hari yang identik, 70% akan hujan. Bukan durasi atau kepastian sebagian.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "flow",
+     "title": "Kejadian → Angka",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Domain: semua kejadian yang mungkin.",
+       "values": [
+        "Lempar koin",
+        "Lempar dadu",
+        "Cuaca besok"
+       ],
+       "active": [
+        "K1"
+       ]
+      },
+      {
+       "note": "Fungsi P memetakan setiap kejadian ke [0,1].",
+       "values": [
+        "Lempar koin",
+        "Lempar dadu",
+        "Cuaca besok"
+       ],
+       "active": [
+        "P"
+       ]
+      },
+      {
+       "note": "Hasil: angka probabilitas untuk setiap kejadian.",
+       "values": [
+        "P(Lempar koin)",
+        "P(Lempar dadu)",
+        "P(Cuaca besok)"
+       ],
+       "active": [
+        "K2"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "K1",
+       "label": "Kejadian"
+      },
+      {
+       "id": "P",
+       "label": "Fungsi P"
+      },
+      {
+       "id": "K2",
+       "label": "[0,1]"
+      }
+     ],
+     "edges": [
+      {
+       "source": "K1",
+       "target": "P",
+       "label": "masukan"
+      },
+      {
+       "source": "P",
+       "target": "K2",
+       "label": "keluaran"
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "cells",
+     "title": "Lempar koin: P(muka) = ?",
+     "text": "Koin seimbang: dua sisi sama mungkin.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Ruang sampel: dua kemungkinan.",
+       "values": [
+        "Muka (M)",
+        "Belakang (B)"
+       ],
+       "active": [
+        "0",
+        "1"
+       ]
+      },
+      {
+       "note": "Setiap sisi mendapat probabilitas yang sama.",
+       "values": [
+        "1/2",
+        "1/2"
+       ],
+       "active": [
+        "0",
+        "1"
+       ]
+      },
+      {
+       "note": "P(M) = 0,5, tepat satu angka antara 0 dan 1.",
+       "values": [
+        "P(M) = 0,5",
+        ""
+       ],
+       "active": [
+        "0"
+       ]
+      }
+     ],
+     "numbered": true,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "say",
+     "title": "Fungsi Probabilitas: definisi singkat",
+     "text": "Fungsi probabilitas P memetakan setiap kejadian ke bilangan real antara 0 dan 1. Nilai 0 = tidak mungkin, 1 = pasti. Setiap kejadian mendapat tepat satu nilai.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Kesalahan umum: mana yang salah?",
+     "text": "Mana pernyataan di bawah ini yang KELIRU tentang fungsi probabilitas?",
+     "options": [
+      "P(angka genap pada dadu) = 0,5",
+      "P(mata dadu 7) = 1, karena dadu pasti menunjukkan angka",
+      "P(matahari terbit besok) = 1"
+     ],
+     "answer_index": 1,
+     "why": "Mata dadu 7 tidak mungkin terjadi, jadi P = 0, bukan 1. Fungsi probabilitas harus memberi nilai yang tepat sesuai kemungkinan.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "match",
+     "title": "Cocokkan kejadian dengan probabilitasnya",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [
+      {
+       "left": "Koin muka",
+       "right": "0,5"
+      },
+      {
+       "left": "Dadu angka 6",
+       "right": "0,166..."
+      },
+      {
+       "left": "Matahari terbit dari barat",
+       "right": "0"
+      },
+      {
+       "left": "Besok akan ada hari",
+       "right": "1"
+      }
+     ],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Uji pemahaman: pilih yang benar",
+     "text": "Seorang teman bilang: \"Peluang aku lulus ujian itu 2 karena aku belajar dua kali lipat.\" Apa yang salah?",
+     "options": [
+      "Tidak ada yang salah, angka 2 masuk akal",
+      "Belajar dua kali lipat tidak memengaruhi peluang",
+      "Probabilitas tidak bisa lebih dari 1"
+     ],
+     "answer_index": 2,
+     "why": "Fungsi probabilitas hanya menghasilkan nilai antara 0 dan 1. Angka 2 tidak mungkin sebagai nilai probabilitas.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    }
+   ],
+   "summary": [
+    "Probabilitas adalah fungsi yang memetakan kejadian ke bilangan antara 0 dan 1.",
+    "Nilai 0 berarti tidak mungkin, nilai 1 berarti pasti.",
+    "Setiap kejadian mendapat tepat satu nilai probabilitas, tidak lebih dari 1."
+   ],
+   "references": []
+  },
+  {
+   "concept_id": "ketidakpastian-kejadian",
+   "concept_name": "Pengukuran Ketidakpastian Kejadian",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Apa artinya \"70% kemungkinan hujan\"?",
+     "text": "Cuaca: 70% kemungkinan hujan besok. Kamu tidak bawa payung.",
+     "options": [
+      "Besok pasti tidak hujan",
+      "Besok pasti hujan",
+      "Tidak bisa ditafsirkan",
+      "Hujan lebih mungkin daripada tidak"
+     ],
+     "answer_index": 3,
+     "why": "70% berarti dari banyak hari serupa, 70 di antaranya hujan. Untuk besok, hujan lebih mungkin daripada tidak.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "flow",
+     "title": "Skala probabilitas: dari mustahil ke pasti",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "0 = kejadian mustahil (misal: dadu mata 7)",
+       "values": [],
+       "active": [
+        "0"
+       ]
+      },
+      {
+       "note": "0,5 = sama mungkin terjadi atau tidak (koin)",
+       "values": [],
+       "active": [
+        "0",
+        "05"
+       ]
+      },
+      {
+       "note": "1 = kejadian pasti (misal: matahari terbit)",
+       "values": [],
+       "active": [
+        "0",
+        "05",
+        "1"
+       ]
+      },
+      {
+       "note": "Semua probabilitas ada di antara 0 dan 1",
+       "values": [],
+       "active": [
+        "0",
+        "025",
+        "05",
+        "075",
+        "1"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "0",
+       "label": "Mustahil (0)"
+      },
+      {
+       "id": "025",
+       "label": "Kecil (0,25)"
+      },
+      {
+       "id": "05",
+       "label": "Setengah (0,5)"
+      },
+      {
+       "id": "075",
+       "label": "Besar (0,75)"
+      },
+      {
+       "id": "1",
+       "label": "Pasti (1)"
+      }
+     ],
+     "edges": [
+      {
+       "source": "0",
+       "target": "025",
+       "label": ""
+      },
+      {
+       "source": "025",
+       "target": "05",
+       "label": ""
+      },
+      {
+       "source": "05",
+       "target": "075",
+       "label": ""
+      },
+      {
+       "source": "075",
+       "target": "1",
+       "label": ""
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "say",
+     "title": "Ukuran ketidakpastian dalam angka",
+     "text": "Probabilitas adalah angka antara 0 dan 1 yang mengukur seberapa mungkin suatu kejadian terjadi. Semakin dekat ke 1, semakin mungkin terjadi.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Hitung probabilitas sederhana",
+     "text": "Dadu 6 sisi seimbang dilempar. Berapa probabilitas muncul mata 4?",
+     "options": [
+      "1/2",
+      "0",
+      "1/6",
+      "1/4"
+     ],
+     "answer_index": 2,
+     "why": "Total ada 6 hasil yang sama mungkin. Mata 4 adalah satu di antaranya, jadi probabilitas = 1/6.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "compare",
+     "title": "Contoh kejadian pada skala probabilitas",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      "Kejadian",
+      "Probabilitas",
+      "Arti"
+     ],
+     "rows": [
+      [
+       "Matahari terbit di timur",
+       "1",
+       "Pasti terjadi"
+      ],
+      [
+       "Lempar koin dapat gambar",
+       "0,5",
+       "Sama mungkin"
+      ],
+      [
+       "Besok hujan (ramalan BMKG)",
+       "0,7",
+       "Lebih mungkin"
+      ],
+      [
+       "Lahir di bulan Januari",
+       "1/12 ≈ 0,08",
+       "Kecil tapi mungkin"
+      ]
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Probabilitas 0,1, apa artinya?",
+     "text": "",
+     "options": [
+      "Kejadian itu pasti terjadi",
+      "Tidak ada arti yang jelas",
+      "Kejadian itu pasti tidak terjadi",
+      "Mungkin terjadi, tapi kemungkinan kecil"
+     ],
+     "answer_index": 3,
+     "why": "0,1 berarti 1 dari 10 kemungkinan. Masih mungkin terjadi, meski kecil. Bukan mustahil dan bukan pasti.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "match",
+     "title": "Pasangkan kejadian dengan probabilitasnya",
+     "text": "Hubungkan setiap kejadian dengan probabilitas yang tepat.",
+     "options": [],
+     "answer_index": 0,
+     "why": "Koin 2 sisi → 1/2 = 0,5. Dadu hanya 1-6, mata 7 mustahil → 0. Matahari pasti terbit → 1. 1 dari 7 hari → 1/7.",
+     "items": [],
+     "pairs": [
+      {
+       "left": "Koin dapat angka",
+       "right": "0,5"
+      },
+      {
+       "left": "Dadu mata 7",
+       "right": "0"
+      },
+      {
+       "left": "Matahari terbit",
+       "right": "1"
+      },
+      {
+       "left": "Hari lahirmu hari Sabtu",
+       "right": "1/7 ≈ 0,14"
+      }
+     ],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Terapkan: probabilitas dalam olahraga",
+     "text": "Tim sepak bola memiliki probabilitas menang 0,7. Apa artinya?",
+     "options": [
+      "Tim pasti kalah",
+      "Tim pasti menang",
+      "Dari 10 pertandingan serupa, tim menang sekitar 7",
+      "Peluang menang tidak bisa diukur"
+     ],
+     "answer_index": 2,
+     "why": "Probabilitas 0,7 menunjukkan kecenderungan jangka panjang: dari banyak pertandingan serupa, sekitar 70% dimenangkan.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    }
+   ],
+   "summary": [
+    "Probabilitas adalah angka antara 0 (mustahil) dan 1 (pasti).",
+    "Semakin dekat ke 1, semakin mungkin kejadian itu terjadi.",
+    "Probabilitas kecil bukan berarti mustahil, tetap mungkin terjadi."
+   ],
+   "references": []
+  },
+  {
+   "concept_id": "nilai-harapan",
+   "concept_name": "Nilai Harapan",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Lempar koin: Rp4.000 jika Gambar, rugi Rp3.000 jika Angka",
+     "text": "Koin seimbang: 50% Gambar, 50% Angka. Kalau dimainkan berkali-kali, untung atau rugi?",
+     "options": [
+      "Untung",
+      "Rugi"
+     ],
+     "answer_index": 0,
+     "why": "Setiap lemparan rata-rata memberi Rp500. Sekali main tetap bisa rugi.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "flow",
+     "title": "Pohon kemungkinan lemparan koin",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Satu lemparan koin.",
+       "values": [],
+       "active": [
+        "koin"
+       ]
+      },
+      {
+       "note": "Dua kemungkinan hasil, masing-masing 50%.",
+       "values": [],
+       "active": [
+        "koin",
+        "gambar",
+        "angka"
+       ]
+      },
+      {
+       "note": "Hasil Gambar: +Rp4.000. Angka: −Rp3.000.",
+       "values": [],
+       "active": [
+        "koin",
+        "gambar",
+        "angka",
+        "untung",
+        "rugi"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "koin",
+       "label": "Koin"
+      },
+      {
+       "id": "gambar",
+       "label": "Gambar"
+      },
+      {
+       "id": "angka",
+       "label": "Angka"
+      },
+      {
+       "id": "untung",
+       "label": "+Rp4.000"
+      },
+      {
+       "id": "rugi",
+       "label": "−Rp3.000"
+      }
+     ],
+     "edges": [
+      {
+       "source": "koin",
+       "target": "gambar",
+       "label": "50%"
+      },
+      {
+       "source": "koin",
+       "target": "angka",
+       "label": "50%"
+      },
+      {
+       "source": "gambar",
+       "target": "untung",
+       "label": ""
+      },
+      {
+       "source": "angka",
+       "target": "rugi",
+       "label": ""
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "say",
+     "title": "Apa itu Nilai Harapan?",
+     "text": "Nilai Harapan = (hasil × probabilitas), dijumlah untuk semua kemungkinan.\n\nKoin tadi:\n(4.000 × 0,5) + (−3.000 × 0,5)\n= 2.000 − 1.500 = Rp500.\n\nBukan hasil pasti, tapi rata-rata jangka panjang.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Dadu: berapa rata-rata terima per lemparan?",
+     "text": "Harga main Rp10.000. Lempar dadu 6 sisi, terima Rp1.000 untuk tiap mata. Hitung Nilai Harapan dari uang yang kamu terima.",
+     "options": [
+      "Rp3.000",
+      "Rp4.500",
+      "Rp2.500",
+      "Rp3.500"
+     ],
+     "answer_index": 3,
+     "why": "Rata-rata angka dadu = (1+2+3+4+5+6)/6 = 3,5. Nilai Harapan = 3,5 × Rp1.000 = Rp3.500.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "compare",
+     "title": "Tabel berbobot: koin Gambar vs Angka",
+     "text": "Setiap hasil dikali probabilitasnya, lalu dijumlah. Itulah Nilai Harapan.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      "Hasil",
+      "Nilai (Rp)",
+      "Prob",
+      "Bobot (Rp)"
+     ],
+     "rows": [
+      [
+       "Gambar",
+       "4.000",
+       "0,5",
+       "2.000"
+      ],
+      [
+       "Angka",
+       "−3.000",
+       "0,5",
+       "−1.500"
+      ],
+      [
+       "Nilai Harapan",
+       "",
+       "",
+       "500"
+      ]
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Kesalahan umum: apa arti Rp3.500 tadi?",
+     "text": "",
+     "options": [
+      "Rata-rata dari banyak lemparan ≈ Rp3.500",
+      "Lempar sekali pasti dapat Rp3.500"
+     ],
+     "answer_index": 0,
+     "why": "Nilai Harapan adalah rata-rata jangka panjang, bukan hasil yang pasti dalam satu percobaan.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Nilai ujian: hitung skor rata-rata yang diharapkan",
+     "text": "40% siswa dapat A (skor 90), 60% dapat B (skor 75). Berapa Nilai Harapan skor satu siswa?",
+     "options": [
+      "81",
+      "78",
+      "82,5",
+      "85"
+     ],
+     "answer_index": 0,
+     "why": "Nilai Harapan = (90 × 0,4) + (75 × 0,6) = 36 + 45 = 81.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    }
+   ],
+   "summary": [
+    "Nilai Harapan = jumlah dari (hasil × probabilitas) semua kemungkinan.",
+    "Ini adalah rata-rata jangka panjang, bukan hasil yang pasti terjadi.",
+    "Gunakan untuk membandingkan pilihan dalam ketidakpastian."
+   ],
+   "references": []
+  },
+  {
+   "concept_id": "kebebasan-kejadian",
+   "concept_name": "Kebebasan Dua Kejadian",
+   "cards": [
+    {
+     "type": "cells",
+     "title": "Hasil lemparan dua koin (100×)",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "4 kemungkinan hasil: AA, AB, BA, BB",
+       "values": [
+        "AA",
+        "AB",
+        "BA",
+        "BB"
+       ],
+       "active": []
+      },
+      {
+       "note": "Setelah 100 lemparan, tiap hasil ≈ 25×",
+       "values": [
+        "AA",
+        "AB",
+        "BA",
+        "BB"
+       ],
+       "active": []
+      }
+     ],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "say",
+     "title": "Dua kejadian dikatakan bebas jika ...",
+     "text": "Peluang keduanya terjadi = peluang kejadian pertama × peluang kejadian kedua. Rumus: P(A∩B) = P(A) × P(B). Ini definisi kebebasan dua kejadian.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "choice",
+     "title": "Apakah ini kejadian bebas?",
+     "text": "Kotak berisi 3 kelereng merah dan 2 biru. Kamu ambil satu, lihat warnanya, lalu ambil satu lagi tanpa mengembalikan. Apakah kejadian 'merah pertama' dan 'merah kedua' bebas?",
+     "options": [
+      "Tidak bebas",
+      "Ya, bebas"
+     ],
+     "answer_index": 0,
+     "why": "Setelah ambil pertama, isi berubah. Peluang merah kedua tergantung hasil pertama, jadi tidak bebas.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "cells",
+     "title": "Lihat bedanya: dengan vs tanpa pengembalian",
+     "text": "Kolom: peluang merah kedua.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Dengan pengembalian: P(merah) tetap 3/5",
+       "values": [
+        "Ambil 1",
+        "Kembalikan",
+        "Ambil 2",
+        "P(merah)=3/5"
+       ],
+       "active": [
+        "3"
+       ]
+      },
+      {
+       "note": "Tanpa pengembalian: P(merah) berubah jadi 2/4",
+       "values": [
+        "Ambil 1",
+        "Jangan kembali",
+        "Ambil 2",
+        "P(merah)=2/4"
+       ],
+       "active": [
+        "3"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "flow",
+     "title": "Sistem seri: dua komponen bebas",
+     "text": "Sistem bekerja hanya jika kedua komponen berfungsi. Peluang masing-masing 0,9. Sistem berfungsi = 0,9 × 0,9 = 0,81.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Keduanya harus 'Hidup' agar sistem jalan",
+       "values": [],
+       "active": []
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "A",
+       "label": "Komponen A"
+      },
+      {
+       "id": "B",
+       "label": "Komponen B"
+      },
+      {
+       "id": "S",
+       "label": "Sistem"
+      }
+     ],
+     "edges": [
+      {
+       "source": "A",
+       "target": "B",
+       "label": "seri"
+      },
+      {
+       "source": "B",
+       "target": "S",
+       "label": ""
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Kapan kita bisa kalikan peluang?",
+     "text": "Peluang hujan 0,3. Peluang kamu lupa payung 0,2. Berapa peluang hujan DAN lupa payung, jika keduanya bebas?",
+     "options": [
+      "0,3 / 0,2 = 1,5",
+      "0,3 × 0,2 = 0,06",
+      "Tidak bisa dihitung",
+      "0,3 + 0,2 = 0,5"
+     ],
+     "answer_index": 1,
+     "why": "Karena bebas, P(hujan ∩ lupa) = P(hujan) × P(lupa) = 0,3 × 0,2 = 0,06.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    }
+   ],
+   "summary": [
+    "Dua kejadian bebas jika P(A∩B) = P(A) × P(B).",
+    "Tanpa pengembalian, kejadian biasanya tergantung satu sama lain.",
+    "Asumsi bebas yang salah dapat merusak analisis risiko."
+   ],
+   "references": [
+    {
+     "id": "S1",
+     "title": "Statistical Independence in Probability, Analysis, and Number Theory",
+     "locator": "Mark Kac, 1959",
+     "url": "https://doi.org/10.5948/upo9781614440123"
+    }
+   ]
+  },
+  {
+   "concept_id": "prob-bersyarat",
+   "concept_name": "Probabilitas Bersyarat",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Tebak peluangnya",
+     "text": "Di sebuah kota, 1% penduduk terkena penyakit X. Sebuah tes mendeteksi 95% orang sakit (positif benar) dan 5% orang sehat salah-positif. Seseorang dites positif. Menurutmu, berapa peluang dia benar-benar sakit?",
+     "options": [
+      "Sekitar 50%",
+      "Sekitar 95%",
+      "Sekitar 16%",
+      "Sekitar 1%"
+     ],
+     "answer_index": 2,
+     "why": "Dari 1000 orang, ~10 sakit (9,5 positif) + ~990 sehat (49,5 positif) = 59 positif, hanya 9,5 yang sakit. 9,5/59 ≈ 16%.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "cells",
+     "title": "Lihat hitungannya",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Populasi 1000 orang",
+       "values": [
+        "Sakit",
+        "Sehat"
+       ],
+       "active": []
+      },
+      {
+       "note": "1% sakit = 10 orang",
+       "values": [
+        "Sakit: 10",
+        "Sehat: 990"
+       ],
+       "active": [
+        "0",
+        "1"
+       ]
+      },
+      {
+       "note": "Tes pada 10 sakit → 9,5 positif",
+       "values": [
+        "Sakit+Pos: 9,5",
+        "Sakit–Neg: 0,5",
+        "Sehat: 990"
+       ],
+       "active": [
+        "0"
+       ]
+      },
+      {
+       "note": "Tes pada 990 sehat → 49,5 positif",
+       "values": [
+        "Sakit+Pos: 9,5",
+        "Sehat+Pos: 49,5",
+        "Sehat–Neg: 940,5"
+       ],
+       "active": [
+        "1"
+       ]
+      },
+      {
+       "note": "Total positif = 9,5 + 49,5 = 59",
+       "values": [
+        "Positif: 59",
+        "Sakit di antaranya: 9,5"
+       ],
+       "active": [
+        "0",
+        "1"
+       ]
+      },
+      {
+       "note": "Peluang = 9,5 / 59 ≈ 16%",
+       "values": [
+        "P(sakit | positif) = 9,5/59 ≈ 16%"
+       ],
+       "active": [
+        "0"
+       ]
+      }
+     ],
+     "numbered": true,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "say",
+     "title": "Probabilitas Bersyarat",
+     "text": "P(A|B) = P(A∩B)/P(B), dengan P(B) > 0. Artinya: peluang A terjadi setelah tahu B sudah terjadi. Ruang sampel menyempit ke B.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "flow",
+     "title": "Diagram Venn: ruang sampel menyempit",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Semua orang (1000)",
+       "values": [],
+       "active": [
+        "total"
+       ]
+      },
+      {
+       "note": "Sakit (10) dan Positif (59)",
+       "values": [],
+       "active": [
+        "sakit",
+        "positif"
+       ]
+      },
+      {
+       "note": "Irisan: sakit DAN positif (9,5)",
+       "values": [],
+       "active": [
+        "irisan"
+       ]
+      },
+      {
+       "note": "Syarat: tahu positif → hanya lihat lingkaran Positif",
+       "values": [],
+       "active": [
+        "positif",
+        "irisan"
+       ]
+      },
+      {
+       "note": "P(sakit|positif) = irisan/positif = 9,5/59",
+       "values": [],
+       "active": [
+        "irisan",
+        "positif"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "total",
+       "label": "Semua orang"
+      },
+      {
+       "id": "sakit",
+       "label": "Sakit"
+      },
+      {
+       "id": "positif",
+       "label": "Tes Positif"
+      },
+      {
+       "id": "irisan",
+       "label": "Sakit & Positif"
+      }
+     ],
+     "edges": [
+      {
+       "source": "total",
+       "target": "sakit",
+       "label": "10"
+      },
+      {
+       "source": "total",
+       "target": "positif",
+       "label": "59"
+      },
+      {
+       "source": "sakit",
+       "target": "irisan",
+       "label": "9,5"
+      },
+      {
+       "source": "positif",
+       "target": "irisan",
+       "label": "9,5"
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Jebakan: P(A|B) vs P(B|A)",
+     "text": "Tes COVID: peluang positif jika sakit = 90%. Peluang sakit jika positif = ?. Mana yang SAMA dengan 90%?",
+     "options": [
+      "P(sakit DAN positif)",
+      "P(positif | sakit)",
+      "P(sakit | positif)",
+      "Tidak ada yang sama"
+     ],
+     "answer_index": 1,
+     "why": "P(positif|sakit) = 90% adalah sensitivitas tes. P(sakit|positif) bisa jauh lebih kecil, karena dipengaruhi base rate.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Kesalahan fatal akibat salah arah",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      "Kasus",
+      "Yang benar",
+      "Kesalahan umum"
+     ],
+     "rows": [
+      [
+       "Diagnosis medis",
+       "P(sakit|positif) = 16%",
+       "P(positif|sakit) = 95%"
+      ],
+      [
+       "Sidang pengadilan",
+       "P(bersalah|bukti) bisa kecil",
+       "P(bukti|bersalah) besar"
+      ],
+      [
+       "Filter spam",
+       "P(spam|kata X)",
+       "P(kata X|spam)"
+      ]
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "match",
+     "title": "Pasangkan rumus ke artinya",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [
+      {
+       "left": "P(hujan | mendung)",
+       "right": "Peluang hujan jika langit mendung"
+      },
+      {
+       "left": "P(positif | sakit)",
+       "right": "Peluang tes positif pada orang sakit"
+      },
+      {
+       "left": "P(sakit | positif)",
+       "right": "Peluang sakit setelah tes positif"
+      },
+      {
+       "left": "P(A∩B) / P(B)",
+       "right": "Rumus probabilitas bersyarat"
+      }
+     ],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Terapkan: email baru",
+     "text": "Dari 100 email, 20 adalah spam. 18 dari 20 spam mengandung kata \"gratis\". 8 dari 80 email normal juga mengandung \"gratis\". Satu email berisi \"gratis\". Berapa peluang itu spam?",
+     "options": [
+      "18/20 = 90%",
+      "18/26 ≈ 69%",
+      "26/100 = 26%",
+      "18/100 = 18%"
+     ],
+     "answer_index": 1,
+     "why": "Total email dengan 'gratis' = 18 (spam) + 8 (normal) = 26. Hanya 18 yang spam. Jadi P(spam|gratis)=18/26≈69%.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    }
+   ],
+   "summary": [
+    "Probabilitas bersyarat P(A|B) = P(A∩B)/P(B) untuk P(B) > 0.",
+    "P(A|B) tidak sama dengan P(B|A), jangan tertukar.",
+    "Gunakan probabilitas bersyarat untuk memperbarui keyakinan dengan informasi baru."
+   ],
+   "references": [
+    {
+     "id": "S1",
+     "title": "Conditionals and conditional probability.",
+     "locator": "Jonathan St. B. T. Evans dkk., 2003",
+     "url": "https://doi.org/10.1037/0278-7393.29.2.321"
+    }
+   ]
+  }
+ ]
+}

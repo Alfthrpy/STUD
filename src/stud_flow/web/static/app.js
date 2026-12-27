@@ -13,23 +13,59 @@
   const phone = matchMedia("(max-width: 899px)");
   let course = null, tree = null, timer = 0;
 
-  /* ── Wajah: simpul yang hidup ── */
+  /* ── Maskot: simpul yang hidup, dengan tunas di kepala ──
+     Bagian yang bergerak diberi kelas (m-…) dan dianimasikan di CSS per suasana hati. */
   const face = (mood = "idle") => {
-    const eye = x => mood === "happy"
-      ? `<path d="M${x - 8} 27q8-13 16 0" fill="none" stroke="#1a1b20" stroke-width="5" stroke-linecap="round"/>`
-      : `<circle cx="${x}" cy="24" r="10" fill="#fff"/><circle cx="${x + (mood === "think" ? 3 : 0)}" cy="${mood === "think" ? 20 : 25}" r="4.8" fill="#1a1b20"/>`;
-    const mouth = { happy: "M29 38q11 14 22 0", oops: "M33 45q7-8 14 0", think: "M35 43h10", idle: "M33 41q7 6 14 0" }[mood];
-    return `<svg class="face" viewBox="0 0 80 62" aria-hidden="true"><rect class="body" y="2" width="80" height="60" rx="20"/><g class="lid">${eye(24)}${eye(56)}</g><path d="${mouth}" fill="none" stroke="#1a1b20" stroke-width="4.5" stroke-linecap="round"/></svg>`;
+    const D = "#1a1b20", closed = mood === "happy", look = { think: [3, -5], read: [0, 6], oops: [0, 2] }[mood] || [0, 1];
+    const eye = x => closed ? `<path d="M${x - 11} 58q11-17 22 0" fill="none" stroke="${D}" stroke-width="6.5"/>`
+      : `<ellipse cx="${x}" cy="56" rx="12.5" ry="14" fill="#fff"/><g transform="translate(${look})"><g class="pupil"><circle cx="${x}" cy="56" r="7" fill="${D}"/><circle cx="${x + 2.6}" cy="53" r="2.4" fill="#fff"/></g></g>`;
+    const mouth = {
+      happy: `<path d="M45 68h30q-1 19-15 19T45 68z" fill="${D}" stroke="${D}" stroke-width="3"/><path d="M52 82q8-8 16 0-8 8-16 0z" fill="#ff7b6b"/>`,
+      wave: `<path d="M48 70h24q-1 14-12 14T48 70z" fill="${D}" stroke="${D}" stroke-width="3"/><path d="M54 80q6-5 12 0-6 5-12 0z" fill="#ff7b6b"/>`,
+      oops: `<path d="M50 80q10-10 20 0" fill="none" stroke="${D}" stroke-width="5"/>`,
+      think: `<path d="M53 77q7-4 13 1" fill="none" stroke="${D}" stroke-width="5"/>`,
+    }[mood] || `<path d="M50 73q10 9 20 0" fill="none" stroke="${D}" stroke-width="5"/>`;
+    const brow = { oops: "M29 38l16-5M91 38l-16-5", think: "M31 37l17 2M71 32q10-6 18 0" }[mood];
+    const up = ["M17 66Q3 58 6 40", "M103 66q14-8 11-26"], down = ["M17 68Q5 74 8 86", "M103 68q12 6 9 18"];
+    const [L, R] = { happy: up, wave: [down[0], up[1]], oops: ["M17 66Q2 48 24 38", "M103 66q15-18-7-28"], think: [down[0], "M104 72q4 20-26 15"], read: ["M17 70q4 22 26 22", "M103 70q-4 22-26 22"] }[mood] || down;
+    const book = mood === "read" ? '<g class="m-book"><path d="M60 88q-14-8-29-4v20q15-4 29 4 14-8 29-4V84q-15-4-29 4z" fill="#f3f3f5"/><path d="M60 88v20" stroke="#b4b7c2" stroke-width="3"/><path class="m-page" d="M60 88q10-6 24-4v20q-14-2-24 4z" fill="#fff"/></g>' : "";
+    return `<svg class="face m-${mood}" viewBox="0 0 120 118" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><ellipse class="m-shadow" cx="60" cy="112" rx="32" ry="4.5"/><g class="m-all"><path class="m-limb" d="M46 90v17h-6M74 90v17h6"/><g class="m-torso">
+      <g class="m-sprout"><path d="M60 34C59 22 62 16 70 11" fill="none" class="m-stem"/><path d="M60 25c-3-12-14-15-21-12 1 9 10 16 21 12z" fill="#5ee0b5"/><circle cx="71" cy="10" r="7.5" fill="#5cc0ff"/></g>
+      <rect class="m-side" x="14" y="37" width="92" height="62" rx="27"/><rect class="m-skin" x="14" y="30" width="92" height="62" rx="27"/><path d="M27 48q5-10 16-11" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5"/>
+      <ellipse class="m-cheek" cx="27" cy="72" rx="7" ry="4.2"/><ellipse class="m-cheek" cx="93" cy="72" rx="7" ry="4.2"/>
+      <g class="m-lid">${eye(42)}${eye(78)}</g>${brow ? `<path d="${brow}" fill="none" stroke="${D}" stroke-width="5"/>` : ""}${mouth}</g>
+      <path class="m-limb m-l" d="${L}"/><path class="m-limb m-r" d="${R}"/>${book}</g></svg>`;
+  };
+  /* Mata mengikuti penunjuk */
+  let gaze = 0;
+  addEventListener("pointermove", e => {
+    if (gaze || calm.matches || e.pointerType === "touch") return;
+    gaze = requestAnimationFrame(() => {
+      gaze = 0;
+      for (const p of document.querySelectorAll(".pupil")) {
+        const b = p.closest("svg").getBoundingClientRect(), dx = e.clientX - b.left - b.width / 2, dy = e.clientY - b.top - b.height / 2, d = Math.hypot(dx, dy) || 1, m = Math.min(4.5, d / 40);
+        p.style.transform = `translate(${dx / d * m}px,${dy / d * m}px)`;
+      }
+    });
+  }, { passive: true });
+  /* Loncatan melengkung dengan ancang-ancang dan pendaratan; `from` relatif terhadap posisi akhir */
+  const hop = (el, [dx, dy], { delay = 0, high = 70, ms = 720 } = {}) => {
+    if (calm.matches) return Promise.resolve();
+    const at = (x, y, sx = 1, sy = 1) => `translate(${x}px,${y}px) scale(${sx},${sy})`, keys = [{ transform: at(dx, dy), offset: 0 }, { transform: at(dx, dy + 5, 1.16, .8), offset: .16 }];
+    for (let i = 1; i <= 10; i++) { const t = i / 10, s = 1 + .13 * Math.sin(Math.PI * t); keys.push({ transform: at(dx * (1 - t), dy * (1 - t) - high * 4 * t * (1 - t), 2 - s, s), offset: .16 + .62 * t }); }
+    keys.push({ transform: at(0, 4, 1.18, .78), offset: .86 }, { transform: at(0, -3, .96, 1.05), offset: .94 }, { transform: at(0, 0), offset: 1 });
+    return el.animate(keys, { duration: ms, delay, fill: "backwards" }).finished.catch(() => {});
   };
 
   /* ── Alamat ── */
   const place = () => {
-    if (SHELF) { const [slug, id] = decodeURIComponent(location.hash.slice(1)).split("--"); return { slug, id: id || "" }; }
+    if (SHELF) { const [slug, id] = decodeURIComponent(location.hash.slice(1)).split("--"); return slug === "cara-kerja" ? { page: slug } : { slug, id: id || "" }; }
     if (FILE) return { slug: FILE.slug, id: decodeURIComponent(location.hash.slice(1)) };
     const [, c, slug, id] = location.pathname.split("/");
+    if (c === "cara-kerja") return { page: c };
     return c === "c" ? { slug, id: decodeURIComponent(id || "") } : {};
   };
-  const home = SHELF ? "#" : "/", courseUrl = slug => SHELF ? "#" + slug : "/c/" + slug;
+  const home = SHELF ? "#" : "/", how = SHELF ? "#cara-kerja" : "/cara-kerja", courseUrl = slug => SHELF ? "#" + slug : "/c/" + slug;
   const href = id => SHELF ? `#${course.slug}${id ? "--" + id : ""}` : FILE ? "#" + encodeURIComponent(id || "") : `/c/${course.slug}${id ? "/" + encodeURIComponent(id) : ""}`;
   /* Di berkas tunggal, perubahan hash sendiri yang memicu popstate */
   const go = url => { if (FILE) return void (location.hash = url.slice(1)); history.pushState(null, "", url); return draw(); };
@@ -104,15 +140,39 @@
   /* ── Kanvas ── */
   const view = { x: 0, y: 0, k: 1 };
   let size = { w: 0, h: 0 };
-  function apply(glide) {
+  const shown = { x: 0, y: 0, k: 1 }, speed = { x: 0, y: 0, k: 0 };
+  let raf = 0;
+  function paint() {
     const world = $(".world"), c = $(".canvas");
     if (!world) return;
+    world.style.transform = `translate(${shown.x}px,${shown.y}px) scale(${shown.k})`;
+    c.style.setProperty("--px", shown.x + "px"); c.style.setProperty("--py", shown.y + "px"); c.style.setProperty("--dot", 26 * shown.k + "px");
+  }
+  /* Hentikan kamera di tempatnya sekarang, misalnya saat kanvas dipegang */
+  const halt = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; Object.assign(view, shown); } speed.x = speed.y = speed.k = 0; };
+  /* `view` adalah tujuan kamera, `shown` posisinya sekarang; `glide` = kejar dengan pegas */
+  function apply(glide) {
+    const c = $(".canvas");
+    if (!c) return;
     const W = c.clientWidth, H = c.clientHeight, m = 90;
     view.x = Math.min(W - m, Math.max(m - size.w * view.k, view.x));
     view.y = Math.min(H - m, Math.max(m - size.h * view.k, view.y));
-    world.classList.toggle("glide", !!glide);
-    world.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.k})`;
-    c.style.setProperty("--px", view.x + "px"); c.style.setProperty("--py", view.y + "px"); c.style.setProperty("--dot", 26 * view.k + "px");
+    if (!glide || calm.matches) { cancelAnimationFrame(raf); raf = 0; speed.x = speed.y = speed.k = 0; Object.assign(shown, view); return paint(); }
+    if (raf) return;
+    let last = performance.now();
+    const step = now => {
+      let busy = false;
+      for (let left = Math.min(.05, (now - last) / 1000); left > 0; left -= .008) {
+        const dt = Math.min(left, .008);
+        for (const a of ["x", "y", "k"]) { speed[a] += ((view[a] - shown[a]) * 90 - speed[a] * 18) * dt; shown[a] += speed[a] * dt; }
+      }
+      last = now;
+      for (const [a, e] of [["x", .3], ["y", .3], ["k", .0005]]) busy ||= Math.abs(view[a] - shown[a]) > e || Math.abs(speed[a]) > e * 20;
+      if (!busy) { Object.assign(shown, view); speed.x = speed.y = speed.k = 0; }
+      raf = busy && c.isConnected ? requestAnimationFrame(step) : 0;
+      paint();
+    };
+    raf = requestAnimationFrame(step);
   }
   function zoom(f, px, py, glide) {
     const k = Math.min(1.8, Math.max(.3, view.k * f)), r = k / view.k;
@@ -142,14 +202,14 @@
     const els = new Map([...world.querySelectorAll(".node")].map(a => [a.dataset.id, a]));
     for (const n of tree.order) { const a = els.get(n.id); a.style.width = w + "px"; n.w = w; n.h = a.offsetHeight; }
     const lines = [];
-    const path = (n, d, from) => lines.push(`<path d="${d}"/><path class="lit" pathLength="1" data-from="${esc(from?.id ?? "")}" style="--c:${n.ink}" d="${d}"/>`);
+    const path = (n, d, from) => lines.push(`<path class="base" pathLength="1" style="--i:${tree.order.indexOf(n)}" d="${d}"/><path class="lit" pathLength="1" data-from="${esc(from?.id ?? "")}" style="--c:${n.ink}" d="${d}"/>`);
     if (small) {
       /* Bertingkat ke bawah: selalu muat selebar layar */
       const deep = n => 1 + Math.max(0, ...n.kids.map(deep));
       const step = Math.min(42, (C.clientWidth - 40 - w) / Math.max(1, Math.max(1, ...tree.roots.map(deep)) - 1));
       let y = h1.offsetHeight + 54;
       const put = (n, d) => {
-        n.x = d * step; n.y = y + n.h / 2; y += n.h + 34;
+        n.x = d * step; n.y = y + n.h / 2; y += n.h + 46;
         n.kids.forEach(k => put(k, d + 1));
         n.kids.forEach(k => { const x = n.x + Math.min(18, step / 2); path(k, `M${x} ${n.y + n.h / 2}V${k.y - 12}Q${x} ${k.y} ${x + 12} ${k.y}H${k.x + 4}`, n); });
       };
@@ -157,7 +217,7 @@
       h1.style.transform = "none";
       size = { w: C.clientWidth - 40, h: y };
     } else {
-      const x0 = 250 + 84, H = Math.max(layoutWide(tree.roots, x0, w, 74, 26), h1.offsetHeight), mid = H / 2;
+      const x0 = 250 + 84, H = Math.max(layoutWide(tree.roots, x0, w, 74, 42), h1.offsetHeight), mid = H / 2;
       tree.roots.forEach(r => path(r, curve(262, mid, r.x, r.y), null));
       for (const n of tree.order) for (const k of n.kids) path(k, curve(n.x + w, n.y, k.x, k.y), n);
       h1.style.transform = `translateY(${mid - h1.offsetHeight / 2}px)`;
@@ -169,7 +229,7 @@
 
   /* Status tiap simpul; `justDone` memicu lompatan kecil dan cabang yang menyala */
   function refresh(justDone) {
-    const done = doneSet(), next = nextUp(), { id } = place();
+    const done = doneSet(), next = nextUp(), { id } = place(), stood = tree.byId.get($(".node.next")?.dataset.id);
     for (const a of app.querySelectorAll(".node")) {
       const n = tree.byId.get(a.dataset.id), isDone = done.has(n.id), isNext = n === next;
       a.className = `node ${isDone ? "done" : isNext ? "next" : n.ready ? "" : "wait"} ${n.id === id ? "sel" : ""} ${n.id === justDone ? "pop" : ""}`;
@@ -177,37 +237,56 @@
       n.id === id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
     }
     app.querySelectorAll(".lit").forEach(p => p.classList.toggle("on", !p.dataset.from || done.has(p.dataset.from)));
+    if (justDone && next && stood && stood !== next) {
+      const a = $(".node.next"), to = n => [n.x, n.y - n.h / 2], [x1, y1] = to(stood), [x2, y2] = to(next);
+      a.classList.add("fly");
+      $("b", a).animate([{ background: "var(--up)", color: "var(--text)" }, {}], { duration: 260, delay: calm.matches ? 0 : 1130, fill: "backwards" });
+      hop($(".face", a), [x1 - x2, y1 - y2], { delay: 520, high: 60 + Math.hypot(x1 - x2, y1 - y2) * .22, ms: 860 }).then(() => a.classList.remove("fly"));
+    }
     const count = tree.order.filter(n => done.has(n.id)).length;
     $(".world small").textContent = !tree.order.length ? "" : count === tree.order.length ? "Semua konsep selesai" : count ? `${count} dari ${tree.order.length} konsep selesai` : `${tree.order.length} konsep`;
   }
 
   const stateLine = () => {
-    if (course.status === "done") return "";
-    if (course.status === "failed") return `<div class="state"><span>Penulisan terhenti. ${esc(course.message)}</span>${FILE ? "" : '<button id="resume">Lanjutkan</button>'}</div>`;
+    const say = (text, more = "") => `<div class="state" role="status"><span>${text}</span>${more}</div>`;
+    if (course.status === "done" || course.status === "rejected") return "";
+    if (course.status === "failed") return say(`Penulisan terhenti. ${esc(course.message)}`, me.admin ? '<button id="resume">Lanjutkan</button>' : "");
     const ready = course.concepts.filter(c => c.ready).length;
-    return `<div class="state" role="status">${course.status === "queued" ? "Menunggu giliran." : !course.concepts.length ? "Sedang memecah topik jadi konsep. Biasanya beberapa menit." : `${ready} dari ${course.concepts.length} materi sudah jadi. Yang garisnya putus-putus masih ditulis.`}</div>`;
+    return course.concepts.length ? say(`${ready} dari ${course.concepts.length} materi sudah jadi. Yang garisnya putus-putus masih ditulis.`) : "";
+  };
+  /* Belum ada pohonnya: maskot yang menemani */
+  const waiting = () => {
+    if (course.concepts.length) return "";
+    const [mood, text] = {
+      rejected: ["oops", course.message || "Coba topik lain."], failed: ["oops", "Prosesnya terhenti sebelum sempat jadi. Jatahmu tidak terpakai."],
+      queued: ["idle", "Menunggu giliran. Masih ada peta lain yang sedang ditulis."],
+    }[course.status] || ["read", "Lagi memecah topik ini jadi konsep. Seluruh materinya siap sekitar 10 sampai 20 menit lagi. Boleh ditinggal, alamat ini tetap sama."];
+    return `<div class="brew">${face(mood)}<p role="status">${esc(text)}</p></div>`;
   };
 
-  function drawCourse() {
+  function drawCourse(grow) {
     tree = buildTree(course.concepts);
     app.innerHTML = `<div class="course"><section class="canvas" aria-label="Peta konsep">
       <div class="float tl">${FILE && !SHELF ? "" : `<a class="tool" href="${home}" data-go>STUD</a>`}</div>
-      <div class="float tr">${FILE || course.status !== "done" ? "" : `<a class="tool" href="/api/courses/${course.slug}/export">Unduh</a>`}</div>
-      <div class="world"><svg class="edges"></svg><h1>${esc(course.name)}<small></small></h1>${tree.order.map(n => `<a class="node" data-go data-id="${esc(n.id)}" href="${esc(href(n.id))}" style="--c:${n.ink}"><b>${esc(n.name)}</b></a>`).join("")}</div>
+      <div class="float tr">${FILE || course.status !== "done" ? "" : `<a class="tool" href="/api/courses/${course.slug}/export">Unduh</a>`}${me.admin && !FILE && course.status === "done" ? '<button class="tool" id="hide">Sembunyikan</button>' : ""}</div>
+      <div class="world ${grow ? "grow" : ""}"><svg class="edges"></svg><h1>${esc(course.name)}<small></small></h1>${tree.order.map(n => `<a class="node" data-go data-id="${esc(n.id)}" href="${esc(href(n.id))}" style="--c:${n.ink};--i:${tree.order.indexOf(n)}"><b>${esc(n.name)}</b></a>`).join("")}</div>
       <div class="float br"><button class="tool" data-z="1.3" aria-label="Perbesar">${icon("plus")}</button><button class="tool" data-z=".77" aria-label="Perkecil">${icon("minus")}</button><button class="tool" data-z="0" aria-label="Lihat semua">${icon("fit")}</button></div>
-      ${stateLine()}</section><aside class="panel" aria-label="Materi"></aside></div>`;
+      ${stateLine()}${waiting()}</section><aside class="panel" aria-label="Materi"></aside></div>`;
     refresh();
     layCanvas();
     refresh();
     bindCanvas($(".canvas"));
-    $("#resume")?.addEventListener("click", resume);
+    $("#resume")?.addEventListener("click", () => adminDo("resume"));
+    $("#hide")?.addEventListener("click", () => confirm("Tarik peta ini dari katalog?") && adminDo("hide", home));
+    const world = $(".world");
+    setTimeout(() => world.classList.remove("grow"), 1100 + tree.order.length * 75);
   }
 
   function bindCanvas(c) {
     const touch = new Map();
-    let moved = 0, W = c.clientWidth, H = c.clientHeight;
+    let moved = 0, fling = [0, 0], when = 0, W = c.clientWidth, H = c.clientHeight;
     const at = e => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-    c.addEventListener("pointerdown", e => { if (e.button || e.target.closest(".float, .state")) return; if (!touch.size) moved = 0; touch.set(e.pointerId, at(e)); });
+    c.addEventListener("pointerdown", e => { if (e.button || e.target.closest(".float, .state")) return; if (!touch.size) moved = 0; halt(); fling = [0, 0]; when = e.timeStamp; touch.set(e.pointerId, at(e)); });
     addEventListener("pointermove", c._move = e => {
       if (!c.isConnected) return removeEventListener("pointermove", c._move);
       const a = touch.get(e.pointerId);
@@ -221,14 +300,26 @@
         const d = p => Math.hypot(p[0] - other[0], p[1] - other[1]) || 1;
         view.x += (b[0] - a[0]) / 2; view.y += (b[1] - a[1]) / 2;
         zoom(d(b) / d(a), (b[0] + other[0]) / 2, (b[1] + other[1]) / 2);
-      } else { view.x += b[0] - a[0]; view.y += b[1] - a[1]; apply(); }
+      } else {
+        const dt = Math.max(1, e.timeStamp - when), mix = Math.min(1, dt / 60);
+        fling = [0, 1].map(i => fling[i] * (1 - mix) + (b[i] - a[i]) / dt * mix);
+        view.x += b[0] - a[0]; view.y += b[1] - a[1]; apply();
+      }
+      when = e.timeStamp;
     });
-    const up = e => { touch.delete(e.pointerId); if (!touch.size) c.classList.remove("drag"); };
+    const up = e => {
+      if (!touch.delete(e.pointerId) || touch.size) return;
+      c.classList.remove("drag");
+      if (moved < 7 || e.timeStamp - when > 60 || Math.hypot(...fling) < .25) return;
+      /* Dilempar: kamera meluncur ke tujuan yang diperkirakan dari kecepatan jari */
+      const m = Math.min(1, 1.6 / Math.hypot(...fling)), [vx, vy] = fling.map(v => v * m);
+      speed.x = vx * 1000; speed.y = vy * 1000; view.x += vx * 170; view.y += vy * 170; apply(true);
+    };
     addEventListener("pointerup", up); addEventListener("pointercancel", up);
     c.addEventListener("dragstart", e => e.preventDefault());
     c.addEventListener("click", e => { if (moved >= 7) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
     c.addEventListener("wheel", e => {
-      e.preventDefault();
+      e.preventDefault(); halt();
       if (e.ctrlKey || e.metaKey) return zoom(Math.exp(-e.deltaY * .01), ...at(e));
       view.x -= e.shiftKey ? e.deltaY : e.deltaX; view.y -= e.shiftKey ? 0 : e.deltaY; apply();
     }, { passive: false });
@@ -270,7 +361,7 @@
     run = { n, queue: [...n.cards], at: 0, ask: 0, hit: 0 };
     if (n.ready) return showCard();
     run.n = { ...n, ready: false };
-    $(".stage").innerHTML = `<div class="card end">${face("think")}<h2 tabindex="-1">${esc(n.name)}</h2><p>${course.status === "failed" ? "Materi ini belum sempat ditulis." : "Materinya masih ditulis. Halaman ini terbuka sendiri kalau sudah jadi."}</p></div>`;
+    $(".stage").innerHTML = `<div class="card in end">${face("read")}<h2 tabindex="-1">${esc(n.name)}</h2><p>${course.status === "failed" ? "Materi ini belum sempat ditulis." : "Materinya masih ditulis. Halaman ini terbuka sendiri kalau sudah jadi."}</p></div>`;
     $(".foot").innerHTML = '<button class="btn quiet" data-close>Kembali ke peta</button>';
   }
 
@@ -305,16 +396,27 @@
     const raw = run.queue[run.at];
     if (!raw) return finish();
     const c = run.card = { frames: [], options: [], pairs: [], items: [], ...raw };
+    if (!["cells", "flow", "code"].includes(c.type)) c.frames = [];
     Object.assign(run, { frame: 0, answered: !["choice", "order", "match"].includes(c.type), state: null });
     progress();
-    const body = $(".stage");
-    body.innerHTML = `<div class="card t-${c.type}"><h2 tabindex="-1">${rich(c.title)}</h2>${c.text ? `<p>${rich(c.text)}</p>` : ""}${c.type === "say" ? "" : `<div class="act">${DRAW[c.type](c)}</div>`}</div>`;
+    const body = $(".stage"), old = $(".card", body);
+    if (old && !calm.matches) {  /* kartu lama terlempar ke kiri */
+      const b = old.getBoundingClientRect(), g = document.createElement("div");
+      g.className = "ghost"; g.setAttribute("aria-hidden", "true"); g.inert = true;
+      g.style.cssText = `left:${b.left}px;top:${b.top}px;width:${b.width}px;--ink:${run.n.ink}`;
+      old.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
+      g.append(old); document.body.append(g);
+      g.animate([{}, { transform: "translateX(-90px) rotate(-3deg)", opacity: 0 }], { duration: 200, easing: "ease-in" }).onfinish = () => g.remove();
+    }
+    body.innerHTML = `<div class="card in t-${c.type}"><h2 tabindex="-1">${rich(c.title)}</h2>${c.text ? `<p>${rich(c.text)}</p>` : ""}${c.type === "say" ? "" : `<div class="act">${DRAW[c.type](c)}</div>`}</div>`;
     body.scrollTop = 0;
     if (c.type === "flow") layFlow(c);
-    if (c.type === "chart") { const s = $("#stop"); s.oninput = () => showStop(c, +s.value); showStop(c, 0); }
+    if (c.type === "chart") { const s = $("#stop"); s.oninput = () => showStop(c, +s.value); void s.offsetWidth; showStop(c, 0); }
     if (c.frames.length) showFrame(0);
     foot();
     $("h2", body).focus({ preventScroll: true });
+    const card = $(".card", body);
+    setTimeout(() => card.classList.remove("in"), 1100);
   }
   const progress = () => {
     const p = Math.round(run.at / run.queue.length * 100), t = $(".track");
@@ -323,16 +425,18 @@
   function foot(tell) {
     const f = $(".foot"), c = run.card;
     f.className = "foot " + (tell ? tell.ok ? "ok" : "no" : "");
-    f.innerHTML = `<div aria-live="polite">${tell ? `<div class="tell">${face(tell.ok ? "happy" : "oops")}<strong>${tell.ok ? shuffle(["Betul!", "Kena!", "Mantap!"])[0] : "Belum tepat"}</strong><p>${tell.html}</p></div>` : ""}</div>`
+    f.innerHTML = `<div aria-live="polite">${tell ? `<div class="tell">${face(tell.ok ? "happy" : "oops")}<strong>${tell.ok ? run.streak > 2 ? `${run.streak} beruntun!` : shuffle(["Betul!", "Kena!", "Mantap!"])[0] : "Belum tepat"}</strong><p>${tell.html}</p></div>` : ""}</div>`
       + (c.type === "order" && !run.answered ? '<button class="btn" data-check disabled>Cek urutan</button>' : `<button class="btn" data-next ${run.answered ? "" : "disabled"}>${run.answered ? "Lanjut" : c.type === "match" ? "Pasangkan semuanya" : "Pilih satu"}</button>`);
     if (tell) $(".stage").scrollTop = 0;
   }
   function answer(ok, html) {
     run.answered = true; run.ask++;
+    run.streak = ok ? (run.streak || 0) + 1 : 0;
     if (ok) run.hit++;
     else run.queue.push(run.queue[run.at]);  /* yang salah muncul lagi di akhir */
     foot({ ok, html });
-    if (ok) burst($(".foot .face"), 9);
+    if (ok) { burst($(".foot .face"), 9 + Math.min(run.streak, 5) * 3); $(".track").classList.remove("glow"); void $(".track").offsetWidth; $(".track").classList.add("glow"); }
+    navigator.vibrate?.(ok ? 14 : [20, 50, 20]);
     $("[data-next]").focus({ preventScroll: true });
   }
   function next() {
@@ -346,15 +450,23 @@
     const c = run.card, f = { values: [], active: [], note: "", ...c.frames[i] }, on = new Set(f.active);
     run.frame = i;
     if (c.type === "cells") {
-      const box = $(".cells"), old = [...box.children].map(e => ({ v: e.dataset.v, x: e.offsetLeft, y: e.offsetTop, used: false }));
+      const box = $(".cells"), old = [...box.querySelectorAll(".cell:not(.gone)")].map(e => ({ v: e.dataset.v, x: e.offsetLeft, y: e.offsetTop, used: false }));
       box.innerHTML = f.values.map((v, j) => `<div class="cell ${on.has(String(j)) ? "on" : ""}" data-v="${esc(v)}"><b>${rich(v) || "&nbsp;"}</b>${c.numbered ? `<small>${j}</small>` : ""}</div>`).join("");
+      const lost = [];
       if (old.length) [...box.children].forEach((e, j) => {
         const was = old.filter(o => !o.used && o.v === e.dataset.v).sort((a, b) => Math.abs(old.indexOf(a) - j) - Math.abs(old.indexOf(b) - j))[0];
         if (!was) return e.classList.add("new");
         was.used = true;
         const dx = was.x - e.offsetLeft, dy = was.y - e.offsetTop;
-        if ((dx || dy) && !calm.matches) e.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: "none" }], { duration: 420, easing: "cubic-bezier(.3,.8,.3,1)" });
+        if ((dx || dy) && !calm.matches) e.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: "none" }], { duration: 460, easing: "cubic-bezier(.3,1.3,.5,1)" });
       });
+      if (!calm.matches) for (const o of old) if (!o.used) {  /* yang dihapus terangkat lalu hilang */
+        const g = document.createElement("div");
+        g.className = "cell gone"; g.setAttribute("aria-hidden", "true"); g.innerHTML = `<b>${rich(o.v) || "&nbsp;"}</b>`; g.style.cssText = `left:${o.x}px;top:${o.y}px`;
+        lost.push(g);
+        g.animate([{}, { transform: "translateY(-46px) rotate(9deg)", opacity: 0 }], { duration: 380, easing: "ease-in", fill: "forwards" }).onfinish = () => g.remove();
+      }
+      box.append(...lost);
     }
     if (c.type === "flow") {
       app.querySelectorAll(".flow .n").forEach(e => e.classList.toggle("on", on.has(e.dataset.n)));
@@ -369,10 +481,21 @@
     app.querySelectorAll("[data-frame]").forEach((b, j) => j === i ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"));
   }
 
+  /* Angka berputar ke nilai barunya */
+  function count(el, to, unit) {
+    const from = +(el.dataset.v ?? 0), t0 = performance.now(), whole = Number.isInteger(to), run = el.dataset.run = String(t0);
+    const step = now => {
+      if (el.dataset.run !== run) return;
+      const t = calm.matches ? 1 : Math.min(1, (now - t0) / 420), v = from + (to - from) * (1 - (1 - t) ** 3);
+      el.dataset.v = v; el.textContent = num(t < 1 && whole ? Math.round(v) : v) + unit;
+      if (t < 1) requestAnimationFrame(step);
+    };
+    step(t0);
+  }
   function showStop(c, i) {
     const s = c.stops[i], tops = c.stops.map(t => Math.max(...t.values, 1e-9)), max = Math.max(...tops);
     const top = c.series.length > 1 && max / Math.min(...tops) > 40 ? tops[i] : max;
-    app.querySelectorAll(".chart .row").forEach((r, j) => { $("b", r).textContent = `${num(s.values[j])}${c.unit ? " " + c.unit : ""}`; $("i", r).style.width = s.values[j] / top * 100 + "%"; });
+    app.querySelectorAll(".chart .row").forEach((r, j) => { count($("b", r), s.values[j], c.unit ? " " + c.unit : ""); $("i", r).style.width = s.values[j] / top * 100 + "%"; });
     $(".chart label").textContent = s.label;
     $("#stop").setAttribute("aria-valuetext", s.label);
   }
@@ -432,8 +555,8 @@
   }
 
   function burst(el, count) {
-    if (calm.matches || !el) return;
-    const r = el.getBoundingClientRect(), inks = [run.n.ink, "#fff", ...INKS];
+    if (calm.matches || !el?.isConnected) return;
+    const r = el.getBoundingClientRect(), inks = [run?.n.ink || INKS[1], "#fff", ...INKS];
     for (let i = 0; i < count; i++) {
       const b = document.createElement("i"), a = Math.PI * (1.08 + .84 * Math.random()), d = 70 + Math.random() * (count > 12 ? 230 : 90);
       b.className = "bit";
@@ -451,7 +574,7 @@
     run.card = null;
     run.fresh = first ? n.id : null;
     const up = nextUp(), refs = n.references || [];
-    $(".stage").innerHTML = `<div class="card end">${face("happy")}<h2 tabindex="-1">${up ? `${esc(n.name)} selesai!` : "Semua konsep selesai!"}</h2>
+    $(".stage").innerHTML = `<div class="card in end">${face("happy")}<h2 tabindex="-1">${up ? `${esc(n.name)} selesai!` : "Semua konsep selesai!"}</h2>
       ${n.summary?.length ? `<ul>${n.summary.map(s => `<li>${icon("check")}<span>${rich(s)}</span></li>`).join("")}</ul>` : ""}
       ${refs.length ? `<details><summary>Sumber materi ini</summary><ul>${refs.map(r => `<li>${/^https?:\/\//.test(r.url) ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>` : esc(r.title)}${r.locator ? `, ${esc(r.locator)}` : ""}</li>`).join("")}</ul></details>` : ""}</div>`;
     const f = $(".foot");
@@ -503,6 +626,7 @@
   app.addEventListener("click", e => {
     const b = e.target.closest("button");
     if (!b || b.disabled) return;
+    $(".card.in")?.classList.remove("in");
     if ("close" in b.dataset) go(href(""));
     if (!run?.card) return;
     if (b.dataset.pick) pick(b);
@@ -527,10 +651,58 @@
     const t = buildTree(c.edges.map(([id, depends_on]) => ({ id, depends_on }))), done = doneSet(c.slug), ready = new Set(c.ready_ids);
     t.order.forEach(n => (n.h = 12));
     const H = Math.max(12, layoutWide(t.roots, 4, 34, 26, 9)), W = Math.max(...t.order.map(n => n.x + 38));
-    return `<svg viewBox="0 -2 ${W} ${H + 4}" style="width:min(100%,${W * 1.35}px)" aria-hidden="true">${t.order.flatMap(n => n.kids.map(k => `<path d="${curve(n.x + 34, n.y, k.x, k.y)}" fill="none" stroke="${done.has(n.id) ? n.ink : "#4a4d58"}" stroke-width="2.5"/>`)).join("")}${t.order.map(n => `<rect x="${n.x}" y="${n.y - 6}" width="34" height="12" rx="4.5" fill="${done.has(n.id) ? n.ink : "#292b32"}" stroke="${ready.has(n.id) ? n.ink : "#4a4d58"}" stroke-width="2"/>`).join("")}</svg>`;
+    return `<svg viewBox="0 -2 ${W} ${H + 4}" style="width:min(100%,${W * 1.35}px)" aria-hidden="true">${t.order.flatMap(n => n.kids.map(k => `<path pathLength="1" style="--i:${t.order.indexOf(k)}" d="${curve(n.x + 34, n.y, k.x, k.y)}" fill="none" stroke="${done.has(n.id) ? n.ink : "#4a4d58"}" stroke-width="2.5"/>`)).join("")}${t.order.map((n, i) => `<rect style="--i:${i}" x="${n.x}" y="${n.y - 6}" width="34" height="12" rx="4.5" fill="${done.has(n.id) ? n.ink : "#292b32"}" stroke="${ready.has(n.id) ? n.ink : "#4a4d58"}" stroke-width="2"/>`).join("")}</svg>`;
   }
+  /* ── Situs: beranda dan cara kerja ── */
+  let onScroll = null;
+  addEventListener("scroll", () => onScroll?.(), { passive: true });
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const mailto = () => `mailto:${esc(me.contact)}?subject=${encodeURIComponent("Minta peta baru di STUD")}`;
+  const nav = here => `<nav class="nav"><a href="${home}" data-go class="brand">${face()}<b>STUD</b></a><a href="${here === "home" ? "#katalog" : home}" ${here === "home" ? "data-jump" : "data-go"}>Katalog</a><a href="${how}" data-go ${here === "how" ? 'aria-current="page"' : ""}>Cara kerja</a></nav>`;
+  const footer = () => `<footer class="end-note"><p>Materi di sini ditulis AI dan diperiksa AI. Masih bisa keliru, jadi cek lagi untuk hal yang penting.</p><p>${me.contact ? `<a href="${mailto()}">${esc(me.contact)}</a>` : ""}${FILE || me.admin ? "" : '<button data-login>Masuk admin</button>'}</p></footer>`;
+
+  /* Panggung di beranda: peta kecil yang dijelajahi maskot */
+  function stage(el) {
+    const w = 158, N = [["Cahaya", 0, 124, 0], ["Warna", 56, 256, 0], ["Hamburan", 112, 388, 0], ["Langit biru", 168, 520, 0]], W = 326, H = 560, route = [0, 1, 2, 3];
+    const E = [[0, 1], [1, 2], [2, 3]], line = ([a, b]) => { const [, x, y] = N[a], [, u, v] = N[b]; return `M${x + 28} ${y + 28}V${v - 14}Q${x + 28} ${v} ${x + 42} ${v}H${u + 4}`; };
+    el.innerHTML = `<div class="board" style="width:${W}px;height:${H}px"><svg class="edges">${E.map((e, i) => `<path class="base" pathLength="1" style="--i:${i + 1}" d="${line(e)}"/><path class="lit" pathLength="1" data-to="${e[1]}" style="--c:${INKS[N[e[1]][3]]}" d="${line(e)}"/>`).join("")}</svg>${N.map(([t, x, y, c], i) => `<div class="node" style="left:${x}px;top:${y - 29}px;width:${w}px;--c:${INKS[c]};--i:${i}"><b>${t}</b></div>`).join("")}<div class="hero-m">${face()}</div></div>`;
+    const board = el.firstChild, m = $(".hero-m", el), nodes = [...board.querySelectorAll(".node")];
+    const fit = () => { const k = Math.min(1.12, el.clientWidth / W); board.style.transform = `scale(${k})`; el.style.height = H * k + "px"; };
+    fit();
+    new ResizeObserver((_, ro) => el.isConnected ? fit() : ro.disconnect()).observe(el);
+    let at = [0, 0];
+    const stand = i => [N[i][1] + w / 2 - 46, N[i][2] - 29 - 84];
+    const move = async (i, o) => { const to = stand(i), d = [at[0] - to[0], at[1] - to[1]]; at = to; m.style.left = to[0] + "px"; m.style.top = to[1] + "px"; await hop(m, d, o); };
+    const light = i => { nodes[i].classList.add("done", "pop"); setTimeout(() => nodes[i].classList.remove("pop"), 600); };
+    if (calm.matches) { route.forEach(i => nodes[i].classList.add("done")); board.querySelectorAll(".lit").forEach(p => route.includes(+p.dataset.to) && p.classList.add("on")); at = stand(route.at(-1)); move(route.at(-1)); return; }
+    (async () => {
+      board.classList.add("grow");
+      at = [stand(0)[0], -160];
+      await move(0, { delay: 500, high: 0, ms: 900 });
+      board.classList.remove("grow");
+      for (let lap = 0; el.isConnected; lap++) {
+        light(0);
+        for (const i of route.slice(1)) {
+          m.innerHTML = face("wave"); await wait(650);
+          board.querySelector(`.lit[data-to="${i}"]`).classList.add("on"); await wait(500);
+          m.innerHTML = face(); await move(i, { high: 58, ms: 820 });
+          light(i);
+        }
+        m.innerHTML = face("happy");
+        if (!lap) burst(m, 22);
+        await wait(3200);
+        while (document.hidden && el.isConnected) await wait(500);
+        board.querySelectorAll(".lit.on").forEach(p => p.classList.remove("on"));
+        nodes.forEach(n => n.classList.remove("done"));
+        m.innerHTML = face(); await move(0, { high: 90, ms: 1000 });
+      }
+    })();
+  }
+
+  const mine = { get: () => { try { return JSON.parse(localStorage.getItem("stud-mine") || "[]"); } catch { return []; } }, add: x => { try { localStorage.setItem("stud-mine", JSON.stringify([x, ...mine.get()].slice(0, 12))); } catch { /* mode privat */ } } };
+
   async function drawHome() {
-    const [list, config] = SHELF ? [SHELF.rows, {}] : await Promise.all([api("/api/courses"), api("/api/config")]);
+    const list = SHELF ? SHELF.rows : await api("/api/courses");
     const state = c => {
       if (c.status === "failed") return "Terhenti, bisa dilanjutkan";
       if (c.status === "queued") return "Menunggu giliran";
@@ -538,20 +710,31 @@
       const d = c.ready_ids.filter(x => doneSet(c.slug).has(x)).length;
       return d ? `${d} dari ${c.total} konsep selesai` : `${c.total} konsep`;
     };
-    const form = config.can_create ? `<form id="new"><div class="main"><input id="name" aria-label="Topik" required minlength="3" maxlength="120" autocomplete="off" placeholder="Misalnya: cara kerja jantung"><button class="btn">Buat peta</button></div>
-        <details><summary>Atur lebih detail</summary><div class="more"><label><span>Yang perlu dibahas, dan untuk siapa</span><textarea id="desc" rows="1" maxlength="2000"></textarea></label>
+    const ask = me.contact ? `<a class="btn quiet" href="${mailto()}">Minta lewat email</a>` : "";
+    const form = !FILE && (me.admin || me.left > 0) ? `<form id="new"><div class="main"><input id="name" aria-label="Topik yang mau dipelajari" required minlength="3" maxlength="120" autocomplete="off" placeholder="Misalnya: cara kerja jantung"><button class="btn">Buat peta</button></div>
+        <p class="err" id="err" role="alert" hidden></p>
+        ${me.admin ? "" : `<p class="left"><span class="chips" aria-hidden="true">${[...Array(me.quota)].map((_, i) => `<i class="${i < me.left ? "on" : ""}"></i>`).join("")}</span>Sisa ${me.left} dari ${me.quota} peta gratis buatmu</p>`}
+        <details><summary>Atur lebih detail</summary><div class="more"><label><span>Yang perlu dibahas, dan untuk siapa</span><textarea id="desc" rows="1" maxlength="600"></textarea></label>
         <label><span>Bahasa</span><select id="lang"><option>Bahasa Indonesia</option><option>English</option></select></label>
-        <label><span>Jumlah konsep</span><select id="max"><option value="6">Paling banyak 6</option><option value="12">Paling banyak 12</option><option value="0">Sebanyak perlunya</option></select></label></div></details>
-        ${config.needs_token ? '<label class="token"><span>Token admin</span><input id="token" type="password" autocomplete="current-password" required></label>' : ""}
-        <p class="err" id="err" role="alert" hidden></p></form>` : "";
-    /* Di server publik katalog yang utama; membuat peta hanya untuk pemegang token */
-    app.innerHTML = `<div class="home"><div class="hello">${face("think")}<h1>Mau belajar apa?</h1></div>${config.needs_token ? "" : form}
-      <section class="shelf"><div class="find"><h2>Katalog</h2>${list.length > 5 ? '<input id="find" type="search" aria-label="Cari di katalog" placeholder="Cari topik atau konsep">' : ""}</div><div id="rows"></div></section>${config.needs_token ? `<details class="admin"><summary>Buat peta baru (khusus admin)</summary>${form}</details>` : ""}</div>`;
+        ${me.admin ? '<label><span>Jumlah konsep</span><select id="max"><option value="6">Paling banyak 6</option><option value="12">Paling banyak 12</option><option value="0">Sebanyak perlunya</option></select></label>' : ""}</div></details></form>`
+      : FILE ? "" : `<div class="out"><div><b>${me.quota ? "Jatah petamu sudah habis" : "Mau topik lain?"}</b><p>${me.quota ? "Yang di katalog tetap bebas dimainkan. Kalau butuh topik lain, minta saja." : "Peta baru dibuatkan lewat permintaan."}</p></div>${ask}</div>`;
+    const first = list.find(c => c.status === "done"), hidden = mine.get().filter(x => !FILE && !list.some(c => c.slug === x.slug));
+    app.innerHTML = `<div class="site">${nav("home")}
+      <header class="hero split"><div class="pitch"><h1>Topik apa pun, jadi peta yang bisa dimainkan</h1>
+        <p class="lead">Mulai dari konsep paling dasar, lalu naik satu simpul demi satu simpul. Isinya kartu pendek yang dicoba, bukan bacaan panjang.</p>
+        ${form}${FILE && first ? `<a class="btn" data-go href="${courseUrl(esc(first.slug))}">Main peta ${esc(first.name)}</a>` : ""}</div><div class="scene" aria-hidden="true"></div></header>
+      <section class="shelf" id="katalog"><div class="find"><h2>Katalog</h2>${list.length > 5 ? '<input id="find" type="search" aria-label="Cari di katalog" placeholder="Cari topik atau konsep">' : ""}</div>
+        ${hidden.length ? `<p class="mine">Yang kamu minta: ${hidden.map(x => `<a data-go href="${courseUrl(esc(x.slug))}">${esc(x.name)}</a>`).join(", ")}</p>` : ""}<div id="rows"></div></section>
+      <section class="tease">${face("read")}<div><h2>Lahir dari skripsi S1</h2><p>Di balik tiap peta ada beberapa agen AI yang berbagi tugas: ada yang memecah konsep, ada yang menulis, ada yang menguji hasilnya.</p><a class="btn quiet" data-go href="${how}">Lihat cara kerjanya</a></div></section>
+      ${footer()}</div>`;
+    stage($(".scene"));
     const shelf = q => {
-      const hit = list.filter(c => `${c.name} ${c.description} ${c.subject} ${c.names.join(" ")}`.toLowerCase().includes(q));
-      const groups = Map.groupBy ? Map.groupBy(hit, c => c.subject) : hit.reduce((m, c) => m.set(c.subject, [...(m.get(c.subject) || []), c]), new Map());
-      $("#rows").innerHTML = [...groups].sort(([a], [b]) => (a === "Lainnya") - (b === "Lainnya") || a.localeCompare(b)).map(([subject, all]) => `<section class="group"><h3>${esc(subject)}</h3><div class="trees">${all.map(c => `<a data-go href="${courseUrl(esc(c.slug))}"><div><h4>${esc(c.name)}</h4><p>${state(c)}</p></div>${mini(c)}</a>`).join("")}</div></section>`).join("")
+      const hit = list.filter(c => `${c.name} ${c.description} ${c.subject} ${c.names.join(" ")}`.toLowerCase().includes(q)), groups = new Map();
+      const guest = "Buatan pengunjung", kind = c => c.by_visitor ? guest : c.subject, rank = s => (s === "Lainnya") + 2 * (s === guest);
+      for (const c of hit) groups.set(kind(c), [...(groups.get(kind(c)) || []), c]);
+      $("#rows").innerHTML = [...groups].sort(([a], [b]) => rank(a) - rank(b) || a.localeCompare(b)).map(([subject, all]) => `<section class="group"><h3>${esc(subject)}${subject === guest ? "<small>Belum dibaca ulang manusia</small>" : ""}</h3><div class="trees">${all.map(c => `<a data-go href="${courseUrl(esc(c.slug))}"><div><h4>${esc(c.name)}</h4><p>${state(c)}</p></div>${mini(c)}</a>`).join("")}</div></section>`).join("")
         || `<p class="none">${q ? "Tidak ada yang cocok. Coba kata lain." : "Belum ada materi."}</p>`;
+      watch("#rows a");
     };
     shelf("");
     $("#find")?.addEventListener("input", e => shelf(e.target.value.trim().toLowerCase()));
@@ -560,27 +743,88 @@
       const v = id => document.getElementById(id)?.value.trim() || "", err = $("#err"), b = $(".btn", e.target);
       b.disabled = true; err.hidden = true;
       try {
-        const { slug } = await api("/api/courses", { course_name: v("name"), course_description: v("desc"), course_language: v("lang"), max_concepts: +v("max") }, v("token"));
+        const { slug } = await api("/api/courses", { course_name: v("name"), course_description: v("desc"), course_language: v("lang"), max_concepts: +v("max") || 0 });
+        mine.add({ slug, name: v("name") });
         go("/c/" + slug);
-      } catch (x) { err.textContent = x.message; err.hidden = false; b.disabled = false; }
+        scrollTo(0, 0);
+      } catch (x) { err.innerHTML = esc(x.message) + (x.status === 429 && me.contact ? ` <a href="${mailto()}">Minta lewat email</a>` : ""); err.hidden = false; b.disabled = false; }
     });
-    if (list.some(c => ["queued", "running"].includes(c.status))) timer = setTimeout(() => {
-      if (!document.activeElement?.closest("#new") && !$("#name")?.value && !$("#find")?.value) draw();
-    }, 8000);
+  }
+  /* Beri kelas `in` selama elemen terlihat; animasinya di CSS */
+  function watch(sel, away) {
+    const io = new IntersectionObserver(all => all.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); if (!away) io.unobserve(e.target); } else if (away) e.target.classList.remove("in"); }), { threshold: away ? .35 : .2 });
+    app.querySelectorAll(sel).forEach(e => io.observe(e));
   }
 
+  const STEPS = [
+    ["Kamu menulis topiknya", "Topik disaring dulu. Yang bukan bahan belajar berhenti di sini.",
+      '<div class="s-ask"><span>kenapa langit biru</span><em></em></div>'],
+    ["Dipecah sampai ke dasarnya", "Empat agen bergiliran: membongkar asumsi, menarik konsep inti, menyusun mana yang harus dipahami lebih dulu, lalu memeriksa ulang seluruh pohonnya.",
+      `<svg class="s-split" viewBox="0 0 330 170">${[[74, 85, 128, 35], [74, 85, 128, 135], [202, 35, 256, 35], [202, 135, 256, 105], [202, 135, 256, 155]].map((p, i) => `<path pathLength="1" style="--i:${i + 1}" d="${curve(...p)}"/>`).join("")}${[[0, 85, 1], [128, 35, 0], [128, 135, 2], [256, 35, 0], [256, 105, 2], [256, 155, 2]].map(([x, y, c], i) => `<rect x="${x}" y="${y - 15}" width="74" height="30" rx="10" style="--i:${i};fill:${INKS[c]}"/>`).join("")}</svg>`],
+    ["Tiap konsep diberi alasan", "Sebelum ada materi, rangkanya harus menjawab tiga hal. Agen penilai memberi skor, dan rangka yang lemah dikembalikan.",
+      '<ul class="s-frame"><li>Kenapa konsep ini ada?</li><li>Dipakai untuk apa?</li><li>Apa yang rusak kalau diabaikan?</li></ul>'],
+    ["Rujukan dicari, kartu ditulis", "Penulis mencari di Wikipedia, makalah di OpenAlex, dan buku berlisensi terbuka. Jadinya kartu pendek: soal, urutan, diagram, grafik yang bisa digeser.",
+      '<div class="s-src"><span>Wikipedia</span><span>OpenAlex</span><span>Buku terbuka</span><b></b></div>'],
+    ["Diuji reviewer yang tidak tahu kuncinya", "Agen reviewer mengerjakan setiap soal dari nol. Jawabannya dibandingkan dengan kunci penulis. Kalau berbeda, kartunya dibuang dan ditulis ulang.",
+      `<div class="s-test"><div class="bad"><p>Warna yang paling mudah dihamburkan?</p><i>Biru <u>reviewer</u></i><i>Merah <s>kunci</s></i></div><div class="good"><p>Warna yang paling mudah dihamburkan?</p><i>Biru <u>reviewer</u> <s>kunci</s></i><i>Merah</i></div></div>`],
+  ];
+  const BASIS = [
+    ["First Principles Thinking", "Materi dibongkar sampai ke logika paling dasar. Pertanyaan ujinya: apa yang terjadi kalau konsep ini tidak pernah ada?"],
+    ["Cognitive Load Theory", "Memori kerja terbatas. Karena itu satu layar berisi satu gagasan."],
+    ["Dual Coding Theory", "Penjelasan kata dan gambar yang datang bersamaan lebih mudah dipahami. Karena itu banyak kartu yang bergerak."],
+    ["Prinsip Pareto", "Dahulukan sebagian kecil konsep yang membuka sebagian besar pemahaman."],
+  ];
+  function drawHow() {
+    app.innerHTML = `<div class="site how">${nav("how")}
+      <header class="hero"><h1>Dari satu kalimat jadi satu peta</h1><p class="lead">Satu AI yang menulis semuanya sekaligus gampang ngawur. Di sini pekerjaannya dibagi ke beberapa agen yang saling memeriksa.</p></header>
+      <ol class="path"><li class="rail" aria-hidden="true"><i></i><span class="walker">${face()}</span></li>${STEPS.map(([t, p, art], i) => `<li class="step" style="--c:${INKS[i]}"><div><h2>${t}</h2><p>${p}</p></div><div class="art" aria-hidden="true">${art}</div></li>`).join("")}</ol>
+      <section class="study"><h2>Penelitian di baliknya</h2>
+        <p class="title">Perancangan Arsitektur Agentic AI Berbasis Multi-Agent untuk Generasi Media Edukasi yang Konsisten dan Adaptif</p>
+        <p>Itu judul skripsi S1 yang melahirkan STUD. Pertanyaannya: bisakah beberapa agen AI yang berbagi peran, dari perencana, penulis, sampai penilai, menghasilkan media belajar yang lebih terarah daripada satu model yang bekerja sendirian?</p>
+        <p>Fondasinya disusun lewat revisi demi revisi bersama dosen pembimbing. Dari bimbingan itulah datang aturan yang masih dipegang sampai sekarang: pohonnya harus menggambarkan keilmuannya, dan tiap konsep harus menjawab kenapa ia ada, apa gunanya, dan apa bahayanya kalau diabaikan. Terima kasih untuk dosen pembimbing terbaik.</p>
+        <dl>${BASIS.map(([t, p]) => `<div><dt>${t}</dt><dd>${p}</dd></div>`).join("")}</dl>
+        <h3>Yang berubah sejak skripsi</h3><p>Slide panjang diganti kartu interaktif, pencarian rujukan diperluas ke Wikipedia dan OpenAlex, dan reviewer yang mengerjakan soal tanpa melihat kunci ditambahkan. Bagian ini belum ikut diuji di skripsi.</p></section>
+      <section class="tease">${face("wave")}<div><h2>Coba langsung</h2><p>Peta di katalog bebas dimainkan, tanpa daftar akun.</p><a class="btn" data-go href="${home}">Pilih peta</a></div></section>
+      ${footer()}</div>`;
+    watch(".step .art", true);
+    const path = $(".path"), walker = $(".walker");
+    let was = 0;
+    onScroll = () => {
+      const r = path.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight * .55 - r.top) / r.height));
+      path.style.setProperty("--p", p);
+      walker.classList.toggle("walk", p > 0 && p < 1);
+      const step = Math.floor(p * STEPS.length);
+      if (step !== was && step < STEPS.length) { was = step; if (!calm.matches) walker.firstChild.animate([{ transform: "none" }, { transform: "translateY(-26px) scale(.94,1.08)" }, { transform: "scale(1.12,.86)", offset: .8 }, { transform: "none" }], { duration: 460, easing: "ease-out" }); }
+    };
+    onScroll();
+  }
+  app.addEventListener("click", e => {
+    if (e.target.closest("[data-login]")) login();
+    if (e.target.closest("[data-jump]")) { e.preventDefault(); $("#katalog").scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" }); }
+  });
+
   /* ── Data ── */
-  async function api(url, body, token) {
-    const r = await fetch(url, body ? { method: "POST", headers: { "Content-Type": "application/json", ...(token ? { "X-Admin-Token": token } : {}) }, body: JSON.stringify(body) } : {});
+  /* Token admin hanya disimpan selama tab ini terbuka */
+  const adminKey = { get: () => { try { return sessionStorage.getItem("stud-admin") || ""; } catch { return ""; } }, set: v => { try { v ? sessionStorage.setItem("stud-admin", v) : sessionStorage.removeItem("stud-admin"); } catch { /* mode privat */ } } };
+  let me = { admin: false, quota: 0, left: 0, contact: "" };
+  async function api(url, body) {
+    const token = adminKey.get(), headers = { ...(body ? { "Content-Type": "application/json" } : {}), ...(token ? { "X-Admin-Token": token } : {}) };
+    const r = await fetch(url, body ? { method: "POST", headers, body: JSON.stringify(body) } : { headers });
     const data = await r.json().catch(() => ({}));
+    if (r.status === 401) adminKey.set("");
     if (!r.ok) throw Object.assign(new Error(typeof data.detail === "string" ? data.detail : "Isian belum sesuai. Periksa lagi formulirnya."), { status: r.status });
     return data;
   }
-  async function resume() {
-    const { needs_token } = await api("/api/config");
-    const token = needs_token ? prompt("Token admin") : "";
-    if (needs_token && !token) return;
-    try { await api(`/api/courses/${course.slug}/resume`, {}, token); course = null; draw(); } catch (e) { alert(e.message); }
+  const whoami = async () => { if (!FILE) me = await api("/api/config"); return me; };
+  async function login() {
+    const token = prompt("Token admin");
+    if (!token) return;
+    adminKey.set(token);
+    try { await whoami(); } catch (e) { alert(e.message); await whoami(); }
+    draw();
+  }
+  async function adminDo(what, then) {
+    try { await api(`/api/courses/${course.slug}/${what}`, {}); course = null; then ? go(then) : draw(); } catch (e) { alert(e.message); }
   }
   function notice(title, text, url, label) {
     app.innerHTML = `<div class="notice"><h1>${esc(title)}</h1><p>${esc(text)}</p><a class="btn" data-go href="${esc(url)}">${esc(label)}</a></div>`;
@@ -595,7 +839,7 @@
       if (course !== old) return;
       if (now.updated_at === old.updated_at || run?.n.ready) return poll();  /* jangan ganggu yang sedang belajar */
       course = now; run = null;
-      drawCourse(); show(false);
+      drawCourse(!old.concepts.length); show(false);
     }, 5000);
   }
   /* Samakan panel dengan alamat */
@@ -609,14 +853,17 @@
   }
   async function draw() {
     clearTimeout(timer);
-    const { slug } = place();
+    const { slug, page } = place();
+    onScroll = null;
     try {
-      if (!slug) { course = run = null; document.title = "STUD"; return await drawHome(); }
+      if (!slug) { course = run = null; document.title = page ? "Cara kerja STUD" : "STUD"; await whoami(); page ? drawHow() : await drawHome(); return; }
       if (course?.slug === slug && $(".course")) return show(true);
       run = null;
+      if (!FILE) await whoami();
       course = SHELF ? SHELF.courses.find(c => c.slug === slug) : FILE || await api("/api/courses/" + slug);
       if (!course) throw Object.assign(new Error(), { status: 404 });
-      drawCourse();
+      scrollTo(0, 0);
+      drawCourse(true);
       show(false);
     } catch (e) {
       course = null;
@@ -627,7 +874,8 @@
     const a = e.target.closest("a[data-go]");
     if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
-    go(a.getAttribute("href"));
+    const to = a.getAttribute("href"), leaves = !run && !course;
+    Promise.resolve(go(to)).then(() => { if (leaves) scrollTo(0, 0); });
   });
   addEventListener("popstate", draw);
   Promise.race([document.fonts.load("600 16px Rubik"), new Promise(r => setTimeout(r, 1500))]).finally(draw);

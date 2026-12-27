@@ -1,13 +1,17 @@
 """Web service STUD.
 
-  /                          perpustakaan + formulir pembuatan
-  /c/{slug}                  pohon konsep satu mata kuliah
+  /                          landing page, katalog, formulir pembuatan
+  /cara-kerja                cara kerja sistem dan penelitian di baliknya
+  /c/{slug}                  peta satu mata kuliah
   /c/{slug}/{concept_id}     materi satu konsep
   /api/courses[/{slug}]      data JSON
   /api/courses/{slug}/export unduhan satu berkas HTML
 
-Membuat materi memakai saldo LLM pemilik server, jadi POST butuh STUD_ADMIN_TOKEN.
-Tanpa token, POST hanya aktif bila server dijalankan `stud-web` di alamat loopback.
+Membuat materi memakai saldo LLM pemilik server. Yang boleh memintanya:
+  - server lokal (`stud-web` di alamat loopback): siapa saja
+  - pemegang STUD_ADMIN_TOKEN
+  - pengunjung publik, bila STUD_PUBLIC_QUOTA diisi (lihat guard.py dan screening.py)
+API key hanya ada di environment server; tidak pernah dikirim ke browser atau ditulis ke hasil.
 """
 from __future__ import annotations
 
@@ -21,22 +25,32 @@ import sys
 import threading
 from pathlib import Path
 
-from fastapi import Depends, FastAPI, Header, HTTPException
-from fastapi.responses import HTMLResponse
+from fastapi import Depends, FastAPI, Header, HTTPException, Request, Response
+from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from stud_flow import store
 from stud_flow.view import build_view, catalog_row
+from stud_flow.web import backup
+from stud_flow.web.guard import COOKIE, Guard, QuotaExceeded
 
 STATIC = Path(__file__).parent / "static"
 MAX_QUEUE = 5
+MAX_BODY = 10_000
+RUN_TIMEOUT = 45 * 60
+PUBLIC_MAX_CONCEPTS = 6
+CSP = (
+    "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+    "font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; form-action 'self'; "
+    "base-uri 'none'; frame-ancestors 'self' https://huggingface.co"
+)
 
 
 class CourseRequest(BaseModel):
     course_name: str = Field(min_length=3, max_length=120)
-    course_description: str = Field(default="", max_length=2000)
+    course_description: str = Field(default="", max_length=600)
     course_language: str = Field(default="", pattern="^(|Bahasa Indonesia|English)$")
     max_concepts: int = Field(default=0, ge=0, le=40)
 
@@ -44,8 +58,9 @@ class CourseRequest(BaseModel):
 class Worker:
     """Antrean satu per satu; tiap run adalah proses terpisah sehingga crash tidak menjatuhkan server."""
 
-    def __init__(self) -> None:
+    def __init__(self, guard: Guard) -> None:
         self.queue: queue.Queue[str] = queue.Queue()
+        self.guard = guard
         self._started = False
         self._lock = threading.Lock()
 
@@ -58,20 +73,33 @@ class Worker:
 
     def _loop(self) -> None:
         while True:
-            self.run(self.queue.get())
+            slug = self.queue.get()
+            try:
+                self.run(slug)
+            except Exception as e:  # noqa: BLE001 - satu run rusak tidak boleh mematikan antrean
+                print(f"worker: {slug}: {e}", file=sys.stderr)
 
     def run(self, slug: str) -> None:
         log = store.courses_dir().parent / "logs" / f"{slug}.log"
         log.parent.mkdir(parents=True, exist_ok=True)
+        # Pipeline tidak butuh rahasia web; jangan diwariskan
+        env = {k: v for k, v in os.environ.items() if k not in ("STUD_ADMIN_TOKEN", "STUD_SECRET", "HF_TOKEN")}
         with log.open("w", encoding="utf-8") as f:
-            code = subprocess.call(
-                [sys.executable, "-m", "stud_flow.main", "--slug", slug], stdin=subprocess.DEVNULL, stdout=f, stderr=subprocess.STDOUT,
-                env={**os.environ, "PYTHONUNBUFFERED": "1"},
-            )
-        course = store.load(slug)
-        if course and course["status"] != "done":
-            course.update(status="failed", message=course.get("message") or f"Proses berhenti (kode {code}).")
-            store.save(course)
+            for _ in range(2):  # percobaan kedua hanya mengerjakan konsep yang belum jadi
+                try:
+                    code: object = subprocess.call(
+                        [sys.executable, "-m", "stud_flow.main", "--slug", slug], stdin=subprocess.DEVNULL, stdout=f,
+                        stderr=subprocess.STDOUT, timeout=RUN_TIMEOUT, env={**env, "PYTHONUNBUFFERED": "1"},
+                    )
+                except subprocess.TimeoutExpired:
+                    code = "waktu habis"
+                course = store.load(slug)
+                if not course or course["status"] in ("done", "rejected"):
+                    return
+        course.update(status="failed", message=course.get("message") or f"Proses berhenti (kode {code}).")
+        store.save(course)
+        if course.get("owner"):
+            self.guard.refund(course["owner"])
 
 
 def render_page(title: str, embedded: dict | None = None) -> str:
@@ -88,29 +116,58 @@ def render_page(title: str, embedded: dict | None = None) -> str:
     )
 
 
+def client_ip(request: Request) -> str:
+    """Di belakang proxy, STUD_IP_HEADER menunjuk header yang diisi proxy; nilai paling kanan yang dipercaya."""
+    header = os.environ.get("STUD_IP_HEADER", "")
+    value = request.headers.get(header, "") if header else ""
+    return value.split(",")[-1].strip() or (request.client.host if request.client else "?")
+
+
 def create_app(local: bool = False) -> FastAPI:
-    app = FastAPI(title="STUD", docs_url="/api/docs", openapi_url="/api/openapi.json")
+    app = FastAPI(title="STUD", docs_url="/api/docs" if local else None, redoc_url=None,
+                  openapi_url="/api/openapi.json" if local else None)
     if local:  # cegah DNS rebinding ke server lokal yang boleh membuat materi tanpa token
         app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"])
-    worker = app.state.worker = Worker()
+    guard = app.state.guard = Guard(store.courses_dir().parent)
+    worker = app.state.worker = Worker(guard)
+    create_lock = threading.Lock()
 
     # Run yang ditinggal mati oleh server sebelumnya
     for c in store.all_courses():
         if c.get("status") in store.ACTIVE:
             c.update(status="failed", message="Server dimulai ulang saat materi dibuat. Bisa dilanjutkan.")
             store.save(c)
+            if c.get("owner"):
+                guard.refund(c["owner"])
 
-    def may_create(x_admin_token: str = Header(default="")) -> None:
+    @app.middleware("http")
+    async def protect(request: Request, call_next):  # type: ignore[no-untyped-def]
+        if request.method not in ("GET", "HEAD"):
+            size = request.headers.get("content-length", "")
+            if not size.isdigit() or int(size) > MAX_BODY:
+                return JSONResponse({"detail": "Permintaan terlalu besar."}, 413)
+        response = await call_next(request)
+        if not request.url.path.startswith("/api/docs"):
+            response.headers["Content-Security-Policy"] = CSP
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Referrer-Policy"] = "no-referrer"
+        response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+        return response
+
+    def is_admin(x_admin_token: str = Header(default="")) -> bool:
+        """Token yang salah ditolak, bukan diam-diam dianggap pengunjung."""
         token = os.environ.get("STUD_ADMIN_TOKEN", "")
-        if token:
-            if not secrets.compare_digest(x_admin_token.encode(), token.encode()):
-                raise HTTPException(401, "Token admin salah atau belum diisi.")
-        elif not local:
-            raise HTTPException(403, "Pembuatan materi dimatikan: STUD_ADMIN_TOKEN belum diatur di server.")
+        if x_admin_token and not (token and secrets.compare_digest(x_admin_token.encode(), token.encode())):
+            raise HTTPException(401, "Token admin salah.")
+        return bool(x_admin_token) or (local and not token)
+
+    def admin_only(admin: bool = Depends(is_admin)) -> None:
+        if not admin:
+            raise HTTPException(401, "Hanya untuk admin.")
 
     def get_or_404(slug: str) -> dict:
         course = store.load(slug)
-        if course is None:
+        if course is None or course.get("hidden"):
             raise HTTPException(404, "Mata kuliah tidak ditemukan.")
         return course
 
@@ -123,17 +180,28 @@ def create_app(local: bool = False) -> FastAPI:
         return {"ok": True}
 
     @app.get("/api/config")
-    def config() -> dict:
-        token = bool(os.environ.get("STUD_ADMIN_TOKEN"))
-        return {"can_create": token or local, "needs_token": token}
+    def config(request: Request, response: Response, admin: bool = Depends(is_admin)) -> dict:
+        visitor = guard.visitor(request.cookies.get(COOKIE, ""))
+        if guard.quota and not admin and not visitor:
+            response.set_cookie(COOKIE, guard.new_cookie(), max_age=400 * 86400, httponly=True, samesite="lax",
+                                secure=not local)
+        response.headers["Cache-Control"] = "no-store"
+        return {"admin": admin, "quota": guard.quota, "left": guard.left(visitor),
+                "contact": os.environ.get("STUD_CONTACT_EMAIL", "")}
 
     @app.get("/api/courses")
-    def courses() -> list[dict]:
-        return [catalog_row(c) for c in store.all_courses()]
+    def courses(admin: bool = Depends(is_admin)) -> list[dict]:
+        shown = [c for c in store.all_courses() if not c.get("hidden") and c.get("status") != "rejected"]
+        # Topik pengunjung baru terlihat setelah lolos saringan, yaitu begitu pohonnya jadi
+        return [catalog_row(c) for c in shown
+                if admin or (c.get("status") != "failed" and (c.get("concept_tree") or not c.get("public")))]
 
     @app.get("/api/courses/{slug}")
     def course(slug: str) -> dict:
-        return build_view(get_or_404(slug))
+        found = get_or_404(slug)
+        if found["status"] == "rejected":
+            found["course_name"] = "Topik ini tidak bisa dibuat"
+        return build_view(found)
 
     @app.get("/api/courses/{slug}/export")
     def export(slug: str) -> HTMLResponse:
@@ -141,14 +209,26 @@ def create_app(local: bool = False) -> FastAPI:
         return HTMLResponse(render_page(view["name"], view),
                             headers={"Content-Disposition": f'attachment; filename="{slug}.html"'})
 
-    @app.post("/api/courses", status_code=202, dependencies=[Depends(may_create)])
-    def create(req: CourseRequest) -> dict:
-        check_capacity()
-        created = store.create(req.model_dump())
+    @app.post("/api/courses", status_code=202)
+    def create(req: CourseRequest, request: Request, admin: bool = Depends(is_admin)) -> dict:
+        course = req.model_dump()
+        with create_lock:  # kapasitas dan jatah diperiksa bersama pendaftarannya
+            check_capacity()
+            if not admin:
+                if not guard.quota:
+                    raise HTTPException(403, "Pembuatan peta di server ini hanya untuk admin.")
+                visitor = guard.visitor(request.cookies.get(COOKIE, ""))
+                try:
+                    guard.take(visitor, client_ip(request))
+                except QuotaExceeded as e:
+                    raise HTTPException(429, str(e)) from e
+                course["max_concepts"] = min(course["max_concepts"] or PUBLIC_MAX_CONCEPTS, PUBLIC_MAX_CONCEPTS)
+                course.update(public=True, owner=visitor)
+            created = store.create(course)
         worker.submit(created["slug"])
         return {"slug": created["slug"]}
 
-    @app.post("/api/courses/{slug}/resume", status_code=202, dependencies=[Depends(may_create)])
+    @app.post("/api/courses/{slug}/resume", status_code=202, dependencies=[Depends(admin_only)])
     def resume(slug: str) -> dict:
         found = get_or_404(slug)
         if found["status"] != "failed":
@@ -159,9 +239,23 @@ def create_app(local: bool = False) -> FastAPI:
         worker.submit(slug)
         return {"slug": slug}
 
+    @app.post("/api/courses/{slug}/hide", dependencies=[Depends(admin_only)])
+    def hide(slug: str) -> dict:
+        """Tarik dari katalog; berkasnya tetap ada di server."""
+        found = get_or_404(slug)
+        if found["status"] in store.ACTIVE:
+            raise HTTPException(409, "Tunggu sampai selesai ditulis.")
+        found["hidden"] = True
+        store.save(found)
+        return {"slug": slug}
+
+    @app.get("/cara-kerja", response_class=HTMLResponse)
+    def about() -> str:
+        return render_page("Cara kerja STUD")
+
     @app.get("/", response_class=HTMLResponse)
     def home() -> str:
-        return render_page("STUD")
+        return render_page("STUD, topik apa pun jadi peta yang bisa kamu mainkan")
 
     @app.get("/c/{slug}", response_class=HTMLResponse)
     def tree_page(slug: str) -> str:
@@ -191,5 +285,6 @@ def main() -> None:
     load_dotenv()
     host = os.environ.get("STUD_WEB_HOST", "127.0.0.1")
     port = int(os.environ.get("STUD_WEB_PORT", "8000"))
-    uvicorn.run(create_app(local=host in ("127.0.0.1", "localhost", "::1")), host=host, port=port)
+    backup.start(store.courses_dir().parent)
+    uvicorn.run(create_app(local=host in ("127.0.0.1", "localhost", "::1")), host=host, port=port, server_header=False)
 

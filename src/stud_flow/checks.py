@@ -189,6 +189,8 @@ def finalize_lesson(
         if problem := card_problem(c):
             notes.append(f"card {i} ({c.type}): {problem}")
             continue
+        if c.type not in ("cells", "flow", "code"):
+            c.frames = []  # model kadang mengisi bagian milik jenis kartu lain
         if c.type == "image":
             c.image_credit = image_urls[c.image_url]
         if c.type == "choice":

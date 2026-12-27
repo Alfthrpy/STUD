@@ -1,0 +1,2029 @@
+{
+ "slug": "jantung-dan-peredaran-darah",
+ "status": "done",
+ "message": "",
+ "course_name": "Jantung dan Peredaran Darah",
+ "course_description": "Cara jantung memompa, peredaran besar dan kecil, tekanan darah, dan isi darah. Untuk siswa SMA dan orang awam, bukan nasihat medis.",
+ "course_language": "Bahasa Indonesia",
+ "max_concepts": 6,
+ "created_at": "2026-12-27T12:13:52+00:00",
+ "updated_at": "2026-12-27T12:22:05+00:00",
+ "concept_tree": {
+  "verified_concept_tree": [
+   {
+    "id": "fluida-darah-dalam-sistem-tertutup",
+    "name": "Darah sebagai Fluida dalam Sistem Tertutup",
+    "description": "Darah bertindak sebagai fluida yang bergerak dalam jaringan pembuluh yang membentuk lingkaran tertutup, sehingga volume darah yang meninggalkan jantung selalu sama dengan yang kembali ke jantung.",
+    "core_truth": "Darah adalah fluida yang bersirkulasi di dalam sistem pembuluh yang tertutup pada tubuh manusia, sehingga massa fluida dalam sistem tetap konstan dan aliran bersifat kontinu.",
+    "is_core": true,
+    "why": "Konsep ini fundamental karena menjelaskan mengapa volume darah selalu konstan dan mengapa peredaran darah bersifat kontinu. Tanpa pemahaman ini, sulit mengerti mengapa darah bisa mengalir kembali ke jantung.",
+    "opportunities": "Diterapkan dalam teknik pengukuran aliran darah (misal, prinsip kontinuitas dalam hemodinamika), dan dalam perancangan alat bantu jantung (ventricular assist device) yang harus menjaga volume sirkulasi.",
+    "disasters": "Jika tidak dipahami, bisa salah mengartikan bahwa darah bisa 'habis' di suatu tempat, menyebabkan kesalahan dalam perhitungan dosis obat atau penanganan syok. Juga bisa mengabaikan pentingnya sistem tertutup dalam transfusi atau dialisis.",
+    "depends_on": [],
+    "search_terms": [
+     "blood as fluid",
+     "closed circulatory system",
+     "darah sebagai fluida",
+     "sistem peredaran tertutup"
+    ]
+   },
+   {
+    "id": "jantung-pompa-tekanan",
+    "name": "Jantung sebagai Pompa Penghasil Gradien Tekanan",
+    "description": "Jantung adalah pompa otot yang berkontraksi secara ritmis untuk menciptakan perbedaan tekanan antara ruang jantung dan pembuluh darah, yang merupakan gaya dorong utama aliran darah.",
+    "core_truth": "Jantung adalah pompa otot yang menghasilkan gradien tekanan untuk menggerakkan darah, sehingga tanpa kontraksi jantung tidak ada aliran darah.",
+    "is_core": true,
+    "why": "Jantung adalah motor utama peredaran darah. Memahami fungsinya sebagai pompa yang menciptakan perbedaan tekanan membantu menjelaskan mengapa darah bisa mengalir dari jantung ke seluruh tubuh dan kembali.",
+    "opportunities": "Digunakan dalam diagnosis gagal jantung (menilai kemampuan pompa), perancangan alat pacu jantung (pacemaker), dan pengembangan obat inotropik yang mempengaruhi kontraksi jantung.",
+    "disasters": "Misunderstanding dapat menyebabkan penanganan hipertensi yang keliru (hanya fokus pada pembuluh tanpa mempertimbangkan pompa), atau gagal mengenali syok kardiogenik akibat kegagalan pompa.",
+    "depends_on": [
+     "fluida-darah-dalam-sistem-tertutup"
+    ],
+    "search_terms": [
+     "heart as pump",
+     "pressure gradient",
+     "jantung sebagai pompa",
+     "gradien tekanan"
+    ]
+   },
+   {
+    "id": "aliran-dari-tekanan-tinggi-ke-rendah",
+    "name": "Aliran Darah dari Tekanan Tinggi ke Rendah",
+    "description": "Darah selalu mengalir dari area dengan tekanan lebih tinggi (misal arteri dekat jantung) ke area dengan tekanan lebih rendah (misal vena dekat jantung), mengikuti gradien tekanan sepanjang sistem pembuluh.",
+    "core_truth": "Aliran darah terjadi dari daerah bertekanan tinggi ke daerah bertekanan rendah, sehingga setiap penyempitan atau pelebaran pembuluh mengubah resistensi dan tekanan lokal.",
+    "is_core": true,
+    "why": "Prinsip dasar aliran fluida yang menjelaskan arah aliran darah. Tanpa prinsip ini, sulit memahami bagaimana darah bisa bergerak melawan gravitasi (misal dari kaki ke jantung) dan bagaimana resistensi pembuluh mempengaruhi aliran.",
+    "opportunities": "Diterapkan dalam pengukuran tekanan darah (sphygmomanometer), perancangan stent untuk mengatasi penyempitan, dan pemahaman tentang aliran balik vena (venous return).",
+    "disasters": "Jika diabaikan, bisa menganggap bahwa darah bisa mengalir ke mana saja tanpa aturan, menyebabkan kesalahan dalam interpretasi auskultasi bunyi Korotkoff, atau dalam penanganan emboli udara.",
+    "depends_on": [
+     "jantung-pompa-tekanan"
+    ],
+    "search_terms": [
+     "blood flow pressure gradient",
+     "high to low pressure",
+     "aliran darah tekanan",
+     "gradien tekanan aliran"
+    ]
+   },
+   {
+    "id": "sirkuit-seri-pulmonal-sistemik",
+    "name": "Dua Sirkuit Seri: Pulmonal dan Sistemik",
+    "description": "Sistem peredaran darah manusia terdiri dari sirkuit pulmonal (menuju dan dari paru-paru) dan sirkuit sistemik (menuju dan dari seluruh tubuh) yang terhubung secara seri melalui jantung, sehingga darah melewati kedua sirkuit dalam satu siklus lengkap.",
+    "core_truth": "Sistem peredaran darah terdiri dari dua sirkuit yang terhubung seri: sirkuit pulmonal (paru-paru) dan sirkuit sistemik (tubuh), sehingga setiap tetes darah harus melalui paru-paru untuk oksigenasi sebelum diedarkan ke tubuh.",
+    "is_core": true,
+    "why": "Konsep ini menjelaskan organisasi peredaran darah manusia yang unik: darah harus melalui paru-paru untuk oksigenasi sebelum ke tubuh. Ini kunci untuk memahami perbedaan fungsi jantung kanan dan kiri.",
+    "opportunities": "Penting dalam bedah jantung (misal, koreksi cacat septum), pemahaman sirkulasi janin, dan pengelolaan hipertensi pulmonal. Juga dasar untuk terapi oksigenasi.",
+    "disasters": "Kesalahan pemahaman dapat menyebabkan misdiagnosis shunt jantung, atau mengabaikan bahwa beban kerja ventrikel kanan dan kiri berbeda, berakibat pada penanganan gagal jantung yang salah.",
+    "depends_on": [
+     "fluida-darah-dalam-sistem-tertutup",
+     "jantung-pompa-tekanan"
+    ],
+    "search_terms": [
+     "pulmonary circuit",
+     "systemic circuit",
+     "series circulation",
+     "peredaran pulmonal",
+     "peredaran sistemik"
+    ]
+   },
+   {
+    "id": "pertukaran-di-kapiler",
+    "name": "Pertukaran Zat di Kapiler",
+    "description": "Kapiler adalah pembuluh darah terkecil dengan dinding tipis yang memungkinkan pertukaran oksigen, karbon dioksida, nutrisi, dan limbah antara darah dan sel-sel jaringan secara difusi.",
+    "core_truth": "Pertukaran zat (oksigen, karbon dioksida, nutrisi, limbah) antara darah dan sel terjadi di kapiler, sehingga kapiler merupakan satu-satunya tempat di mana darah berinteraksi langsung dengan jaringan.",
+    "is_core": true,
+    "why": "Kapiler adalah tempat satu-satunya di mana darah memberikan oksigen dan nutrisi ke sel serta mengambil limbah. Tanpa ini, sel tidak bisa bertahan.",
+    "opportunities": "Diterapkan dalam pemberian obat secara intravena (bioavailabilitas), dialisis ginjal (pertukaran di membran), dan pemahaman edema (kelebihan cairan interstisial).",
+    "disasters": "Jika tidak dipahami, bisa menganggap bahwa oksigenasi terjadi di arteri atau vena, sehingga salah dalam interpretasi gas darah. Juga bisa mengabaikan faktor-faktor yang mempengaruhi difusi, seperti luas permukaan kapiler pada penyakit paru.",
+    "depends_on": [
+     "sirkuit-seri-pulmonal-sistemik",
+     "fluida-darah-dalam-sistem-tertutup"
+    ],
+    "search_terms": [
+     "capillary exchange",
+     "diffusion in capillaries",
+     "pertukaran kapiler",
+     "difusi kapiler"
+    ]
+   },
+   {
+    "id": "tekanan-darah-sistol-diastol",
+    "name": "Fluktuasi Tekanan Darah dalam Siklus Jantung",
+    "description": "Tekanan darah berubah secara periodik selama siklus jantung: mencapai puncak (tekanan sistol) saat ventrikel berkontraksi dan terendah (tekanan diastol) saat ventrikel relaksasi, mencerminkan fase pompa dan pengisian jantung.",
+    "core_truth": "Tekanan darah bervariasi selama siklus jantung: tekanan maksimum saat ventrikel berkontraksi (sistol) dan minimum saat ventrikel relaksasi (diastol), sehingga denyut nadi merupakan gelombang tekanan yang merambat di arteri.",
+    "is_core": true,
+    "why": "Tekanan darah tidak konstan; fluktuasi ini mencerminkan kesehatan jantung dan pembuluh. Pengukuran tekanan darah sistolik dan diastolik adalah indikator vital.",
+    "opportunities": "Diagnosis hipertensi, monitoring pasien di ICU, perancangan alat pengukur tekanan darah otomatis. Juga terkait dengan gelombang nadi yang digunakan dalam analisis hemodinamik.",
+    "disasters": "Salah interpretasi tekanan sistolik dan diastolik dapat menyebabkan kesalahan diagnosis hipertensi atau hipotensi. Juga, mengabaikan variasi siklus dapat membuat keputusan klinis yang tidak tepat (misal, memberikan obat vasopresor tanpa mempertimbangkan fase siklus).",
+    "depends_on": [
+     "jantung-pompa-tekanan",
+     "aliran-dari-tekanan-tinggi-ke-rendah"
+    ],
+    "search_terms": [
+     "systolic pressure",
+     "diastolic pressure",
+     "cardiac cycle pressure",
+     "tekanan sistol",
+     "tekanan diastol"
+    ]
+   }
+  ],
+  "corrections_log": [
+   {
+    "concept_id": "pertukaran-di-kapiler",
+    "field_corrected": "description",
+    "original": "Kapiler adalah pembuluh darah terkecil dengan dinding tipis yang memungkinkan pertukaran oksigen, karbon dioksida, nutrisi, dan limbah antara darah dan sel-sel jaringan secara difusi.",
+    "corrected": "Kapiler adalah pembuluh darah terkecil dengan dinding tipis yang memungkinkan pertukaran oksigen, karbon dioksida, nutrisi, dan limbah antara darah dan sel-sel jaringan. Pertukaran terjadi melalui difusi, transpor aktif, dan transpor vesikuler (pinositosis) — bukan hanya difusi sederhana.",
+    "reason": "Pertukaran di kapiler tidak hanya difusi sederhana. Molekul besar (protein) melewati dinding kapiler melalui transpor vesikuler, dan zat tertentu melewati celah antar sel endotel (diffusi terbatas). Menyatakan 'secara difusi' saja adalah oversimplifikasi yang menyesatkan."
+   },
+   {
+    "concept_id": "pertukaran-di-kapiler",
+    "field_corrected": "core_truth",
+    "original": "Pertukaran zat (oksigen, karbon dioksida, nutrisi, limbah) antara darah dan sel terjadi di kapiler, sehingga kapiler merupakan satu-satunya tempat di mana darah berinteraksi langsung dengan jaringan.",
+    "corrected": "Pertukaran gas, nutrisi, dan limbah antara darah dan jaringan terjadi terutama di kapiler. Selain difusi, mekanisme transpor meliputi difusi terfasilitasi, transpor vesikuler, dan filtrasi/reabsorpsi akibat tekanan hidrostatik dan onkotik (hukum Starling). Venula postkapiler juga berperan dalam pertukaran, terutama untuk sel darah putih.",
+    "reason": "Pertukaran tidak eksklusif hanya di kapiler; venula postkapiler juga terlibat. Juga, mekanisme Starling (tekanan hidrostatik dan onkotik) sangat penting untuk memahami pergerakan cairan di kapiler, dan menyebut hanya 'difusi' tidak mencakup filtrasi cairan yang merupakan komponen kunci fisiologi kapiler."
+   },
+   {
+    "concept_id": "aliran-dari-tekanan-tinggi-ke-rendah",
+    "field_corrected": "description",
+    "original": "Darah selalu mengalir dari area dengan tekanan lebih tinggi (misal arteri dekat jantung) ke area dengan tekanan lebih rendah (misal vena dekat jantung), mengikuti gradien tekanan sepanjang sistem pembuluh.",
+    "corrected": "Darah mengalir dari area dengan tekanan lebih tinggi ke area dengan tekanan lebih rendah, mengikuti gradien tekanan sepanjang sistem pembuluh. Namun pada kondisi tertentu (misal, inspirasi dalam, pompa otot skeletal), aliran balik vena dapat terbantu oleh mekanisme eksternal yang memodifikasi gradien tekanan lokal.",
+    "reason": "Pernyataan 'selalu mengalir dari tekanan tinggi ke rendah' benar secara umum, tetapi perlu dikualifikasi karena aliran balik vena dibantu oleh pompa otot, pernapasan (tekanan negatif intratoraks), dan katup vena, sehingga gradien tekanan saja tidak cukup menjelaskan semua aspek aliran."
+   },
+   {
+    "concept_id": "tekanan-darah-sistol-diastol",
+    "field_corrected": "description",
+    "original": "Tekanan darah berubah secara periodik selama siklus jantung: mencapai puncak (tekanan sistol) saat ventrikel berkontraksi dan terendah (tekanan diastol) saat ventrikel relaksasi, mencerminkan fase pompa dan pengisian jantung.",
+    "corrected": "Tekanan darah berubah secara periodik selama siklus jantung: tekanan sistol adalah tekanan puncak saat ventrikel berkontraksi dan mengeluarkan darah; tekanan diastol adalah tekanan terendah saat ventrikel relaksasi dan terisi darah. Perlu dicatat bahwa tekanan diastol tidak benar-benar 'saat ventrikel relaksasi' secara sederhana—tekanan diastol arteri diukur tepat sebelum kontraksi ventrikel berikutnya, yaitu di akhir diastol.",
+    "reason": "Pernyataan asli agak ambigu: tekanan diastol adalah tekanan minimum dalam arteri, yang tercapai di akhir fase relaksasi ventrikel (diastol), bukan 'saat ventrikel relaksasi' secara umum. Perlu klarifikasi temporal."
+   },
+   {
+    "concept_id": "sirkuit-seri-pulmonal-sistemik",
+    "field_corrected": "depends_on",
+    "original": "[\"fluida-darah-dalam-sistem-tertutup\", \"jantung-pompa-tekanan\"]",
+    "corrected": "[\"fluida-darah-dalam-sistem-tertutup\", \"jantung-pompa-tekanan\", \"anatomi-jantung-ruang-dan-katup\"]",
+    "reason": "Sirkuit seri pulmonal-sistemik tidak sepenuhnya dapat dipahami tanpa pengetahuan tentang anatomi ruang jantung (atrium kanan memompa ke pulmonal, ventrikel kiri memompa ke sistemik). Konsep ini secara logis bergantung pada anatomi ruang jantung. Dependensi baru ditambahkan karena konsep anatomi-jantung ditambahkan ke dalam pohon."
+   },
+   {
+    "concept_id": "pertukaran-di-kapiler",
+    "field_corrected": "depends_on",
+    "original": "[\"sirkuit-seri-pulmonal-sistemik\", \"fluida-darah-dalam-sistem-tertutup\"]",
+    "corrected": "[\"sirkuit-seri-pulmonal-sistemik\", \"fluida-darah-dalam-sistem-tertutup\", \"resistensi-pembuluh-dan-aliran\"]",
+    "reason": "Pertukaran di kapiler dipengaruhi secara langsung oleh tekanan hidrostatik kapiler yang ditentukan oleh resistensi prekapiler (arteriol) dan postkapiler (venula). Oleh karena itu, konsep resistensi pembuluh merupakan prasyarat logis. Dependensi ditambahkan karena resistensi-pembuluh-dan-aliran adalah konsep baru."
+   },
+   {
+    "concept_id": "aliran-dari-tekanan-tinggi-ke-rendah",
+    "field_corrected": "depends_on",
+    "original": "[\"jantung-pompa-tekanan\"]",
+    "corrected": "[\"jantung-pompa-tekanan\", \"anatomi-jantung-ruang-dan-katup\"]",
+    "reason": "Untuk memahami gradien tekanan antara ruang jantung dan pembuluh darah, pengetahuan tentang anatomi ruang jantung diperlukan. Dependensi ditambahkan karena konsep anatomi-jantung ditambahkan."
+   },
+   {
+    "concept_id": "tekanan-darah-sistol-diastol",
+    "field_corrected": "depends_on",
+    "original": "[\"jantung-pompa-tekanan\", \"aliran-dari-tekanan-tinggi-ke-rendah\"]",
+    "corrected": "[\"jantung-pompa-tekanan\", \"aliran-dari-tekanan-tinggi-ke-rendah\", \"anatomi-jantung-ruang-dan-katup\"]",
+    "reason": "Fluktuasi tekanan sistol-diastol tidak dapat dipahami tanpa mengetahui peran katup aorta dan pulmonal dalam mempertahankan tekanan selama diastol. Dependensi ditambahkan karena konsep anatomi-jantung ditambahkan."
+   },
+   {
+    "concept_id": "pertukaran-di-kapiler",
+    "field_corrected": "opportunities",
+    "original": "Diterapkan dalam pemberian obat secara intravena (bioavailabilitas), dialisis ginjal (pertukaran di membran), dan pemahaman edema (kelebihan cairan interstisial).",
+    "corrected": "Diterapkan dalam pemberian obat secara intravena (bioavailabilitas), dialisis ginjal (pertukaran di membran), pemahaman edema (kelebihan cairan interstisial), dan manajemen terapi cairan intravena (resusitasi dengan kristaloid vs koloid) berdasarkan prinsip gaya Starling.",
+    "reason": "Prinsip Starling (tekanan hidrostatik dan onkotik) adalah landasan ilmiah untuk resusitasi cairan—aplikasi klinis yang sangat penting dan nyata, bukan hanya teori. Tambahan ini membuat kesempatan lebih realistis dan komprehensif."
+   }
+  ],
+  "added_concepts": [
+   "anatomi-jantung-ruang-dan-katup",
+   "sistem-konduksi-listrik-jantung",
+   "mekanisme-kontraksi-otot-jantung",
+   "curah-jantung-dan-pengaturannya",
+   "resistensi-pembuluh-dan-aliran",
+   "tekanan-darah-dan-regulasi"
+  ],
+  "removed_concepts": [],
+  "integrity_score": 0.92,
+  "subject": "Kesehatan"
+ },
+ "lessons": [
+  {
+   "concept_id": "fluida-darah-dalam-sistem-tertutup",
+   "concept_name": "Darah sebagai Fluida dalam Sistem Tertutup",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Selang air melingkar penuh",
+     "text": "Kamu punya selang plastik melingkar berisi air penuh tanpa gelembung. Kamu pompa air di satu titik. Apa yang terjadi di sisi lain?",
+     "options": [
+      "Air di sisi lain ikut bergerak maju",
+      "Air di sisi lain diam saja",
+      "Air di sisi lain menguap"
+     ],
+     "answer_index": 0,
+     "why": "Selang tertutup: air di mana-mana harus bergerak bersama karena tidak ada yang bisa hilang atau diam.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "flow",
+     "title": "Lingkaran peredaran darahmu",
+     "text": "Setiap detak jantung, darah bergerak dalam lingkaran tertutup. Lihat langkahnya.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Darah dipompa keluar dari jantung ke arteri.",
+       "values": [],
+       "active": [
+        "jantung",
+        "arteri"
+       ]
+      },
+      {
+       "note": "Darah mengalir ke kapiler di seluruh tubuh.",
+       "values": [],
+       "active": [
+        "kapiler"
+       ]
+      },
+      {
+       "note": "Darah kembali ke jantung lewat vena.",
+       "values": [],
+       "active": [
+        "vena"
+       ]
+      },
+      {
+       "note": "Lingkaran selesai, volume kembali ke jantung.",
+       "values": [],
+       "active": [
+        "jantung",
+        "vena"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "jantung",
+       "label": "Jantung"
+      },
+      {
+       "id": "arteri",
+       "label": "Arteri"
+      },
+      {
+       "id": "kapiler",
+       "label": "Kapiler"
+      },
+      {
+       "id": "vena",
+       "label": "Vena"
+      }
+     ],
+     "edges": [
+      {
+       "source": "jantung",
+       "target": "arteri",
+       "label": "pompa keluar"
+      },
+      {
+       "source": "arteri",
+       "target": "kapiler",
+       "label": "ke jaringan"
+      },
+      {
+       "source": "kapiler",
+       "target": "vena",
+       "label": "kembali"
+      },
+      {
+       "source": "vena",
+       "target": "jantung",
+       "label": "masuk lagi"
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "say",
+     "title": "Darah: fluida dalam sistem tertutup",
+     "text": "Darah adalah fluida yang bergerak dalam lingkaran pembuluh tertutup rapat. Volume total tetap, yang keluar jantung pasti kembali.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "cells",
+     "title": "Volume 5 liter tetap setiap detak",
+     "text": "Bayangkan 5 L darah dalam lingkaran. Setiap detak, 70 mL keluar, dan 70 mL masuk.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Awal: 5 L total tersebar di pembuluh.",
+       "values": [
+        "Jantung: 0.3 L",
+        "Arteri: 1.2 L",
+        "Kapiler: 0.5 L",
+        "Vena: 3.0 L"
+       ],
+       "active": []
+      },
+      {
+       "note": "Jantung pompa 70 mL ke arteri.",
+       "values": [
+        "Jantung: 0.23 L",
+        "Arteri: 1.27 L",
+        "Kapiler: 0.5 L",
+        "Vena: 3.0 L"
+       ],
+       "active": [
+        "0"
+       ]
+      },
+      {
+       "note": "Darah mengalir via kapiler ke vena.",
+       "values": [
+        "Jantung: 0.23 L",
+        "Arteri: 1.2 L",
+        "Kapiler: 0.5 L",
+        "Vena: 3.07 L"
+       ],
+       "active": [
+        "2",
+        "3"
+       ]
+      },
+      {
+       "note": "Vena kembalikan 70 mL ke jantung.",
+       "values": [
+        "Jantung: 0.3 L",
+        "Arteri: 1.2 L",
+        "Kapiler: 0.5 L",
+        "Vena: 3.0 L"
+       ],
+       "active": [
+        "0",
+        "3"
+       ]
+      }
+     ],
+     "numbered": true,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "compare",
+     "title": "Tertutup vs terbuka",
+     "text": "Bandingkan dua sistem peredaran.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      "Aspek",
+      "Tertutup (manusia)",
+      "Terbuka (serangga)"
+     ],
+     "rows": [
+      [
+       "Cairan",
+       "Darah dalam pembuluh",
+       "Hemolimfa bebas di rongga"
+      ],
+      [
+       "Pompa",
+       "Jantung 2 sisi",
+       "Jantung tabung sederhana"
+      ],
+      [
+       "Aliran kembali",
+       "Via vena ke jantung",
+       "Lewat lubang kecil di jantung (ostia)"
+      ]
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Alat bantu jantung (VAD)",
+     "text": "VAD memompa 5 L/menit ke aorta. Berapa liter yang harus kembali ke VAD tiap menit?",
+     "options": [
+      "5 L",
+      "2,5 L",
+      "10 L"
+     ],
+     "answer_index": 0,
+     "why": "Aliran kontinu: debit keluar = debit masuk. VAD harus menarik 5 L/menit dari ventrikel agar volume konstan.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    }
+   ],
+   "summary": [
+    "Darah adalah fluida dalam sistem pembuluh tertutup.",
+    "Volume total darah selalu tetap sekitar 5 L pada dewasa.",
+    "Aliran kontinu: debit keluar jantung = debit kembali ke jantung."
+   ],
+   "references": []
+  },
+  {
+   "concept_id": "jantung-pompa-tekanan",
+   "concept_name": "Jantung sebagai Pompa Penghasil Gradien Tekanan",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Apa yang membuat darah bisa mengalir?",
+     "text": "Bayangkan selang air tanpa keran. Kamu perlu apa agar air keluar?",
+     "options": [
+      "Selang yang lebih panjang",
+      "Air yang lebih banyak",
+      "Tekanan dari pompa",
+      "Suhu yang lebih dingin"
+     ],
+     "answer_index": 2,
+     "why": "Sama seperti selang, darah butuh tekanan dari pompa (jantung) untuk mengalir ke seluruh tubuh.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "chart",
+     "title": "Tekanan darah: tinggi vs rendah",
+     "text": "Angka kira-kira dalam mmHg. Geser untuk mengikuti satu detak.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [
+      "Bilik Kiri",
+      "Aorta",
+      "Serambi Kanan"
+     ],
+     "unit": "mmHg",
+     "stops": [
+      {
+       "label": "Saat istirahat",
+       "values": [
+        8,
+        80,
+        2
+       ]
+      },
+      {
+       "label": "Mulai kontraksi",
+       "values": [
+        80,
+        80,
+        2
+       ]
+      },
+      {
+       "label": "Puncak kontraksi",
+       "values": [
+        120,
+        120,
+        2
+       ]
+      },
+      {
+       "label": "Selesai kontraksi",
+       "values": [
+        8,
+        95,
+        2
+       ]
+      }
+     ],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "say",
+     "title": "Jantung = pompa gradien tekanan",
+     "text": "Kontraksi otot jantung menciptakan perbedaan tekanan (gradien) yang mendorong darah mengalir dari tempat tinggi ke rendah. Tanpa kontraksi, gradien hilang, aliran berhenti.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "compare",
+     "title": "Paham vs Salah tentang tekanan darah",
+     "text": "Banyak yang salah sangka tentang peran pompa. Bandingkan.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      "Aspek",
+      "Paham dengan Benar",
+      "Kesalahan Umum"
+     ],
+     "rows": [
+      [
+       "Sebab hipertensi",
+       "Bisa dari pembuluh menyempit ATAU pompa terlalu kuat",
+       "Hanya dari pembuluh, pompa tidak relevan"
+      ],
+      [
+       "Syok kardiogenik",
+       "Pompa lemah, gradien turun, aliran ke organ kurang",
+       "Pompa lemah hanya bikin lelah, bukan darurat"
+      ]
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Ejection fraction: ukur kekuatan pompa",
+     "text": "Ejection fraction (EF) = persen darah yang dipompa keluar tiap detak. EF normal 55–70%. Mana yang gagal jantung?",
+     "options": [
+      "EF 35% → hanya 35 dari 100 mL terpompa",
+      "EF 65% → 65 dari 100 mL terpompa keluar"
+     ],
+     "answer_index": 0,
+     "why": "EF rendah (<40%) berarti pompa lemah → gradien tekanan kecil → darah tidak beredar optimal.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "order",
+     "title": "Urutkan aliran darah berdasarkan tekanan",
+     "text": "Darah mengalir dari tekanan tertinggi ke terendah. Urutkan lokasi dari tekanan paling tinggi ke paling rendah.",
+     "options": [],
+     "answer_index": 0,
+     "why": "Tekanan jantung turun sepanjang perjalanan: dari bilik kiri → arteri → kapiler → vena → serambi kanan.",
+     "items": [
+      "Bilik kiri (120 mmHg)",
+      "Arteri besar (120→80 mmHg)",
+      "Kapiler (30→10 mmHg)",
+      "Vena besar (5 mmHg)",
+      "Serambi kanan (2 mmHg)"
+     ],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    }
+   ],
+   "summary": [
+    "Jantung adalah pompa otot yang menghasilkan gradien tekanan.",
+    "Gradien tekanan mendorong darah dari tekanan tinggi ke rendah.",
+    "Tanpa kontraksi jantung, gradien hilang dan aliran darah berhenti."
+   ],
+   "references": []
+  },
+  {
+   "concept_id": "aliran-dari-tekanan-tinggi-ke-rendah",
+   "concept_name": "Aliran Darah dari Tekanan Tinggi ke Rendah",
+   "cards": [
+    {
+     "type": "cells",
+     "title": "Gradien tekanan dari jantung ke jari kaki",
+     "text": "Tekanan darah (mmHg) di berbagai titik sepanjang pembuluh. Perhatikan: darah mengalir dari angka besar ke kecil.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Jantung memompa → tekanan 120 mmHg di aorta.",
+       "values": [
+        "Aorta\n120",
+        "Arteri\n110",
+        "Arteriol\n40",
+        "Kapiler\n25",
+        "Venula\n15",
+        "Vena\n8",
+        "Vena kava\n2"
+       ],
+       "active": [
+        "0"
+       ]
+      },
+      {
+       "note": "Darah mengalir ke arteri (110 mmHg).",
+       "values": [
+        "120",
+        "110",
+        "40",
+        "25",
+        "15",
+        "8",
+        "2"
+       ],
+       "active": [
+        "1"
+       ]
+      },
+      {
+       "note": "Ke arteriol, tekanan turun drastis (40 mmHg).",
+       "values": [
+        "120",
+        "110",
+        "40",
+        "25",
+        "15",
+        "8",
+        "2"
+       ],
+       "active": [
+        "2"
+       ]
+      },
+      {
+       "note": "Kapiler: hanya 25 mmHg. Pertukaran zat terjadi.",
+       "values": [
+        "120",
+        "110",
+        "40",
+        "25",
+        "15",
+        "8",
+        "2"
+       ],
+       "active": [
+        "3"
+       ]
+      },
+      {
+       "note": "Venula (15 mmHg), vena (8), akhirnya vena kava (2). Kembali ke jantung.",
+       "values": [
+        "120",
+        "110",
+        "40",
+        "25",
+        "15",
+        "8",
+        "2"
+       ],
+       "active": [
+        "4",
+        "5",
+        "6"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "say",
+     "title": "Aturannya: dari tekanan tinggi ke rendah",
+     "text": "Darah mengalir karena adanya perbedaan tekanan (gradien). Dari aorta (120 mmHg) ke vena kava (2 mmHg). Semakin besar selisihnya, semakin cepat alirannya.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "match",
+     "title": "Cocokkan: penyakit dengan akibat gradien",
+     "text": "Setiap kondisi mengubah tekanan lokal. Pasangkan gangguan (kiri) dengan dampak alirannya (kanan).",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [
+      {
+       "left": "Stenosis aorta",
+       "right": "Tekanan naik di ventrikel kiri"
+      },
+      {
+       "left": "Varises (katup vena bocor)",
+       "right": "Tekanan vena kaki tetap tinggi"
+      },
+      {
+       "left": "Syok perdarahan",
+       "right": "Tekanan arteri turun drastis"
+      }
+     ],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Kesalahan umum: darah dari kaki ke jantung",
+     "text": "Vena di kaki harus mengembalikan darah ke jantung melawan gravitasi. Kamu pikir bagaimana caranya?",
+     "options": [
+      "Darah mengalir karena hisapan jantung menariknya ke atas",
+      "Darah tetap mengalir karena tekanan di vena kaki lebih tinggi daripada di vena dekat jantung",
+      "Darah tidak bisa mengalir ke atas, harus dipompa manual",
+      "Darah mengalir hanya karena katup menahannya agar tidak jatuh"
+     ],
+     "answer_index": 1,
+     "why": "Tekanan di vena kaki (akibat kontraksi otot) lebih tinggi daripada tekanan di vena kava dekat jantung (~2 mmHg). Gradien tetap ada, darah naik.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "flow",
+     "title": "Apa yang terjadi jika pembuluh menyempit?",
+     "text": "Penyempitan (stenosis) meningkatkan resistensi. Tekanan di hulu naik, di hilir turun. Aliran tetap dari tinggi ke rendah, tapi lebih lambat.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Normal: tekanan turun bertahap dari kiri ke kanan.",
+       "values": [],
+       "active": []
+      },
+      {
+       "note": "Penyempitan muncul. Tekanan di kiri naik, kanan turun.",
+       "values": [],
+       "active": [
+        "penyempitan"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "hulu",
+       "label": "Hulu (↑ tekanan)"
+      },
+      {
+       "id": "penyempitan",
+       "label": "Penyempitan"
+      },
+      {
+       "id": "hilir",
+       "label": "Hilir (↓ tekanan)"
+      }
+     ],
+     "edges": [
+      {
+       "source": "hulu",
+       "target": "penyempitan",
+       "label": ""
+      },
+      {
+       "source": "penyempitan",
+       "target": "hilir",
+       "label": ""
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Ukur tekanan darah: bagaimana cara kerjanya?",
+     "text": "Manset sphygmomanometer dipompa sampai 180 mmHg (lebih tinggi dari tekanan arteri). Lalu udara dikeluarkan perlahan. Bunyi (Korotkoff) muncul saat...",
+     "options": [
+      "Bunyi muncul saat manset dipompa, bukan saat dikempiskan",
+      "Tekanan manset sama dengan tekanan sistol, darah mulai mengalir lagi",
+      "Tekanan manset lebih rendah dari tekanan vena",
+      "Tekanan manset mencapai 0 mmHg"
+     ],
+     "answer_index": 1,
+     "why": "Saat tekanan manset turun di bawah tekanan arteri, gradien tekanan pulih dan darah mengalir lagi, menimbulkan bunyi. Itu tekanan sistol.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "order",
+     "title": "Urutkan: rangkaian aliran darah normal",
+     "text": "Mulai dari tekanan tertinggi hingga terendah. Susun urutan lokasi ini berdasarkan tekanan darah rata-rata.",
+     "options": [],
+     "answer_index": 0,
+     "why": "Setiap langkah menjauhi jantung, tekanannya turun.",
+     "items": [
+      "Aorta",
+      "Arteri kecil",
+      "Kapiler",
+      "Vena",
+      "Vena kava"
+     ],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    }
+   ],
+   "summary": [
+    "Darah selalu mengalir dari tekanan tinggi ke rendah, mengikuti gradien tekanan.",
+    "Penyempitan pembuluh menaikkan tekanan di hulu dan menurunkan di hilir.",
+    "Prinsip ini menjelaskan aliran balik vena, bunyi Korotkoff, dan kerja stent."
+   ],
+   "references": []
+  },
+  {
+   "concept_id": "sirkuit-seri-pulmonal-sistemik",
+   "concept_name": "Dua Sirkuit Seri: Pulmonal dan Sistemik",
+   "cards": [
+    {
+     "type": "flow",
+     "title": "Perjalanan satu tetes darah",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Darah dari tubuh masuk jantung kanan",
+       "values": [],
+       "active": [
+        "tubuh",
+        "venakava",
+        "jantungkanan"
+       ]
+      },
+      {
+       "note": "Jantung kanan pompa ke paru",
+       "values": [],
+       "active": [
+        "jantungkanan",
+        "arteripulmonal",
+        "paru"
+       ]
+      },
+      {
+       "note": "Paru beri O₂, darah ke jantung kiri",
+       "values": [],
+       "active": [
+        "paru",
+        "venapulmonal",
+        "jantungkiri"
+       ]
+      },
+      {
+       "note": "Jantung kiri pompa ke seluruh tubuh",
+       "values": [],
+       "active": [
+        "jantungkiri",
+        "aorta",
+        "tubuh"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "tubuh",
+       "label": "Tubuh"
+      },
+      {
+       "id": "venakava",
+       "label": "Vena kava"
+      },
+      {
+       "id": "jantungkanan",
+       "label": "Jantung kanan"
+      },
+      {
+       "id": "arteripulmonal",
+       "label": "Arteri pulmonal"
+      },
+      {
+       "id": "paru",
+       "label": "Paru-paru"
+      },
+      {
+       "id": "venapulmonal",
+       "label": "Vena pulmonal"
+      },
+      {
+       "id": "jantungkiri",
+       "label": "Jantung kiri"
+      },
+      {
+       "id": "aorta",
+       "label": "Aorta"
+      }
+     ],
+     "edges": [
+      {
+       "source": "tubuh",
+       "target": "venakava",
+       "label": "darah miskin O₂"
+      },
+      {
+       "source": "venakava",
+       "target": "jantungkanan",
+       "label": ""
+      },
+      {
+       "source": "jantungkanan",
+       "target": "arteripulmonal",
+       "label": ""
+      },
+      {
+       "source": "arteripulmonal",
+       "target": "paru",
+       "label": ""
+      },
+      {
+       "source": "paru",
+       "target": "venapulmonal",
+       "label": "darah kaya O₂"
+      },
+      {
+       "source": "venapulmonal",
+       "target": "jantungkiri",
+       "label": ""
+      },
+      {
+       "source": "jantungkiri",
+       "target": "aorta",
+       "label": ""
+      },
+      {
+       "source": "aorta",
+       "target": "tubuh",
+       "label": ""
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "say",
+     "title": "Dua sirkuit seri: pulmonal & sistemik",
+     "text": "Sirkuit pulmonal: jantung kanan → paru → jantung kiri. Sirkuit sistemik: jantung kiri → tubuh → jantung kanan. Keduanya tersambung seri dalam satu putaran.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "compare",
+     "title": "Volume sama, tekanan beda",
+     "text": "Setiap menit, kedua ventrikel memompa volume yang sama. Tapi tekanannya sangat berbeda.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      "",
+      "Ventrikel kanan",
+      "Ventrikel kiri"
+     ],
+     "rows": [
+      [
+       "Volume per menit",
+       "5 L",
+       "5 L"
+      ],
+      [
+       "Tekanan arteri",
+       "~25 mmHg",
+       "~120 mmHg"
+      ],
+      [
+       "Tujuan",
+       "Paru-paru",
+       "Seluruh tubuh"
+      ]
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "match",
+     "title": "Pasangkan: sisi jantung & sirkuit",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [
+      {
+       "left": "Ventrikel kanan",
+       "right": "Pompa ke pulmonal"
+      },
+      {
+       "left": "Ventrikel kiri",
+       "right": "Pompa ke sistemik"
+      },
+      {
+       "left": "Atrium kanan",
+       "right": "Terima dari tubuh"
+      },
+      {
+       "left": "Atrium kiri",
+       "right": "Terima dari paru"
+      }
+     ],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Kesalahan: darah langsung ke tubuh?",
+     "text": "Jika sirkuit pulmonal dilewati, apa yang terjadi?",
+     "options": [
+      "Volume darah bertambah",
+      "Tidak ada efek",
+      "Tekanan darah turun",
+      "Darah miskin O₂ sampai ke tubuh"
+     ],
+     "answer_index": 3,
+     "why": "Darah yang tidak lewat paru tidak mengambil O₂, jadi jaringan kekurangan oksigen.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "choice",
+     "title": "Bayi lahir dengan defek septum ventrikel",
+     "text": "Ada lubang antara ventrikel kiri dan kanan. Darah bertekanan tinggi bocor dari kiri ke kanan. Akibatnya?",
+     "options": [
+      "Paru kebanjiran darah; bayi sesak napas",
+      "Darah lebih cepat ke tubuh",
+      "Tidak masalah",
+      "Jantung kanan mengecil"
+     ],
+     "answer_index": 0,
+     "why": "Darah bocor ke sirkuit pulmonal, paru kebanjiran. Ini khas defek septum, penting koreksi bedah.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    }
+   ],
+   "summary": [
+    "Darah melewati dua sirkuit seri: pulmonal dulu, sistemik setelahnya.",
+    "Kedua ventrikel memompa volume sama, tapi tekanan ventrikel kiri jauh lebih tinggi.",
+    "Jika sirkuit tidak seri (shunt), darah miskin oksigen bisa mencapai tubuh tanpa oksigenasi."
+   ],
+   "references": [
+    {
+     "id": "S1",
+     "title": "Broncho-pulmonary Circuits: A Synoptic Appraisal",
+     "locator": "P Vanderhoeft, 1964",
+     "url": "https://doi.org/10.1136/thx.19.6.537"
+    }
+   ]
+  },
+  {
+   "concept_id": "pertukaran-di-kapiler",
+   "concept_name": "Pertukaran Zat di Kapiler",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Oksigen dibawa darah, di mana ia keluar?",
+     "text": "Kamu lari 5 menit, otot kakimu butuh oksigen. Darah sudah membawa O₂ dari paru-paru. Di titik mana O₂ benar-benar turun dari darah masuk ke sel otot?",
+     "options": [
+      "Di sepanjang arteri besar",
+      "Di dalam vena pulang",
+      "Di dinding kapiler yang tipis",
+      "Di dalam bilik jantung"
+     ],
+     "answer_index": 2,
+     "why": "Hanya kapiler yang dindingnya setipis 0,5 µm, cukup tipis untuk difusi O₂. Arteri dan vena dindingnya tebal, tidak bisa.",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "",
+       "values": [],
+       "active": []
+      }
+     ],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [
+      {
+       "label": "",
+       "values": []
+      }
+     ],
+     "columns": [],
+     "rows": [
+      []
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "flow",
+     "title": "Perjalanan darah: arteriol → kapiler → venul",
+     "text": "Dinding kapiler sangat tipis, hanya 0,5 µm. Bandingkan dengan dinding arteri yang 100× lebih tebal.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Darah dari arteriol masuk ke kapiler.",
+       "values": [],
+       "active": [
+        "arteriol"
+       ]
+      },
+      {
+       "note": "Dinding kapiler: setipis 0,5 µm. O₂ dan CO₂ lewat begitu saja.",
+       "values": [],
+       "active": [
+        "kapiler"
+       ]
+      },
+      {
+       "note": "O₂ masuk sel, CO₂ dari sel masuk ke kapiler.",
+       "values": [],
+       "active": [
+        "kapiler",
+        "sel_jaringan"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "arteriol",
+       "label": "Arteriol"
+      },
+      {
+       "id": "kapiler",
+       "label": "Kapiler"
+      },
+      {
+       "id": "venul",
+       "label": "Venul"
+      },
+      {
+       "id": "sel_jaringan",
+       "label": "Sel jaringan"
+      }
+     ],
+     "edges": [
+      {
+       "source": "arteriol",
+       "target": "kapiler",
+       "label": "darah kaya O₂"
+      },
+      {
+       "source": "kapiler",
+       "target": "venul",
+       "label": "darah kaya CO₂"
+      },
+      {
+       "source": "kapiler",
+       "target": "sel_jaringan",
+       "label": "O₂"
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [
+      {
+       "label": "",
+       "values": []
+      }
+     ],
+     "columns": [],
+     "rows": [
+      []
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Kenapa hanya kapiler?",
+     "text": "Dinding kapiler hanya setipis satu lapis sel, ideal untuk difusi.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "",
+       "values": [],
+       "active": []
+      }
+     ],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [
+      {
+       "label": "",
+       "values": []
+      }
+     ],
+     "columns": [
+      "Pembuluh",
+      "Dinding",
+      "Tempat pertukaran?"
+     ],
+     "rows": [
+      [
+       "Arteri",
+       "Tebal, berotot",
+       "Tidak"
+      ],
+      [
+       "Kapiler",
+       "0,5 µm, tipis",
+       "Ya, satu-satunya"
+      ],
+      [
+       "Vena",
+       "Tipis, berotot sedikit",
+       "Tidak"
+      ]
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "choice",
+     "title": "Rahasia efisiensi kapiler, mana yang benar?",
+     "text": "Luas total semua kapiler tubuhmu ~600 m², dinding setipis 0,5 µm.",
+     "options": [
+      "Dinding kapiler punya otot yang kencang",
+      "Diameter kapiler sempit, jadi aliran darah cepat",
+      "Luas permukaan kapiler total = ~600 m², lebih dari dua lapangan tenis",
+      "Kapiler hanya ditemukan di otot dan paru-paru"
+     ],
+     "answer_index": 2,
+     "why": "Luas permukaan raksasa + dinding super tipis = difusi cepat. Pilihan lain salah.",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "",
+       "values": [],
+       "active": []
+      }
+     ],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [
+      {
+       "label": "",
+       "values": []
+      }
+     ],
+     "columns": [],
+     "rows": [
+      []
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Apa yang terjadi saat kapiler rusak?",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Paru sehat → kapiler normal → difusi O₂ lancar.",
+       "values": [],
+       "active": [
+        "paru_sehat",
+        "kapiler_normal",
+        "difusi_lancar"
+       ]
+      },
+      {
+       "note": "Emfisema: dinding kapiler rusak, luas permukaan turun drastis.",
+       "values": [],
+       "active": [
+        "paru_emfisema",
+        "kapiler_rusak",
+        "difusi_terhambat"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "paru_sehat",
+       "label": "Paru sehat"
+      },
+      {
+       "id": "kapiler_normal",
+       "label": "Kapiler normal"
+      },
+      {
+       "id": "difusi_lancar",
+       "label": "Difusi lancar"
+      },
+      {
+       "id": "paru_emfisema",
+       "label": "Emfisema"
+      },
+      {
+       "id": "kapiler_rusak",
+       "label": "Kapiler rusak"
+      },
+      {
+       "id": "difusi_terhambat",
+       "label": "Difusi terhambat"
+      }
+     ],
+     "edges": [
+      {
+       "source": "paru_sehat",
+       "target": "kapiler_normal",
+       "label": "dinding utuh"
+      },
+      {
+       "source": "kapiler_normal",
+       "target": "difusi_lancar",
+       "label": "O₂ lancar"
+      },
+      {
+       "source": "paru_emfisema",
+       "target": "kapiler_rusak",
+       "label": "dinding rusak"
+      },
+      {
+       "source": "kapiler_rusak",
+       "target": "difusi_terhambat",
+       "label": "O₂ terhambat"
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [
+      {
+       "label": "",
+       "values": []
+      }
+     ],
+     "columns": [],
+     "rows": [
+      []
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "choice",
+     "title": "Teknologi yang meniru kapiler?",
+     "text": "Mesin dialisis punya membran semipermeabel, prinsipnya persis seperti dinding kapiler.",
+     "options": [
+      "Mengalirkan darah kotor ke ginjal asli pasien",
+      "Menambahkan hormon ke dalam darah",
+      "Menyaring darah melalui membran tipis, mirip difusi di kapiler"
+     ],
+     "answer_index": 2,
+     "why": "Dialisis menggunakan membran tipis untuk pertukaran limbah-air, persis seperti difusi di kapiler.",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "",
+       "values": [],
+       "active": []
+      }
+     ],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [
+      {
+       "label": "",
+       "values": []
+      }
+     ],
+     "columns": [],
+     "rows": [
+      []
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    }
+   ],
+   "summary": [
+    "Kapiler adalah satu-satunya tempat pertukaran O₂, CO₂, nutrisi, dan limbah antara darah dan sel.",
+    "Dinding kapiler setipis 0,5 µm dan luas total ~600 m², ideal untuk difusi cepat.",
+    "Rusaknya kapiler (misal emfisema) mengurangi luas permukaan dan menghambat pertukaran zat."
+   ],
+   "references": [
+    {
+     "id": "S1",
+     "title": "Capillary Exchange Modeling: Barrier-Limited and Flow-Limited Distribution",
+     "locator": "Carl A. Goresky dkk., 1970",
+     "url": "https://doi.org/10.1161/01.res.27.5.739"
+    }
+   ]
+  },
+  {
+   "concept_id": "tekanan-darah-sistol-diastol",
+   "concept_name": "Fluktuasi Tekanan Darah dalam Siklus Jantung",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Saat jantungmu berdetak, kapan tekanan darah paling tinggi?",
+     "text": "Coba tebak: dalam satu detak jantung, kapan tekanan di arteri mencapai puncak?",
+     "options": [
+      "Saat katup jantung menutup",
+      "Saat ventrikel menguncup (kontraksi)",
+      "Setelah darah sampai di ujung jari",
+      "Saat ventrikel mengempis (relaksasi)"
+     ],
+     "answer_index": 1,
+     "why": "Saat ventrikel berkontraksi (sistol), darah dipompa keluar dengan kuat, tekanan melonjak ke puncak.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "chart",
+     "title": "Grafik tekanan darah dalam satu siklus jantung",
+     "text": "Geser untuk melihat perubahan tekanan dari waktu ke waktu. Perhatikan puncak (sistol) dan lembah (diastol).",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [
+      "Tekanan Arteri (mmHg)"
+     ],
+     "unit": "mmHg",
+     "stops": [
+      {
+       "label": "Mulai kontraksi",
+       "values": [
+        80.0
+       ]
+      },
+      {
+       "label": "Puncak sistol",
+       "values": [
+        120.0
+       ]
+      },
+      {
+       "label": "Mulai relaksasi",
+       "values": [
+        105
+       ]
+      },
+      {
+       "label": "Diastol akhir",
+       "values": [
+        80.0
+       ]
+      }
+     ],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "say",
+     "title": "Sistol = puncak, diastol = lembah",
+     "text": "Sistol: ventrikel berkontraksi, tekanan puncak ≈ 120 mmHg.\nDiastol: ventrikel relaksasi, tekanan terendah ≈ 80 mmHg.\nGelombang tekanan ini merambat sebagai denyut nadi.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "flow",
+     "title": "Aliran darah & perubahan tekanan",
+     "text": "Ikuti aliran dari ventrikel kiri ke arteri. Perhatikan tekanan naik (sistol) dan turun (diastol).",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Darah dipompa dari ventrikel kiri",
+       "values": [
+        "Ventrikel kiri",
+        "Aorta",
+        "Arteri",
+        "Kapiler"
+       ],
+       "active": [
+        "v"
+       ]
+      },
+      {
+       "note": "Kontraksi → tekanan sistol 120 mmHg",
+       "values": [
+        "Ventrikel kiri",
+        "Aorta",
+        "Arteri",
+        "Kapiler"
+       ],
+       "active": [
+        "v",
+        "a"
+       ]
+      },
+      {
+       "note": "Relaksasi → tekanan turun ke diastol 80 mmHg",
+       "values": [
+        "Ventrikel kiri",
+        "Aorta",
+        "Arteri",
+        "Kapiler"
+       ],
+       "active": [
+        "a",
+        "art"
+       ]
+      },
+      {
+       "note": "Tekanan terus menurun di kapiler",
+       "values": [
+        "Ventrikel kiri",
+        "Aorta",
+        "Arteri",
+        "Kapiler"
+       ],
+       "active": [
+        "art",
+        "k"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "v",
+       "label": "Ventrikel kiri"
+      },
+      {
+       "id": "a",
+       "label": "Aorta"
+      },
+      {
+       "id": "art",
+       "label": "Arteri"
+      },
+      {
+       "id": "k",
+       "label": "Kapiler"
+      }
+     ],
+     "edges": [
+      {
+       "source": "v",
+       "target": "a",
+       "label": "→"
+      },
+      {
+       "source": "a",
+       "target": "art",
+       "label": "→"
+      },
+      {
+       "source": "art",
+       "target": "k",
+       "label": "→"
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Kesalahan umum: tekanan darah selalu 120?",
+     "text": "Seorang pasien diukur 120/80 mmHg. Dokter pemula mengira tekanan darah pasien selalu 120. Apa yang salah?",
+     "options": [
+      "120 adalah tekanan rata-rata",
+      "120 adalah tekanan sistol, saat diastol tekanan 80",
+      "Alat ukurnya rusak",
+      "Pasien harus diukur saat tidur"
+     ],
+     "answer_index": 1,
+     "why": "Tekanan darah berfluktuasi: 120 saat sistol (puncak), 80 saat diastol (lembah). Hanya satu angka saja menyesatkan.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "match",
+     "title": "Cocokkan: fase siklus dengan tekanan",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [
+      {
+       "left": "Ventrikel kontraksi",
+       "right": "Sistol, tekanan puncak"
+      },
+      {
+       "left": "Ventrikel relaksasi",
+       "right": "Diastol, tekanan terendah"
+      },
+      {
+       "left": "Gelombang merambat",
+       "right": "Denyut nadi teraba"
+      },
+      {
+       "left": "Antara sistol & diastol",
+       "right": "Tekanan turun perlahan"
+      }
+     ],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    }
+   ],
+   "summary": [
+    "Tekanan darah berfluktuasi: puncak saat sistol (kontraksi), lembah saat diastol (relaksasi).",
+    "Sistol ≈ 120 mmHg, diastol ≈ 80 mmHg, keduanya penting dalam diagnosis.",
+    "Gelombang tekanan merambat sebagai denyut nadi; mengabaikan variasi siklus bisa menyebabkan kesalahan klinis."
+   ],
+   "references": []
+  }
+ ]
+}
