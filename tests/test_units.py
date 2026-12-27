@@ -456,3 +456,20 @@ def test_log_tail_hides_keys(tmp_path, monkeypatch):
     log.write_text("lama\n" * 20 + "\nError 401 rahasia-pendek sk-or-v1-abcdef123456 hf_abcdef123456\n", encoding="utf-8")
     tail = log_tail(log)
     assert "Error 401" in tail and "rahasia" not in tail and "abcdef" not in tail
+
+
+def test_strip_leaks_removes_field_names_and_stray_english():
+    from stud_flow.checks import strip_leaks
+    from stud_flow.models.lesson_models import Card, Lesson
+
+    def lesson(*texts):
+        cards = [Card(type="say", title="A", text=t) for t in texts]
+        return Lesson(concept_id="a", concept_name="A", cards=cards, summary=[])
+
+    indo = lesson("Gempa juga begitu. Guessed first, then we see the real scale.", "Lebih mematikan. answer_index: 1",
+                  "Mainkan The Sims, lalu bandingkan. Data 3.5 km/s.")
+    strip_leaks(indo)
+    assert [c.text for c in indo.cards] == ["Gempa juga begitu.", "Lebih mematikan.", "Mainkan The Sims, lalu bandingkan. Data 3.5 km/s."]
+    english = lesson("This is the first step, and then we wait.", "What is the size of this array?")
+    strip_leaks(english)
+    assert english.cards[0].text == "This is the first step, and then we wait."

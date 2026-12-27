@@ -119,6 +119,31 @@ def _tidy(value):
     return value
 
 
+_FIELD = re.compile(r"\s*\b(?:answer_index|image_url|image_credit|numbered|sources)\s*[:=]\s*[\w\[\]\"',-]*\.?")
+_ENGLISH = {"the", "then", "we", "is", "are", "and", "of", "first", "this", "that", "you", "what", "with", "it"}
+
+
+def _english(text: str) -> set[str]:
+    return _ENGLISH & set(re.findall(r"[a-z]+", text.lower()))
+
+
+def strip_leaks(lesson: Lesson) -> None:
+    """Buang nama field dan catatan kerja berbahasa Inggris yang ikut tertulis di teks kartu berbahasa lain."""
+    foreign = sum(len(_english(f"{c.title} {c.text}")) >= 2 for c in lesson.cards) * 2 < len(lesson.cards)
+
+    def clean(text: str) -> str:
+        text = _FIELD.sub("", text)
+        if foreign:
+            parts = re.split(r"(?<=[.!?])(\s+)", text)
+            text = "".join(x for x in parts if len(_english(x)) < 3)
+        return text.strip()
+
+    for c in lesson.cards:
+        c.text, c.why = clean(c.text), clean(c.why)
+        for f in c.frames:
+            f.note = clean(f.note)
+
+
 def _words(text: str) -> int:
     return len(text.split())
 
@@ -179,6 +204,7 @@ def finalize_lesson(
     notes: list[str] = []
     lesson.concept_id, lesson.concept_name = concept_id, concept_name
     lesson.cards = [Card.model_validate(_tidy(c.model_dump())) for c in lesson.cards]
+    strip_leaks(lesson)
     lesson.summary = _tidy(lesson.summary)
     lesson.terms = [Term.model_validate(_tidy(t.model_dump())) for t in lesson.terms if t.term.strip() and t.meaning.strip()][:7]
     rng = random.Random(concept_id)  # LLM hampir selalu menaruh jawaban di posisi yang sama
