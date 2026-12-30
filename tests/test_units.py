@@ -473,3 +473,12 @@ def test_strip_leaks_removes_field_names_and_stray_english():
     english = lesson("This is the first step, and then we wait.", "What is the size of this array?")
     strip_leaks(english)
     assert english.cards[0].text == "This is the first step, and then we wait."
+
+
+def test_logged_correction_is_applied_to_the_concept():
+    c = concept("a").model_copy(update={"disasters": "30.000 kali"})
+    log = {"concept_id": "a", "field_corrected": "disasters", "original": "30.000 kali", "corrected": "sejuta kali", "reason": "x"}
+    ids = {**log, "field_corrected": "id", "original": "a", "corrected": "b"}
+    tree = VerifiedConceptTree(integrity_score=1, verified_concept_tree=[c], corrections_log=[log, ids])
+    checks.sanitize_tree(tree)
+    assert (tree.verified_concept_tree[0].id, tree.verified_concept_tree[0].disasters) == ("a", "sejuta kali")

@@ -1,0 +1,2515 @@
+{
+ "slug": "gempa-bumi",
+ "status": "done",
+ "message": "",
+ "course_name": "Gempa Bumi",
+ "course_description": "Kenapa gempa terjadi, gelombang P dan S, beda magnitudo dan intensitas, sampai tsunami dan likuifaksi. Untuk siswa SMP.",
+ "course_language": "Bahasa Indonesia",
+ "max_concepts": 6,
+ "created_at": "2026-12-27T13:33:00+00:00",
+ "updated_at": "2026-12-27T13:39:12+00:00",
+ "concept_tree": {
+  "verified_concept_tree": [
+   {
+    "id": "pelepasan-energi-gempa",
+    "name": "Pelepasan Energi Gempa",
+    "description": "Batuan di kerak Bumi terdorong pelan-pelan dan menyimpan energi. Saat batuan patah atau bergeser, energinya lepas mendadak: itulah gempa.",
+    "core_truth": "Hampir semua gempa berasal dari pelepasan energi mendadak saat batuan di kerak Bumi patah atau bergeser.",
+    "is_core": true,
+    "why": "Hampir semua gempa berawal dari sini. Paham ini, sisanya tinggal mengikuti.",
+    "opportunities": "Ahli memetakan patahan aktif untuk tahu daerah mana yang berisiko gempa besar.",
+    "disasters": "Mengira semua gempa mirip, padahal gempa M9 melepas energi sekitar sejuta kali gempa M5.",
+    "depends_on": [],
+    "search_terms": [
+     "earthquake energy release",
+     "seismic energy",
+     "pelepasan energi gempa",
+     "energi seismik"
+    ]
+   },
+   {
+    "id": "gelombang-seismik-deteksi",
+    "name": "Gelombang Seismik dan Deteksinya",
+    "description": "Energi gempa merambat sebagai gelombang. Seismograf merekamnya, jadi kita tahu lokasi dan kekuatan gempa.",
+    "core_truth": "Gelombang seismik adalah gelombang yang merambat akibat gempa dan dapat dideteksi oleh seismograf untuk menentukan parameter gempa.",
+    "is_core": true,
+    "why": "Gelombang P tiba lebih dulu daripada gelombang S. Selisih beberapa detik itu bisa menyelamatkan nyawa.",
+    "opportunities": "Sistem peringatan dini Jepang membaca gelombang P, lalu mengerem kereta cepat sebelum guncangan besar tiba.",
+    "disasters": "Merasa aman saat getaran pertama berhenti, padahal gelombang S yang merusak masih menyusul.",
+    "depends_on": [
+     "pelepasan-energi-gempa"
+    ],
+    "search_terms": [
+     "seismic waves",
+     "seismograph",
+     "gelombang seismik",
+     "seismograf"
+    ]
+   },
+   {
+    "id": "skala-magnitudo",
+    "name": "Skala Magnitudo Gempa",
+    "description": "Magnitudo mengukur energi yang dilepas gempa. Tiap naik 1 angka, energinya sekitar 32 kali lipat.",
+    "core_truth": "Magnitudo mengukur energi gempa, bukan dampak; skala logaritmik berarti 1 angka lonjakan setara 32 kali lipat energi.",
+    "is_core": false,
+    "why": "Supaya bisa membandingkan gempa. Energi M6 bukan dua kali M3, tapi sekitar 32.000 kali.",
+    "opportunities": "BMKG mengumumkan magnitudo beberapa menit setelah gempa, salah satunya untuk memutuskan peringatan tsunami.",
+    "disasters": "Mengira M8 cuma dua kali M4, padahal energinya sekitar sejuta kali. Bahaya gempa besar jadi diremehkan.",
+    "depends_on": [
+     "pelepasan-energi-gempa"
+    ],
+    "search_terms": [
+     "magnitudo gempa",
+     "skala richter",
+     "earthquake magnitude",
+     "logarithmic scale"
+    ]
+   },
+   {
+    "id": "skala-intensitas",
+    "name": "Skala Intensitas Gempa",
+    "description": "Intensitas mengukur guncangan yang dirasakan dan kerusakan di suatu tempat, memakai skala MMI dari I sampai XII.",
+    "core_truth": "Intensitas berbeda dari magnitudo: ia mengukur efek yang dirasakan dan kerusakan, bukan energi lepasan gempa.",
+    "is_core": false,
+    "why": "Satu gempa punya satu magnitudo, tapi intensitasnya beda di tiap tempat.",
+    "opportunities": "Setelah gempa, peta MMI membantu petugas tahu daerah mana yang paling butuh bantuan.",
+    "disasters": "Mengira intensitas tinggi selalu berarti gempa besar, padahal jarak dekat dan tanah lunak juga memperparah guncangan.",
+    "depends_on": [
+     "gelombang-seismik-deteksi"
+    ],
+    "search_terms": [
+     "intensitas gempa",
+     "skala MMI",
+     "earthquake intensity",
+     "modified mercalli intensity"
+    ]
+   },
+   {
+    "id": "bencana-sekunder-gempa",
+    "name": "Bencana Sekunder Gempa",
+    "description": "Gempa bisa memicu tsunami, tanah longsor, dan likuifaksi. Kadang bencana susulan ini lebih mematikan daripada guncangannya.",
+    "core_truth": "Gempa bumi tidak hanya menyebabkan getaran, tetapi juga dapat menimbulkan bencana sekunder yang memerlukan kesiapsiagaan terpisah.",
+    "is_core": true,
+    "why": "Pada gempa Aceh 2004, sebagian besar korban meninggal karena tsunami, bukan karena guncangan.",
+    "opportunities": "InaTEWS membaca data gempa bawah laut untuk memutuskan peringatan tsunami di pesisir Indonesia.",
+    "disasters": "Menunggu sirene setelah guncangan kuat di pantai. Di Palu 2018, tsunami datang hanya dalam hitungan menit.",
+    "depends_on": [
+     "pelepasan-energi-gempa"
+    ],
+    "search_terms": [
+     "secondary earthquake hazards",
+     "tsunami",
+     "liquefaction",
+     "bencana sekunder gempa"
+    ]
+   },
+   {
+    "id": "faktor-kerusakan-gempa",
+    "name": "Faktor Kerusakan Gempa",
+    "description": "Kerusakan gempa bergantung pada guncangan, jenis tanah, dan kekuatan bangunannya.",
+    "core_truth": "Kerusakan gempa ditentukan oleh interaksi antara getaran, struktur bangunan, dan kondisi tanah, bukan hanya oleh kekuatan gempa saja.",
+    "is_core": true,
+    "why": "Dua gempa yang sama besar bisa berakibat jauh berbeda karena tanah dan bangunannya berbeda.",
+    "opportunities": "Jepang mewajibkan bangunan tahan gempa, jadi banyak gedungnya tetap berdiri setelah guncangan kuat.",
+    "disasters": "Memperlakukan tanah lunak seperti batuan keras. Di Mexico City 1985, banyak gedung di bekas danau roboh.",
+    "depends_on": [
+     "skala-intensitas",
+     "bencana-sekunder-gempa"
+    ],
+    "search_terms": [
+     "earthquake damage factors",
+     "building vulnerability",
+     "soil liquefaction",
+     "faktor kerusakan gempa"
+    ]
+   }
+  ],
+  "corrections_log": [],
+  "added_concepts": [],
+  "removed_concepts": [],
+  "integrity_score": 0.92,
+  "subject": "Sains"
+ },
+ "lessons": [
+  {
+   "concept_id": "pelepasan-energi-gempa",
+   "concept_name": "Pelepasan Energi Gempa",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Karet ditarik 5 cm vs 20 cm, mana lebih kuat?",
+     "text": "Karet gelang ditarik lalu dilepas. Tarikan mana yang jepretannya lebih kencang?",
+     "options": [
+      "20 cm",
+      "Sama saja",
+      "5 cm"
+     ],
+     "answer_index": 0,
+     "why": "Makin panjang tarikan, makin besar energi yang tersimpan. Batuan di kerak Bumi juga begitu.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [
+      ""
+     ],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      ""
+     ],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "chart",
+     "title": "M5 ke M9: energinya sejuta kali lipat",
+     "text": "Tiap naik 1 magnitudo, energi sekitar 32 kali lipat. Lihat lompatannya, dengan M5 sebagai patokan.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [
+      "Energi relatif"
+     ],
+     "unit": "kali",
+     "stops": [
+      {
+       "label": "M 5",
+       "values": [
+        1.0
+       ]
+      },
+      {
+       "label": "M 6",
+       "values": [
+        32.0
+       ]
+      },
+      {
+       "label": "M 7",
+       "values": [
+        1000.0
+       ]
+      },
+      {
+       "label": "M 8",
+       "values": [
+        31600.0
+       ]
+      },
+      {
+       "label": "M 9",
+       "values": [
+        1000000.0
+       ]
+      }
+     ],
+     "columns": [
+      ""
+     ],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "flow",
+     "title": "Dari Tekanan Jadi Gempa",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Lempeng saling mendorong perlahan.",
+       "values": [],
+       "active": [
+        "1"
+       ]
+      },
+      {
+       "note": "Energi elastis terkumpul di batuan.",
+       "values": [],
+       "active": [
+        "1",
+        "2"
+       ]
+      },
+      {
+       "note": "Batuan tidak kuat lagi, lalu patah.",
+       "values": [],
+       "active": [
+        "2",
+        "3"
+       ]
+      },
+      {
+       "note": "Energi lepas sebagai gelombang seismik.",
+       "values": [],
+       "active": [
+        "3",
+        "4"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "1",
+       "label": "Lempeng desak"
+      },
+      {
+       "id": "2",
+       "label": "Energi tersimpan"
+      },
+      {
+       "id": "3",
+       "label": "Batuan patah"
+      },
+      {
+       "id": "4",
+       "label": "Gelombang seismik"
+      }
+     ],
+     "edges": [
+      {
+       "source": "1",
+       "target": "2",
+       "label": "bertahun-tahun"
+      },
+      {
+       "source": "2",
+       "target": "3",
+       "label": "lewat batasnya"
+      },
+      {
+       "source": "3",
+       "target": "4",
+       "label": "lepas mendadak"
+      }
+     ],
+     "code": "",
+     "series": [
+      ""
+     ],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      ""
+     ],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "say",
+     "title": "Pelepasan Energi Gempa",
+     "text": "Energi elastis di kerak Bumi terlepas mendadak saat batuan patah atau bergeser di sepanjang patahan. Itulah sumber hampir semua gempa.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [
+      ""
+     ],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      ""
+     ],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "M5 dan M9, energinya beda berapa?",
+     "text": "Ingat lagi grafik tadi.",
+     "options": [
+      "~30× lipat",
+      "~1.000.000× lipat",
+      "Sama saja",
+      "~1.000× lipat"
+     ],
+     "answer_index": 1,
+     "why": "Selisihnya 4 angka, jadi 32 dikali 32 dikali 32 dikali 32: sekitar sejuta kali lipat.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [
+      ""
+     ],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      ""
+     ],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "match",
+     "title": "Ilmu gempa dipakai untuk apa?",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [
+      {
+       "left": "Peta patahan aktif",
+       "right": "Tahu daerah yang rawan"
+      },
+      {
+       "left": "Bangunan tahan gempa",
+       "right": "Dirancang menahan guncangan"
+      },
+      {
+       "left": "Peringatan dini",
+       "right": "Membaca getaran pertama"
+      },
+      {
+       "left": "Catatan gempa lama",
+       "right": "Memperkirakan potensi gempa besar"
+      }
+     ],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [
+      ""
+     ],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      ""
+     ],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Energi M6 berapa kali M5?",
+     "text": "Pakai pola dari grafik tadi.",
+     "options": [
+      "~10×",
+      "~32×",
+      "~2×",
+      "~500×"
+     ],
+     "answer_index": 1,
+     "why": "Setiap naik 1 magnitudo, energinya sekitar 32 kali lipat.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [
+      ""
+     ],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      ""
+     ],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "order",
+     "title": "Urutkan sampai gempa terasa",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "Energi tersimpan dulu, lalu dilepas saat patahan, baru merambat sebagai gelombang.",
+     "items": [
+      "Lempeng mendorong batuan",
+      "Energi tersimpan di batuan",
+      "Batuan patah",
+      "Energi dilepas sebagai gelombang"
+     ],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [
+      ""
+     ],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      ""
+     ],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    }
+   ],
+   "summary": [
+    "Gempa terjadi saat energi elastis di kerak Bumi terlepas mendadak.",
+    "Energi gempa meningkat ~32× setiap kenaikan 1 magnitudo.",
+    "Pemahaman pelepasan energi membantu mitigasi dan peringatan dini."
+   ],
+   "terms": [
+    {
+     "term": "Magnitudo",
+     "meaning": "Angka yang menunjukkan besarnya energi gempa.",
+     "also": []
+    },
+    {
+     "term": "Gelombang seismik",
+     "meaning": "Getaran yang merambat dari pusat gempa ke segala arah.",
+     "also": []
+    },
+    {
+     "term": "Energi elastis",
+     "meaning": "Energi yang tersimpan di benda yang ditarik atau ditekan, seperti karet.",
+     "also": []
+    },
+    {
+     "term": "Patahan",
+     "meaning": "Retakan di kerak Bumi tempat batuan bergeser.",
+     "also": []
+    },
+    {
+     "term": "Lempeng",
+     "meaning": "Potongan besar kulit Bumi yang bergerak sangat pelan.",
+     "also": []
+    },
+    {
+     "term": "Kerak Bumi",
+     "meaning": "Lapisan terluar Bumi yang berupa batuan.",
+     "also": []
+    }
+   ],
+   "references": [
+    {
+     "id": "S1",
+     "title": "Determination of earthquake energy release and ML using TERRAscope",
+     "locator": "Hiroo Kanamori dkk., 1993",
+     "url": "https://openalex.org/W2101987062"
+    }
+   ]
+  },
+  {
+   "concept_id": "gelombang-seismik-deteksi",
+   "concept_name": "Gelombang Seismik dan Deteksinya",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Kamu di lantai 10 gedung kantor…",
+     "text": "Tiba-tiba meja bergetar ringan selama 2 detik. Lalu diam. 6 detik kemudian gedung bergoyang keras. Apa yang terjadi?",
+     "options": [
+      "Dua getaran dari sumber berbeda",
+      "Angin kencang meniup gedung",
+      "Satu gempa: gelombang cepat lalu lambat"
+     ],
+     "answer_index": 2,
+     "why": "Satu gempa mengirim gelombang P yang cepat dan ringan, lalu gelombang S yang lebih lambat dan merusak.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "P dan S: siapa sampai duluan?",
+     "text": "Pusat gempa 30 km dari stasiun. P melaju ~6 km/s, S ~3,5 km/s.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Gempa terjadi di pusatnya.",
+       "values": [],
+       "active": [
+        "pusat"
+       ]
+      },
+      {
+       "note": "P tiba setelah 5 detik. S masih di jalan.",
+       "values": [],
+       "active": [
+        "pusat",
+        "P",
+        "stasiun"
+       ]
+      },
+      {
+       "note": "S tiba di detik ke-8,6. Selisihnya 3,6 detik.",
+       "values": [],
+       "active": [
+        "pusat",
+        "P",
+        "S",
+        "stasiun"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "pusat",
+       "label": "Pusat gempa"
+      },
+      {
+       "id": "P",
+       "label": "Gelombang P"
+      },
+      {
+       "id": "S",
+       "label": "Gelombang S"
+      },
+      {
+       "id": "stasiun",
+       "label": "Stasiun"
+      }
+     ],
+     "edges": [
+      {
+       "source": "pusat",
+       "target": "P",
+       "label": "6 km/s"
+      },
+      {
+       "source": "pusat",
+       "target": "S",
+       "label": "3,5 km/s"
+      },
+      {
+       "source": "P",
+       "target": "stasiun",
+       "label": ""
+      },
+      {
+       "source": "S",
+       "target": "stasiun",
+       "label": ""
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "say",
+     "title": "Gelombang seismik",
+     "text": "Energi gempa merambat lewat Bumi sebagai gelombang seismik. Gelombang P (primer) cepat tapi ringan. Gelombang S (sekunder) lebih lambat tapi merusak.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "cells",
+     "title": "Rekaman seismograf: P dulu, S menyusul",
+     "text": "Tiap kotak satu detik sejak gempa terjadi.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Gempa sudah terjadi, tapi di sini belum terasa.",
+       "values": [
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·"
+       ],
+       "active": []
+      },
+      {
+       "note": "Detik ke-5, gelombang P tiba. Getarannya kecil.",
+       "values": [
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "P",
+        "·",
+        "·",
+        "·",
+        "·"
+       ],
+       "active": [
+        "5"
+       ]
+      },
+      {
+       "note": "Sekitar detik ke-9, gelombang S tiba. Guncangannya keras.",
+       "values": [
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "P",
+        "·",
+        "·",
+        "·",
+        "S"
+       ],
+       "active": [
+        "9"
+       ]
+      },
+      {
+       "note": "Makin lama selisih P dan S, makin jauh pusat gempanya.",
+       "values": [
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "P",
+        "·",
+        "·",
+        "·",
+        "S"
+       ],
+       "active": [
+        "5",
+        "9"
+       ]
+      }
+     ],
+     "numbered": true,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Siapa P, siapa S?",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      "Sifat",
+      "Gelombang P",
+      "Gelombang S"
+     ],
+     "rows": [
+      [
+       "Nama lain",
+       "Primer",
+       "Sekunder"
+      ],
+      [
+       "Kecepatan",
+       "Sekitar 6 km/s",
+       "Sekitar 3,5 km/s"
+      ],
+      [
+       "Lewat cairan",
+       "Bisa",
+       "Tidak bisa"
+      ],
+      [
+       "Getaran",
+       "Ringan, tiba duluan",
+       "Kuat, merusak"
+      ]
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Sistem peringatan dini Jepang",
+     "text": "Sinyal listrik jauh lebih cepat daripada gelombang gempa.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Gelombang P sampai di seismograf terdekat.",
+       "values": [],
+       "active": [
+        "seismograf"
+       ]
+      },
+      {
+       "note": "Komputer memperkirakan episentrum dan magnitudo.",
+       "values": [],
+       "active": [
+        "seismograf",
+        "komputer"
+       ]
+      },
+      {
+       "note": "Peringatan dikirim ke kereta dan pabrik.",
+       "values": [],
+       "active": [
+        "seismograf",
+        "komputer",
+        "kereta"
+       ]
+      },
+      {
+       "note": "Saat gelombang S tiba, kereta sudah melambat atau berhenti.",
+       "values": [],
+       "active": [
+        "seismograf",
+        "komputer",
+        "kereta",
+        "S"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "seismograf",
+       "label": "Seismograf"
+      },
+      {
+       "id": "komputer",
+       "label": "Komputer analisis"
+      },
+      {
+       "id": "kereta",
+       "label": "Kereta & pabrik"
+      },
+      {
+       "id": "S",
+       "label": "Gelombang S"
+      }
+     ],
+     "edges": [
+      {
+       "source": "seismograf",
+       "target": "komputer",
+       "label": "data P"
+      },
+      {
+       "source": "komputer",
+       "target": "kereta",
+       "label": "peringatan"
+      },
+      {
+       "source": "S",
+       "target": "kereta",
+       "label": ""
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "choice",
+     "title": "Berapa detik waktumu?",
+     "text": "Kamu merasakan gelombang P. Pusat gempa 42 km darimu. P melaju 6 km/s, S 3,5 km/s. Kapan S tiba?",
+     "options": [
+      "12 detik setelah P",
+      "5 detik setelah P",
+      "7 detik setelah P"
+     ],
+     "answer_index": 1,
+     "why": "P butuh 42 ÷ 6 = 7 detik. S butuh 42 ÷ 3,5 = 12 detik. Selisihnya 5 detik, cukup untuk merunduk dan melindungi kepala.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    }
+   ],
+   "summary": [
+    "Gelombang P tiba duluan, getaran ringan.",
+    "Gelombang S menyusul, guncangan merusak.",
+    "Selisih waktu P dan S menunjukkan seberapa jauh pusat gempa."
+   ],
+   "terms": [
+    {
+     "term": "Gelombang P",
+     "meaning": "Gelombang gempa yang tiba pertama, getarannya ringan.",
+     "also": []
+    },
+    {
+     "term": "Gelombang S",
+     "meaning": "Gelombang gempa yang menyusul dan merusak.",
+     "also": []
+    },
+    {
+     "term": "Seismograf",
+     "meaning": "Alat perekam getaran gempa.",
+     "also": []
+    },
+    {
+     "term": "Episentrum",
+     "meaning": "Titik di permukaan tepat di atas pusat gempa.",
+     "also": []
+    },
+    {
+     "term": "Gelombang seismik",
+     "meaning": "Getaran yang merambat dari pusat gempa ke segala arah.",
+     "also": []
+    },
+    {
+     "term": "Magnitudo",
+     "meaning": "Angka yang menunjukkan besarnya energi gempa.",
+     "also": []
+    }
+   ],
+   "references": [
+    {
+     "id": "S1",
+     "title": "Wikipedia: Seismic wave",
+     "locator": "",
+     "url": "https://en.wikipedia.org/wiki/Seismic_wave"
+    }
+   ]
+  },
+  {
+   "concept_id": "skala-magnitudo",
+   "concept_name": "Skala Magnitudo Gempa",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "M5,2 dan M6,2, energinya beda berapa?",
+     "text": "Tebak dulu.",
+     "options": [
+      "10×",
+      "32×",
+      "1,2×",
+      "5×"
+     ],
+     "answer_index": 1,
+     "why": "Selisih 1 angka berarti energinya sekitar 32 kali lipat. Yang 10 kali lipat itu ayunan getarannya.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "flow",
+     "title": "Energi melonjak tiap naik 1 angka",
+     "text": "Energi M4 kita anggap 1.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "M4 jadi patokan, energinya 1.",
+       "values": [],
+       "active": [
+        "M4"
+       ]
+      },
+      {
+       "note": "Naik 1 angka, energinya 32 kali lipat.",
+       "values": [],
+       "active": [
+        "M4",
+        "M5"
+       ]
+      },
+      {
+       "note": "Naik 1 lagi, dikali 32 lagi. Jadi sekitar 1.000.",
+       "values": [],
+       "active": [
+        "M4",
+        "M5",
+        "M6"
+       ]
+      },
+      {
+       "note": "M7 sudah sekitar 32.000 kali M4.",
+       "values": [],
+       "active": [
+        "M4",
+        "M5",
+        "M6",
+        "M7"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "M4",
+       "label": "M4: 1"
+      },
+      {
+       "id": "M5",
+       "label": "M5: 32"
+      },
+      {
+       "id": "M6",
+       "label": "M6: 1.000"
+      },
+      {
+       "id": "M7",
+       "label": "M7: 32.000"
+      }
+     ],
+     "edges": [
+      {
+       "source": "M4",
+       "target": "M5",
+       "label": "×32"
+      },
+      {
+       "source": "M5",
+       "target": "M6",
+       "label": "×32"
+      },
+      {
+       "source": "M6",
+       "target": "M7",
+       "label": "×32"
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "say",
+     "title": "Skala magnitudo",
+     "text": "Magnitudo mengukur energi, bukan kerusakan. Skalanya logaritmik: tiap naik 1 angka, energinya sekitar 32 kali lipat.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "compare",
+     "title": "Kiraan kita dan kenyataannya",
+     "text": "Energi M3 dianggap 1.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      "Magnitudo",
+      "Kalau naiknya rata",
+      "Energi sebenarnya"
+     ],
+     "rows": [
+      [
+       "M3",
+       "1",
+       "1"
+      ],
+      [
+       "M4",
+       "2",
+       "32"
+      ],
+      [
+       "M5",
+       "3",
+       "1.000"
+      ],
+      [
+       "M6",
+       "4",
+       "32.000"
+      ],
+      [
+       "M7",
+       "5",
+       "1.000.000"
+      ]
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Energi M8 berapa kali M4?",
+     "text": "",
+     "options": [
+      "2×, karena 8 ÷ 4 = 2",
+      "32×",
+      "4×, karena selisihnya 4",
+      "Sekitar 1.000.000×"
+     ],
+     "answer_index": 3,
+     "why": "Selisihnya 4 angka, jadi dikali 32 sebanyak empat kali: sekitar sejuta kali lipat.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "M6 dan M7,2, energinya beda berapa?",
+     "text": "Kali ini selisihnya 1,2 angka.",
+     "options": [
+      "1,2×",
+      "Sekitar 60×",
+      "12×",
+      "Sekitar 32×"
+     ],
+     "answer_index": 1,
+     "why": "Selisih 1 angka saja sudah 32 kali. Tambah 0,2 lagi, jadinya sekitar 60 kali lipat.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Energi M5 berapa kali M3?",
+     "text": "",
+     "options": [
+      "Sekitar 32.000×",
+      "32×",
+      "2×",
+      "Sekitar 1.000×"
+     ],
+     "answer_index": 3,
+     "why": "Selisih 2 angka berarti 32 × 32, sekitar 1.000 kali lipat. M3 nyaris tak terasa, M5 sudah bisa merusak bangunan lemah.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    }
+   ],
+   "summary": [
+    "Magnitudo mengukur energi gempa, bukan kerusakannya.",
+    "Tiap naik 1 angka, energinya sekitar 32 kali lipat.",
+    "Selisih angka yang kecil bisa berarti beda energi yang sangat besar."
+   ],
+   "terms": [
+    {
+     "term": "Magnitudo",
+     "meaning": "Angka yang menunjukkan besarnya energi gempa.",
+     "also": []
+    },
+    {
+     "term": "Logaritmik",
+     "meaning": "Skala yang tiap naik satu angka berarti dikali, bukan ditambah.",
+     "also": []
+    },
+    {
+     "term": "BMKG",
+     "meaning": "Badan Meteorologi, Klimatologi, dan Geofisika, pencatat gempa di Indonesia.",
+     "also": []
+    }
+   ],
+   "references": []
+  },
+  {
+   "concept_id": "skala-intensitas",
+   "concept_name": "Skala Intensitas Gempa",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Mana yang lebih merusak kota?",
+     "text": "Bayangkan dua gempa di hari yang sama.",
+     "options": [
+      "M5,8, dangkal, tepat di bawah kota",
+      "M7,1, di tengah laut, 300 km dari kota"
+     ],
+     "answer_index": 0,
+     "why": "Guncangan melemah saat merambat jauh. Gempa sedang yang dekat bisa lebih merusak kota daripada gempa besar yang jauh.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "compare",
+     "title": "Dua gempa, beda dampak",
+     "text": "Contoh perkiraan untuk kota yang sama.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      "Aspek",
+      "Gempa dekat",
+      "Gempa jauh"
+     ],
+     "rows": [
+      [
+       "Magnitudo",
+       "M5,8",
+       "M7,1"
+      ],
+      [
+       "Jarak ke kota",
+       "10 km",
+       "300 km"
+      ],
+      [
+       "MMI di kota",
+       "VII",
+       "III"
+      ],
+      [
+       "Yang terjadi",
+       "Dinding retak, rumah lemah rusak",
+       "Terasa seperti truk lewat"
+      ]
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "match",
+     "title": "Apa yang diukur?",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [
+      {
+       "left": "Magnitudo",
+       "right": "Energi yang dilepas"
+      },
+      {
+       "left": "Intensitas",
+       "right": "Guncangan di suatu tempat"
+      },
+      {
+       "left": "Seismograf",
+       "right": "Getaran dari waktu ke waktu"
+      }
+     ],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "say",
+     "title": "Skala MMI",
+     "text": "Intensitas ditulis dengan skala MMI dari I sampai XII. Angkanya dilihat dari yang dirasakan orang dan kerusakan di tempat itu.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Dari nyaris tak terasa sampai hancur",
+     "text": "Angka Romawi dipakai supaya tidak tertukar dengan magnitudo.",
+     "columns": [
+      "MMI",
+      "Yang terjadi"
+     ],
+     "rows": [
+      [
+       "I sampai II",
+       "Hampir tak ada yang merasakan"
+      ],
+      [
+       "IV",
+       "Jendela dan piring bergetar"
+      ],
+      [
+       "VI",
+       "Semua orang merasakan, plester bisa retak"
+      ],
+      [
+       "VIII",
+       "Bangunan lemah rusak berat"
+      ],
+      [
+       "X ke atas",
+       "Kebanyakan bangunan hancur"
+      ]
+     ],
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "type": "choice",
+     "title": "Kenapa tanah lunak berbahaya?",
+     "text": "Dua bangunan identik: satu di batuan keras, satu di tanah lunak. Gempa sama. Mana MMI-nya lebih tinggi?",
+     "options": [
+      "Bangunan di tanah lunak",
+      "Bangunan di batuan keras"
+     ],
+     "answer_index": 0,
+     "why": "Tanah lunak memperkuat guncangan, jadi MMI-nya lebih tinggi walau gempanya sama.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "flow",
+     "title": "Dari laporan warga ke bantuan",
+     "text": "Begini peta intensitas dibuat setelah gempa.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Warga melaporkan apa yang mereka rasakan.",
+       "values": [],
+       "active": [
+        "a"
+       ]
+      },
+      {
+       "note": "Petugas mengecek kerusakan di lapangan.",
+       "values": [],
+       "active": [
+        "a",
+        "b"
+       ]
+      },
+      {
+       "note": "Tiap tempat diberi nilai MMI.",
+       "values": [],
+       "active": [
+        "a",
+        "b",
+        "c"
+       ]
+      },
+      {
+       "note": "Daerah dengan MMI tertinggi didahulukan.",
+       "values": [],
+       "active": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "a",
+       "label": "Laporan warga"
+      },
+      {
+       "id": "b",
+       "label": "Survei petugas"
+      },
+      {
+       "id": "c",
+       "label": "Nilai MMI"
+      },
+      {
+       "id": "d",
+       "label": "Peta bantuan"
+      }
+     ],
+     "edges": [
+      {
+       "source": "a",
+       "target": "b",
+       "label": ""
+      },
+      {
+       "source": "b",
+       "target": "c",
+       "label": ""
+      },
+      {
+       "source": "c",
+       "target": "d",
+       "label": ""
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": [
+      "S3"
+     ]
+    },
+    {
+     "type": "choice",
+     "title": "Siapa dibantu lebih dulu?",
+     "text": "Dua desa kena gempa yang sama. Desa A: MMI VIII. Desa B: MMI IV.",
+     "options": [
+      "Desa B",
+      "Desa A"
+     ],
+     "answer_index": 1,
+     "why": "MMI VIII berarti bangunan lemah rusak berat. Di MMI IV, biasanya hanya jendela dan piring yang bergetar.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    }
+   ],
+   "summary": [
+    "Intensitas mengukur dampak di suatu tempat, bukan energi gempanya.",
+    "Skala MMI berjalan dari I sampai XII.",
+    "Jarak dekat dan tanah lunak membuat intensitas naik."
+   ],
+   "terms": [
+    {
+     "term": "Intensitas",
+     "meaning": "Kuat guncangan dan kerusakan di suatu tempat.",
+     "also": []
+    },
+    {
+     "term": "MMI",
+     "meaning": "Modified Mercalli Intensity, skala intensitas dari I sampai XII.",
+     "also": []
+    },
+    {
+     "term": "Magnitudo",
+     "meaning": "Angka yang menunjukkan besarnya energi gempa.",
+     "also": []
+    },
+    {
+     "term": "Tanah lunak",
+     "meaning": "Tanah gembur atau berlumpur yang memperkuat guncangan.",
+     "also": []
+    },
+    {
+     "term": "Seismograf",
+     "meaning": "Alat perekam getaran gempa.",
+     "also": []
+    }
+   ],
+   "references": [
+    {
+     "id": "S1",
+     "title": "Model intensitas gempa bumi di Maluku Utara",
+     "locator": "Cecep Sulaeman dkk., 2012",
+     "url": "https://doi.org/10.34126/jlbg.v3i2.38"
+    },
+    {
+     "id": "S2",
+     "title": "Pemetaan Percepatan Tanah Maksimum dan Intensitas Gempa Kota Padang Menggunakan Rumusan Fukushima-Tanaka",
+     "locator": "Fitri Gustiana dkk., 2018",
+     "url": "https://doi.org/10.25077/jfu.7.4.346-352.2018"
+    },
+    {
+     "id": "S3",
+     "title": "Standardisasi Kuesioner Survei Makroseismik sebagai Instrumen Pengumpulan Laporan Intensitas Gempa Bumi dari Masyarakat",
+     "locator": "Hadi Nur Rohman dkk., 2019",
+     "url": "https://doi.org/10.31153/ppis.2019.22"
+    }
+   ]
+  },
+  {
+   "concept_id": "bencana-sekunder-gempa",
+   "concept_name": "Bencana Sekunder Gempa",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Apa penyebab kematian terbanyak?",
+     "text": "Gempa M9,1 mengguncang Aceh pada 26 Desember 2004. Lebih dari 200.000 orang di berbagai negara meninggal.",
+     "options": [
+      "Tsunami",
+      "Kebakaran",
+      "Getaran gempa",
+      "Tanah longsor"
+     ],
+     "answer_index": 0,
+     "why": "Kebanyakan korban meninggal karena tsunami. Di sebagian pesisir Aceh, airnya mencapai sekitar 30 meter.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      ""
+     ],
+     "rows": [
+      []
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "flow",
+     "title": "Satu gempa, tiga bencana sekunder",
+     "text": "Lihat bagaimana satu gempa memicu banyak bencana lain.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Gempa kuat mengguncang.",
+       "values": [],
+       "active": [
+        "gempa"
+       ]
+      },
+      {
+       "note": "Dasar laut bergeser dan mendorong air: tsunami.",
+       "values": [],
+       "active": [
+        "gempa",
+        "tsunami"
+       ]
+      },
+      {
+       "note": "Lereng curam ikut runtuh: longsor.",
+       "values": [],
+       "active": [
+        "gempa",
+        "tsunami",
+        "longsor"
+       ]
+      },
+      {
+       "note": "Tanah berpasir yang basah jadi seperti lumpur: likuifaksi.",
+       "values": [],
+       "active": [
+        "gempa",
+        "tsunami",
+        "longsor",
+        "likuifaksi"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "gempa",
+       "label": "Gempa"
+      },
+      {
+       "id": "tsunami",
+       "label": "Tsunami"
+      },
+      {
+       "id": "longsor",
+       "label": "Longsor"
+      },
+      {
+       "id": "likuifaksi",
+       "label": "Likuifaksi"
+      }
+     ],
+     "edges": [
+      {
+       "source": "gempa",
+       "target": "tsunami",
+       "label": "dorong air"
+      },
+      {
+       "source": "gempa",
+       "target": "longsor",
+       "label": "guncang lereng"
+      },
+      {
+       "source": "gempa",
+       "target": "likuifaksi",
+       "label": "tekan air pori"
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      ""
+     ],
+     "rows": [
+      []
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "say",
+     "title": "Bencana sekunder",
+     "text": "Bencana sekunder adalah bencana yang dipicu gempa, bukan guncangannya sendiri. Tiga yang utama: tsunami, tanah longsor, dan likuifaksi.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      ""
+     ],
+     "rows": [
+      []
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "match",
+     "title": "Cocokkan bencana dan penyebabnya",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [
+      {
+       "left": "Tsunami",
+       "right": "Dasar laut mendorong air"
+      },
+      {
+       "left": "Tanah longsor",
+       "right": "Lereng curam terguncang"
+      },
+      {
+       "left": "Likuifaksi",
+       "right": "Pasir basah jadi seperti lumpur"
+      }
+     ],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      ""
+     ],
+     "rows": [
+      []
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "compare",
+     "title": "Tiga bencana, tiga ancaman",
+     "text": "Ketiga bencana ini butuh kesiapsiagaan yang berbeda.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      "Aspek",
+      "Tsunami",
+      "Longsor",
+      "Likuifaksi"
+     ],
+     "rows": [
+      [
+       "Kapan",
+       "Beberapa menit sampai jam",
+       "Saat atau sesudah gempa",
+       "Saat guncangan kuat"
+      ],
+      [
+       "Di mana",
+       "Pesisir",
+       "Lereng curam",
+       "Tanah berpasir basah"
+      ],
+      [
+       "Peringatan",
+       "Ada, InaTEWS",
+       "Sulit diprediksi",
+       "Tidak ada"
+      ]
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Pantai Palu, 28 September 2018",
+     "text": "Saat gempa mengguncang, banyak orang sedang berkumpul di pantai. Apa yang datang beberapa menit kemudian?",
+     "options": [
+      "Letusan gunung",
+      "Badai",
+      "Tsunami"
+     ],
+     "answer_index": 2,
+     "why": "Tsunami tiba dalam hitungan menit. Setelah guncangan kuat di pantai, langsung ke tempat tinggi tanpa menunggu sirene.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      ""
+     ],
+     "rows": [
+      []
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "flow",
+     "title": "Setelah guncangan berhenti",
+     "text": "Ancamannya belum tentu selesai.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Guncangan berhenti.",
+       "values": [],
+       "active": [
+        "gempa"
+       ]
+      },
+      {
+       "note": "Lihat sekitar: dekat pantai atau lereng?",
+       "values": [],
+       "active": [
+        "gempa",
+        "cek"
+       ]
+      },
+      {
+       "note": "Dekat pantai, langsung ke tempat tinggi.",
+       "values": [],
+       "active": [
+        "gempa",
+        "cek",
+        "tinggi"
+       ]
+      },
+      {
+       "note": "Dekat lereng, jauhi tebingnya.",
+       "values": [],
+       "active": [
+        "gempa",
+        "cek",
+        "jauh"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "gempa",
+       "label": "Gempa"
+      },
+      {
+       "id": "cek",
+       "label": "Cek lokasi"
+      },
+      {
+       "id": "tinggi",
+       "label": "Ke tempat tinggi"
+      },
+      {
+       "id": "jauh",
+       "label": "Jauhi tebing"
+      }
+     ],
+     "edges": [
+      {
+       "source": "gempa",
+       "target": "cek",
+       "label": ""
+      },
+      {
+       "source": "cek",
+       "target": "tinggi",
+       "label": "di pantai"
+      },
+      {
+       "source": "cek",
+       "target": "jauh",
+       "label": "di lereng"
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      ""
+     ],
+     "rows": [
+      []
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Ke mana kamu pergi?",
+     "text": "Kamu di pantai, di bawah tebing. Guncangan kuat baru saja berhenti.",
+     "options": [
+      "Ke pantai yang lebih lapang",
+      "Ke tempat tinggi yang jauh dari tebing",
+      "Diam dulu, getarannya sudah berhenti"
+     ],
+     "answer_index": 1,
+     "why": "Pantai terancam tsunami, tebing terancam longsor. Tempat tinggi yang jauh dari tebing menghindari keduanya.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      ""
+     ],
+     "rows": [
+      []
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    }
+   ],
+   "summary": [
+    "Gempa bisa memicu tsunami, longsor, dan likuifaksi.",
+    "Setelah guncangan kuat di pantai, langsung ke tempat tinggi.",
+    "Guncangan berhenti belum berarti aman."
+   ],
+   "terms": [
+    {
+     "term": "Bencana sekunder",
+     "meaning": "Bencana yang dipicu gempa, bukan guncangannya sendiri.",
+     "also": []
+    },
+    {
+     "term": "Tsunami",
+     "meaning": "Gelombang laut besar karena dasar laut bergeser mendadak.",
+     "also": []
+    },
+    {
+     "term": "Likuifaksi",
+     "meaning": "Tanah berpasir basah berubah seperti lumpur saat diguncang.",
+     "also": []
+    },
+    {
+     "term": "Longsor",
+     "meaning": "Tanah atau batuan yang meluncur turun dari lereng.",
+     "also": [
+      "Tanah longsor"
+     ]
+    },
+    {
+     "term": "InaTEWS",
+     "meaning": "Sistem peringatan dini tsunami Indonesia.",
+     "also": []
+    }
+   ],
+   "references": []
+  },
+  {
+   "concept_id": "faktor-kerusakan-gempa",
+   "concept_name": "Faktor Kerusakan Gempa",
+   "cards": [
+    {
+     "type": "choice",
+     "title": "Sama besar, kenapa rusaknya beda?",
+     "text": "Dua kota kena gempa M5,9 yang sama jauhnya. Kota di atas batuan hanya retak-retak, kota di atas tanah lunak banyak rumah roboh.",
+     "options": [
+      "Gempa kedua lebih dalam",
+      "Waktu kejadiannya berbeda",
+      "Tanahnya memperkuat guncangan",
+      "Gempa kedua salah dicatat"
+     ],
+     "answer_index": 2,
+     "why": "Tanah lunak bisa memperkuat guncangan beberapa kali lipat, walau magnitudonya sama.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "chart",
+     "title": "Tanah lunak memperkuat guncangan",
+     "text": "Angka kasar sebagai gambaran. Di lapangan, tiap tempat bisa berbeda.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [
+      "Kuat guncangan dibanding batuan keras"
+     ],
+     "unit": "kali",
+     "stops": [
+      {
+       "label": "Batuan keras",
+       "values": [
+        1.0
+       ]
+      },
+      {
+       "label": "Tanah sedang",
+       "values": [
+        3.0
+       ]
+      },
+      {
+       "label": "Tanah lunak",
+       "values": [
+        8.0
+       ]
+      },
+      {
+       "label": "Tanah bekas danau",
+       "values": [
+        10.0
+       ]
+      }
+     ],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "flow",
+     "title": "Tiga faktor penentu kerusakan",
+     "text": "",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [
+      {
+       "note": "Guncangan datang dari pusat gempa.",
+       "values": [],
+       "active": [
+        "getaran"
+       ]
+      },
+      {
+       "note": "Tanah bisa memperkuat guncangan itu.",
+       "values": [],
+       "active": [
+        "getaran",
+        "tanah"
+       ]
+      },
+      {
+       "note": "Bangunan ikut bergoyang sesuai strukturnya.",
+       "values": [],
+       "active": [
+        "getaran",
+        "tanah",
+        "bangunan"
+       ]
+      },
+      {
+       "note": "Gabungan ketiganya menentukan kerusakan.",
+       "values": [],
+       "active": [
+        "getaran",
+        "tanah",
+        "bangunan",
+        "kerusakan"
+       ]
+      }
+     ],
+     "numbered": false,
+     "nodes": [
+      {
+       "id": "getaran",
+       "label": "Guncangan"
+      },
+      {
+       "id": "tanah",
+       "label": "Jenis tanah"
+      },
+      {
+       "id": "bangunan",
+       "label": "Struktur bangunan"
+      },
+      {
+       "id": "kerusakan",
+       "label": "Kerusakan"
+      }
+     ],
+     "edges": [
+      {
+       "source": "getaran",
+       "target": "tanah",
+       "label": "masuk"
+      },
+      {
+       "source": "tanah",
+       "target": "bangunan",
+       "label": "diperkuat"
+      },
+      {
+       "source": "bangunan",
+       "target": "kerusakan",
+       "label": "ditahan"
+      }
+     ],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "say",
+     "title": "Resonansi",
+     "text": "Tiap bangunan punya irama goyang sendiri. Kalau irama tanah sama dengan irama bangunan, goyangannya membesar. Mirip mendorong ayunan di saat yang pas.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Mexico City, 1985",
+     "text": "Pusat gempa M8 itu ratusan kilometer jauhnya. Banyak gedung 6 sampai 15 lantai roboh, tapi kebanyakan bangunan rendah bertahan. Kenapa?",
+     "options": [
+      "Gempa M8 pasti merobohkan semua gedung",
+      "Pusat gempanya tepat di bawah kota",
+      "Bangunan rendah selalu lebih baru",
+      "Tanah bekas danau bergoyang seirama dengan gedung itu"
+     ],
+     "answer_index": 3,
+     "why": "Tanah bekas danau di sana bergoyang kira-kira sekali tiap 2 detik, dekat dengan irama gedung setinggi itu. Terjadilah resonansi.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "compare",
+     "title": "Dua bangunan, satu gempa",
+     "text": "Tanahnya sama, hasilnya beda.",
+     "options": [],
+     "answer_index": 0,
+     "why": "",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [
+      "Aspek",
+      "Bangunan tahan gempa",
+      "Bangunan biasa"
+     ],
+     "rows": [
+      [
+       "Fondasi",
+       "Dalam, sampai tanah keras",
+       "Dangkal, di tanah lunak"
+      ],
+      [
+       "Struktur",
+       "Lentur, tulangannya kuat",
+       "Kaku, tulangannya kurang"
+      ],
+      [
+       "Guncangan",
+       "Sebagian diserap",
+       "Diterima utuh"
+      ],
+      [
+       "Hasil",
+       "Retak, tetap berdiri",
+       "Rusak berat, bisa roboh"
+      ]
+     ],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Apa salah kaprah yang paling umum?",
+     "text": "Banyak orang mengira kerusakan hanya ditentukan oleh satu hal ini.",
+     "options": [
+      "Kualitas bangunan",
+      "Jenis tanah",
+      "Jarak dari pusat gempa",
+      "Magnitudo gempa"
+     ],
+     "answer_index": 3,
+     "why": "Magnitudo cuma salah satunya. Jarak, jenis tanah, dan kualitas bangunan ikut menentukan.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "order",
+     "title": "Membangun di daerah rawan gempa",
+     "text": "Susun dari langkah pertama.",
+     "options": [],
+     "answer_index": 0,
+     "why": "Rancangan bergantung pada tanahnya, jadi tanah harus diperiksa paling awal.",
+     "items": [
+      "Periksa jenis tanahnya",
+      "Rancang struktur yang cocok",
+      "Bangun fondasi dan rangkanya",
+      "Periksa bangunan secara rutin"
+     ],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    },
+    {
+     "type": "choice",
+     "title": "Mana yang paling berisiko?",
+     "text": "Tiga kota diguncang gempa yang sama, dari jarak yang sama.",
+     "options": [
+      "Tanah sedang, gedung dengan peredam",
+      "Batuan keras, bangunan lentur",
+      "Tanah lunak, bangunan kaku yang tulangannya kurang"
+     ],
+     "answer_index": 2,
+     "why": "Tanah lunak memperkuat guncangan, dan bangunan kaku tanpa tulangan cukup paling mudah patah.",
+     "items": [],
+     "pairs": [],
+     "frames": [],
+     "numbered": false,
+     "nodes": [],
+     "edges": [],
+     "code": "",
+     "series": [],
+     "unit": "",
+     "stops": [],
+     "columns": [],
+     "rows": [],
+     "image_url": "",
+     "image_credit": "",
+     "sources": []
+    }
+   ],
+   "summary": [
+    "Kerusakan ditentukan guncangan, tanah, dan bangunannya.",
+    "Tanah lunak memperkuat guncangan dan bisa memicu resonansi.",
+    "Memeriksa tanah dan membangun dengan benar menyelamatkan nyawa."
+   ],
+   "terms": [
+    {
+     "term": "Resonansi",
+     "meaning": "Goyangan membesar karena iramanya sama.",
+     "also": []
+    },
+    {
+     "term": "Fondasi",
+     "meaning": "Bagian bawah bangunan yang menyalurkan beban ke tanah.",
+     "also": []
+    },
+    {
+     "term": "Peredam",
+     "meaning": "Alat di bangunan yang menyerap sebagian goyangan.",
+     "also": []
+    },
+    {
+     "term": "Struktur",
+     "meaning": "Rangka yang membuat bangunan berdiri.",
+     "also": [
+      "strukturnya"
+     ]
+    },
+    {
+     "term": "Tulangan",
+     "meaning": "Batang baja di dalam beton supaya tidak mudah patah.",
+     "also": [
+      "tulangannya"
+     ]
+    },
+    {
+     "term": "Tanah lunak",
+     "meaning": "Tanah gembur atau berlumpur yang memperkuat guncangan.",
+     "also": []
+    }
+   ],
+   "references": []
+  }
+ ]
+}

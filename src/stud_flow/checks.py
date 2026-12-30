@@ -39,6 +39,13 @@ def sanitize_tree(tree: VerifiedConceptTree) -> list[str]:
         unique[c.id] = c
     tree.verified_concept_tree = list(unique.values())
 
+    for fix in tree.corrections_log:  # pemeriksa kadang mencatat koreksi tanpa mengubah konsepnya
+        c, field = unique.get(slugify(fix.concept_id)), fix.field_corrected
+        if (c and field in ("name", "description", "core_truth", "why", "opportunities", "disasters")
+                and fix.corrected.strip() and getattr(c, field).strip() == fix.original.strip()):
+            setattr(c, field, fix.corrected.strip())
+            fixes.append(f"koreksi diterapkan: {c.id}.{field}")
+
     for c in unique.values():
         kept = []
         for dep in dict.fromkeys(c.depends_on):
